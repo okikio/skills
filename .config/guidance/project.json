@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "profile": "personal",
+  "utilities": "okikio/utils",
+  "packageRoots": [],
+  "exclude": [
+    ".agents",
+    ".claude",
+    ".dist",
+    "node_modules",
+    "vendor",
+    "dist",
+    "evals/fixtures"
+  ],
+  "maxLines": 500,
+  "requireExportDocs": true,
+  "forbiddenImports": [],
+  "exceptions": []
+}

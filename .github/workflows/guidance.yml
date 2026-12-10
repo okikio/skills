@@ -1,0 +1,42 @@
+name: Guidance integrity
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Git revision to compare with the checked-out source
+        required: true
+        default: HEAD^
+permissions:
+  contents: read
+jobs:
+  guidance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.6
+          cache: true
+      - name: Check types, lint and guidance contracts
+        run: |
+          deno lint
+          deno check scripts/*.ts src/*.ts tests/*.ts
+          deno task validate
+      - name: Exercise packaging and source behavior
+        run: deno task test
+      - name: Check the reviewed source changes
+        env:
+          GUIDANCE_BASE: ${{ github.event.pull_request.base.sha || inputs.base }}
+        run: deno task project:check --base "$GUIDANCE_BASE"
+      - name: Build and inspect a complete native installation
+        env:
+          GUIDANCE_REVISION: ${{ github.sha }}
+        run: |
+          deno task install:build --out .dist/ci --ref "$GUIDANCE_REVISION" --profile personal
+          deno task install:verify --root .dist/ci
+          deno task --frozen-lockfile --config .dist/ci/.agents/deno.json docs:check
