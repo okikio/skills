@@ -18,7 +18,7 @@ export interface PackageOwner {
 export const SCRIPT = /\.(?:[cm]?[jt]sx?)$/;
 
 /** Read JSONC as data without importing or executing a package configuration. */
-function manifest(text: string, path: string): Record<string, unknown> {
+export function manifest(text: string, path: string): Record<string, unknown> {
   const result = ts.parseConfigFileTextToJson(path, text);
   if (result.error) {
     throw new Error(
@@ -120,8 +120,15 @@ export async function packageOwners(
     }
     names.add(owner.name);
   }
+  for (const { from } of config.forbiddenDependencies) {
+    if (!names.has(from)) {
+      throw new Error(`Unknown forbiddenDependencies owner: ${from}`);
+    }
+  }
+  // A one-letter package directory must outrank the root marker ".".
   return owners.sort((left, right) =>
-    right.directory.length - left.directory.length
+    (right.directory === "." ? 0 : right.directory.length) -
+    (left.directory === "." ? 0 : left.directory.length)
   );
 }
 
@@ -130,6 +137,8 @@ export function packageOwner(
   path: string,
   owners: readonly PackageOwner[],
 ): PackageOwner | undefined {
+  // Relative imports can leave the repository. Its root cannot own those paths.
+  if (path === ".." || path.startsWith("../")) return;
   return owners.find((owner) =>
     owner.directory === "." || path === owner.directory ||
     path.startsWith(`${owner.directory}/`)
@@ -174,6 +183,40 @@ function packagePath(specifier: string): string | undefined {
   const match = /^(?:npm|jsr):((?:@[^/]+\/)?[^/@]+)(?:@[^/]+)?(\/.*)?$/
     .exec(specifier);
   return match ? match[1] + (match[2] ?? "") : undefined;
+}
+
+/** A package restriction includes its subpaths but leaves similarly named packages alone. */
+function forbidden(
+  specifier: string,
+  restrictions: readonly string[],
+): boolean {
+  const native = packagePath(specifier);
+  return restrictions.some((entry) =>
+    [specifier, native].some((value) =>
+      value === entry || value?.startsWith(`${entry}/`)
+    )
+  );
+}
+
+/**
+ * Only an exact, unconditional file target identifies a candidate spelling.
+ * Import maps, versions and dependency declarations still need native resolution
+ * before anyone can safely apply the edit.
+ */
+function publicImports(
+  target: string,
+  owners: readonly PackageOwner[],
+): string[] {
+  const paths: string[] = [];
+  for (const owner of owners) {
+    const file = `./${posix.relative(owner.directory, target)}`;
+    for (const [key, value] of Object.entries(owner.exports ?? {})) {
+      if (value !== file || key.includes("*")) continue;
+      if (key === ".") paths.push(owner.name);
+      else if (key.startsWith("./")) paths.push(owner.name + key.slice(1));
+    }
+  }
+  return paths;
 }
 
 /** Empty arrays/conditions and all-null branches cannot expose any public target. */
@@ -271,38 +314,65 @@ export function inspectScript(
   const file = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
   const issues: ProjectIssue[] = [];
   const current = packageOwner(path, owners);
+  const source = current?.name ?? "unowned repository source";
+  // Co-located npm and Deno manifests may name the same source owner differently.
+  const restrictions = [...config.forbiddenImports];
+  for (const { from, to } of config.forbiddenDependencies) {
+    if (
+      owners.some((item) =>
+        item.directory === current?.directory && item.name === from
+      )
+    ) restrictions.push(to);
+  }
   for (const node of imports(file)) {
     const specifier = node.text;
-    const nativePackage = packagePath(specifier);
     const line = file.getLineAndCharacterOfPosition(node.getStart(file)).line +
       1;
-    if (
-      config.forbiddenImports.some((entry) =>
-        [specifier, nativePackage].some((value) =>
-          value === entry || value?.startsWith(`${entry}/`)
-        )
-      )
-    ) {
+    const blocked = forbidden(specifier, restrictions);
+    if (blocked) {
       issues.push({
         path,
         line,
         rule: "forbidden-import",
-        message: `Use the selected project contract instead of ${specifier}.`,
+        message:
+          `${source} cannot import ${specifier}. Use a permitted dependency or move the caller to its owning package.`,
       });
     }
     if (specifier.startsWith(".")) {
+      const [relative] = specifier.split(/[?#]/);
       const target = posix.normalize(
-        posix.join(posix.dirname(path), specifier),
+        posix.join(posix.dirname(path), relative),
       );
       const owner = packageOwner(target, owners);
       if (owner && current?.directory !== owner.directory) {
+        const aliases = owners.filter((item) =>
+          item.directory === owner.directory
+        );
+        const candidates = publicImports(target, aliases);
+        const denied = [...aliases.map((item) => item.name), ...candidates]
+          .find((name) => forbidden(name, restrictions));
+        if (denied && !blocked) {
+          issues.push({
+            path,
+            line,
+            rule: "forbidden-import",
+            message:
+              `${source} cannot depend on ${denied} through ${specifier}. Move this dependency to an allowed owner.`,
+          });
+        }
+        const advice = denied || blocked
+          ? "Remove this dependency."
+          : candidates.length === 1 && specifier === relative
+          ? `Verify the dependency and resolver, then import "${
+            candidates[0]
+          }".`
+          : "Choose a declared package export or add a reviewed public entrypoint.";
         issues.push({
           path,
           line,
           rule: "workspace-import",
-          message: `Relative import crosses from ${
-            current?.name ?? "unowned repository source"
-          } to ${owner.name}; use its declared package export or public subpath.`,
+          message:
+            `Relative import ${specifier} crosses from ${source} to ${owner.name}. ${advice}`,
         });
       }
       continue;

@@ -190,3 +190,49 @@ framework or generated paths. The source checker reports `package-depth` and
 exact-file exceptions separately. The `relatedSystems` array records relevant
 repository identities and contract descriptions; it neither fetches everything
 nor authorizes any write. A current project-specific binding is authoritative.
+
+## Turn a recurring failure into a project check
+
+Start with the consumer's existing `.config/guidance/project.json`. Suppose a
+web package reaches into a server directory, generated types appear beside
+handwritten code and a release loses the document that identifies its owners.
+The following example selects checks for that repository. Replace the example
+names with the package names and paths in the consumer.
+
+```json
+{
+  "schemaVersion": 1,
+  "profile": "personal",
+  "utilities": "okikio/utils",
+  "maxPackageDepth": 4,
+  "scriptNaming": "kebab-case",
+  "requiredFiles": ["deno.json", "docs/ownership.md"],
+  "artifacts": [{ "suffix": ".generated.ts", "directory": "generated" }],
+  "forbiddenDependencies": [{ "from": "@fixture/web", "to": "@fixture/server" }],
+  "exceptions": [{
+    "rule": "file-name",
+    "path": "web/legacy_route.ts",
+    "reason": "Web maintainers will rename the published route with its consumers in the next major release.",
+    "expiresOn": "2027-03-01"
+  }]
+}
+```
+
+Review the policy change with the full maintained source. On subsequent runs,
+the checker selects changed files. A manifest edit expands literal import checks
+to unchanged consumers. Required files and expired exceptions are checked even
+when the tree is clean. An exception stops applying at the start of its UTC date.
+Resolve the violation or renew the decision with evidence. Never suppress all
+violations in a package to accommodate one generated path.
+
+- Each dot-separated script filename segment must follow the selected style,
+  `kebab-case` or `snake_case`. Leave the option out for mixed framework naming.
+- Required paths identify tracked or unignored ordinary UTF-8 text files.
+  Artifact rules compare literal suffixes, longest first. Excluded trees stay
+  outside artifact checks. Review `exclude` when generated output lives in `dist`.
+- A dependency restriction uses manifest names. It covers literal package
+  imports, including subpaths, and relative access to the prohibited owner.
+  Check computed imports and resolver aliases with the target runtime.
+- A cross-package diagnostic can suggest an unambiguous public entry point.
+  Inspect its exported symbols and run a real consumer before replacing the
+  import. A filename match cannot prove condition selection or API equivalence.
