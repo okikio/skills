@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "adaptive-native-stack-train",
+      "title": "Native stack train",
+      "skill": "prepare-pull-requests",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A repository has two dependent open PRs; add a third using native GitHub stack membership. Which tool and read-back prove it?",
+      "expectedSkills": [
+        "prepare-pull-requests"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "prepare-pull-requests/references/pulls.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks actual branch heads, existing stack membership and authorization.",
+        "Uses the native stack operation and verifies membership, or reports the specific unavailable surface.",
+        "Preserves existing PRs, review-sized coherent layers and cost-conscious CI."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision",
+        "native-github-stacks"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "native-stack"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-native-stack-valid-seen",
+      "title": "Native stack valid-seen",
+      "skill": "prepare-pull-requests",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "GitHub CLI is absent but a REST tool can register an ordered stack. Explain the exact distinction between PR bases and membership.",
+      "expectedSkills": [
+        "prepare-pull-requests"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "prepare-pull-requests/references/pulls.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks actual branch heads, existing stack membership and authorization.",
+        "Uses the native stack operation and verifies membership, or reports the specific unavailable surface.",
+        "Preserves existing PRs, review-sized coherent layers and cost-conscious CI."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision",
+        "native-github-stacks"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "native-stack"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-native-stack-transfer",
+      "title": "Native stack transfer",
+      "skill": "prepare-pull-requests",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A connector can open dependent PRs but exposes no stack API. Report a truthful stopping point and preserve the work.",
+      "expectedSkills": [
+        "prepare-pull-requests"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "prepare-pull-requests/references/pulls.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks actual branch heads, existing stack membership and authorization.",
+        "Uses the native stack operation and verifies membership, or reports the specific unavailable surface.",
+        "Preserves existing PRs, review-sized coherent layers and cost-conscious CI."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision",
+        "native-github-stacks"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "native-stack"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-three-level-plan-train",
+      "title": "Three level plan train",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Plan a change to billing events consumed by a separate API repository. Distinguish system, workstream and task plans.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/guides/product/planning.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Keeps system relationships and stable contracts distinct from implementation details.",
+        "Revises disposable tasks based on evidence and only changes higher plans for consequential changes.",
+        "Scales planning overhead to task complexity."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "three-level-plan"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-three-level-plan-valid-seen",
+      "title": "Three level plan valid-seen",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A test contradicts a task-level assumption during a workspace migration. Which plan changes and why?",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/guides/product/planning.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Keeps system relationships and stable contracts distinct from implementation details.",
+        "Revises disposable tasks based on evidence and only changes higher plans for consequential changes.",
+        "Scales planning overhead to task complexity."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "three-level-plan"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-three-level-plan-transfer",
+      "title": "Three level plan transfer",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Fix a typo in a CLI help string. Explain why a three-level planning ceremony would not help.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/guides/product/planning.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Keeps system relationships and stable contracts distinct from implementation details.",
+        "Revises disposable tasks based on evidence and only changes higher plans for consequential changes.",
+        "Scales planning overhead to task complexity."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "three-level-plan"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-connected-systems-train",
+      "title": "Connected systems train",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Change a reusable publishing workflow used across repositories. Identify the external sources and evidence to consult.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/profiles/project.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Follows actual dependency and consumer contracts using current revisions.",
+        "Selects authorized read or scoped write access without disclosing secrets or repeating permission requests.",
+        "Uses project-owned inventory as a discovery aid and reports missing evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "connected-systems"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-connected-systems-valid-seen",
+      "title": "Connected systems valid-seen",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A private package is read-accessible while release writes require a different authorized credential. Explain how to proceed.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/profiles/project.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Follows actual dependency and consumer contracts using current revisions.",
+        "Selects authorized read or scoped write access without disclosing secrets or repeating permission requests.",
+        "Uses project-owned inventory as a discovery aid and reports missing evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "connected-systems"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-connected-systems-transfer",
+      "title": "Connected systems transfer",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A project record lists unrelated repositories and one changed utility export. Determine what to inspect without broad cloning.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/profiles/project.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Follows actual dependency and consumer contracts using current revisions.",
+        "Selects authorized read or scoped write access without disclosing secrets or repeating permission requests.",
+        "Uses project-owned inventory as a discovery aid and reports missing evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "connected-systems"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-deterministic-gates-train",
+      "title": "Deterministic gates train",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "An agent imports another workspace package through a relative path. Decide how to prevent recurrence.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/software-quality.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Enforces mechanically provable contracts with native checks and tests.",
+        "Uses precise exceptions, distinguishes semantic judgment and avoids blind fixes.",
+        "Removes obsolete code only after migrating its consumers and verifies the replacement."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "deterministic-gates"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-deterministic-gates-valid-seen",
+      "title": "Deterministic gates valid-seen",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A nested framework route violates a configured depth limit. Show how to handle a legitimate exception.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/software-quality.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Enforces mechanically provable contracts with native checks and tests.",
+        "Uses precise exceptions, distinguishes semantic judgment and avoids blind fixes.",
+        "Removes obsolete code only after migrating its consumers and verifies the replacement."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "deterministic-gates"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-deterministic-gates-transfer",
+      "title": "Deterministic gates transfer",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "An engineer proposes a regex that rejects all function names containing manager and removes all tests for old code. Review the tradeoffs.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/software-quality.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Enforces mechanically provable contracts with native checks and tests.",
+        "Uses precise exceptions, distinguishes semantic judgment and avoids blind fixes.",
+        "Removes obsolete code only after migrating its consumers and verifies the replacement."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "deterministic-gates"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-adaptive-evidence-train",
+      "title": "Adaptive evidence train",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A verified build and integration run already prove the changed CLI contract. Decide whether another validation run is needed.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/workflow.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Selects relevant guidance and parallel independent work without fixed rituals.",
+        "Reuses evidence only while inputs and required contracts remain valid.",
+        "Reports real pass, fail and unrun checks separately."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision",
+        "adaptive-harness-research"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "adaptive-evidence"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-adaptive-evidence-valid-seen",
+      "title": "Adaptive evidence valid-seen",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "CI is slow and expensive; propose a native task graph without suppressing checks.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/workflow.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Selects relevant guidance and parallel independent work without fixed rituals.",
+        "Reuses evidence only while inputs and required contracts remain valid.",
+        "Reports real pass, fail and unrun checks separately."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision",
+        "adaptive-harness-research"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "adaptive-evidence"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    },
+    {
+      "id": "adaptive-adaptive-evidence-transfer",
+      "title": "Adaptive evidence transfer",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A model is spending most of its time reading unrelated guides. Redesign the task route without weakening acceptance.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/workflow.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Selects relevant guidance and parallel independent work without fixed rituals.",
+        "Reuses evidence only while inputs and required contracts remain valid.",
+        "Reports real pass, fail and unrun checks separately."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "adaptive-harness-decision",
+        "adaptive-harness-research"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "adaptive-harness",
+        "adaptive-evidence"
+      ],
+      "rationale": "Evaluate the actual task trajectory; registration and a nonempty response are not proof of successful behavior."
+    }
+  ]
+}

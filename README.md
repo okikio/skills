@@ -192,3 +192,14 @@ guides and references, then regenerate bundles. Preserve meaningful consumer
 migration, current primary-source citations and third-party notices. Keep
 project secrets, private incidents and recovery archives outside this public
 collection.
+
+## Reproducible guidance checks
+
+Install the pinned runtime with `mise install`, then run `mise run check`.
+Independent checks run concurrently under Mise's task graph. The same Deno tasks
+and frozen lockfile remain available directly. Generated installations have an
+isolated `.agents/mise.toml` so they do not overwrite a product's tooling.
+See [adoption](handbook/adoption.md) for exact installed commands and limits.
+
+The [adaptive harness decision](docs/decisions/adaptive-harness.md) records the
+reason for selective guidance and executable checks.

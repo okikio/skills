@@ -57,3 +57,25 @@ The [Deno task](https://docs.deno.com/runtime/reference/cli/task/),
 [pnpm run](https://pnpm.io/cli/run) references describe distinct selection
 contracts. Recheck their relevant options against the installed version before
 using them in a repository task.
+
+## Make the feedback loop cheap without weakening it
+
+Use one native task graph for independent work. In Mise, `depends` expresses
+real prerequisites and `--jobs` limits parallel tasks; in Deno task, dependency
+tasks and workspace selections can run concurrently under `--jobs`. pnpm
+recursive execution has its own workspace concurrency, and Node tests have their
+own runner concurrency. Choose one scheduling owner at each level and budget
+the product of nested parallelism against CPU, memory, file descriptors and
+service capacity. Measure actual job wait, setup, run, cache transfer and p50/p95
+feedback before increasing concurrency. Cache frozen dependency downloads and
+valid immutable outputs when their complete inputs are known. Do not cache
+required live checks as success without evidence, or relax required checks,
+retry failures, or broaden timeouts to make CI appear fast.
+
+Use PR selection for fast feedback, and the full required suite at the protected
+integration revision before merge. Keep cost per successful change and total
+runner minutes visible, including parallel jobs. See the
+[Mise scheduling](https://mise.jdx.dev/tasks/architecture.html),
+[Mise caching](https://mise.jdx.dev/tasks/caching.html) and
+[Deno task](https://docs.deno.com/runtime/reference/cli/task/) contracts; confirm
+current flags and actual runner billing before relying on them.

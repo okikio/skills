@@ -29,3 +29,25 @@ Keep current project facts and operational records in the project's own record
 system. The shared public guidance must not import private incidents, secrets,
 personal storage links or outdated service pins. Reusable lessons can be stated
 without copying restricted evidence into this profile.
+
+## Connected Kaiju systems
+
+Use these repository roles as discovery candidates. Confirm the actual repository,
+revision, ownership and dependency from source before changing a contract.
+
+| Repository | Consult when the work affects |
+| --- | --- |
+| `Kaiju-Ind/GitHub` | Shared workflows, CI, package publishing, release and organization tooling |
+| `Kaiju-Ind/Utils` | Reusable operations, exports, runtime support and package contracts |
+| `Kaiju-Ind/Core` | Accounts, workspaces, gateway, API entrypoints and integrations |
+| `Kaiju-Ind/Billing` | Products, plans, billing contracts and billing deployments |
+| `Kaiju-Ind/Intelligence`, `Kaiju-Ind/Signals`, `Kaiju-Ind/Crawl` | Product-specific behavior and actual callers |
+| `Kaiju-Ind/Infrastructure` | Deployment ownership, shared infrastructure, runtime and service configuration |
+
+For CI use Ubicloud where the existing project selects it, or GitHub-hosted
+runners when that is the verified contract. Inspect actual runner labels, prices,
+queue times, machine limits and shared workflows. Do not change runner or cache
+policy merely to match this profile. Use native GitHub PR stacks, favor rebase
+merge where permitted, and follow the [PR delivery procedure](../../skills/prepare-pull-requests/references/pulls.md).
+Keep private environment details and credential locations in the project-owned
+record, not in public guidance.

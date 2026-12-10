@@ -5,12 +5,8 @@ description: Prepare source-grounded pull request titles, descriptions and revie
 
 # Prepare pull requests
 
-Read [software quality](../../guides/software-quality.md) before starting.
-Comments, documentation, names, imports and verification apply to this work even
-when no companion skill is selected. Follow the linked decision owners when
-their contracts are in scope, and recover any truncated required read. Keep one
-plan and verdict with the domain and runtime owners; stop expanding references
-when the applicable rules and source behavior are understood.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+for relevant decisions. Keep one plan and completion verdict across skills.
 
 Read [pull request prose](references/pulls.md). For a diagram read [diagram fidelity](../../references/diagrams.md); for substantial explanation use the relevant [plain-English sections](../../guides/writing-technical-docs-in-plain-english-handbook.md). Inspect the actual final diff, controlling source, callers and checks before describing it.
 

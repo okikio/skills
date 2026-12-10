@@ -153,3 +153,31 @@ Before publishing, answer these questions from the description alone:
 If a new reader needs private conversation history to answer these, add the
 missing context or simplify the view. Do not add more headings merely to make
 an explanation look complete.
+
+## Native GitHub PR stacks
+
+When the project selects stacks, use GitHub's native stack workflow, not merely
+PRs with chained bases. Follow the current [GitHub stack CLI reference](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests)
+and [REST stack endpoints](https://docs.github.com/en/rest/pulls/stacks).
+Use the verified `github/gh-stack` extension when available. For a new stack,
+`gh stack init`, `gh stack add` and `gh stack submit` create and link review
+layers. For existing work, inspect `gh stack view` and the current native stack
+before extending or reordering it. Use the supported API or GitHub UI if the CLI
+is unavailable. The REST API creates a native stack with bottom-to-top PR
+numbers at `POST /repos/{owner}/{repo}/stacks`; append to an existing stack with
+the documented add endpoint. Confirm stack membership with a fresh read of the
+actual stack, including its ordered PRs. Never call ordinary dependent PRs a
+native stack; if the host has no stack mutation surface, preserve the work and
+report native registration as blocked.
+
+Aim for 15–20 changed files per coherent layer, with smaller or larger units
+when the real migration demands it. Separate mechanical changes from behavior.
+Every layer should have a concrete result, a reviewable diff and applicable
+checks. State how the layer depends on the preceding work and what the next
+layer adds. Write its title and opening like an ADR: the problem, decision,
+observable impact and why this is worthwhile. Link durable ADRs instead of
+repeating them. Keep the root branch's required merge policy intact. Confirm
+review comments, unresolved threads, exact head and required checks before
+claiming readiness. Push coherent batches rather than triggering paid CI on
+every edit. Rebase merge is preferred where supported; reconcile downstream
+branches and recheck native membership and CI after the parent changes.
