@@ -40,6 +40,7 @@ async function inventory(
   const required = [
     ...entrypoints.keys(),
     ".agents/deno.json",
+    ".agents/mise.toml",
     ...INSTALLATION_TOOLING.map((source) => `.agents/${source}`),
     ...[
       "START.md",
@@ -63,6 +64,12 @@ async function inventory(
     if (expected) {
       if (record.ownership !== expected || record.source !== undefined) {
         throw new Error(`Invalid installation ownership: ${record.path}`);
+      }
+      continue;
+    }
+    if (record.path === ".agents/mise.toml") {
+      if (record.ownership !== "guidance" || record.source !== undefined) {
+        throw new Error(`Invalid generated tooling: ${record.path}`);
       }
       continue;
     }

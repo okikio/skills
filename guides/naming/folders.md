@@ -431,3 +431,13 @@ Avoid circular package dependencies. When two packages require the same contract
 
 Do not create a generic `shared/` package merely to break a cycle. Name and locate the extracted contract according to its actual responsibility.
 
+## Count package folder depth from its owner
+
+Use the named package manifest directory as the reference point. Count nested
+directories, including `src`, but not the filename or workspace prefix. For
+example `packages/capture/src/browser/pool/state.ts` has depth 3 inside the
+capture package. Prefer a useful hierarchy of at most four levels. Do not add
+a layer merely to satisfy an abstract pattern. Generated and framework-mandated
+paths may need an explicit exception. The project checker can enforce the
+configured `maxPackageDepth` for maintained source; the owner reviews names,
+readability and framework conventions. See [adoption](../../handbook/adoption.md).
