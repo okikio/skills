@@ -32,17 +32,19 @@ without copying restricted evidence into this profile.
 
 ## Connected Kaiju systems
 
-Use these repository roles as discovery candidates. Confirm the actual repository,
-revision, ownership and dependency from source before changing a contract.
+Select the Kaiju profile in the consumer and run the
+[discovery procedure](generic.md#pick-the-next-repository-to-inspect).
+The [Kaiju candidates](systems.json) list shared tooling, service and
+infrastructure responsibilities. Verify each relationship at the caller's
+revision. Record project-specific consumers, integrations and migration
+obligations in the project's `relatedSystems` entries.
 
-| Repository | Consult when the work affects |
-| --- | --- |
-| `Kaiju-Ind/GitHub` | Shared workflows, CI, package publishing, release and organization tooling |
-| `Kaiju-Ind/Utils` | Reusable operations, exports, runtime support and package contracts |
-| `Kaiju-Ind/Core` | Accounts, workspaces, gateway, API entrypoints and integrations |
-| `Kaiju-Ind/Billing` | Products, plans, billing contracts and billing deployments |
-| `Kaiju-Ind/Intelligence`, `Kaiju-Ind/Signals`, `Kaiju-Ind/Crawl` | Product-specific behavior and actual callers |
-| `Kaiju-Ind/Infrastructure` | Deployment ownership, shared infrastructure, runtime and service configuration |
+For example, when a checkout change affects workspace access, trace the
+caller in Core and the commercial contract in Billing. Check what each
+side records when a request fails or repeats. If a release must change,
+follow the actual workflow reference to its provider and inspect the
+deployment configuration in the repository that owns it. Read only the
+additional product or infrastructure sources that affect this path.
 
 For CI use Ubicloud where the existing project selects it, or GitHub-hosted
 runners when that is the verified contract. Inspect actual runner labels, prices,

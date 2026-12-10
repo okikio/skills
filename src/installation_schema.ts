@@ -46,6 +46,11 @@ export const INSTALLATION_MANIFEST = ".agents/installation.json";
 /** Complete runtime closure for installed checks, without source-only eval tooling. */
 export const INSTALLATION_TOOLING = [
   "src/args.ts",
+  "src/command.ts",
+  "src/discovery.ts",
+  "src/stacks.ts",
+  "scripts/discover.ts",
+  "scripts/stack.ts",
   "src/files.ts",
   "src/hash.ts",
   "src/paths.ts",

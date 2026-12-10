@@ -19,4 +19,10 @@ run = "deno task --frozen-lockfile validate"
 run = "deno task --frozen-lockfile test"
 
 [tasks.check]
-depends = ["lint", "types", "format", "validate", "test"]
+run = "deno task --frozen-lockfile ci:check"
+
+[tasks.discover]
+run = "deno task --frozen-lockfile project:discover"
+
+[tasks.stack]
+run = "deno task --frozen-lockfile stack"

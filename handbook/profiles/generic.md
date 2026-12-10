@@ -41,3 +41,54 @@ are choices for concrete data layout, runtime and performance requirements.
 Use native tools, existing project constraints and evidence to decide exceptions.
 Keep the chosen defaults and reasoned departures in the project record or ADR.
 These are fallback preferences, not a reason to migrate a functioning project.
+
+## Pick the next repository to inspect
+
+A package change can break a caller in another repository. Start at the consumer
+root with its `.config/guidance/project.json`. The first command reads the local
+Git tree. The second requests metadata for one named GitHub.com candidate.
+
+```sh
+deno task --frozen-lockfile --config .agents/deno.json project:discover --root "$PWD"
+deno task --frozen-lockfile --config .agents/deno.json project:discover --root "$PWD" --github okikio/utils
+```
+
+In the guidance checkout, omit `--config .agents/deno.json`. To select a
+different project policy, put `--config path/to/project.json` **after**
+`project:discover`. That path is relative to the Git root.
+
+The JSON report records the local commit, working tree changes, recognized
+GitHub origin, package exports, npm and Deno dependency names, remote workflow
+calls, decision records and ownership documents. Check each file before using
+it. A template can declare a package and a workflow tag can move. Resolve the
+actual artifact or workflow revision used by the consumer. Read the relevant
+source at that revision through an authorized GitHub integration or local clone.
+
+The [profile candidates](systems.json) suggest places to look. Put project
+relationships in `relatedSystems` in the [project configuration](project.md).
+An entry replaces a matching profile candidate by repository name, ignoring
+case. Name the direction and reason in each contract, for example
+`"consumes our /orders response"` or `"provides release workflow"`. For a
+breaking change, record the provider and caller commits, required migration,
+rollout order and evidence that each caller accepts the new contract. When
+synchronizing the two Utils projects, compare exports and tests at both
+revisions, then check each published version and its consumers independently.
+
+### Interpret the access report
+
+Local discovery checks tool versions. Only an explicit `--github` selects a
+repository from the origin, workflow calls or candidates. The command asks
+`gh` for the current login, repository metadata and latest default branch
+commit through read-only requests. A null login or commit means that evidence
+was unavailable. The default branch commit can differ from the consumer pin.
+An unsuccessful repository read returns a nonzero exit code. A 404 can mean
+the repository is missing or hidden. For a 403, check permission and rate
+limits before choosing another authorized route.
+
+Permission flags are hints. Check the requested operation, target and approval
+before using a write-capable integration. If registry access matters, use the
+project's package client to read metadata for the exact package and version
+from its selected registry. Record the registry, package, version and result.
+GitHub metadata cannot establish registry access or publication rights. Keep
+tokens, authorization headers, raw remotes and package settings out of reports.
+Keep private repository names and discovery output within their approved scope.
