@@ -5,15 +5,17 @@ description: Design, implement, refactor, review, benchmark, package, or verify 
 
 # Build libraries
 
-## Select the complete task
+## Read the applicable contracts
 
-Read [applying standards](guides/applying-standards.md) before domain work.
-Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
-for naming, schemas, tests, documentation, validation, and completion. Apply
-rules by purpose; test-runner imports and trivial private fixtures are not
-public runtime APIs. If a companion is absent, use the bundled compact defaults
-and inspect local instructions rather than inventing unavailable guidance.
+Read this entrypoint, [software quality](../../guides/software-quality.md), and
+[applying standards](../../guides/applying-standards.md) before domain work.
+Comments, documentation, naming, imports, readability, and correctness apply
+without a separate companion selection. Read required references and the detailed
+rules for each decision in scope; recover truncated reads and report material
+unavailable guidance. Select domain and runtime companions by the contracts being
+changed, and keep one discovery pass, plan, and completion verdict. Stop loading
+references once the applicable rules and source behavior are understood. If a
+companion is unavailable, use the bundled defaults and repository instructions.
 
 A library is a programming model, not code moved into a package directory. Design
 from concrete consumer call sites, domain values, workload shape, resource
@@ -22,7 +24,7 @@ while preserving independently useful lower-level capabilities.
 
 ## Composition contract
 
-`deliver-software` owns request authority, repository-wide implementation,
+The shared quality contract owns request authority, repository-wide implementation,
 cleanup, and the final verdict. `explore-ecosystems` owns dependency topology and
 source evidence. `build-devtools` owns build automation, generated artifacts,
 release mechanics, and toolchain parity. `build-clis` owns command language,
@@ -81,7 +83,7 @@ file that looks tree-shakable is not proof that the distributed package shakes.
 
 1. Start from concrete use cases and desired consumer call sites. Do not extract
    the current application's execution sequence as the public architecture.
-2. Put generic programming models and execution mechanics in `utils/`. Put concrete domain capabilities in focused packages. Reusability alone does not make something a utility. Avoid `shared/`, `common/`, `misc/`, and `helpers/` dumping grounds.
+2. Place generic programming models and execution mechanics with the repository's utility owner (often `utils/` or a published utility workspace). Put concrete domain capabilities in focused packages. Reusability alone does not make something a utility. Avoid `shared/`, `common/`, `misc/`, and `helpers/` dumping grounds.
 3. Organize modules around domain knowledge and design decisions likely to
    change, not generic `Runtime`, `Context`, `Stage`, or `Handler` machinery.
 4. Provide a deep common-case facade and independently useful lower-level
@@ -167,5 +169,14 @@ separately from failures and never infer artifact behavior from source alone.
 
 ## Detailed guides
 
-- [library-first-architecture-guidebook.md](guides/library-first-architecture-guidebook.md): For deep consumer-first composition, data shape, ownership, selective adoption, or recovery design.
-- [engineering-standards.md](guides/engineering-standards.md): For detailed engineering conventions when the delivery skill is absent.
+- [library-first-architecture-guidebook.md](../../guides/library-first-architecture-guidebook.md): For deep consumer-first composition, data shape, ownership, selective adoption, or recovery design.
+- [engineering-standards.md](../../guides/engineering-standards.md): For detailed engineering conventions when more depth is needed.
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.
+
+## Project procedures
+
+When the project adopts this playbook, use its procedure and evidence gates: [Task prompts](../../handbook/tasks/README.md).

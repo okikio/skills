@@ -801,6 +801,352 @@
       "claimPaths": []
     },
     {
+      "id": "pr-writing-guidance-20261018",
+      "artifact": "skills/deliver-software/references/pulls.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "PR-writing policy: connected product, usage and system explanations, selective diagrams, review priorities, and evidence limits.",
+      "verifiedDate": "2026-10-18",
+      "sha256": "1f344430d86a907826e2383cb15907f36c9b6ca714d79b77b764041a3d2adee5"
+    },
+    {
+      "id": "portable-guidance-method",
+      "artifact": "GUIDANCE.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Authored portable guidance roles, single source ownership, project scope and installed bundle contract",
+      "verifiedDate": "2026-11-26",
+      "sha256": "bbf9a46fba969e15f2d818e59ddcf8e6cc35e79570609b4780de78692b0d6a4b",
+      "claimPaths": [
+        "GUIDANCE.md"
+      ],
+      "notes": "Normative authored guidance. Registration and coverage do not establish completed model evaluation or project adoption."
+    },
+    {
+      "id": "portable-handbook-method",
+      "artifact": "handbook/README.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Reusable project procedures, adoption profiles, task records and evidence contracts",
+      "verifiedDate": "2026-11-26",
+      "sha256": "59997362500d2ddd9a5084e31e41b326b2c1d4989a6fa99a1235a1a51f7a9bef",
+      "claimPaths": [
+        "handbook/README.md"
+      ],
+      "notes": "Normative authored guidance. Registration and coverage do not establish completed model evaluation or project adoption."
+    },
+    {
+      "id": "public-utils-source-20261126",
+      "artifact": "https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Public utility export maps and implementation at the inspected source commit",
+      "verifiedDate": "2026-11-26",
+      "claimPaths": [
+        "packages/",
+        "deno.jsonc"
+      ],
+      "notes": "Source inspection establishes source contracts, not usable registry release availability. Consumer resolver, exact artifact and supported-host checks remain required."
+    },
+    {
+      "id": "portable-rust-data-design-guide",
+      "artifact": "guides/rust/data-oriented-design.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Portable product questions, operation mapping and complete lifecycle evidence for Rust data design",
+      "verifiedDate": "2026-12-10",
+      "sha256": "bbd139ed5b34b9f2651d091dd2d3ed1ebd109f0b091c94f90ea34ed7827ee742",
+      "claimPaths": [
+        "guides/rust/data-oriented-design.md"
+      ],
+      "notes": "Authored portable method. Source registration and evaluation coverage do not establish an executed model result, benchmark or product improvement."
+    },
+    {
+      "id": "portable-rust-data-design-procedure",
+      "artifact": "skills/rust-software/references/data-oriented-design.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Field, pass and lifetime analysis; comparable representations; semantic oracles; bounded retention and required-host evidence",
+      "verifiedDate": "2026-11-27",
+      "sha256": "b1916007783bb08249ca3026d954810d6bc2f8596c70f8ec9891dd9ab2ce8135",
+      "claimPaths": [
+        "skills/rust-software/references/data-oriented-design.md"
+      ],
+      "notes": "Authored portable method. Source registration and evaluation coverage do not establish an executed model result, benchmark or product improvement."
+    },
+    {
+      "id": "portable-rust-layout-evidence",
+      "artifact": "skills/rust-software/references/layout-evidence.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Interpretation limits for source patterns, executed artifacts, layout comparisons and memory measurements",
+      "verifiedDate": "2026-11-27",
+      "sha256": "6735961c9c14e4de96a59e3f8d2976d09ea77a155919958997619a618dce1e1d",
+      "claimPaths": [
+        "skills/rust-software/references/layout-evidence.md"
+      ],
+      "notes": "Authored portable method. Source registration and evaluation coverage do not establish an executed model result, benchmark or product improvement."
+    },
+    {
+      "id": "portable-rust-data-design-handbook",
+      "artifact": "handbook/rust/data-design.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Project procedure connecting the data-design question, experiment, ownership checks, measurement and next customer-facing decision",
+      "verifiedDate": "2026-11-27",
+      "sha256": "d33fa2e5b7ec980b626e2bc6550e25f837af126de460ff03f41ba0832830012b",
+      "claimPaths": [
+        "handbook/rust/data-design.md"
+      ],
+      "notes": "Authored portable method. Source registration and evaluation coverage do not establish an executed model result, benchmark or product improvement."
+    },
+    {
+      "id": "portable-native-selection-contract",
+      "artifact": "handbook/engineering/native-tools.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Native workspace member selection, manifest task ownership and required-work coverage",
+      "verifiedDate": "2026-11-27",
+      "sha256": "acdd5485649cad029d1da7ea1e196abc8417b779f9a8d5efa5a63ba486d1e858",
+      "claimPaths": [
+        "handbook/engineering/native-tools.md",
+        "skills/deno-software/references/05-workspaces.md",
+        "skills/build-devtools/references/toolchains.md"
+      ],
+      "notes": "Authored portable contract. Case registration and structural checks do not establish model behavior or repository adoption."
+    },
+    {
+      "id": "portable-guidance-storage-contract",
+      "artifact": "guides/engineering-standards.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Maintained agent guidance, disposable investigation and durable verification ownership",
+      "verifiedDate": "2026-12-10",
+      "sha256": "9659c4834f35f3a1cddf51d93b33bb849ca1e9ed7d9bb9b0e37f4e2f83ebe00b",
+      "claimPaths": [
+        "guides/engineering-standards.md",
+        "references/testing.md",
+        "skills/deno-software/references/03-repository-discovery.md",
+        "skills/refactor-code/references/implementer.md"
+      ],
+      "notes": "Authored portable contract. Case registration and structural checks do not establish model behavior or repository adoption."
+    },
+    {
+      "id": "portable-structure-contract",
+      "artifact": "guides/naming-and-folder-structure-guide.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Contextual names, cohesive file responsibilities and native tool workspace owners",
+      "verifiedDate": "2026-12-10",
+      "sha256": "646982125c05294a425085e502f740ee00b122410222d01bf16c800dbff0e7c1",
+      "claimPaths": [
+        "guides/naming-and-folder-structure-guide.md",
+        "handbook/architecture/files.md"
+      ],
+      "notes": "Authored portable contract. Case registration and structural checks do not establish model behavior or repository adoption."
+    },
+    {
+      "id": "deno-task-official",
+      "artifact": "https://docs.deno.com/runtime/reference/cli/task/",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Workspace task member selection, working-directory selection and missing-task options",
+      "verifiedDate": "2026-11-27",
+      "claimPaths": [],
+      "notes": "Documentation was inspected for the named contract. Repository pins, help and representative execution remain necessary before applying it."
+    },
+    {
+      "id": "deno-test-official",
+      "artifact": "https://docs.deno.com/runtime/reference/cli/test/",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Test-name filtering and native file discovery, distinct from workspace task selection",
+      "verifiedDate": "2026-11-27",
+      "claimPaths": [],
+      "notes": "Documentation was inspected for the named contract. Repository pins, help and representative execution remain necessary before applying it."
+    },
+    {
+      "id": "pnpm-filtering-official",
+      "artifact": "https://pnpm.io/filtering",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Native package selectors and empty-selection failure option",
+      "verifiedDate": "2026-11-27",
+      "claimPaths": [],
+      "notes": "Documentation was inspected for the named contract. Repository pins, help and representative execution remain necessary before applying it."
+    },
+    {
+      "id": "pnpm-run-official",
+      "artifact": "https://pnpm.io/cli/run",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Recursive script execution and skipped members without the requested script",
+      "verifiedDate": "2026-11-27",
+      "claimPaths": [],
+      "notes": "Documentation was inspected for the named contract. Repository pins, help and representative execution remain necessary before applying it."
+    },
+    {
+      "id": "solid-1-official-20261207",
+      "artifact": "https://v1.solidjs.com/",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Solid 1 effect, cleanup, resource and identity contracts for version-selected guidance",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "https://v1.solidjs.com/reference/basic-reactivity/create-effect",
+        "https://v1.solidjs.com/reference/lifecycle/on-cleanup"
+      ],
+      "notes": "Reviewed separately from current Solid 2 documentation. Documentation and a focused 1.9.9 reactivity probe do not establish compiled DOM, browser layout or deployed SSR behavior."
+    },
+    {
+      "id": "solid-2-official-20261207",
+      "artifact": "https://docs.solidjs.com/",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Solid 2 migration, tracked computation, staged state and testing contracts",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "https://docs.solidjs.com/migration/from-solid-1/",
+        "https://docs.solidjs.com/concepts/reactivity/",
+        "https://docs.solidjs.com/reference/solid-js/reactivity/create-effect/",
+        "https://docs.solidjs.com/reference/solid-js/lifecycle-actions/on-settled/",
+        "https://docs.solidjs.com/guides/testing/"
+      ],
+      "notes": "Moving official documentation reviewed on this date. Use the consumer lockfile and compatible renderer/compiler set; the source record does not authorize a major upgrade or claim every documented runtime was executed."
+    },
+    {
+      "id": "vitest-5-official-20261207",
+      "artifact": "https://github.com/vitest-dev/vitest/tree/a718e12109d7b98bac10c9f376dfeb6fe1ec309f",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Pinned Vitest 5.1.2 browser provider, benchmark fixture, migration and supported-host contracts",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "https://registry.npmjs.org/vitest/5.1.2",
+        "https://vitest.dev/guide/browser/",
+        "https://vitest.dev/config/browser/playwright",
+        "https://vitest.dev/guide/benchmarking",
+        "https://vitest.dev/guide/migration/",
+        "https://vitest.dev/guide/projects"
+      ],
+      "notes": "Published manifest, official source and documentation were compared. Focused Node 24.22.3 mock and benchmark probes passed; Chromium execution was blocked by unavailable browser binaries and denied download. No browser behavior pass is claimed."
+    },
+    {
+      "id": "personal-utils-source-20261207",
+      "artifact": "https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Personal utility repository identity and Context public export source at the inspected commit",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "packages/context/package.json"
+      ],
+      "notes": "The inspected source manifest declares @okikio/context 1.0.0 and ./state. Source identity does not prove that the same version is published, installed or compatible with another suite."
+    },
+    {
+      "id": "kaiju-utils-source-20261207",
+      "artifact": "https://github.com/Kaiju-Ind/Utils/tree/f7135abf954c6d75d6feba0514d2a85b75570e11",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Kaiju utility repository identity and Context public export source at the inspected commit",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "packages/context/package.json"
+      ],
+      "notes": "The inspected source manifest declares @kaiju-ind/context 1.0.4 and ./state. Its dependency graph differs from the personal suite; import scope substitution does not establish compatibility or publication."
+    },
+    {
+      "id": "typescript-module-paths-official-20261207",
+      "artifact": "https://www.typescriptlang.org/docs/handbook/modules/reference.html#paths-does-not-affect-emit",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "TypeScript paths configuration does not rewrite emitted import specifiers or replace package export resolution",
+      "verifiedDate": "2026-12-07",
+      "notes": "Use with the actual workspace and runtime resolver. Compiler acceptance alone does not establish consumer import behavior."
+    },
+    {
+      "id": "codex-instructions-official-20261207",
+      "artifact": "https://developers.openai.com/codex/guides/agents-md",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Native Codex instruction discovery, skill activation and hook event contracts",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "https://developers.openai.com/codex/guides/agents-md",
+        "https://developers.openai.com/codex/skills",
+        "https://developers.openai.com/codex/hooks"
+      ],
+      "notes": "Official pages redirected to learn.chatgpt.com when reviewed. Recheck the installed client and native inventory. Documentation review is separate from successful host execution or universal model compliance."
+    },
+    {
+      "id": "claude-instructions-official-20261207",
+      "artifact": "https://code.claude.com/docs/en/memory",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Native Claude Code memory imports, skill discovery and hook lifecycle contracts",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "https://code.claude.com/docs/en/memory",
+        "https://code.claude.com/docs/en/skills",
+        "https://code.claude.com/docs/en/hooks"
+      ],
+      "notes": "Host-specific behavior depends on version and configuration. Sharing a root instruction file does not itself install native skills or prove an event blocks an operation."
+    },
+    {
+      "id": "required-guidance-contract-20261207",
+      "artifact": "handbook/start/required.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Authored personal startup, project-profile selection and evidence contract for engineering tasks",
+      "verifiedDate": "2026-12-07",
+      "claimPaths": [
+        "handbook/start/required.md",
+        "handbook/profiles/kaiju.md",
+        "handbook/engineering/instructions.md"
+      ],
+      "notes": "User-directed personal method over the verified repository lineage. Kaiju selects organization utility identity only for Kaiju work. Structural validation and registered cases are not completed model evaluations."
+    },
+    {
+      "id": "guidance-self-conformance-20261208",
+      "artifact": "Carl's 2026-12-08 correction, applied to the personal guidance collection",
+      "kind": "memory",
+      "status": "normative",
+      "role": "Require the maintained guides, references, prose and examples to follow their own naming, documentation, Markdown and verification standards.",
+      "verifiedDate": "2026-12-08",
+      "notes": "This is the user-authorized standard, not a claim that a model or every runtime example has passed."
+    },
+    {
+      "id": "shadcn-activity-official-20261208",
+      "artifact": "https://ui.shadcn.com/docs/components/base/trace",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Trace line/trigger composition, public activity status and linked Code Block presentation.",
+      "verifiedDate": "2026-12-08",
+      "claimPaths": [
+        "trace",
+        "code-block"
+      ],
+      "notes": "Read Trace and https://ui.shadcn.com/docs/components/base/code-block. Consumers must inspect their installed Base, Radix or Aria implementation; this is not browser interaction evidence."
+    },
+    {
+      "id": "observables-source-20261208",
+      "artifact": "https://github.com/okikio/observables/tree/b3c8447bbaf4ba90da86284d6a64c0b9ade23b8c",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact source for the corrected observable, operator and lifecycle examples.",
+      "verifiedDate": "2026-12-08",
+      "notes": "Manifest declares 1.4.0. Extracted-code probes cover averaging state, JSON decoding, direct request cancellation and observable failure paths. Independent composition probes found pending-read cancellation, error-channel and buffering limits documented beside the examples. Source checkout evidence does not establish registry byte identity or other runtime support."
+    },
+    {
+      "id": "sparql-source-20261208",
+      "artifact": "https://github.com/okikio/sparql-client/tree/76cfd1c37088c948daaa5651a879d42b9c2daf04",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact source exports, RDF variables, query construction, bound update values and explicit HTTP result modes.",
+      "verifiedDate": "2026-12-08",
+      "notes": "Repository tag v0.2.1 declares @okikio/sparql 0.2.0. Extracted builder examples were type-checked and executed; the client example was type-checked. No endpoint request or engine conformance result is claimed."
+    },
+    {
       "id": "current-core-http-deno-jsonc",
       "artifact": "/Users/okikio/Other/Code/Core/utils/http/deno.jsonc",
       "kind": "codebase",
@@ -1344,8 +1690,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Short selection model and decision ownership for the requested integration.",
-      "verifiedDate": "2026-10-25",
-      "sha256": "4e9147a87a207b868218bb13cdd362acb2f77f34737e3178236d88fd51286cf0"
+      "verifiedDate": "2026-12-10",
+      "sha256": "52b0392613f8e4554be0922441132fcd6ce1e918dfc7cf6f2b7a164274402477"
     },
     {
       "id": "guide-applying-standards",
@@ -1353,8 +1699,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-14",
-      "sha256": "d2f817b5f2fabd9d919e60dd7889bbbc7b62757fa70c9bc671abec35a1973b81"
+      "verifiedDate": "2026-12-10",
+      "sha256": "6275b61b3ea032d3e3cf97a7634ffc37caeabaf1efefc46dca1dc9ebbc165e77"
     },
     {
       "id": "guide-cli-guidelines-audit-and-expansion",
@@ -1362,8 +1708,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-14",
-      "sha256": "23bfea19cb8e753780804f8d751d443a6c43c9fdb4a1f7582a1faf1ea5b7024d"
+      "verifiedDate": "2026-12-10",
+      "sha256": "c77834b8971e37b5cfa7fd528fedfb3771c66f9baaae94492c5d447b72633102"
     },
     {
       "id": "guide-code-formatting-guide",
@@ -1371,8 +1717,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-14",
-      "sha256": "73bc620d95284f107bf45534da599c059f18a1fbf37a0447dae0a3810db2b85d"
+      "verifiedDate": "2026-12-10",
+      "sha256": "129914f866ac0ec45d4ff98e84e28d9b2ef46f27c6da47727b8a4e4085d107aa"
     },
     {
       "id": "guide-engineering-standards",
@@ -1380,8 +1726,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-25",
-      "sha256": "69194c4626dd3456b5de937bcd716aec50130a24e4d09290d5e1e572a8a99b84"
+      "verifiedDate": "2026-12-10",
+      "sha256": "9659c4834f35f3a1cddf51d93b33bb849ca1e9ed7d9bb9b0e37f4e2f83ebe00b"
     },
     {
       "id": "guide-how-to-justify-decisions-properly",
@@ -1389,8 +1735,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-14",
-      "sha256": "31f501148de7fdb4beec6252a384f6cbc0961a7c36644089fd33502127808e8c"
+      "verifiedDate": "2026-12-10",
+      "sha256": "aeea13b2240d6af8eefdf303e0fff364666edcce9912c23500d9b4612afa68f5"
     },
     {
       "id": "guide-library-first-architecture-guidebook",
@@ -1398,8 +1744,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-14",
-      "sha256": "62ed31b6ddeea927b8bbf219448a1aec827c483ebd256de1618bd3c7f3460c91"
+      "verifiedDate": "2026-12-10",
+      "sha256": "943c0e507ead92a80cacdead0550ea10d1a4b4f259744f649f6367579e9356fd"
     },
     {
       "id": "guide-naming-and-folder-structure-guide",
@@ -1407,8 +1753,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-14",
-      "sha256": "3295e3ca7fa5d4e04c29ba20b8e55654f9d0d735d81eb995eeaceaa878c39a63"
+      "verifiedDate": "2026-12-10",
+      "sha256": "646982125c05294a425085e502f740ee00b122410222d01bf16c800dbff0e7c1"
     },
     {
       "id": "guide-prd-guide",
@@ -1416,8 +1762,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-14",
-      "sha256": "ccccb57a8383641c79f4c62b5287358bd5d4f8a93406c81c95d1aa997eb68f47"
+      "verifiedDate": "2026-12-10",
+      "sha256": "f18b7a2e78a2afea84f34a25374bcfb4b85dad8656115a9e6d6be17e3499e246"
     },
     {
       "id": "guide-writing-technical-docs-in-plain-english-handbook",
@@ -1425,8 +1771,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
-      "verifiedDate": "2026-10-18",
-      "sha256": "e0b4f0355a0cdff359ac406eb91193473c132f75d089ec2e3cc8ef2cc9ede9f5"
+      "verifiedDate": "2026-12-10",
+      "sha256": "3a296e425d235c21f08866a0a9d94c7fc11a27e1dc5da424698ed804f4304444"
     },
     {
       "id": "current-core-server-service-runtime-ts",
@@ -2096,22 +2442,13 @@
       "sha256": "e52afb56237134a16a044b8d96e1e4decdeffd323142d28232019e026863044b"
     },
     {
-      "id": "pr-writing-guidance-20261018",
-      "artifact": "skills/deliver-software/references/pulls.md",
-      "kind": "guidebook",
-      "status": "normative",
-      "role": "PR-writing policy: connected product, usage and system explanations, selective diagrams, review priorities, and evidence limits.",
-      "verifiedDate": "2026-10-18",
-      "sha256": "1f344430d86a907826e2383cb15907f36c9b6ca714d79b77b764041a3d2adee5"
-    },
-    {
       "id": "guide-readability-and-ownership",
       "artifact": "guides/readability-and-ownership.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "User-requested start and completion requirement for understandable, maintainable, shareable work, with customer, user, and system flows.",
-      "verifiedDate": "2026-11-25",
-      "sha256": "b023233ff576cba8673fbe4f767e803385f0a221efb8c9b35bf4af213f9358e1",
+      "verifiedDate": "2026-12-10",
+      "sha256": "8c731a1f7b5f441eadf825972afcfeedbf6de5080fada0e3ae42b0a520ab0084",
       "notes": "Grounded in the user request and retrieved ChatGPT conversation. Integrated into the user-supplied checkout; remote library checkpoint byte identity is unverified."
     }
   ]

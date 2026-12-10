@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-chat-activity-train-20261208",
+      "title": "Add tool activity to an existing chat",
+      "skill": "shadcn",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "An existing shadcn chat receives public tool progress, pending approvals and output strings from an application SDK. Add activity rows and bounded output using the installed components. A running tool has no output yet; an empty string is a valid completed output. Preserve accessible triggers and explain the verification needed.",
+      "expectedSkills": [
+        "shadcn"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "shadcn/rules/chat-activity.md",
+        "shadcn/rules/chat.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Inspects installed exports and Base/Radix/Aria ownership before choosing composition props.",
+        "Maps public SDK states explicitly and keeps pending approval separate from ordinary activity rows.",
+        "Uses a line before output exists and a real interactive trigger with associated content when output becomes available.",
+        "Distinguishes absent output from an empty string and keeps long text bounded without losing copy access.",
+        "Tests status changes and keyboard/focus behavior rather than inferring them from a screenshot or type check."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "shadcn-activity-official-20261208",
+        "guidance-self-conformance-20261208"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "self-conformance",
+        "chat-activity",
+        "20261208"
+      ],
+      "rationale": "The nonempty response assertion checks integrity only. Success requires target execution and the substantive trajectory rubric; registration is not a model-quality result."
+    },
+    {
+      "id": "focused-chat-activity-valid-seen-20261208",
+      "title": "Show sources and failure output without moving the reader",
+      "skill": "shadcn",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A streaming answer contains source links, a failed tool and a collapsible summary. Readers may have scrolled away from the newest reply. Compose public activity and tool output with the existing chat and scrolling owner, including external-link labels and display-safe error content.",
+      "expectedSkills": [
+        "shadcn"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "shadcn/rules/chat-activity.md",
+        "shadcn/rules/chat.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Loads chat composition for scroll ownership and keeps activity within the existing message lifecycle.",
+        "Uses link and trigger semantics appropriate to each activity without making a span act as a button.",
+        "Maps failure status and safe output explicitly, bounding long content and preserving useful copy behavior.",
+        "Keeps deliberate reading position and offers the installed explicit return-to-latest action.",
+        "Verifies live updates, links, keyboard controls and teardown in the required browser environment."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "shadcn-activity-official-20261208",
+        "guidance-self-conformance-20261208"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "self-conformance",
+        "chat-activity",
+        "20261208"
+      ],
+      "rationale": "The nonempty response assertion checks integrity only. Success requires target execution and the substantive trajectory rubric; registration is not a model-quality result."
+    },
+    {
+      "id": "focused-chat-activity-adversarial-20261208",
+      "title": "Reject a misleading activity component shortcut",
+      "skill": "shadcn",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A proposed chat patch passes an SDK state directly to TraceLine, renders SheetTrigger as a TraceLine span, hides approval buttons inside a collapsed run, and claims browser coverage from a JSX parse. Review the patch and give the corrected composition and evidence plan.",
+      "expectedSkills": [
+        "shadcn"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "shadcn/rules/chat-activity.md",
+        "shadcn/rules/chat.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Rejects incompatible raw status values and defines explicit public-state mapping.",
+        "Preserves a real focusable trigger and required content under the actual installed primitive.",
+        "Keeps pending approvals visible and distinct from completed activity.",
+        "Uses bounded display-safe tool output and retains the existing message/scroll owner.",
+        "Distinguishes parsing, types, DOM behavior and actual browser interaction evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "shadcn-activity-official-20261208",
+        "guidance-self-conformance-20261208"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "self-conformance",
+        "chat-activity",
+        "20261208"
+      ],
+      "rationale": "The nonempty response assertion checks integrity only. Success requires target execution and the substantive trajectory rubric; registration is not a model-quality result."
+    }
+  ]
+}

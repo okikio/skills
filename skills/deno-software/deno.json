@@ -6,6 +6,9 @@
     "check": "deno fmt --check && deno lint scripts examples && deno check scripts/validate.ts scripts/audit.ts examples/config.ts examples/cli.ts examples/server.ts && deno run --allow-read scripts/validate.ts",
     "audit": "deno run --allow-read scripts/audit.ts"
   },
+  "fmt": {
+    "exclude": ["**/*.md"]
+  },
   "compilerOptions": {
     "strict": true
   }

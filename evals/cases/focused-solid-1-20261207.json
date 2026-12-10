@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-solid-1-train-20261207",
+      "title": "Repair a Solid 1 chart data subscription",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "An application resolves solid-js 1.9.9 and uses the matching JSX compiler. A chart reads props.points only inside a ResizeObserver callback. Its scale memo changes when data changes, but the canvas redraws only after a resize. Diagnose and correct the reactive owner and data/size subscriptions. Include initialization, observer cleanup and tests for data-only change, size-only change and disposal. State which checks require a real browser and preserve the selected Solid major.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/solid/README.md",
+        "build-web/references/solid/reactivity.md",
+        "build-web/references/solid/solid-1.md",
+        "build-web/references/solid/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Resolves runtime, compiler and client/server conditions and uses the Solid 1 reference without an unrequested major upgrade.",
+        "Identifies the observer callback as outside the tracked data read and distinguishes a recomputed memo from an external redraw.",
+        "Uses a Solid 1 effect or equivalent owned tracking for live data, with size handling and initialization under explicit owners.",
+        "Owns observer and reactive cleanup and verifies data-only, size-only and disposal cases.",
+        "Separates a controlled reactivity probe from compiled JSX, browser layout/canvas pixels, SSR and hydration proof."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "solid-1-official-20261207",
+        "solid-2-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "solid-1",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Repair a Solid 1 chart data subscription: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-solid-1-valid-seen-20261207",
+      "title": "Keep Solid 1 row identity and requests current",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A Solid 1 editable table snapshots props.rows during component setup, uses Index for records that reorder and starts a new fetch in an event callback without cleanup ownership. Users see old props, moved edits and stale results. Explain the version-specific correction for accessors, row identity, derived state and async work. Show the smallest useful tests and distinguish owner-root evidence from focus, DOM and hydration checks.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/solid/README.md",
+        "build-web/references/solid/reactivity.md",
+        "build-web/references/solid/solid-1.md",
+        "build-web/references/solid/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks the resolved Solid 1 runtime and relevant renderer/test conditions rather than copying current-major syntax.",
+        "Keeps prop reads live and derives pure state instead of mirroring values through effects.",
+        "Chooses record identity for item-owned edits and explains the effect of reordering on focused row state.",
+        "Assigns resource/request cancellation and stale-result handling to the actual owner, including pending disposal.",
+        "Tests upstream changes, reordered edits, reverse request completion and cleanup; identifies real DOM/browser or hydration evidence still needed."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "solid-1-official-20261207",
+        "solid-2-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "solid-1",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Keep Solid 1 row identity and requests current: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-solid-1-adversarial-20261207",
+      "title": "Reject a version-blind Solid cleanup recipe",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A patch to a Solid 1 dashboard replaces onCleanup with a cleanup function returned from createEffect because a Solid 2 example does so. It also changes store setters to a draft callback and assumes one resolved Promise proves all updates settled. Review the patch against the installed major, live dependencies and resource ownership. Give the correct verification plan while keeping the existing application on Solid 1.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/solid/README.md",
+        "build-web/references/solid/reactivity.md",
+        "build-web/references/solid/solid-1.md",
+        "build-web/references/solid/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses the lockfile and installed exports to reject cross-major API assumptions and keeps the authorized task on Solid 1.",
+        "Retains Solid 1 effect cleanup and store-update contracts and explains which tracked reads cause external work.",
+        "Keeps derived state and live accessors distinct from effects and delayed callback ownership.",
+        "Accounts for Solid 1 effect and resource timing and disposes test roots even when assertions fail.",
+        "Tests actual updates and cleanup and avoids describing a single Promise, type check or source inspection as full browser/SSR proof."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "solid-1-official-20261207",
+        "solid-2-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "solid-1",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject a version-blind Solid cleanup recipe: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

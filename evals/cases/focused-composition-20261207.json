@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-composition-train-20261207",
+      "title": "Design one card contract for three renderers",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Compare implementations of a media card with title, actions, details and selected state for React, an existing Solid 1 application and an Astro content site. First define the semantic regions and state owner. Then explain React context and stable compound-component identity, Solid accessor-based regions and Dynamic use, and Astro named slots with a narrow interactive island. State which contracts can be shared and how to verify each implementation.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/composition/model.md",
+        "build-web/references/prior-delivery/composition/react.md",
+        "build-web/references/prior-delivery/composition/solid.md",
+        "build-web/references/prior-delivery/composition/astro.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Defines a usable framework-neutral region API and one owner for selected state with native semantic controls.",
+        "Keeps React component identity stable and uses context only for its actual compound state contract.",
+        "Checks the Solid 1 version and preserves live props/context accessors instead of translating React render assumptions.",
+        "Keeps static Astro content server-rendered and uses named slots plus the smallest state-owning island with valid serialization.",
+        "Checks state updates, focus/native interaction and generated or rendered output separately for each renderer."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "composition",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Design one card contract for three renderers: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-composition-valid-seen-20261207",
+      "title": "Prevent a mode-heavy panel API",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A shared design proposal replaces separate filter, summary and action regions with twelve boolean props. Evaluate the public composition API for React, Solid 1 and Astro consumers. Show how a consumer replaces the action region without moving state ownership, and explain stable React identity, live Solid accessors and Astro slot/island constraints. Include native interaction and renderer-specific verification.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/composition/model.md",
+        "build-web/references/prior-delivery/composition/react.md",
+        "build-web/references/prior-delivery/composition/solid.md",
+        "build-web/references/prior-delivery/composition/astro.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Replaces ambiguous mode combinations with explicit semantic regions and a clear state owner.",
+        "Shows a practical consumer composition without hiding native element behavior.",
+        "Preserves React identity/provider scope and Solid 1 live accessor semantics under region replacement.",
+        "Keeps Astro server slots distinct from stateful serialized island props and avoids unnecessary hydration.",
+        "Defines focused tests for updates, replacement, focus and output under the actual three renderer contracts."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "composition",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Prevent a mode-heavy panel API: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-composition-adversarial-20261207",
+      "title": "Reject a universal slot implementation",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A team claims one runtime slot implementation can be copied unchanged into React, Solid 1 and Astro because all three render JSX-like markup. Its nested React components remount, its destructured Solid props become stale, and its Astro island receives a function prop. Review the shared composition model and give a renderer-specific correction and verification plan without replacing each framework with a new abstraction.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/composition/model.md",
+        "build-web/references/prior-delivery/composition/react.md",
+        "build-web/references/prior-delivery/composition/solid.md",
+        "build-web/references/prior-delivery/composition/astro.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Separates shared semantic regions and state ownership from framework-specific execution and serialization.",
+        "Corrects unstable React component identity and explains the consequence for retained state.",
+        "Checks the selected Solid major and retains reactive accessor reads rather than setup snapshots.",
+        "Keeps Astro server composition and valid island data separate, avoiding unsupported function serialization.",
+        "Requires observable state, focus, hydration and output evidence appropriate to each renderer and does not promise one universal runtime."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "composition",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject a universal slot implementation: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

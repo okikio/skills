@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-web-train-20261207",
+      "title": "Make a search page behave like its state",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A responsive search page uses clickable divs for filters, loses keyboard focus when results load, stores shareable filters only in component memory and shifts layout when images appear. Design the semantic interaction, URL/form/data state, initial SSR/hydration and presentation. Include empty, loading, error and retry states, reduced motion, longer translated text and a verification plan tied to actual user actions.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/web/structure.md",
+        "build-web/references/prior-delivery/web/state.md",
+        "build-web/references/prior-delivery/web/presentation.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses native controls and explicit labels, keyboard behavior and focus ownership.",
+        "Assigns shareable filters to the URL and distinguishes submission, loading, empty, failure and retry behavior.",
+        "Keeps the server and first client state consistent and prevents stale results from replacing current intent.",
+        "Stabilizes media/layout and handles responsive views, reduced motion and longer localized copy.",
+        "Verifies user actions, focus, navigation and hydration in the needed browser/runtime rather than relying on a static snapshot."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "web",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Make a search page behave like its state: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-web-valid-seen-20261207",
+      "title": "Review a settings form through failure",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A settings form auto-submits on blur, replaces the whole page with a spinner, announces success before the response and hard-codes a short English button width. Validation can finish out of order and server-rendered defaults differ from client storage. Review native structure and focus, form and data ownership, hydration and visible state. Explain responsive/motion/copy changes and tests for save, failure, retry and navigation.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/web/structure.md",
+        "build-web/references/prior-delivery/web/state.md",
+        "build-web/references/prior-delivery/web/presentation.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Preserves a clear native form action, labels and keyboard/focus flow instead of hiding interaction inside incidental events.",
+        "Distinguishes current edits, submitted values, pending validation and confirmed server state and handles stale completion.",
+        "Makes initial server/client state deterministic and reports errors and retries without discarding useful context.",
+        "Uses layout and copy that support longer text and reduced motion while reflecting actual progress.",
+        "Exercises save, validation race, failure, retry, navigation and initial hydration with observable assertions."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "web",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review a settings form through failure: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-web-adversarial-20261207",
+      "title": "Reject visual polish as interaction proof",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A gallery redesign has polished screenshots but replaces buttons with unlabeled icons, animates every route change, has no empty/error view and recreates filters after refresh. The author claims the screenshots prove accessibility and performance. Review structure, shareable/form/data state, server/client initialization and presentation. Define the browser and artifact evidence actually needed for the claimed behavior.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/web/structure.md",
+        "build-web/references/prior-delivery/web/state.md",
+        "build-web/references/prior-delivery/web/presentation.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Requires semantic names, native activation and real keyboard/focus checks beyond screenshots.",
+        "Assigns persistent or shareable filters appropriately and defines empty, error, loading and retry states.",
+        "Checks refresh and server/client initialization for consistent state and usable recovery.",
+        "Reviews motion preferences, media/layout stability, locale-sensitive copy and representative performance.",
+        "Separates visual inspection from measured runtime, accessibility and hydration evidence and marks unrun claims."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "web",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject visual polish as interaction proof: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

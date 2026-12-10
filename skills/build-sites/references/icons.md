@@ -1,5 +1,12 @@
 # Astro Icon and Unplugin Icons
 
+These are anonymized illustrative examples adapted from historical project
+reviews. Local paths, identifiers, and commands describe example ownership;
+they do not establish maintained APIs or executed evidence for this project.
+Trace the active consumer, verify public package sources for the installed
+version, and run the relevant checks before adoption.
+
+
 ## Contents
 
 - Ownership decision
@@ -64,13 +71,13 @@ import { Icon } from "astro-icon/components";
 </a>
 ```
 
-Prefer an explicit include list. The uploaded Kaiju and ThunderStrike configs currently include wildcard Fluent collections. That is evidence of existing configuration, not a recommended bundle policy. Replace wildcards only after inventorying literal and generated names so required icons do not disappear.
+Prefer an explicit include list. The illustrative site configurations include wildcard Fluent collections. Their presence does not establish an acceptable bundle policy. Replace wildcards only after inventorying literal and generated names so required icons do not disappear.
 
 Astro Icon names combine collection and icon name. Verify them against the installed Iconify collection or local collection; do not guess a Fluent suffix (`regular`, `filled`) or size.
 
 ## Unplugin Icons setup
 
-For a Solid application or island:
+For a **Solid 1** application or island using the matching Vite plugin:
 
 ```ts
 import { defineConfig } from "vite";
@@ -84,7 +91,7 @@ export default defineConfig({
     Icons({
       compiler: "solid",
       customCollections: {
-        kaiju: FileSystemIconLoader("./src/icons"),
+        project: FileSystemIconLoader("./src/icons"),
       },
     }),
   ],
@@ -105,8 +112,8 @@ Then import only the icons used:
 
 ```tsx
 import ArrowRight from "~icons/fluent/arrow-right-24-regular";
-import KaijuMark from "~icons/kaiju/mark";
 
+/** Renders a labelled action with a decorative, renderer-native icon. */
 export function Action() {
   return (
     <button type="button" class="inline-flex items-center gap-2">
@@ -214,6 +221,6 @@ Also:
 ## Sources and freshness
 
 - Primary: [Astro Icon documentation](https://www.astroicon.dev/) and [Unplugin Icons repository/documentation](https://github.com/unplugin/unplugin-icons), verified 2026-07-17.
-- Attachments: `kaiju-website(6).zip`, `kaiju-site-scope(17).zip`, `thunderstrike-blog(4).zip`, and `new-finance-app(1).zip`, inspected 2026-07-17 for actual configs and component imports.
+- Historical source scope: site and application configuration/import reviews from 2026-07-17, adapted into anonymized examples. The `project` icon collection is a local example.
 
 Compiler names, virtual-module types, custom loaders, and Astro integration options are version-sensitive. Verify the target lockfile and generated types rather than extrapolating from one attachment.

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-react-train-20261207",
+      "title": "Preserve edits while rows reorder",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A React inventory editor defines its Row component inside the parent, keys rows by index, copies a selected-item prop into local state with an effect and opens a save request from another effect. Users lose edits after sorting. Review component composition, state and event ownership, forms/IDs, effect lifetime, pending UI and the initial server/client render. Give a corrected design and behavior tests for the resolved React version.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/react/components.md",
+        "build-web/references/prior-delivery/react/state.md",
+        "build-web/references/prior-delivery/react/lifecycle.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Fixes unstable component identity and item keys so edited row state follows the record.",
+        "Assigns state once, derives values during render and keeps the user save action in its event path.",
+        "Preserves controlled form, label/ID and native focus contracts.",
+        "Uses effects only for external synchronization with cleanup and separates async pending/error handling from duplicate actions.",
+        "Tests reorder, save failure, unmount and initial server/client consistency without assuming React 19 APIs or memoization are required."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "react",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Preserve edits while rows reorder: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-react-valid-seen-20261207",
+      "title": "Compose a route editor with scoped effects",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A React route editor shares a draft through context, subscribes to an external preview service and fetches suggestions. The provider recreates broad mutable state, a stale request overwrites a newer query and focus disappears when a conditional panel changes. Explain component API and identity, state owners and derived values, event/form behavior, effects and async cleanup. Include a version-aware rendering and verification plan.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/react/components.md",
+        "build-web/references/prior-delivery/react/state.md",
+        "build-web/references/prior-delivery/react/lifecycle.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Defines a narrow component/context contract and preserves stable component identity.",
+        "Places draft, query and derived values with their real owners and avoids copied or render-mutated state.",
+        "Traces event and form updates with useful IDs and focus behavior.",
+        "Owns subscriptions and async cancellation or stale-result guards and restores focus at the relevant lifecycle point.",
+        "Tests reverse resolution, mount/update/unmount, server/client state and any selected transition/Suspense behavior against the installed version."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "react",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Compose a route editor with scoped effects: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-react-adversarial-20261207",
+      "title": "Challenge memoization as a correctness fix",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A React screen repeats a payment attempt after remount. A proposed fix wraps every component in memo, adds useMemo around all values and copies the submitted form into state with an effect. Review the public component composition, source of state, event path and lifecycle. Explain how to diagnose the repeated operation, retain native form/focus semantics and verify the real behavior before discussing performance.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/prior-delivery/react/components.md",
+        "build-web/references/prior-delivery/react/state.md",
+        "build-web/references/prior-delivery/react/lifecycle.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Does not use memoization as the correctness owner or hide a repeated side effect behind cached rendering.",
+        "Traces stable identity and mounting, then assigns submitted data and the payment action to the correct state/event owners.",
+        "Removes unnecessary mirrored derived state while preserving the actual form and validation contract.",
+        "Checks cleanup, async error/pending behavior, focus and server/client interaction as applicable.",
+        "Requires a behavioral reproduction for remount and duplicate actions and only considers performance after correctness is established."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "skills-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "react",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Challenge memoization as a correctness fix: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

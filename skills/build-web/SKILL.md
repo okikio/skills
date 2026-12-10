@@ -1,15 +1,26 @@
 ---
 name: build-web
-description: Classify, design, implement, review, diagnose, or verify web work that spans content sites, stateful applications, server rendering, interactive islands, design systems, accessibility, motion, browser lifecycles, and shared frontend infrastructure. Use for hybrid or cross-surface web architecture and for shared renderer, component, asset, security, design, and browser-verification decisions. Compose with build-sites for content publishing or build-web-apps for application state; retain this skill for renderer semantics, accessibility, and browser verification even within one application. Compose with design-interfaces when visual hierarchy, layout, or polish changes.
+description: Classify, design, implement, review, diagnose, or verify web work that spans content sites, stateful applications, server rendering, interactive islands, design systems, accessibility, motion, touch interactions, browser lifecycles, and shared frontend infrastructure. Use for hybrid or cross-surface web architecture and for shared renderer, component, asset, security, design, and browser-verification decisions. Compose with build-sites for content publishing or build-web-apps for application state; retain this skill for renderer semantics, accessibility, and browser verification even within one application. Compose with design-interfaces when visual hierarchy, layout, or polish changes.
 ---
 
 # Build web systems
 
+## Read the relevant standards first
+
+Read this entrypoint and [software quality](../../guides/software-quality.md),
+then the detailed owners for the decisions in scope. Comments, documentation,
+naming, imports, readability and correctness apply even without a separate
+companion skill. Read every resource marked required for the operation and
+recover truncated required reads. Select domain and runtime companions into
+one shared plan and verdict; stop expanding references once the applicable
+contracts and source behavior are understood. Report material guidance that
+is unavailable.
+
 ## Select the complete task
 
-Read [applying standards](guides/applying-standards.md) before domain work.
+Read [applying standards](../../guides/applying-standards.md) before domain work.
 Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
+plan, and verdict. For repository work, use the shared quality contract when installed
 for naming, schemas, tests, documentation, validation, and completion. Apply
 rules by purpose; test-runner imports and trivial private fixtures are not
 public runtime APIs. If a companion is absent, use the bundled compact defaults
@@ -21,7 +32,7 @@ component-system integration, design and motion quality, asset delivery,
 security, accessibility, and cross-surface verification.
 
 `build-sites` owns content-first publishing. `build-web-apps` owns stateful
-product applications. `deliver-software` owns repository completion.
+product applications. the shared quality contract owns repository completion.
 `explore-ecosystems` owns dependency topology. Do not duplicate their work.
 
 For visual creation, redesign, or polish, select `design-interfaces` when
@@ -93,6 +104,9 @@ Before editing a non-trivial web surface, inspect:
 
 Similar component names or framework packages do not prove compatible runtime
 semantics. Inspect the exact installed version and integration.
+For Solid work, read the [version and task selector](references/solid/README.md)
+before choosing an API. Keep Solid 1 and Solid 2 examples on their respective
+runtime, renderer, compiler, and peer-dependency contracts.
 
 ## Shared implementation rules
 
@@ -171,12 +185,27 @@ or accessibility.
   render/state authority, and cross-surface ownership.
 - [renderers.md](references/renderers.md): Astro, Solid, React, native HTML,
   islands, SSR, hydration, and renderer-specific lifetimes.
+- [Solid selection](references/solid/README.md): resolve the major and choose
+  the reference for the actual decision.
+- [Solid reactivity](references/solid/reactivity.md): accessors, tracked reads,
+  composition, and item versus position identity.
+- [Solid 1](references/solid/solid-1.md): 1.x effects, cleanup, resources,
+  stores, and web integration.
+- [Solid 2](references/solid/solid-2.md): 2.x split effects, async derivations,
+  staged writes, draft stores, and migration.
+- [Solid verification](references/solid/verification.md): diagnose stale reads,
+  test ownership and scheduling, and distinguish browser/SSR evidence.
 - [assets.md](references/assets.md): icon/font integration points, generated
   assets, component registries, privacy, and built-output verification.
 - [components.md](references/components.md): component primitives, Zaidan,
   shadcn-style generation, Kobalte/Corvu, tokens, accessibility, and ownership.
 - [motion.md](references/motion.md): motion purpose, presence, interruption,
   reduced motion, Solid lifetimes, Motion, Web Animations, WebGL, and cleanup.
+  For a motion audit, begin at [audit from the visible symptom](references/motion.md#audit-motion-from-the-visible-symptom).
+  For opportunities to add motion, use [where motion would help](references/motion.md#find-where-motion-would-help).
+- [Touch interactions](references/touch-interactions.md): when a drag, swipe,
+  hold, mobile scroll container, browser chrome, or keyboard changes how a
+  control responds or whether it stays reachable.
 - [security.md](references/security.md): forms, HTML, webhooks, auth, cookies,
   CORS/CSP, secrets, cross-origin behavior, and PII.
 - [verification.md](references/verification.md): build, browser, accessibility,
@@ -195,3 +224,16 @@ reachable, rendering mode matches the data/session contract, browser behavior is
 verified, important accessibility paths work, resource cleanup is proven,
 security-sensitive paths are tested, and the built/deployed output was inspected
 for the claims being made. Report unrun browser or deployment gates explicitly.
+
+## Renderer and platform detail
+
+Read [React patterns](references/react-patterns.md) for component API or measured
+render/bundle decisions, then only the relevant rule file. Read
+[platform research](references/platform-research.md) when browser capability or
+support is uncertain. Select build-sites for Astro route/island ownership,
+build-web-apps for product state, and design-interfaces for visual/motion purpose.
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

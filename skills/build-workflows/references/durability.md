@@ -1,13 +1,13 @@
 # Durability model and engine selection
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 ## Contents
@@ -171,10 +171,10 @@ Evolution plan must cover:
 Define run status independently from stage and sink status. A run is complete
 only when every required outcome is committed and observable.
 
-```text
-accepted -> queued -> leased/running -> waiting/retrying ->
-completed | failed | cancelled | timed_out | terminated | requires_attention
-```
+A run moves from accepted to queued and then to a leased or running attempt.
+It can enter a waiting or retrying state before reaching a terminal outcome:
+`completed`, `failed`, `cancelled`, `timed_out`, `terminated`, or
+`requires_attention`. Define which transitions each engine actually permits.
 
 Do not flatten cancellation requested, cancellation observed, cleanup running,
 and cancelled terminal into one boolean. Optional sink failure can yield
@@ -211,8 +211,5 @@ completed-with-warning only if the public contract names that state.
 - Temporal TypeScript documentation: https://docs.temporal.io/develop/typescript
   (primary source, checked 2026-07-17).
 - Effect official site and monorepo: https://effect.website/ and
-  https://github.com/Effect-TS/effect (primary sources; Workflows currently
-  advertised as alpha).
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/workflows/`
-  and `evidence/app/better-auth/docs/workflows-mental-model.md` (observed,
-  normative, experimental, and counterexample evidence explicitly separated).
+  https://github.com/Effect-TS/effect (primary sources; verify the selected package and adapter versions).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

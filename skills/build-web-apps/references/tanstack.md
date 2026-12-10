@@ -1,5 +1,11 @@
 # TanStack Start, Router, Query, Form, Table, and Virtual
 
+These are anonymized illustrative examples adapted from historical project
+reviews. Local paths, identifiers, and commands describe example ownership;
+they do not establish maintained APIs or executed evidence for this project.
+Trace the active consumer, verify public package sources for the installed
+version, and run the relevant checks before adoption.
+
 ## Contents
 
 - Ecosystem ownership
@@ -28,7 +34,7 @@ Treat TanStack as a family of complementary packages, not one framework import.
 | Table | headless column/row/filter/sort/selection model | remote fetching or rendering style |
 | Virtual | bounded rendering window and measurement | table semantics/accessibility policy |
 
-Use the renderer-specific packages (`@tanstack/solid-*` in a Solid app). The attached Better Auth integration includes copied React Table/Form components inside an Astro/React surface; they are not Solid implementation evidence.
+Use the renderer-specific packages (`@tanstack/solid-*` in a Solid app). The illustrative Better Auth integration includes copied React Table/Form components inside an Astro/React surface; they are not Solid implementation evidence.
 
 ## Route tree and layouts
 
@@ -37,19 +43,23 @@ Use route groups/pathless layouts to separate organizational source layout from 
 Define root context once:
 
 ```ts
-interface AppRouterContext {
+/** Resources and identity owned by this router instance. */
+interface RouterContext {
+  /** Request-local on the server; reused within the current browser application. */
   queryClient: QueryClient;
+  /** Optional session observation; server mutations authorize independently. */
   session?: Session;
 }
 
-export const Route = createRootRouteWithContext<AppRouterContext>()({
+/** Root route that passes the current router resources to its descendants. */
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootDocument,
 });
 ```
 
 `beforeLoad` can establish redirect/context prerequisites, but server authorization remains required in server functions/services. Preserve the intended destination when redirecting to sign-in and validate it before redirecting back.
 
-Route file-ignore patterns are architecture. The uploaded Kaiju Vite config excludes component folders, underscore helpers, server files, and tests from route generation. Verify generator output whenever the naming pattern changes.
+Route file-ignore patterns are architecture. The illustrative Vite config excludes component folders, underscore helpers, server files, and tests from route generation. Verify generator output whenever the naming pattern changes.
 
 ## URL/search contract
 
@@ -60,47 +70,67 @@ Do not put transient hover, open dialog, local row selection, draft keystrokes, 
 Use a schema as the route entrypoint:
 
 ```ts
-const leadSearchSchema = z.object({
+/** Validates shareable search values before loaders use them. */
+const SearchSchema = z.object({
+  /** Trimmed search phrase limited to two hundred characters. */
   q: z.string().trim().max(200).catch(""),
+  /** Public technology IDs selected by the current filters. */
   technologies: z.array(z.string()).catch([]),
+  /** Server-supported ordering mode. @default "relevance" */
   sort: z.enum(["relevance", "name", "updated"]).catch("relevance"),
+  /** One-based page; invalid or missing input selects the first page. */
   page: z.coerce.number().int().positive().catch(1),
 });
 
+/** Accepted search input derived from its executable schema. */
+type SearchType = z.output<typeof SearchSchema>;
+
+/** Route configuration connects validated URL state with its loader. */
 export const Route = createFileRoute("/(product)/_app/(search)/search")({
-  validateSearch: leadSearchSchema,
+  validateSearch: SearchSchema,
   search: {
     middlewares: [stripSearchParams({ q: "", technologies: [], sort: "relevance", page: 1 })],
   },
-  loaderDeps: ({ search }) => leadSearchSchema.parse(search),
+  loaderDeps: ({ search }) => SearchSchema.parse(search),
 });
 ```
 
-The exact `search.middlewares` API is version-specific. The attached source demonstrates `validateSearch`, `stripSearchParams`, and `loaderDeps`; inspect the installed Router release before copying syntax.
+The exact `search.middlewares` API is version-specific. The historical example used `validateSearch`, `stripSearchParams`, and `loaderDeps`; inspect the installed Router release before copying syntax.
 
 Reset dependent state explicitly: changing a filter should reset page/cursor. Canonicalize empty/default values to avoid equivalent URLs fragmenting cache and analytics.
 
 ## Loaders and Query identity
 
-Create one option factory per remote operation and reuse it in route loader and component:
+Create one option factory per remote operation and reuse it in route loader and
+component. The following fragment omits the imported Router/Query APIs and
+application adapters. It reads the current organization from the authenticated
+route context and includes it in the cache key. The server independently derives
+the permitted organization from the verified session:
 
-```ts
-function leadSearchOptions(input: LeadSearch) {
+```ts example=fragment
+/** Keep cached search results separate for each active organization. */
+function searchOptions(organizationId: string, input: SearchType) {
   return queryOptions({
-    queryKey: ["leads", "search", input],
+    queryKey: ["leads", organizationId, "search", input],
     queryFn: ({ signal }) => searchLeads({ data: input, signal }),
     staleTime: 30_000,
   });
 }
 
+/** Route configuration connects validated URL state with its loader. */
 export const Route = createFileRoute("/search")({
-  validateSearch: leadSearchSchema,
+  validateSearch: SearchSchema,
   loaderDeps: ({ search }) => search,
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(leadSearchOptions(deps)),
+  loader: ({ context, deps }) => {
+    if (!context.session) throw new Error("Authentication required.");
+    return context.queryClient.ensureQueryData(
+      searchOptions(context.session.organizationId, deps),
+    );
+  },
 });
 ```
 
-Check the installed server-function call signature for signal support. The important invariant is identity and cancellation, not this exact example syntax.
+On organization changes, cancel old requests and reset or partition the appropriate cache before new observers mount. The session cookie and route context must agree; including an organization in a client key is not authorization. Check the installed server-function call signature for signal support. The important invariant is identity and cancellation, not this exact example syntax.
 
 Query keys must contain every value that changes the response, including organization/tenant context, permissions or projection version when the same browser session can switch them. Do not put secrets or unbounded objects in a key.
 
@@ -122,8 +152,9 @@ Do not mirror query results into signals. Derive presentation through memos/sele
 A server function is a transport handoff, not a service-module replacement.
 
 ```ts
+/** Validates a search request and enforces the authenticated organization scope. */
 export const searchLeads = createServerFn({ method: "GET" })
-  .inputValidator(leadSearchSchema)
+  .inputValidator(SearchSchema)
   .handler(async ({ data }) => {
     const session = await requireSession();
     return leadService.search({ organizationId: session.organizationId, ...data });
@@ -140,7 +171,7 @@ Exact middleware/input APIs are versioned. Preserve this sequence regardless:
 6. map known failures to a safe stable result;
 7. record redacted diagnostics/correlation.
 
-Never trust the `organizationId`, price, plan, role, or redirect URL supplied by the browser. The attached Kaiju app wraps billing and auth operations in server functions and forwards request headers to Better Auth; inspect that server-function handoff for every mutation.
+Never trust the `organizationId`, price, plan, role, or redirect URL supplied by the browser. The illustrative application wraps billing and auth operations in server functions and forwards request headers to Better Auth; inspect that server-function handoff for every mutation.
 
 ## Mutations and invalidation
 
@@ -169,7 +200,7 @@ Test two concurrent mutations and response reordering. A last-write UI assumptio
 
 TanStack Form can own field state, touched/dirty/pending/error state, and client validators. Keep a server schema and server authorization authoritative.
 
-Renderer mismatch is a real failure mode: the uploaded finance/Better Auth surface imports `@tanstack/react-form`. Do not copy that into the Solid TanStack Start app; use the installed Solid package and Solid examples.
+Renderer mismatch is a real failure mode: a reviewed React and Better Auth surface imports `@tanstack/react-form`. Do not copy that into the Solid TanStack Start app; use the installed Solid package and Solid examples.
 
 Define whether validation occurs on change, blur, submit, and asynchronously. Cancel stale async validators. Map stable server field errors back to fields while retaining a form-level unexpected failure.
 
@@ -200,7 +231,7 @@ Create one QueryClient per server request and a long-lived browser client. Never
 
 Keep browser-only libraries out of server module initialization. Validate environment separation and adapter support for request headers, cookies, streaming, abort, background work, and native dependencies.
 
-The attached Kaiju app combines TanStack Solid Start, Nitro Vite, and a target deployment adapter. A successful Vite build does not prove deployed request/cookie/database behavior. Run adapter-equivalent requests.
+The illustrative application combines TanStack Solid Start, Nitro Vite, and a target deployment adapter. A successful Vite build does not prove deployed request/cookie/database behavior. Run adapter-equivalent requests.
 
 ## Failure signatures
 
@@ -232,6 +263,6 @@ The attached Kaiju app combines TanStack Solid Start, Nitro Vite, and a target d
 ## Sources and freshness
 
 - Primary starting points: [TanStack Start](https://tanstack.com/start/latest), [Router](https://tanstack.com/router/latest), [Query](https://tanstack.com/query/latest), [Form](https://tanstack.com/form/latest), [Table](https://tanstack.com/table/latest), and [Virtual](https://tanstack.com/virtual/latest), checked 2026-07-17 for current product scope.
-- Attachment: `kaiju-site-scope(17).zip/apps/frontend`, inspected 2026-07-17 for a Solid/Start composition, route structure, query ownership, and auth integration.
+- Historical source scope: a Solid/Start application review from 2026-07-17, adapted into anonymized route, query, and auth-integration examples.
 
 TanStack package signatures and Start deployment behavior evolve quickly and vary by renderer. Exact imports, server-function APIs, generated route behavior, and adapters are version-sensitive; verify the target lockfile and primary docs.

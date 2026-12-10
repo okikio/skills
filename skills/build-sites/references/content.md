@@ -1,5 +1,12 @@
 # Content collections, CMS adapters, rich text, and publishing
 
+These are anonymized illustrative examples adapted from historical project
+reviews. Local paths, identifiers, and commands describe example ownership;
+they do not establish maintained APIs or executed evidence for this project.
+Trace the active consumer, verify public package sources for the installed
+version, and run the relevant checks before adoption.
+
+
 Use this reference for local Astro content, live/runtime CMS data, migrations, previews, taxonomies, media, rich text, feeds, and SEO. The project should have one explicit runtime source of truth per route and a stable view-model interface.
 
 ## Contents
@@ -64,22 +71,32 @@ Pages should not know provider field names, database ids, cache hint types, or r
 
 ## Astro local collections
 
-The Kaiju local content config demonstrates separate collections for authors, series, topics, categories, articles, and pages, with Astro `reference()` relationships and image-aware schemas. The exact `astro:content`, loader, and Zod APIs depend on the installed Astro major; verify them.
+The illustrative local content config separates collections for authors, series, topics, categories, articles, and pages, with Astro `reference()` relationships and image-aware schemas. The exact `astro:content`, loader, and Zod APIs depend on the installed Astro major; verify them.
 
 Design schemas around editorial contracts:
 
 ```ts
+/** Article collection whose publication policy remains enforced by route queries. */
 const articles = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/articles" }),
   schema: ({ image }) => z.object({
+    /** Authored heading shown on article and listing pages. */
     title: z.string(),
+    /** Optional authored summary; absence must not invent editorial copy. */
     description: z.string().optional(),
+    /** Planned publication instant; visibility also checks draft and current time. */
     publishedAt: z.coerce.date(),
+    /** Last editorial revision, omitted when no later revision exists. */
     updatedAt: z.coerce.date().optional(),
+    /** Collection references resolved before rendering a byline. @default [] */
     authors: z.array(reference("authors")).default([]),
+    /** Optional build-managed image; the publishing rule checks its text alternative. */
     heroImage: image().optional(),
+    /** Image meaning for nonvisual readers; empty only for a decorative image. */
     heroImageAlt: z.string().optional(),
+    /** Keeps incomplete records out of public queries. @default true */
     draft: z.boolean().default(true),
+    /** Optional external canonical URL accepted by the publication policy. */
     canonicalURL: z.url().optional(),
   }),
 });
@@ -99,7 +116,7 @@ Do not model every field optional to make a migration pass. Separate incomplete 
 
 ## Runtime/live CMS adapter
 
-The ThunderStrike upload uses one Emdash live collection and queries named content types through provider functions. Its `cms.ts` maps provider entries into project-owned `CmsArticle`, `CmsAuthor`, `CmsTopic`, `CmsCategory`, `CmsImage`, heading, and page types. This adapter interface is the reusable architecture; the provider API is version-sensitive.
+The runtime CMS example uses one Emdash live collection and queries named content types through provider functions. Its `cms.ts` maps provider entries into project-owned `CmsArticle`, `CmsAuthor`, `CmsTopic`, `CmsCategory`, `CmsImage`, heading, and page types. This adapter interface is the reusable architecture; the provider API is version-sensitive.
 
 Adapter responsibilities:
 
@@ -115,11 +132,27 @@ Adapter responsibilities:
 - expose raw/provider data only in an authorized debug path.
 
 ```ts
+/** Adapter result that keeps missing content distinct from invalid or failed input. */
 type ContentResult<T> =
-  | { ok: true; value: T; cache?: unknown }
-  | { ok: false; kind: "not-found" | "invalid" | "unavailable"; cause?: unknown };
+  | {
+    /** Discriminates a successfully mapped project value. */
+    ok: true;
+    /** Validated project value, with provider fields removed. */
+    value: T;
+    /** Optional provider cache hint, interpreted only by the response owner. */
+    cache?: unknown;
+  }
+  | {
+    /** Discriminates a result without publishable content. */
+    ok: false;
+    /** Public category used to choose a missing-content or service-failure path. */
+    kind: "not-found" | "invalid" | "unavailable";
+    /** Diagnostic cause for redacted server logs, never a serialized page prop. */
+    cause?: unknown;
+  };
 
-async function loadPublishedArticle(slug: string): Promise<ContentResult<Article>> {
+/** Gets one public article through the provider adapter and validates its mapping. */
+async function getArticle(slug: string): Promise<ContentResult<Article>> {
   const result = await provider.getEntry("posts", slug);
   if (result.error) return { ok: false, kind: "unavailable", cause: result.error };
   if (!result.entry || result.entry.status !== "published") {
@@ -149,12 +182,26 @@ Avoid N+1 queries. Prefer provider batch APIs or load relationship maps for a pa
 Map relationships once:
 
 ```ts
-type ArticleCard = {
-  id: string;
+/** Resolved author or topic link used by the article presentation model. */
+type ContentLink = {
+  /** Stable route segment after the adapter's slug policy. */
   slug: string;
+  /** Authored display name; missing references are handled before projection. */
+  name: string;
+};
+
+/** Read-only projection of validated article data, not a second input validator. */
+type ArticleCard = {
+  /** Stable content identity used for list reconciliation. */
+  id: string;
+  /** Public article route segment. */
+  slug: string;
+  /** Authored heading displayed by this card. */
   title: string;
-  authors: readonly { slug: string; name: string }[];
-  topics: readonly { slug: string; name: string }[];
+  /** Resolved byline entries in editorial order. */
+  authors: readonly ContentLink[];
+  /** Resolved topic navigation entries. */
+  topics: readonly ContentLink[];
 };
 ```
 
@@ -183,13 +230,21 @@ Unknown blocks should produce one of:
 Media model:
 
 ```ts
+/** Presentation projection produced after provider media validation. */
 type Media = {
+  /** Stable media identity for replacement and deletion tracking. */
   id: string;
+  /** Public or authorized delivery URL selected by the adapter. */
   src: string;
+  /** Text alternative; empty only when the consuming image is decorative. */
   alt: string;
+  /** Intrinsic width in CSS pixels when the provider supplies valid dimensions. */
   width?: number;
+  /** Intrinsic height in CSS pixels, paired with width for aspect ratio. */
   height?: number;
+  /** Validated media type when known, not a trust decision based on a filename. */
   mimeType?: string;
+  /** Attribution displayed when required by editorial or licensing policy. */
   credit?: string;
 };
 ```
@@ -276,7 +331,7 @@ Never merge local and CMS arrays at runtime to “avoid losing content” withou
 
 ## Sources and freshness
 
-- Uploaded `kaiju-website(6).zip` local Astro collection schemas, reviewed 2026-07-17.
-- Uploaded `thunderstrike-blog(4).zip` Emdash guidebooks, live configuration, CMS adapter, routes, and counterexample webhook, reviewed 2026-07-17.
-- Uploaded `kaiju-site-scope(17).zip` static service documentation factories, reviewed 2026-07-17.
-- Astro content APIs and Emdash APIs are version-sensitive. Verify the installed Astro/EMdash packages and generated types. Local Emdash examples are observed source, not a substitute for current public documentation.
+- Historical source scope: local Astro collection, Emdash integration, CMS adapter,
+  route, webhook, and static documentation reviews from 2026-07-17, adapted
+  into anonymized examples.
+- Astro content APIs and Emdash APIs are version-sensitive. Verify the installed Astro/EMdash packages and generated types. The local Emdash examples are illustrative; current public documentation and installed types control provider API use.

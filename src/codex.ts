@@ -2,6 +2,7 @@ import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
 import * as command from "./command.ts";
 import * as hash from "./hash.ts";
+import { InstalledReferenceSchema } from "./paths.ts";
 import * as skillReader from "./skill_reader.ts";
 import {
   JudgeRequestSchema,
@@ -119,17 +120,19 @@ export async function observedReads(
         !invocation.includes(record.path) ||
         record.path.split("/").includes("..")
       ) continue;
-      const [skill, folder] = record.path.split("/");
+      const [skill] = record.path.split("/");
+      const activation = record.path === `${skill}/SKILL.md`;
+      if (
+        !activation && !InstalledReferenceSchema.safeParse(record.path).success
+      ) continue;
       if (!request.installedSkills.some((item) => item.id === skill)) continue;
       const file = join(request.skillsRoot, "skills", record.path);
       if (await hash.file(file) !== record.sha256) continue;
       // A leading digest is not proof that a truncated tool result returned the file.
       const content = await Deno.readTextFile(file);
       if (!entry.stdout.includes(`${line}\n${content}`)) continue;
-      if (record.path === `${skill}/SKILL.md`) activatedSkills.add(skill);
-      else if (folder === "references" || folder === "guides") {
-        referencesRead.add(record.path);
-      }
+      if (activation) activatedSkills.add(skill);
+      else referencesRead.add(record.path);
     }
   }
   return {

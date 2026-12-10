@@ -1,153 +1,80 @@
-# Current Okikio utility workspace contracts
+# Compose backend libraries through explicit contracts
 
-## One forward source, verified at the consumer
+Select the existing application's owners first. Standalone libraries can add a
+specific capability, such as SPARQL serialization or Observable composition.
+The public [okikio/utils source](https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7)
+provides a separate set of service, HTTP, query, schema and resource contracts.
+Use [use-utils](../../use-utils/SKILL.md) for its source-versus-release checks.
 
-The `okikio/utils` repository is the forward source of utility contracts. Its
-`packages/*` workspace contains generic mechanisms, not product-specific code.
-Core utilities and archived applications are context for an explicitly scoped
-migration or historical repair. Do not load their APIs as competing defaults.
+## Match the need to the current owner
 
-| Consumer need | Public source | Contract |
+| Need | Candidate | Integration question |
 | --- | --- | --- |
-| Focused dependency | `packages/<name>/{deno.jsonc,package.json}` and public module | `@okikio/<name>` owns the implementation |
-| One application installation | `packages/utils/` | `@okikio/utils/<name>` forwards the focused entry |
-| Suite inventory | `@okikio/utils` root | Lightweight package-name data, not a barrel of operations |
-| Deliberately broad composition | `@okikio/utils/all` | Eager namespace graph |
+| Shared route/input/response facts | `@okikio/server/endpoint` | Do bindings use the same definition objects? |
+| Bind, compile and execute a Fetch service | `@okikio/server/service` | Who owns resources and response-body completion? |
+| HTTP response representation or problem | `@okikio/http/response`, `/problem` | Are status, headers, payload and public errors declared? |
+| Check a public query language | `@okikio/query` | Which fields, operators and pagination are allowed? |
+| Produce PostgreSQL statements | `@okikio/query/postgres` | Who executes SQL and applies tenant/transaction policy? |
+| Construct SPARQL | `@okikio/sparql` | Which versioned exports serialize terms, transport and results? |
+| Observe local events | `@okikio/observables` | Who owns subscriptions, buffering and teardown? |
+| Acquire a shared client | `@okikio/capability/resource` | Is the created value owned or borrowed? |
+| Parse host configuration | `@okikio/env` | Which explicit source and schema own validation? |
 
-The inspected packages are experimental `0.0.0`. Local manifests do not prove
-registry publication. Match the consumer's actual revision, runtime, and public
-entrypoint; a current default does not silently migrate an existing consumer.
+Candidate names describe verified source owners, not universal dependencies or
+published release guarantees. There is no generic current `@okikio/db`,
+`@okikio/backend-utils`, SQL/Drizzle executor or Better Auth factory established
+by the utility workspace. `authz` has authorization contracts; it does not
+establish authentication-provider or session behavior.
 
-Read the root README for a complete first operation, `docs/packaging.md` for
-public entry/side-effect contracts, and the focused package README and tests
-for the decision at hand. Generated API docs help discovery; confirm exports
-and implementation before adapting a signature.
+## Follow the request and ownership path
 
-## Load the programming model
+Keep import-safe endpoint definitions separate from implementation binding,
+graph compilation, live service creation and the host listener. Use
+[the complete service example](../../use-utils/references/services.md) when that
+model fits. A plain Fetch route does not require a compiled graph.
 
-```text
-import-safe definition -> exact implementation binding -> compilation
-  -> live owner -> ordinary request/operation -> terminal result + cleanup
-```
+Current endpoint slots are lower-case, including `param`, `query`, `header`,
+`cookie`, `json`, `form` and `raw`. A compiled handler receives checked `input`;
+a framework-specific `c.req.valid()` belongs only to an independently selected
+framework validation path. Preserve one validation owner for each contract.
 
-This graph describes declared services, not a mandatory path for every utility.
-`csv.parse()` can return an ordinary document; a bounded mapper can return an
-async iterable; a Task handle controls work whose `done` carries the result.
-Choose by the value and lifetime needed, without loading unrelated machinery.
-This is a set of selectable capabilities, not one universal runtime object.
-A plain Fetch route can remain plain. Declared services add prepared checks.
-Compilation does not transpile code, open resources, bind a port, or prove
-that a deployed endpoint is reachable.
+Use exact identity when binding handlers/resources. Compilation checks the graph;
+it does not authenticate a request. Check current membership, tenant and record
+policy at the application's actual operation. A shared resource cache must not
+reuse the first borrower's authorization for later callers.
 
-## HTTP and server ownership
+Keep database/transport disposal with the creating owner. Return an explicit
+lifetime handle or accept a borrowed client. Response streams must propagate
+cancellation and expose completion so request resources are not closed while
+bytes are still in use.
 
-| Concept | Current focused owner | Role |
-| --- | --- | --- |
-| Input parsing, cookies, headers, success representations, RFC 9457 problems | `http/{request,cookie,response,problem}` | Protocol values and body completion |
-| Method/path/input/result definitions | `server/endpoint` | Import-safe API facts |
-| Context producers/consumers and lanes | `server/middleware` | Declared ordering and live callbacks |
-| Exact binding, graph checks, resource/request lifetime | `server/service` | `define -> implement -> compile -> create` |
-| Routing and optional host middleware | `server/http` | Native Request/Response composition |
-| Network forwarding | `server/gateway` | Imported route ownership and explicit forwarding policy |
-| Hono host | `hono` | Optional adapter; not the service compiler |
+## Verify data and errors at the actual executor
 
-Use lower-case authoring fields (`id`, `path`, `query`, `responses`) and the
-actual method helper or operation API. `endpoint.handler()` binds exact imported
-definitions. The compiled runtime supplies validated `input`; adding a Hono
-validator to that path creates a second validation owner.
+Parse public queries before compiling storage operations. `query/postgres`
+returns SQL and parameters without executing them. Select counts, cursor scope,
+stable ordering, transaction rules and tenant filters in the application.
+For SPARQL, serialize values through verified term helpers; never concatenate
+untrusted expression fragments into `raw()`.
 
-Standard Schema controls runtime validation. Standard JSON Schema controls
-representations for documentation. Coerced input and output can differ. OpenAPI
-must use the selected service's resolved graph and version-supported projector,
-not a remembered generator signature.
+Separate domain failures, unexpected faults and public HTTP problems. Do not
+expose database credentials, provider bodies or stack traces. Application
+composition owns environment discovery, LogTape/OpenTelemetry configuration,
+provider clients, listeners and shutdown.
 
-Responses are declared HTTP representations. Problems are public HTTP failures.
-Generic `result`, expected `failure`, unexpected diagnostic `fault`, and an HTTP
-problem have different roles. Do not rename or merge these concepts because
-their payloads look similar.
-
-## Reuse the environment owner
-
-Inspect a consumer's existing `utils/env/` or forwarding module before adding
-runtime access. Current `@okikio/env` supplies record/merge sources and lazy
-`env.get(key)` reads; its Zod entry integrates typed configuration. Importing
-the source reads no environment value. The inspected `packages/env/source.ts`
-uses guarded `globalThis` Deno/process lookup, not a static Node module import;
-no matching host yields an empty source. Pass browser/edge bindings explicitly,
-parse once at composition, and inject typed values into shared code. Permission
-errors remain errors; do not hide them as missing configuration. A README that
-still names `getBuiltinModule` is not proof that this implementation uses it.
-
-## Verify focused exports and facade parity
-
-Inspect the focused manifest and public module, then the matching facade export.
-Do not infer a public subpath from a source file or from another repository.
-At inspection, service authoring uses `define -> implement -> compile -> create`;
-`compileDefinition` is not a public service export. Server client and gateway
-OpenAPI subpaths are not declared. Generate service OpenAPI through the current
-service/endpoint public API. Telemetry adapters live under `@okikio/telemetry`,
-including `/server`, `/logtape`, and `/otel`; applications configure backends.
-HTTP exports `/webhook` and `/webhook/standard`; workflow exports `/dispatch`
-and `/history`; schema exports its root and `/types`, not `/zod`.
-
-Facade modules forward the same implementation. Verify export parity and
-representative bundles when changing packaging. A `sideEffects: false` flag
-alone proves neither import safety nor tree-shaking. Explicit Temporal/disposal
-polyfills belong at executable setup; pure ponyfill entries do not install
-globals or automatically initialize lifecycle consumers.
-
-## Resource, policy, and consequence model
-
-Context owns/scopes lifetime, cancellation, deadline, clock, and identity. A
-resource collection owns created values; callers borrow them. Endpoint handler
-arguments separate `ctx`, `input`, `host`, and declared `resources`. Use actual
-typed resource resolution rather than an arbitrary dependency bag.
-
-Requirements declare host policy; the host interprets active requirements.
-Permission, entitlement, quota, or placement are distinct families. Static
-reachability is metadata, not automatic admission to all reachable capabilities.
-Shared resource caching must not cache one actor's authorization for others.
-
-`effect` announces a declared side effect to an accepting emitter. It is not
-the Effect TypeScript runtime and is not optional telemetry. Acceptance means
-the chosen emitter accepted responsibility, not that every consequence finished.
-Atomic domain mutation plus effect acceptance needs the application's
-transaction/outbox contract. An in-memory emitter cannot prove crash durability.
-
-## Queries are checked data, not execution
-
-Current query authoring starts with `query.define()`, field/operator policy,
-sort order, and pagination. A definition's `parse()` checks the request language;
-`encode()` returns its supported wire representation. An application adapter
-executes the checked data and must reject unsupported semantics. Do not infer
-SQL, SPARQL, tenant authorization, cursor consistency, or transactional behavior
-from successful query parsing.
-
-## Integration and proof
-
-1. Resolve the current utility workspace/export and the consumer revision; label local/experimental/public status.
-2. Read the package's complete common-path example, then its public types.
-3. Trace the desired export into implementation, tests, and the real consumer.
-4. Compose only the required level; keep definitions inert and hosts explicit.
-5. Verify import/type inference and the actual request/operation, including the
-   changed rejection, identity, cancellation, and cleanup path.
-6. Verify the built/published artifact and runtime only when those are claimed.
-
-Compose `build-apis` for service/gateway behavior, `build-libraries` for reusable
-API changes, `build-data` for query execution, and `build-workflows` for durable
-execution. This reference owns exact local identity, not all domain policy.
+Verify valid and rejected requests, undeclared handler results, wrong-tenant
+access, cancelled/failed streaming responses and repeated resource borrowing.
+Use the actual adapter for database and deployment claims. Follow
+[build-apis](../../build-apis/SKILL.md), [build-data](../../build-data/SKILL.md)
+and [build-auth](../../build-auth/SKILL.md) for the corresponding behavior.
 
 ## Sources and freshness
 
-Inspected 2026-10-14: `okikio/utils` root README, workspace manifests,
-`docs/{composition,packaging,server,testing}.md`, focused HTTP/server/schema/
-query/telemetry/Context/resource/Task/activity/workflow/effect public modules,
-and the relevant tests. Exact artifacts and digests live in the source ledger.
-No registry release, complete utility suite, or deployed service is certified.
-
-Before changing a contract, compare the current checkout/consumer revision with
-the recorded evidence, read changed exports and their implementation/tests, and
-refresh only affected claims. Run `deno task sources:verify --local` in this skills
-repository to detect registered local drift; matching hashes prove snapshot
-identity, not semantic correctness. Keep reference-only hash/date refreshes
-separate from changed behavioral rules and evaluate the latter.
+Utility contracts checked on 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
+[endpoint](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/endpoint/mod.ts),
+[service](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/mod.ts),
+[resources](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/capability/resource/mod.ts),
+[SQL compilation](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/query/postgres.ts),
+[HTTP response](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/http/response/mod.ts), and
+[environment](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/env/mod.ts).
+Standalone-library references retain their own version scope; recheck the
+consumer rather than treating an old workspace alias as a current package.

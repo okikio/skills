@@ -3,70 +3,82 @@ import { fileURLToPath } from "node:url";
 import {
   type CapabilityRecordType,
   CapabilityRegistrySchema,
-  type EvalCaseType,
-  EvalCaseFileSchema,
 } from "../src/corpus.ts";
-import { walkFiles } from "../src/files.ts";
-import * as command from "../src/command.ts";
+import { type BundleResult, materializeSkill } from "../src/bundle.ts";
+import { verifyWorkspace } from "../src/workspace.ts";
+import { readCases, writeWorkspace } from "./export_skillopt.ts";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const root = await Deno.realPath(
+  join(dirname(fileURLToPath(import.meta.url)), ".."),
+);
+const cases = await readCases();
+/** Bound concurrent filesystem operations without sharing mutable output paths. */
+const MAX_SKILL_LANES = 4;
 
-/** Run one repository script with bounded diagnostics and fail on any invalid exit. */
-async function callScript(
-  script: string,
-  permissions: string[],
-  args: string[],
-): Promise<void> {
-  const result = await command.call(
-    Deno.execPath(),
-    [
-      "run",
-      "--node-modules-dir=manual",
-      ...permissions,
-      join(root, "scripts", script),
-      ...args,
-    ],
-    {
-      cwd: root,
-      timeoutMs: 120_000,
-      outputBytes: 256 * 1024,
-    },
-  );
-  if (result.success && !result.timedOut &&
-    !result.stdoutTruncated && !result.stderrTruncated) return;
-  const reason = result.timedOut
-    ? "timed out"
-    : result.stdoutTruncated || result.stderrTruncated
-    ? "diagnostics exceeded 256 KiB"
-    : `exited ${result.code}`;
-  throw new Error(
-    [
-      `${script} ${args.join(" ")} ${reason}`,
-      result.stdout.trim(),
-      result.stderr.trim(),
-    ].filter(Boolean).join("\n"),
-  );
-}
-
-/** Export one SkillOpt workspace and immediately verify its immutable contract. */
-async function exportAndVerify(
+/** Build an isolated installation once and verify every exported reference against its bytes. */
+async function checkInstallation(
   skill: string,
-  mode: "optimize" | "evaluate" | "release",
-  reference?: string,
+  references: string[],
   companions: string[] = [],
 ): Promise<void> {
-  const args = ["--skill", skill, "--mode", mode];
-  if (reference) args.push("--reference", reference);
-  for (const companion of companions) args.push("--with", companion);
-  await callScript(
-    "export_skillopt.ts",
-    ["--allow-read", "--allow-write"],
-    args,
+  const directory = await Deno.realPath(
+    await Deno.makeTempDir({ prefix: "skillopt-matrix-" }),
   );
-  await callScript("verify_skillopt_workspace.ts", ["--allow-read"], [
-    "--workspace",
-    `.skillopt/${skill}/${mode}/workspace.json`,
-  ]);
+  try {
+    const bundles: BundleResult[] = [];
+    for (const id of [skill, ...companions]) {
+      bundles.push(
+        await materializeSkill(
+          root,
+          id,
+          join(
+            directory,
+            id === skill ? "candidate" : "companions",
+            "skills",
+            id,
+          ),
+        ),
+      );
+    }
+    // Reuse only the installed files. Each mode gets a fresh manifest and case set.
+    const check = async (
+      mode: "optimize" | "evaluate" | "release",
+      reference?: string,
+    ) => {
+      const data = join(directory, "data");
+      await Deno.remove(data, { recursive: true }).catch((error) => {
+        if (!(error instanceof Deno.errors.NotFound)) throw error;
+      });
+      await writeWorkspace({
+        targetSkill: skill,
+        companions,
+        reference,
+        mode,
+        allCases: cases,
+        destination: directory,
+        install: () => Promise.resolve(bundles),
+      });
+      const verified = await verifyWorkspace(join(directory, "workspace.json"));
+      if (verified.failures.length) {
+        throw new Error(
+          `${skill} ${mode} ${reference ?? "SKILL.md"}: ${
+            verified.failures.join("\n")
+          }`,
+        );
+      }
+    };
+    for (const reference of references) {
+      await check("optimize", reference);
+      await check("evaluate", reference);
+    }
+    if (!companions.length) {
+      await check("optimize");
+      await check("evaluate");
+    }
+    await check("release");
+  } finally {
+    await Deno.remove(directory, { recursive: true });
+  }
 }
 
 const capabilities = CapabilityRegistrySchema.parse(
@@ -83,50 +95,52 @@ const references = [
 );
 const referencesBySkill = Map.groupBy(references, ([skill]) => skill);
 
-await Promise.all(
-  [...referencesBySkill.entries()].map(async ([skill, items]) => {
-    for (const [, reference] of items) {
-      await exportAndVerify(skill, "optimize", reference);
-      await exportAndVerify(skill, "evaluate", reference);
-    }
-  }),
-);
-
 const skills: string[] = [];
 for await (const entry of Deno.readDir(join(root, "skills"))) {
   if (entry.isDirectory) skills.push(entry.name);
 }
+for (const skill of referencesBySkill.keys()) {
+  if (!skills.includes(skill)) {
+    throw new Error(`No installed skill for capability owner ${skill}`);
+  }
+}
 skills.sort();
-await Promise.all(skills.map(async (skill) => {
-  await exportAndVerify(skill, "optimize");
-  await exportAndVerify(skill, "evaluate");
-  await exportAndVerify(skill, "release");
-}));
-
-const cases: EvalCaseType[] = [];
-for await (const path of walkFiles(join(root, "evals", "cases"))) {
-  if (!path.endsWith(".json")) continue;
-  cases.push(
-    ...EvalCaseFileSchema.parse(
-      JSON.parse(await Deno.readTextFile(path)),
-    ).cases,
+for (let offset = 0; offset < skills.length; offset += MAX_SKILL_LANES) {
+  await Promise.all(
+    skills.slice(offset, offset + MAX_SKILL_LANES).map(async (skill) => {
+      const paths = (referencesBySkill.get(skill) ?? []).map(([, path]) =>
+        path
+      );
+      await checkInstallation(skill, paths);
+      console.log(`Verified ${skill} with ${paths.length} references`);
+    }),
   );
 }
+const frozenCompositions = cases.filter((item) =>
+  item.skill === "composition" && item.split === "test-frozen"
+);
 const topologies = [
-  ...new Set(
-    cases.filter((item) =>
-      item.skill === "composition" && item.split === "test-frozen"
-    ).map((item) =>
+  ...Map.groupBy(
+    frozenCompositions,
+    (item) =>
       [...new Set([...item.expectedSkills, ...item.forbiddenSkills])].sort()
-        .join("\0")
-    ),
-  ),
-].filter(Boolean).map((item) => item.split("\0"));
-for (const topology of topologies) {
-  const [target, ...companions] = topology;
-  await exportAndVerify(target, "release", undefined, companions);
+        .join(
+          "\0",
+        ),
+  ).entries(),
+].sort(([left], [right]) => left.localeCompare(right));
+let primaryCount = 0;
+for (const [key, items] of topologies) {
+  // Each positive primary is needed when cases share a topology but route differently.
+  const targets = [...new Set(items.flatMap((item) => item.expectedSkills))]
+    .sort();
+  for (const target of targets) {
+    const companions = key.split("\0").filter((skill) => skill !== target);
+    await checkInstallation(target, [], companions);
+    primaryCount++;
+  }
 }
 
 console.log(
-  `Validated ${references.length} capability references, ${skills.length} root routers, and ${topologies.length} frozen composition topologies.`,
+  `Validated ${references.length} capability references, ${skills.length} root routers, and ${topologies.length} frozen composition topologies across ${primaryCount} positive primaries.`,
 );

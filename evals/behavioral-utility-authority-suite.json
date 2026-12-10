@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "utility-authority-proof-20261014",
-  "targetSkill": "deliver-software",
+  "targetSkill": "review-code",
   "companions": [
     "build-apis",
     "build-data",

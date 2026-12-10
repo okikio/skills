@@ -115,12 +115,17 @@ export function call(
   protocolRoot: string,
   cwd: string,
 ): Promise<CallType<RolloutResponseType>>;
+/** Return a normalized judge response for the caller's rubric-completeness check. */
 export function call(
   model: ModelAdapterType,
   request: JudgeRequestType,
   protocolRoot: string,
   cwd: string,
 ): Promise<CallType<JudgeResponseType>>;
+/**
+ * Dispatch the selected protocol and collect adapter faults in `error`.
+ * Request preparation can reject before an adapter process is started.
+ */
 export async function call(
   model: ModelAdapterType,
   request: RequestType,

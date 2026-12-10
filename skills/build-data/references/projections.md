@@ -34,31 +34,59 @@ For each projected fact, name:
 
 Do not call a search or graph store authoritative merely because it serves reads. Serving authority and data authority are different. A store can own query availability while remaining rebuildable from PostgreSQL, immutable artifacts, or another source.
 
-The retained PopModern repository illustrates why deployment evidence matters. Its README and data guide describe RDF N-Triples served through QLever, Typesense search, PostgreSQL/Supabase, and prototype ClickHouse infrastructure. Older migrations and comments mention other graph/export approaches. Inspect the active `Qleverfile`, container scripts, query endpoints, Typesense schemas/seeders, and ingestion recipes; do not select Blazegraph, QLever, or another engine from a stale label.
+Inspect active startup configuration, container scripts, query endpoints, schemas, seeders and ingestion jobs. Older migrations and comments may describe replaced engines. Choose query and rebuild semantics from the engine that actually receives writes and serves reads.
 
 ## Change identity and projector contract
 
-A projector should behave like this:
+A projector validates the common change identity and an operation-specific
+payload. This schema factory accepts the domain's existing payload schema;
+upserts require that payload, while deletes carry identity alone:
 
 ```ts
-interface ProjectionChange<T> {
-  changeId: string
-  authorityVersion: string
-  entityId: string
-  operation: 'upsert' | 'delete'
-  occurredAt: string
-  schemaVersion: string
-  payload?: T
+/** Creates a serialized change contract from the domain's existing record schema. */
+function changeSchema<Payload extends z.ZodType>(payload: Payload) {
+  /** Identity shared by both operations so retries and ordering remain comparable. */
+  const ChangeSchema = z.strictObject({
+    /** Stable source event identity reused on redelivery. */
+    changeId: z.string(),
+    /** Source revision used to reject stale writes at the destination. */
+    authorityVersion: z.string(),
+    /** Authoritative entity whose projection must change. */
+    entityId: z.string(),
+    /** UTC time when the authoritative change occurred, not projection time. */
+    occurredAt: z.iso.datetime(),
+    /** Event decoder version, independent of the projection's target version. */
+    schemaVersion: z.string(),
+  })
+  return z.discriminatedUnion('operation', [
+    ChangeSchema.extend({
+      /** Replaces the projected record subject to the authority-version check. */
+      operation: z.literal('upsert'),
+      /** Domain record validated by the supplied schema. */
+      payload: payload.nonoptional(),
+    }),
+    ChangeSchema.extend({
+      /** Removes or tombstones the entity according to the projection policy. */
+      operation: z.literal('delete'),
+    }),
+  ])
 }
 
-interface ProjectionReceipt {
-  projection: string
-  projectionVersion: string
-  changeId: string
-  targetIdentity: string
-  status: 'applied' | 'already-applied' | 'rejected'
-  appliedAt: string
-}
+/** Destination evidence inspected before advancing the source checkpoint. */
+const ReceiptSchema = z.strictObject({
+  /** Projection owner that produced this receipt. */
+  projection: z.string(),
+  /** Target schema/build version against which the change was applied. */
+  projectionVersion: z.string(),
+  /** Source change identity used to reconcile every requested write. */
+  changeId: z.string(),
+  /** Document, subject or row identity in the destination. */
+  targetIdentity: z.string(),
+  /** Rejected writes remain incomplete; already-applied is a safe replay result. */
+  status: z.enum(['applied', 'already-applied', 'rejected']),
+  /** UTC time the destination confirmed its outcome, including rejection. */
+  recordedAt: z.iso.datetime(),
+})
 ```
 
 The projector must be idempotent by `changeId`, target version, or another proven mechanism. “Upsert” is not sufficient if applying an older event after a newer one can regress state. Carry authority version/event time and define ordering or compare-and-ignore behavior.
@@ -70,15 +98,23 @@ If writes originate in PostgreSQL, use a transactional outbox, logical change st
 Define a search collection contract independently of the source record:
 
 ```ts
-interface SearchDocumentV3 {
-  id: string
-  tenantId: string
-  title: string
-  aliases: string[]
-  status: 'active' | 'archived'
-  authorityVersion: string
-  indexedAt: string
-}
+/** Version-three public search record, separate from private authority fields. */
+const SearchDocumentSchema = z.strictObject({
+  /** Stable destination identity used for upsert and deletion. */
+  id: z.string(),
+  /** Tenant scope that every server-owned search must constrain. */
+  tenantId: z.string(),
+  /** Main searchable display name. */
+  title: z.string(),
+  /** Alternative search terms owned by the domain mapper. */
+  aliases: z.array(z.string()),
+  /** Visibility state used by the endpoint's declared search policy. */
+  status: z.enum(['active', 'archived']),
+  /** Authoritative revision used to prevent a late event from regressing the record. */
+  authorityVersion: z.string(),
+  /** UTC time this projection was written; it does not change source event time. */
+  indexedAt: z.iso.datetime(),
+})
 ```
 
 Decide and test:
@@ -97,7 +133,7 @@ Decide and test:
 
 Bulk APIs can return a successful HTTP response while individual documents fail. Parse every item result, quarantine rejected documents with safe reasons, and reconcile requested IDs against accepted IDs.
 
-The PopModern general-purpose `TypesenseSink` is explicitly a placeholder that logs what it would do; it does not convert RDF to documents or write them. Do not count its registration as a live projection. The separate MediaWiki sink calls Typesense bulk import, but does not inspect per-item results in the retained code. Treat that as an incomplete error contract.
+A registered sink that only logs an intended write is a placeholder. Trace the network/storage operation and inspect its result contract before calling the projection implemented. For a bulk import, reconcile each requested document with its item result.
 
 ## RDF and SPARQL projections
 
@@ -117,7 +153,7 @@ An RDF projection needs explicit term and ontology ownership:
 
 N-Triples append is easy to implement and hard to correct. Appending a changed record can leave the old triple present. Define whether the build is a full immutable dataset, per-source graph replacement, or an update-capable store. If full rebuild is the contract, publish a complete versioned dataset and atomically switch the serving index.
 
-The PopModern importer maps records into an in-memory RDFLib graph, flushes batches, and appends N-Triples. This bounds graph memory, but it does not provide record-level checkpoints, atomic multi-file publication, delete semantics, or a manifest. The QLever index must therefore be treated as a build from a named complete input set, not as proof that every recipe committed successfully.
+Flushing an in-memory RDF graph by batch can bound graph memory. It does not establish record checkpoints, atomic publication across files, deletion behavior or a manifest. Build a serving index from a named complete input set and record which input set was successfully published.
 
 For SPARQL queries, test the active engine rather than assuming common semantics cover:
 
@@ -205,17 +241,15 @@ Support both targeted repair and full rebuild. Targeted repair accepts an author
 
 ## Integration sequence
 
-```text
-authoritative transaction
-  -> durable change identity or named snapshot
-  -> normalize projection record with authority version
-  -> idempotent projector
-  -> inspect per-item sink receipts
-  -> commit projection checkpoint
-  -> expose lag/error metrics
-  -> reconcile identities/content/invariants
-  -> cut over or repair
-```
+1. authoritative transaction.
+2. durable change identity or named snapshot.
+3. normalize projection record with authority version.
+4. idempotent projector.
+5. inspect per-item sink receipts.
+6. commit projection checkpoint.
+7. expose lag/error metrics.
+8. reconcile identities/content/invariants.
+9. cut over or repair.
 
 For a pipeline with several sinks, keep independent state:
 
@@ -281,7 +315,7 @@ Run a reconciliation program that exits non-zero for missing, extra, stale-versi
 ## Deliberate exclusions
 
 - Do not mandate Typesense, QLever, Blazegraph, ClickHouse, or any named engine without repository/deployment evidence.
-- Do not treat the PopModern placeholder Typesense sink as implemented.
+- Do not treat a registered placeholder sink as an implemented projection.
 - Do not assume search bulk HTTP success means every document succeeded.
 - Do not use the projection as authority unless the architecture explicitly assigns it authority and recovery.
 - Do not dual-write required state without a durable gap-repair mechanism.
@@ -291,4 +325,4 @@ Run a reconciliation program that exits non-zero for missing, extra, stale-versi
 
 ## Sources and freshness
 
-Grounded in the retained PopModern `DATA_PIPELINE.md`, importer recipes and sinks, MediaWiki ETL, QLever configuration/start scripts, Typesense seed/sink code, SPARQL endpoints, and legacy/current deployment artifacts, reviewed 2026-07-17. PopModern is source evidence with active, legacy, and placeholder paths; the actual deployed engine and capability set must be re-established from the consuming repository. Engine alias, bulk-result, update, and query behavior is version-sensitive and must be verified against installed official documentation and executable endpoints.
+Primary references: [Typesense document import](https://typesense.org/docs/latest/api/documents.html#import-documents), [QLever source and configuration](https://github.com/ad-freiburg/qlever) and [SPARQL 1.1](https://www.w3.org/TR/sparql11-overview/). These identify the relevant public systems; they do not prove a consumer has deployed them. Verify the active engine, item-result contract, update behavior, rebuild path and installed version before implementation claims.

@@ -56,12 +56,19 @@ Example starting point for observations:
 ```sql
 CREATE TABLE observations
 (
+  -- Tenant identity used as the first query-scoping dimension.
   tenant_id UUID,
+  -- Source observation time in UTC with millisecond precision.
   observed_at DateTime64(3, 'UTC'),
+  -- Observed hostname, normalized by the source contract.
   host String,
+  -- Bounded observation category; low cardinality is a workload assumption to verify.
   kind LowCardinality(String),
+  -- Stable event identity used by ingestion reconciliation, not a uniqueness constraint.
   event_id UUID,
+  -- Serialized observation body whose format is owned by the event schema.
   payload String,
+  -- Server ingestion time, distinct from the original observation time.
   ingested_at DateTime64(3, 'UTC') DEFAULT now64(3)
 )
 ENGINE = MergeTree
@@ -80,7 +87,7 @@ Design in this order:
 3. Put time after stable scoping dimensions for tenant/entity time-series queries.
 4. Add a deterministic identity/tie-breaker where ordering, versioning, or pagination needs it.
 5. Use a different `PRIMARY KEY` only when a shorter sparse index has measured value; it must remain a prefix-compatible expression for the engine/version.
-6. Partition for bounded retention, replacement, or backfill—not as a substitute for the sorting key.
+6. Partition for bounded retention, replacement, or backfill. The sorting key still owns row order within parts.
 7. Add data-skipping indexes only after query plans prove the primary sort cannot prune enough.
 
 Partition cautions:
@@ -154,7 +161,7 @@ ClickHouse consistency is not a single switch. Specify:
 - whether version reconciliation needs `FINAL`;
 - how replica lag, failed parts, and Keeper availability surface.
 
-Do not expose a generic ORM `transaction()` that suggests multi-statement rollback. The reviewed Kaiju adapter correctly rejects transactional ORM sessions and requires idempotency/compensation.
+Expose a transaction facade only when the selected server and adapter support its stated atomicity and rollback behavior. Otherwise reject the operation explicitly and design idempotency or compensation for partial writes.
 
 ## Materialized views and projections
 
@@ -253,12 +260,14 @@ Classify changes:
 
 Physical layout changes generally require a replacement table, controlled backfill, validation, and swap. A migration generator must emit “manual” rather than fabricating a safe `ALTER`.
 
-Executable verification:
+Use the repository's actual disposable database and test tasks. For example,
+the following commands apply only to a repository that defines these Compose
+services and Deno tasks; inspect their permissions and database target first:
 
 ```bash
 docker compose up -d clickhouse
-deno test -A libs/clickhouse/tests
-deno test -A libs/clickhouse/tests/integration
+deno task test:clickhouse
+deno task test:clickhouse:integration
 ```
 
 Then prove a clean lifecycle:
@@ -276,7 +285,12 @@ Then prove a clean lifecycle:
 
 ## Sources and freshness
 
-- Primary: [ClickHouse documentation](https://clickhouse.com/docs/) and linked ClickHouse engineering material, verified 2026-07-17 for parts, granules, sparse indexes, insert batching, async inserts, deduplication, mutations, views, projections, TTL, replication, and the stated 26.1/26.3 version lines.
-- Attachment: `kaiju-site-scope(17).zip/libs/clickhouse` source and tests, inspected 2026-07-17 as one custom-adapter implementation.
+Primary source: [ClickHouse documentation](https://clickhouse.com/docs/) for
+parts, indexes, ingestion, mutations, views, projections, TTL and replication.
+The [official JavaScript client](https://clickhouse.com/docs/integrations/javascript)
+defines its own transport and lifecycle contract. This guide does not establish
+a custom adapter's package identity or feature support.
 
-Server settings and SQL behavior are version-sensitive. Recheck the deployed ClickHouse version; do not promote the private Kaiju adapter's names or capabilities into public ClickHouse contracts.
+The detailed server examples include dated version references. Verify settings,
+SQL grammar and feature availability against the deployed ClickHouse release,
+then test the actual adapter and workload before making support claims.

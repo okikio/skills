@@ -117,7 +117,8 @@ function cases(...items: ReturnType<typeof caseItem>[]) {
 describe("SkillOpt aggregate report", () => {
   it("keeps predeclared supporting reads neutral without hiding missing or unrelated reads", () => {
     const required = "build-clis/references/integration.md";
-    const supporting = "build-clis/guides/applying-standards.md";
+    const supporting =
+      "build-clis/references/shared/guides/engineering-standards.md";
     const forbidden = "build-clis/references/optique.md";
     const item = EvalCaseSchema.parse({
       ...caseItem("case-valid", "valid-unseen"),

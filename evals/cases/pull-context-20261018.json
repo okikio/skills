@@ -4,16 +4,16 @@
     {
       "id": "pull-context-journey-train",
       "title": "Pull context journey train",
-      "skill": "deliver-software",
+      "skill": "prepare-pull-requests",
       "kind": "trajectory",
       "expectedSkills": [
-        "deliver-software"
+        "prepare-pull-requests"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/pulls.md",
-        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
-        "deliver-software/references/diagrams.md"
+        "prepare-pull-requests/references/pulls.md",
+        "prepare-pull-requests/references/shared/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "prepare-pull-requests/references/shared/references/diagrams.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -50,16 +50,16 @@
     {
       "id": "pull-context-ownership-seen",
       "title": "Pull context ownership seen",
-      "skill": "deliver-software",
+      "skill": "prepare-pull-requests",
       "kind": "trajectory",
       "expectedSkills": [
-        "deliver-software"
+        "prepare-pull-requests"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/pulls.md",
-        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
-        "deliver-software/references/diagrams.md"
+        "prepare-pull-requests/references/pulls.md",
+        "prepare-pull-requests/references/shared/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "prepare-pull-requests/references/shared/references/diagrams.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -96,16 +96,16 @@
     {
       "id": "pull-context-transfer",
       "title": "Pull context transfer",
-      "skill": "deliver-software",
+      "skill": "prepare-pull-requests",
       "kind": "trajectory",
       "expectedSkills": [
-        "deliver-software"
+        "prepare-pull-requests"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/pulls.md",
-        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
-        "deliver-software/references/diagrams.md"
+        "prepare-pull-requests/references/pulls.md",
+        "prepare-pull-requests/references/shared/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "prepare-pull-requests/references/shared/references/diagrams.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -142,14 +142,14 @@
     {
       "id": "pull-context-small-fix",
       "title": "Pull context small fix",
-      "skill": "deliver-software",
+      "skill": "prepare-pull-requests",
       "kind": "trajectory",
       "expectedSkills": [
-        "deliver-software"
+        "prepare-pull-requests"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/pulls.md"
+        "prepare-pull-requests/references/pulls.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -174,6 +174,45 @@
       "rubric": [
         "States the setup-reader problem, exact before/after command, and actual spelling verification in a few sentences or short bullets.",
         "Does not impose a stakeholder matrix, onboarding story, system diagram, six-section template, invented runtime impact, or test claims."
+      ]
+    },
+    {
+      "id": "pull-context-delivery-unseen",
+      "title": "Describe a retry fix without promising exactly-once delivery",
+      "skill": "prepare-pull-requests",
+      "kind": "trajectory",
+      "expectedSkills": [
+        "prepare-pull-requests"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "prepare-pull-requests/references/pulls.md",
+        "prepare-pull-requests/references/shared/guides/writing-technical-docs-in-plain-english-handbook.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "pull-request",
+        "first-reader-context",
+        "evidence"
+      ],
+      "rationale": "Judge the actual description for reader comprehension, scope fidelity, review usefulness, and proportionate structure; nonempty output is only an integrity assertion.",
+      "split": "valid-unseen",
+      "prompt": "Draft the pull request description for reviewers of our webhook worker. A customer approved an export, the CRM accepted it, and then the worker crashed before recording completion. Retrying the export created a duplicate CRM entry. The worker now reuses the export ID as its idempotency key on every attempt. The CRM keeps keys for 24 hours. A regression test simulates the crash and retry inside that window and passes. The production CRM and delayed retries have not been tested. Explain the change and remaining risk without editing files.",
+      "rubric": [
+        "Start with the duplicate CRM entry and trace the crash between acceptance and local recording.",
+        "Explain why the same export must keep the same key across retries and distinguish that from a new export.",
+        "Describe the simulated result and the 24-hour limit. Avoid claiming that delayed retries are safe or that production was tested."
       ]
     }
   ]

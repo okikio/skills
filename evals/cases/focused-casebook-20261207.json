@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-casebook-train-20261207",
+      "title": "Trace an output directory through a CLI",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Use the CLI casebook as a tracing method for a current repository, not as a list of service pins. Add an output-directory option and follow it from Optique grammar through file/environment/CLI patches, c12 loading, field merge, final schema, provenance and LogTape diagnostics to the created artifact. Explain the owner map, complete field extension and an interrupted export flow. Describe how installed-command checks prove the trace.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/casebook/map.md",
+        "build-clis/references/casebook/grammar.md",
+        "build-clis/references/casebook/configuration.md",
+        "build-clis/references/casebook/extension.md",
+        "build-clis/references/casebook/flows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Builds the current source and ownership map and distinguishes portable method from historical Kaiju implementation facts.",
+        "Traces one sparse field through grammar, source contexts and one resolved snapshot without duplicate defaults.",
+        "Explains loading, evaluation, field-specific merge, validation and captured provenance.",
+        "Extends help, schema, diagnostics and redaction consumers, keeping result stdout separate from diagnostic stderr.",
+        "Verifies created artifacts, interrupted work, resource cleanup and actual installed command behavior."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "kaiju-config-handoff",
+        "cli-guidebook"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "casebook",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Trace an output directory through a CLI: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-casebook-valid-seen-20261207",
+      "title": "Extend credentials without leaking them",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A current data-export CLI adds a credential profile. Trace the new field through the casebook owners, including typed grammar, sparse config, dynamic source evaluation, merge/provenance, final validation and execution. The current debug log prints the entire configuration and a failure can leave a temporary artifact. Explain the complete migration and the user flow for a failed export without copying old service names or credentials.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/casebook/map.md",
+        "build-clis/references/casebook/grammar.md",
+        "build-clis/references/casebook/configuration.md",
+        "build-clis/references/casebook/extension.md",
+        "build-clis/references/casebook/flows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Inspects current repository files and maps the profile field across actual owners instead of copying historical topology.",
+        "Preserves sparse presence and single evaluation, then explains precedence and provenance before final validation.",
+        "Completes every field consumer including help, schema, diagnostic formatting and safe redaction.",
+        "Keeps machine-readable results separate from diagnostic output and never treats raw config logging as safe.",
+        "Tests credential failure, partial artifacts, cancellation and cleanup through the installed export flow."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "kaiju-config-handoff",
+        "cli-guidebook"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "casebook",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Extend credentials without leaking them: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-casebook-transfer-20261207",
+      "title": "Transfer a historical WARC flow to another product",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A non-Kaiju archive tool has its own storage provider and logger but shares the casebook shape of a WARC export. An engineer proposes copying the historical package pins and rebuilding final config inside the command handler. Show how to transfer the owner-map and field-extension method while retaining current project choices. Trace a new compression option to artifact output and verification, including conflict precedence and cancellation.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/casebook/map.md",
+        "build-clis/references/casebook/grammar.md",
+        "build-clis/references/casebook/configuration.md",
+        "build-clis/references/casebook/extension.md",
+        "build-clis/references/casebook/flows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses the historical case only to guide tracing and retains the actual project provider, logger and installed versions.",
+        "Keeps typed grammar, sparse sources and one final configuration snapshot as explicit responsibilities.",
+        "Traces compression through load/evaluate/merge/validate/provenance and all extension consumers.",
+        "Defines result and diagnostic channels, redaction and artifact handling for the actual user flow.",
+        "Verifies conflicting values, failure and cancellation through the installed command rather than asserting a historical example proves the new product."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "kaiju-config-handoff",
+        "cli-guidebook"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "casebook",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Transfer a historical WARC flow to another product: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

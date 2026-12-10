@@ -4,19 +4,10 @@ Use this reference for recurring MediaD package architecture, media streaming/pa
 
 ## Library-first ownership
 
-MediaD separates generic programming models from concrete media capabilities:
-
-```text
-apps / clis
-    |
-    v
-packages/media/*
-    |
-    +--> focused media engines / Web APIs
-    |
-    v
-utils/*
-```
+MediaD separates generic programming models from concrete media capabilities.
+Applications and CLIs compose media packages; those packages use focused media
+engines, Web APIs and generic utilities. This layout describes MediaD. Inspect
+another repository's owners before applying the same directory names there.
 
 `utils/` owns generic execution/lifecycle mechanics. `packages/media/` owns media semantics. Do not move a concrete media concept into `utils/` merely because several packages use it.
 
@@ -24,7 +15,9 @@ Use focused capability packages and one-way dependencies. Avoid vague `shared`, 
 
 ## Naming and public API shape
 
-Use package and namespace context to keep operations short:
+Use package and namespace context to keep operations short. These illustrative
+imports describe the API shape; verify actual exports before using them. The
+caller supplies the tracks, source and lifetime context.
 
 ```ts
 import * as format from '@media/format';
@@ -42,17 +35,11 @@ Use `get` for addressable retrieval and `read` for real reading/sequential consu
 
 ## Media cost ladder
 
-Prefer the cheapest operation that satisfies the request:
+Choose the first operation that meets the output contract:
 
-```text
-direct byte copy
-    |
-    v
-encoded-track remux
-    |
-    v
-decode + encode transcode
-```
+1. Copy bytes directly when their existing representation is suitable.
+2. Remux encoded tracks when only the container must change.
+3. Decode and encode when the media representation itself must change.
 
 Do not use a universal heavyweight media engine when direct streaming or encoded packet/container work is sufficient.
 
@@ -80,21 +67,16 @@ A pause method is not real pause semantics unless the underlying operation coope
 
 The HLS/DASH work adopts data-oriented, streaming parser ideas inspired by the Wikitext package.
 
-Useful shape:
+The parser can expose semantic events to several independent consumers:
 
-```text
-bytes
-  |
-  v
-syntax/token events
-  |
-  v
-protocol semantic events/state
-  |
-  +--> diagnostics
-  +--> retained model
-  +--> writer/rewriter
-  `--> presentation/playback projection
+```mermaid
+flowchart TD
+  bytes[Bytes] --> syntax[Syntax events]
+  syntax --> semantics[Protocol events and state]
+  semantics --> diagnostics[Diagnostics]
+  semantics --> model[Retained model]
+  semantics --> writer[Writer]
+  semantics --> playback[Playback view]
 ```
 
 Keep source spans/ranges through the hot path when possible. Materialize strings and trees only for consumers that need them.

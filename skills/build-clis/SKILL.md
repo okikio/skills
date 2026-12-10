@@ -5,17 +5,19 @@ description: Design, implement, refactor, review, diagnose, test, package, or re
 
 # Build command-line applications
 
-## Select the complete task
+## Read the applicable contracts
 
-Read [applying standards](guides/applying-standards.md) before domain work.
-Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
-for naming, schemas, tests, documentation, validation, and completion. Apply
-rules by purpose; test-runner imports and trivial private fixtures are not
-public runtime APIs. If a companion is absent, use the bundled compact defaults
-and inspect local instructions rather than inventing unavailable guidance.
+Read this entrypoint, [software quality](../../guides/software-quality.md), and
+[applying standards](../../guides/applying-standards.md) before domain work.
+Comments, documentation, naming, imports, readability, and correctness apply
+without a separate companion selection. Read required references and the detailed
+rules for each decision in scope; recover truncated reads and report material
+unavailable guidance. Select domain and runtime companions by the contracts being
+changed, and keep one discovery pass, plan, and completion verdict. Stop loading
+references once the applicable rules and source behavior are understood. If a
+companion is unavailable, use the bundled defaults and repository instructions.
 
-`deliver-software` owns request authority and repository completion.
+The shared quality contract owns request authority and repository completion.
 `deno-software` owns Deno manifests, tasks, permissions, compilation, and
 publication. `explore-ecosystems` owns dependency topology. `build-libraries`
 owns reusable programming models extracted from or consumed by the CLI. This
@@ -50,17 +52,15 @@ precedence; purely early controls and domain inputs do not automatically do so.
 Trace each applicable flag, argument, environment variable, config field,
 output, or error through:
 
-```text
-public name
-  -> parser term
-  -> sparse source value
-  -> schema validation
-  -> precedence and normalization
-  -> handler request
-  -> downstream consumer
-  -> help, completion, man, and docs
-  -> executable tests
-```
+1. public name.
+2. parser term.
+3. sparse source value.
+4. schema validation.
+5. precedence and normalization.
+6. handler request.
+7. downstream consumer.
+8. help, completion, man, and docs.
+9. executable tests.
 
 If an arrow is missing, treat it as a defect or unresolved contract. Do not
 invent the connection.
@@ -69,11 +69,11 @@ invent the connection.
 
 A parser interprets one supplied representation. A resolver decides which independently supplied value wins. Execution owns live resources, effects, cancellation, and disposal.
 
-```text
-argv or other representation -> parser -> sparse values
-config/env/programmatic layers -> resolver -> runtime request
-runtime request -> execution -> live resources and effects
-```
+| Layer | Input | Output |
+| --- | --- | --- |
+| Parser | Arguments or another input representation | Sparse source values |
+| Resolver | Configuration, environment, and programmatic layers | Validated runtime request |
+| Execution | Runtime request | Live resources and effects |
 
 Do not make a parser load environment variables, config files, prompts, secret stores, or runtime resources merely because those values eventually affect the same command. Do not encode missing, deferred, or pending control state as a fake domain value.
 
@@ -124,7 +124,8 @@ per responsibility:
 | Project config discovery, formats, `extends`, env branches, and factories | c12 | Strict runtime validation before loader metadata is consumed |
 | Recursive merge mechanics | defu behind an app merger | Public `defu(cli, env, file)` with accidental array concatenation |
 | Runtime defaults, transforms, and external data contracts | Zod or another schema adapter | Defaults on sparse authoring or CLI patch schemas |
-| Results, diagnostics, bootstrap errors, redaction, and sink lifecycle | LogTape at the executable composition root | `console.*`, duplicate loggers, or library-owned sink setup |
+| Requested results and their completion or failure | Awaited result writer selected by the executable | Reporting success before the write completes |
+| Diagnostics, bootstrap errors, and diagnostic redaction | LogTape when selected, configured by the executable | Duplicate logger policy or library-owned sink setup |
 
 Optique is the CLI grammar owner only when the repository deliberately selects it. Verify the installed stable package line and its exports before using version-specific features. Do not make Optique a universal dependency for reusable libraries or for a project that deliberately owns its own parser. For example, a native-parser project can keep Optique as a compatibility adapter, reference implementation, or conformance oracle instead of its runtime parser.
 
@@ -172,7 +173,7 @@ resource. Do not let handlers call the full resolver again.
 - [c12-defu.md](references/c12-defu.md): detailed c12, defu, and jiti loading
   lifecycle, merge algebra, dynamic factories, extension layers, provenance,
   mutation, version lines, tests, and failure diagnosis.
-- [output.md](references/output.md): LogTape results, diagnostics, artifacts,
+- [output.md](references/output.md): result writers, diagnostics, artifacts,
   redaction, renderers, sinks, and lifecycle.
 - [logtape.md](references/logtape.md): complete LogTape category, sink, filter,
   formatter, context, redaction, testing, bootstrap, and disposal manual.
@@ -180,7 +181,7 @@ resource. Do not let handlers call the full resolver again.
   streams, secrets, TTYs, paging, progress, risk, and recovery.
 - [lifecycle.md](references/lifecycle.md): cancellation, resources,
   checkpoints, reconciliation, exit status, and error ownership.
-- [testing.md](references/testing.md): layered, subprocess, generated-surface,
+- [cli-testing.md](references/cli-testing.md): layered, subprocess, generated-surface,
   cancellation, packaging, and clean-machine verification.
 - [benchmarking.md](references/benchmarking.md): correctness-gated mitata and
   installed-artifact benchmarks for parsing, config loading, merging, Zod,
@@ -199,8 +200,8 @@ resource. Do not let handlers call the full resolver again.
   nypm, Magicast, giget, changelogen, automd, rc9, or std-env implementation.
 - [integration.md](references/integration.md): worked end-to-end sequences that
   join parsing, source resolution, logging, execution, recovery, and release.
-- [casebook.md](references/casebook.md): load for codebase-grounded Kaiju
-  traces and portable CLI policy maps covering command-language governance,
+- [casebook.md](references/casebook.md): load for anonymized CLI trace
+  examples and portable policy maps covering command-language governance,
   human versus machine output, dangerous-operation plans, standard streams,
   secrets, paging, consentful config edits, telemetry, root program resources,
   sparse adapters, config/provenance, browser/Common Crawl/WARC/domains flows,
@@ -220,5 +221,10 @@ oracles.
 
 ## Detailed guides
 
-- [cli-guidelines-audit-and-expansion.md](guides/cli-guidelines-audit-and-expansion.md): For a CLI product audit spanning language, human/automation behavior, and installed artifacts.
-- [engineering-standards.md](guides/engineering-standards.md): For detailed engineering conventions when the delivery skill is absent.
+- [cli-guidelines-audit-and-expansion.md](../../guides/cli-guidelines-audit-and-expansion.md): For a CLI product audit spanning language, human/automation behavior, and installed artifacts.
+- [engineering-standards.md](../../guides/engineering-standards.md): For detailed engineering conventions when more depth is needed.
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

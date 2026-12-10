@@ -2,13 +2,20 @@
   "lock": true,
   "imports": {
     "zod": "npm:zod@^4.1.12",
-    "@std/expect": "jsr:@std/expect@^1.0.20"
+    "@std/expect": "jsr:@std/expect@^1.0.20",
+    "mdast-util-from-markdown": "npm:mdast-util-from-markdown@2.1.0",
+    "mdast-util-to-markdown": "npm:mdast-util-to-markdown@2.2.4",
+    "mdast": "npm:@types/mdast@4.0.4",
+    "yaml": "npm:yaml@2.9.1",
+    "typescript": "npm:typescript@6.0.3"
   },
   "fmt": {
     "exclude": [
       "**/*.md",
-      "evals/fixtures/solid-mental-model/vendor/",
-      "evals/fixtures/utility-remediation-*/"
+      "evals/fixtures/**",
+      "reports/behavioral/**",
+      ".dist/**",
+      "reports/runs/**"
     ],
     "lineWidth": 80,
     "semiColons": true,
@@ -21,22 +28,43 @@
       ]
     },
     "exclude": [
-      "evals/fixtures/solid-mental-model/vendor/",
-      "evals/fixtures/utility-remediation-*/"
+      "evals/fixtures/**",
+      ".dist/**",
+      "reports/runs/**"
     ]
   },
   "tasks": {
-    "check": "deno fmt --check && deno lint && deno check scripts/*.ts src/*.ts tests/*.ts",
-    "test": "deno test --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET tests/",
-    "validate": "deno run --allow-read scripts/validate.ts",
+    "check": {
+      "dependencies": [
+        "format:check",
+        "lint",
+        "types"
+      ]
+    },
+    "test": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/",
+    "validate": "deno run --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS --allow-read scripts/validate.ts",
+    "docs:check": "deno run --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS --allow-read scripts/check_documentation.ts",
     "sources:verify": "deno run --allow-read --allow-run=unzip scripts/verify_sources.ts",
-    "skillopt:export": "deno run --allow-read --allow-write scripts/export_skillopt.ts",
+    "skillopt:export": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read --allow-write scripts/export_skillopt.ts",
     "skillopt:verify": "deno run --allow-read scripts/verify_skillopt_workspace.ts",
-    "skillopt:matrix": "deno run --allow-read --allow-write --allow-run scripts/validate_skillopt_matrix.ts",
+    "skillopt:matrix": "deno run --allow-read --allow-write --allow-env=LOG_TOKENS,LOG_STREAM scripts/validate_skillopt_matrix.ts",
     "skillopt:report": "deno run --allow-read --allow-write scripts/report_skillopt.ts",
     "skillopt:gate": "deno run --allow-read scripts/gate_skillopt.ts",
     "skillopt:rollout": "deno run --allow-read --allow-write --allow-run --allow-env scripts/rollout_skillopt.ts",
-    "guides:sync": "deno run --allow-read --allow-write scripts/sync_guides.ts",
-    "skillopt:behavior": "deno run --allow-read --allow-write --allow-run --allow-env scripts/run_behavioral.ts"
+    "bundle": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read --allow-write scripts/bundle_skills.ts",
+    "format:check": "deno fmt --check",
+    "lint": "deno lint",
+    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts",
+    "ci:check": {
+      "dependencies": [
+        "check",
+        "validate",
+        "test",
+        "sources:local"
+      ]
+    },
+    "skillopt:behavior": "deno run --allow-read --allow-write --allow-run --allow-env scripts/run_behavioral.ts",
+    "evals:check": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/behavior_test.ts",
+    "sources:local": "deno run --allow-read scripts/verify_sources.ts --local"
   }
 }

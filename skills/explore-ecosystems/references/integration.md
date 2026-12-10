@@ -68,9 +68,13 @@ manifest + lock + integrity
 Write a local adapter when it owns project policy or isolates volatility:
 
 ```ts
+/** Storage capability owned by one application lifetime, not a vendor API. */
 export interface ArtifactStore {
-  put(key: string, bytes: Uint8Array, signal: AbortSignal): Promise<void>;
-  get(key: string, signal: AbortSignal): Promise<Uint8Array | undefined>;
+  /** Write one artifact; the adapter documents when acceptance becomes durable. */
+  write(key: string, bytes: Uint8Array, signal: AbortSignal): Promise<void>;
+  /** Read one artifact, returning undefined only when the key does not exist. */
+  read(key: string, signal: AbortSignal): Promise<Uint8Array | undefined>;
+  /** Stop admission and join owned cleanup; do not close injected clients. */
   close(): Promise<void>;
 }
 ```
@@ -282,7 +286,7 @@ overwriting an immutable version.
 - Attached production CLI guidebook v1.1 and config-resolution handoff, normative
   portable contract, sparse source, provenance, lifecycle, output, package, and
   verification patterns; verified 2026-07-13.
-- Retained uploaded CLI, finance, site, data, workflow, Better Auth, Undent and
+- Retained uploaded CLI, application, site, data, workflow, Better Auth, Undent and
   Wikitext codebases, observed connected integration/failure/generator/release
   behavior; verified 2026-07-17.
 - Current exact-version primary source records for deep ecosystem references;

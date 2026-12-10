@@ -1,13 +1,12 @@
 # Authentication, organization policy, and Better Auth
 
-## Current utility scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts and read the
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution and read the
 service reference for definitions, compilation, and Fetch runtime ownership.
 The rules below apply to the selected implementation, not a required app layout.
 Hono validation examples apply only to a Hono-owned validation path; compiled
-services supply validated `input` and their own rejection contract. Historical
-sources establish their dated observations, not current exports or defects.
+services supply validated `input` and their own rejection contract. Verify each example against the resolved artifact before implementation.
 
 
 ## Contents
@@ -60,15 +59,22 @@ Export an import-safe factory. Do not read mandatory env, open a database, or
 configure global logging at module import:
 
 ```ts
-export interface MakeAuthOptions {
+/** Host-owned dependencies used to construct one long-lived auth instance. */
+export interface AuthOptions {
+  /** Public base URL, including the deployed prefix used to build callback URLs. */
   readonly baseURL: string
+  /** Secret supplied by the host; never include it in diagnostic configuration. */
   readonly secret: string
+  /** Borrowed adapter/client. The host remains responsible for closing it. */
   readonly database: AuthDatabase
+  /** Application sender that delivers invitations and reports delivery failures. */
   readonly sendInvitation: SendInvitation
+  /** Exact browser origins permitted to make credentialed auth requests. */
   readonly trustedOrigins: readonly string[]
 }
 
-export function makeAuth(options: MakeAuthOptions) {
+/** Creates auth without reading environment values or opening a database. */
+export function createAuth(options: AuthOptions) {
   return betterAuth({
     baseURL: options.baseURL,
     secret: options.secret,
@@ -98,11 +104,17 @@ different secrets/adapters in nested apps.
 Resolve an authorized scope object before domain/data access:
 
 ```ts
-export const AuthorizedOrganization = z.object({
+/** Current server-verified membership and permissions for one organization. */
+export const AuthorizedOrganizationSchema = z.strictObject({
+  /** Organization whose records the operation may inspect. */
   organizationId: z.string(),
+  /** Membership row checked for this operation, not merely a cached session claim. */
   membershipId: z.string(),
+  /** Authenticated person whose action must appear in the audit record. */
   actorId: z.string(),
+  /** Current membership role used by the application's policy. */
   role: z.string(),
+  /** Effective operation grants after role and resource policy are evaluated. */
   permissions: z.set(z.string()),
 })
 ```
@@ -132,7 +144,7 @@ const result = await db.query.imports.findFirst({
 
 Whether policy lives in middleware or a domain service depends on context, but a
 handler must not be able to forget the tenant base filter. Consider a scoped
-store/capability that requires `AuthorizedOrganization`.
+store/capability that requires the output of `AuthorizedOrganizationSchema`.
 
 Define behavior for suspended/deleted membership, organization switch, resource
 transfer, invitation acceptance, and concurrent revocation. A cached session
@@ -240,8 +252,4 @@ Test:
 
 - Better Auth official documentation: https://www.better-auth.com/docs
   (primary source, checked 2026-07-17; plugin and framework APIs are version-sensitive).
-- Attachment, verified 2026-07-17: `evidence/app/better-auth/utils/auth/` and
-  `utils/middleware/auth.ts` (observed integration, not the upstream Better Auth monorepo).
-- Attachment, verified 2026-07-17: `evidence/app/new-finance/docs/intent-doc.md`
-  and frontend access middleware (normative ownership and counterexample evidence;
-  frontend guards are not server authorization proof).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/authz/mod.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

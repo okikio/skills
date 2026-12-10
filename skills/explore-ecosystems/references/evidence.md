@@ -49,12 +49,12 @@ Use the strongest evidence that actually proves the claim.
 | Reproducible release | source/input/tool provenance plus matching rebuild | CI success/attestation alone |
 
 Repository-local evidence is strongest for what this repository currently does.
-Official current docs are strongest for current intended usage. Neither replaces
-the other; write the interface.
+Official current docs describe the intended usage. Record where the documented
+contract and the inspected implementation disagree.
 
 ## Installed, source, published, and current truth
 
-Separate four views:
+Separate five views:
 
 ```text
 declared truth   = manifest ranges/configuration intent
@@ -89,7 +89,9 @@ revision.
 
 ## Claim ledger
 
-Use a structured record rather than a references list at the end.
+Record each consequential claim beside its evidence. This illustrative record
+uses a placeholder package and digest; replace them with the actual inspected
+artifact and observed result before treating it as evidence.
 
 ```json
 {
@@ -288,7 +290,7 @@ protocol/interface placeholder labelled local and require source inspection.
 - `evals/sources.json` in this repository, source identity/status/digest/claim
   path registry for all retained uploads and current primary sources; validated
   against 16 distinct uploaded artifacts on 2026-07-17.
-- Retained `old-finance`/`new-finance` duplicate archives and Wikitext
+- Two retained duplicate application archives and Wikitext
   documentation/export discrepancy, observed counterexamples to name- and
   README-based inference; verified 2026-07-17.
 - Pinned registry source records for current deep package references, including

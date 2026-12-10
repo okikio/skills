@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-unjs-fetch-state-train-20261207",
+      "title": "Compose a cancellable response cache",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A CLI uses ofetch for metadata reads, unstorage for cached results, ohash for cache keys and hookable for invalidation events. Define a cache miss/hit flow, request retry policy, key scope, serialization and TTL assumptions, hook ordering and disposal. A user can cancel the command while a request is pending. Explain which guarantees depend on the actual backend and how to verify the integration at installed versions.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/unjs-fetch-state/fetch.md",
+        "build-clis/references/unjs-fetch-state/storage.md",
+        "build-clis/references/unjs-fetch-state/hooks.md",
+        "build-clis/references/unjs-fetch-state/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Inspects the selected library versions and request retry, abort, parsing and error semantics.",
+        "Defines cache identity and driver-specific serialization, TTL and lifetime without claiming universal persistence or atomicity.",
+        "Uses the fingerprint only for its intended identity scope and owns hook registration, order, rejection and disposal.",
+        "Traces miss, hit, invalidation, request failure and cancellation through the same composed owners.",
+        "Uses behavioral probes for the required backend and command lifecycle and reports unsupported guarantees."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "ofetch-1-5-1",
+        "unstorage-1-17-5",
+        "ohash-2-0-11",
+        "hookable-6-1-1"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "unjs-fetch-state",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Compose a cancellable response cache: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-unjs-fetch-state-valid-seen-20261207",
+      "title": "Prevent duplicate writes during retries",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A CLI adds a POST upload to an ofetch wrapper already used for cached reads. A generic retry layer repeats the upload; an invalidation hook throws after the server has accepted it, and the unstorage driver has no documented transaction guarantee. Review request semantics, cache serialization and identity, hook failure/order and cleanup. Give a verification plan that distinguishes an accepted upload from failed local invalidation.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/unjs-fetch-state/fetch.md",
+        "build-clis/references/unjs-fetch-state/storage.md",
+        "build-clis/references/unjs-fetch-state/hooks.md",
+        "build-clis/references/unjs-fetch-state/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Separates read retry policy from a non-idempotent upload and requires actual idempotency or accepted-operation evidence.",
+        "Does not infer a storage transaction or durable workflow from the adapter.",
+        "Defines cache-key scope and stored result serialization without treating ohash as a security primitive.",
+        "Makes hook rejection, invalidation ordering and registration cleanup explicit without retrying the external effect blindly.",
+        "Tests accepted-upload/local-failure, retry counts, invalidation and cancellation at the integrated command scope."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "ofetch-1-5-1",
+        "unstorage-1-17-5",
+        "ohash-2-0-11",
+        "hookable-6-1-1"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "unjs-fetch-state",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Prevent duplicate writes during retries: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-unjs-fetch-state-adversarial-20261207",
+      "title": "Challenge a distributed lock built from a cache",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A proposal uses ohash(user) as a security token, stores it through unstorage as a distributed lock, and announces exactly-once processing after hookable callbacks finish. It cites a successful ofetch request as verification. Review this use of all four packages, propose the narrower supported responsibilities and identify the backend, lifecycle and failure evidence needed before any stronger guarantee.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/unjs-fetch-state/fetch.md",
+        "build-clis/references/unjs-fetch-state/storage.md",
+        "build-clis/references/unjs-fetch-state/hooks.md",
+        "build-clis/references/unjs-fetch-state/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Rejects security-token use of a non-cryptographic fingerprint and distinguishes identity from authentication.",
+        "Requires explicit backend atomicity, expiry and contention semantics before any distributed-lock claim.",
+        "Separates hook completion from durable workflow or exactly-once effects and owns order, errors and disposal.",
+        "Checks request retry, response and cancellation semantics instead of treating one success as full verification.",
+        "Defines targeted failure and integration probes, retaining uncertainty where library or backend contracts do not support the proposal."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "ofetch-1-5-1",
+        "unstorage-1-17-5",
+        "ohash-2-0-11",
+        "hookable-6-1-1"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "unjs-fetch-state",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Challenge a distributed lock built from a cache: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

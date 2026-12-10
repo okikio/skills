@@ -34,28 +34,63 @@ Classify every artifact before choosing its format:
 
 Do not let a convenient staging file silently become the source of truth. Record which upstream object, transaction, or retrieval produced it and whether it is replaceable.
 
-The retained PopModern code demonstrates both the useful intent and the incomplete implementation. It writes raw MediaWiki pages, daily staging JSONL, Parquet, RDF, Typesense documents, profiles, run-state YAML, and metrics. However, many writes are best-effort, several exceptions are swallowed, daily JSONL is appended across runs, and the run state contains counts rather than committed artifact identities. Treat that code as counterexample evidence for why a manifest is necessary, not as a production commit protocol to copy.
+A pipeline may write raw captures, staging JSONL, Parquet, RDF, search documents, profiles and run state. If these writes are independent, a later failure can leave a partial output set. A manifest must identify which outputs committed; a count or a daily append-only filename cannot establish that relationship.
 
 ## Artifact identity and directory layout
 
 An artifact identity should be stable enough to answer “is this the same input and transformation?” without trusting a filename:
 
 ```ts
-interface ArtifactIdentity {
-  runId: string
-  artifactId: string
-  kind: 'raw' | 'normalized' | 'checkpoint' | 'projection-input' | 'export'
-  source: {
-    system: string
-    objectId: string
-    version?: string
-    etag?: string
-    retrievedAt: string
-  }
-  schema: { name: string; version: string }
-  producer: { name: string; version: string; configDigest: string }
-  content: { sha256: string; bytes: number; records?: number }
-}
+/** Provenance and content identity validated before an artifact is published. */
+const ArtifactSchema = z.strictObject({
+  /** Run that produced this immutable artifact. */
+  runId: z.string(),
+  /** Stable identity used by manifests and retry reconciliation. */
+  artifactId: z.string(),
+  /** Recovery role; a normalized artifact is derived rather than raw authority. */
+  kind: z.enum(['raw', 'normalized', 'checkpoint', 'projection-input', 'export']),
+  /** Source observation from which the artifact can be traced or rebuilt. */
+  source: z.strictObject({
+    /** Provider or system that owns the observed object. */
+    system: z.string(),
+    /** Object identity within that source system. */
+    objectId: z.string(),
+    /** Source revision when the provider exposes one; absent is not proof of immutability. */
+    version: z.string().optional(),
+    /** Provider ETag, retained with its provider-defined semantics. */
+    etag: z.string().optional(),
+    /** UTC instant at which the source observation was captured. */
+    retrievedAt: z.iso.datetime(),
+  }),
+  /** Reader contract required to decode the artifact bytes. */
+  schema: z.strictObject({
+    /** Stable format/domain schema name. */
+    name: z.string(),
+    /** Version that selects a supported decoder or explicit migration. */
+    version: z.string(),
+  }),
+  /** Transformation identity needed to reproduce the artifact. */
+  producer: z.strictObject({
+    /** Program or stage that wrote the artifact. */
+    name: z.string(),
+    /** Code version used for this output. */
+    version: z.string(),
+    /** Digest of the redacted, canonical transformation configuration. */
+    configDigest: z.string(),
+  }),
+  /** Measurements of the exact stored bytes, after compression if enabled. */
+  content: z.strictObject({
+    /** Lowercase SHA-256 digest used to detect missing or changed bytes. */
+    sha256: z.string().regex(/^[a-f0-9]{64}$/),
+    /** Stored byte length, distinct from decompressed size. */
+    bytes: z.int().nonnegative(),
+    /** Logical record count when the format supplies one; zero means empty. */
+    records: z.int().nonnegative().optional(),
+  }),
+})
+
+/** Artifact identity inferred from its executable publication contract. */
+type ArtifactType = z.output<typeof ArtifactSchema>
 ```
 
 Prefer run-isolated directories over date-only append targets:
@@ -95,7 +130,7 @@ Use an envelope when provenance or multiple record types must travel with each i
 {"schema":"mediawiki.toy.normalized","version":2,"record_id":"tfwiki:123:456","source":{"page_id":123,"revision_id":456},"data":{"name":"Example"}}
 ```
 
-Do not infer a production table schema by scanning the first thousand JSONL lines. The retained PopModern `pg_loader.py` does exactly that, flattens top-level keys, stringifies through CSV, skips invalid JSON, and interpolates table and column identifiers. Its own docstring says it is unsuitable for nested production structures. A production loader requires an explicit schema, safe identifier ownership, typed conversion, a rejected-record channel, and a count/hash reconciliation.
+Do not infer a production table schema from the first sample of JSONL records. Later records can contain different fields, types or nested values. Use an explicit schema, code-owned identifiers, typed conversion, a rejected-record channel and count/hash reconciliation. Never hide rejected JSON or interpolate untrusted table and column names.
 
 ## Parquet contracts
 
@@ -113,11 +148,12 @@ Parquet is useful for typed columnar batches, analytical staging, and interopera
 - field-add, field-remove, rename, widening, and incompatible-change policy;
 - empty artifact behavior and whether an empty schema is valid.
 
-The retained `write_records_to_parquet()` materializes `list(records)` and derives a table from the resulting Python objects. Its comment correctly warns that large streams need chunking. Do not call that helper bounded merely because the surrounding pipeline is iterative. Use a `ParquetWriter` or equivalent and flush bounded record batches:
+A writer that calls `list(records)` materializes the whole input even when its caller passes an iterator. Use an explicitly bounded writer, such as `ParquetWriter`, and flush record batches within the chosen memory budget:
 
 ```py
 writer = pq.ParquetWriter(temp_path, declared_schema, compression="zstd")
 try:
+    # The source adapter rejects oversized records before this row-count batcher.
     for batch in bounded_batches(records, 10_000):
         table = pa.Table.from_pylist(batch, schema=declared_schema)
         writer.write_table(table, row_group_size=10_000)
@@ -125,7 +161,10 @@ finally:
     writer.close()
 ```
 
-Validate the resulting metadata and read it with every supported consumer. A successful writer call does not prove schema compatibility.
+`bounded_batches` is an application-owned iterator. A row-count limit alone
+does not bound bytes: set a maximum record size and a batch byte budget in the
+source adapter as well. Validate the resulting metadata and read it with every
+supported consumer. A successful writer call does not prove schema compatibility.
 
 ## Raw evidence and derived records
 
@@ -155,30 +194,59 @@ Never overwrite raw capture during normalization. Never call a normalized field 
 The manifest is the durable statement of what committed. A useful model is:
 
 ```ts
-interface RunManifest {
-  schemaVersion: 1
-  runId: string
-  state: 'in-progress' | 'complete' | 'failed' | 'cancelled'
-  startedAt: string
-  finishedAt?: string
-  inputs: ArtifactIdentity[]
-  stages: Array<{
-    name: string
-    version: string
-    state: 'pending' | 'running' | 'complete' | 'failed' | 'skipped'
-    checkpoint?: { inputIdentity: string; committedOffset: string }
-    outputs: ArtifactIdentity[]
-    accepted: number
-    rejected: number
-    errors: number
-  }>
-  sinks: Array<{
-    name: string
-    required: boolean
-    state: 'pending' | 'complete' | 'failed'
-    receipt?: Record<string, unknown>
-  }>
-}
+/** Durable publication record; the publisher also enforces state-transition rules. */
+const ManifestSchema = z.strictObject({
+  /** Manifest decoder version, independent of individual artifact schemas. */
+  schemaVersion: z.literal(1),
+  /** Run whose stages and required sinks must reconcile before completion. */
+  runId: z.string(),
+  /** Complete is published only after all required output receipts are verified. */
+  state: z.enum(['in-progress', 'complete', 'failed', 'cancelled']),
+  /** UTC start time of this run. */
+  startedAt: z.iso.datetime(),
+  /** UTC terminal time; absent while the run remains in progress. */
+  finishedAt: z.iso.datetime().optional(),
+  /** Immutable input identities that make replay reproducible. */
+  inputs: z.array(ArtifactSchema),
+  /** Independent stage progress, including rejected records and committed outputs. */
+  stages: z.array(z.strictObject({
+    /** Stable stage identifier within the pipeline. */
+    name: z.string(),
+    /** Transformation version that must match or migrate a resumed checkpoint. */
+    version: z.string(),
+    /** Stage outcome; skipped requires an explicit policy outside this shape. */
+    state: z.enum(['pending', 'running', 'complete', 'failed', 'skipped']),
+    /** Last committed source position; absent before the first durable output. */
+    checkpoint: z.strictObject({
+      /** Source identity checked before the stored position can be reused. */
+      inputIdentity: z.string(),
+      /** Opaque position interpreted by the source adapter, not a guessed line count. */
+      committedOffset: z.string(),
+    }).optional(),
+    /** Published output identities, never temporary or partially written files. */
+    outputs: z.array(ArtifactSchema),
+    /** Records accepted by this stage. */
+    accepted: z.int().nonnegative(),
+    /** Records retained in the rejected-record channel. */
+    rejected: z.int().nonnegative(),
+    /** Recorded processing failures; detailed identities remain in stage evidence. */
+    errors: z.int().nonnegative(),
+  })),
+  /** Per-sink commit evidence rather than one ambiguous global success flag. */
+  sinks: z.array(z.strictObject({
+    /** Destination identifier whose adapter owns the receipt schema. */
+    name: z.string(),
+    /** True means the run cannot complete while this sink remains incomplete. */
+    required: z.boolean(),
+    /** Confirmed write outcome after inspecting the destination's receipt. */
+    state: z.enum(['pending', 'complete', 'failed']),
+    /** Adapter-validated receipt; use a discriminated schema in the real sink registry. */
+    receipt: z.record(z.string(), z.unknown()).optional(),
+  })),
+})
+
+/** Manifest fields inferred from the schema instead of a parallel interface. */
+type ManifestType = z.output<typeof ManifestSchema>
 ```
 
 Counts alone are not completion evidence. Include output identity, checksum, schema version, and sink receipt/checkpoint. A global `errors: 3` does not reveal which records failed, whether a required sink failed, or whether retry is safe.
@@ -212,40 +280,49 @@ Keep artifact configuration explicit and validated. The consumer may choose Zod,
 
 ```yaml
 artifacts:
+  # Owned output root; resolve it against the configuration file's directory.
   root: ./var/artifacts
-  run_id: auto
+  # Generate once for a new run; resume uses its persisted identity.
+  runId: auto
   raw:
-    retain_days: 90
+    # Retention period for raw evidence, measured in days.
+    retainDays: 90
+    # Compression applied by the raw-artifact writer.
     compression: gzip
   jsonl:
+    # Record contract and decoder version published in the manifest.
     schema: mediawiki.toy.normalized
     version: 2
-    max_line_bytes: 1048576
+    # Maximum UTF-8 bytes per encoded record, excluding its trailing newline.
+    maxLineBytes: 1048576
   parquet:
+    # Columnar compression codec selected by the Parquet writer.
     compression: zstd
-    rows_per_group: 10000
-    schema_file: schemas/toy.arrow.json
+    # Row count target; the writer also needs a separate byte budget.
+    rowsPerGroup: 10000
+    # Arrow schema resolved relative to the configuration file.
+    schemaFile: schemas/toy.arrow.json
   publication:
-    required_fsync: false
-    manifest_version: 1
+    # This example permits buffered writes; enable fsync when durability requires it.
+    requiredFsync: false
+    # Decoder version for the complete publication manifest.
+    manifestVersion: 1
 ```
 
 Record the resolved configuration digest in the manifest. Redact secrets before recording configuration.
 
 ## Integration sequence
 
-```text
-discover source version
-  -> create run identity and in-progress manifest
-  -> capture immutable raw evidence
-  -> validate/decode into bounded batches
-  -> normalize with explicit schema and provenance
-  -> quarantine rejected records
-  -> write staged temporary artifacts
-  -> close, validate, checksum, and publish artifacts
-  -> commit sink receipts and checkpoints
-  -> publish final complete manifest
-```
+1. discover source version.
+2. create run identity and in-progress manifest.
+3. capture immutable raw evidence.
+4. validate/decode into bounded batches.
+5. normalize with explicit schema and provenance.
+6. quarantine rejected records.
+7. write staged temporary artifacts.
+8. close, validate, checksum, and publish artifacts.
+9. commit sink receipts and checkpoints.
+10. publish final complete manifest.
 
 If a downstream Typesense, QLever, ClickHouse, or PostgreSQL load is required, the manifest remains incomplete until the required sink receipt and reconciliation succeed.
 
@@ -305,4 +382,4 @@ Verification is incomplete until an interruption test proves that no final manif
 
 ## Sources and freshness
 
-Grounded in the retained PopModern `DATA_PIPELINE.md`, `infra/mediawiki_ingest/etl_runner.py`, `infra/importer/utils/{parquet.py,pg_loader.py,profiling.py,state.py}`, the general importer and its JSONL/N-Triples sinks, reviewed 2026-07-17. The codebase is observational and includes acknowledged prototypes; its swallowed errors, materialized Parquet writes, inferred PostgreSQL loader, and non-transactional run state are counterexamples, not endorsed APIs. Format and storage-provider behavior must be rechecked against the versions installed by the consumer.
+Primary format references: [Apache Parquet](https://parquet.apache.org/docs/) and [PyArrow ParquetWriter](https://arrow.apache.org/docs/python/generated/pyarrow.parquet.ParquetWriter.html). Artifact identity, publication and recovery are application design obligations. Confirm the actual writer and storage provider's atomicity, consistency and durability contract at the installed version, then test interruption and reconciliation.

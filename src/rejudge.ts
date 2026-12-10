@@ -7,14 +7,26 @@ import {
   RolloutResponseSchema,
 } from "./protocol.ts";
 import { ModelRegistrySchema } from "./model.ts";
+import { CaseInterpretationSchema } from "./corpus.ts";
+import { redact, redactValue } from "./redact.ts";
 import * as judge from "./judge.ts";
 import * as hash from "./hash.ts";
-import * as rollout from "./rollout.ts";
+import * as rollout from "./rollout_resources.ts";
 import { verifyWorkspace } from "./workspace.ts";
 
 const TraceSchema = z.strictObject({
   schemaVersion: z.literal(2),
   runId: z.string(),
+  case: z.strictObject({
+    id: z.string(),
+    digest: z.string(),
+    interpretation: CaseInterpretationSchema.optional(),
+    originalPrompt: z.string(),
+    originalPromptDigest: z.string(),
+    effectivePrompt: z.string(),
+    effectivePromptDigest: z.string(),
+    originalRubric: z.array(z.string()),
+  }).optional(),
   artifacts: ArtifactEvidenceSchema.optional(),
   target: z.strictObject({
     modelId: z.string(),
@@ -45,6 +57,13 @@ export async function retry(
   if (
     !result.error?.startsWith("Judge failed:") ||
     result.error.includes("Cannot remove ") ||
+    result.error.includes("Cleanup failed:") ||
+    trace.target.modelId !== result.modelId ||
+    trace.target.response.adapterVersion !== result.adapterVersion ||
+    trace.judge?.modelId !== result.judgeModelId ||
+    (trace.case &&
+      (trace.case.id !== result.caseId ||
+        trace.case.digest !== result.caseDigest)) ||
     trace.runId !== result.runId || trace.target.response.error
   ) {
     throw new Error(
@@ -88,8 +107,7 @@ export async function retry(
       model,
       runId: result.runId,
       caseId: result.caseId,
-      prompt: evaluation.prompt,
-      rubric: evaluation.rubric,
+      evaluation,
       response: trace.target.response,
       changedFiles: result.changedFiles,
       assertionResults: result.assertionResults,
@@ -100,7 +118,12 @@ export async function retry(
       repetition: result.repetition,
     });
     if (retried.error || !retried.call?.response) {
-      throw new Error(retried.error ?? "Judge retry returned no response");
+      throw new Error(
+        redact(
+          retried.error ?? "Judge retry returned no response",
+          retried.secrets,
+        ),
+      );
     }
     const response = retried.call.response;
     const passedChecks =
@@ -155,9 +178,9 @@ export async function retry(
             ...trace,
             judge: {
               modelId: model.id,
-              stdout: retried.call.stdout,
-              stderr: retried.call.stderr,
-              response,
+              stdout: redact(retried.call.stdout, retried.secrets),
+              stderr: redact(retried.call.stderr, retried.secrets),
+              response: redactValue(response, retried.secrets),
             },
           },
           null,
@@ -167,7 +190,7 @@ export async function retry(
     );
     await Deno.writeTextFile(
       resultPath,
-      `${JSON.stringify(replacement, null, 2)}\n`,
+      `${JSON.stringify(redactValue(replacement, retried.secrets), null, 2)}\n`,
     );
   } finally {
     await Deno.remove(protocol, { recursive: true });

@@ -74,11 +74,13 @@ import { optional } from "@optique/core/modifiers";
 import { zod } from "@optique/zod";
 import * as z from "zod";
 
-const endpointValueSchema = z.url();
+/** Accepts an absolute URL without inventing a value for an absent source. */
+const EndpointSchema = z.url();
 
+/** Leaves the endpoint absent when this invocation supplies no option. */
 const endpointTerm = optional(option(
 	"--endpoint",
-	zod(endpointValueSchema, { placeholder: "https://example.com" }),
+	zod(EndpointSchema, { placeholder: "https://example.com" }),
 ));
 ```
 
@@ -86,10 +88,11 @@ The placeholder documents or supports parsing machinery. It is not an entered
 value, a config fallback, or provenance. Parsing no `--endpoint` must still
 produce absence.
 
-Avoid putting a runtime default in the scalar adapter:
+This counterexample hides a runtime policy inside a scalar adapter. It does
+not implement precedence between sources; an omitted optional term can still
+skip the value parser entirely.
 
-```ts
-// Wrong for a source-bearing option: omission becomes a CLI contribution.
+```ts example=counterexample
 zod(z.url().default("https://api.example.test"));
 ```
 
@@ -97,14 +100,19 @@ Instead, share a non-defaulted leaf schema and apply the default only in the
 complete object:
 
 ```ts
-const endpointSchema = z.url();
+/** Validates a contributed endpoint before source precedence is resolved. */
+const EndpointSchema = z.url();
 
+/** Contains only values explicitly contributed by this CLI invocation. */
 const CliPatchSchema = z.object({
-	endpoint: endpointSchema.optional(),
+	/** Service address; omission leaves lower-priority sources eligible. */
+	endpoint: EndpointSchema.optional(),
 });
 
+/** Supplies the endpoint only after all authored sources have been merged. */
 const RuntimeConfigSchema = z.object({
-	endpoint: endpointSchema.default("https://api.example.test"),
+	/** Service address used by the HTTP adapter. */
+	endpoint: EndpointSchema.default("https://api.example.test"),
 });
 ```
 
@@ -121,15 +129,18 @@ transforms. `.prefault(value)` supplies an input value and then runs the normal
 parse pipeline.
 
 ```ts
-const normalizedDirectory = z.string()
+/** Removes surrounding whitespace and one trailing directory separator. */
+const DirectorySchema = z.string()
 	.trim()
 	.transform((value) => value.replace(/\/$/, ""));
 
-const direct = normalizedDirectory.default("./dist");
-const parsed = normalizedDirectory.prefault(" ./dist/ ");
+/** Uses an already normalized output value without rerunning transforms. */
+const DirectSchema = DirectorySchema.default("./dist");
+/** Sends fallback input through the same normalization as authored input. */
+const ParsedSchema = DirectorySchema.prefault(" ./dist/ ");
 
-direct.parse(undefined); // "./dist"; default is already output-shaped
-parsed.parse(undefined); // "./dist"; fallback passes through trim + transform
+DirectSchema.parse(undefined); // "./dist"; default is already output-shaped
+ParsedSchema.parse(undefined); // "./dist"; fallback passes through trim + transform
 ```
 
 Choose by shape, not preference:
@@ -145,13 +156,17 @@ optional and absent, an inner default may never run unless the outer schema
 receives an input object:
 
 ```ts
+/** Defines the executable diagnostic policy once source resolution is complete. */
 const LoggingSchema = z.object({
+	/** Lowest emitted severity; ordinary runs begin at info. */
 	level: z.enum(["debug", "info", "warn", "error"]).default("info"),
+	/** Human text by default; JSON is an explicit automation choice. */
 	format: z.enum(["pretty", "json"]).default("pretty"),
 });
 
+/** Constructs the logging object so its field defaults can run. */
 const RuntimeConfigSchema = z.object({
-	// The empty input object activates the inner field defaults.
+	/** Empty input activates the inner defaults when logging is absent. */
 	logging: LoggingSchema.prefault({}),
 });
 ```
@@ -161,13 +176,12 @@ refinements and transformations live; do not infer behavior from a leaf schema.
 
 ## The complete resolution pipeline
 
-```text
-tokens ──Optique──> sparse CLI patch ─┐
-environment adapter ─> sparse patch ─┼─> app merger ─> complete Zod parse
-c12 resolved config ─> sparse patch ─┤                  │
-derived source ───────> sparse patch ─┘                  ├─> runtime config
-runtime default metadata ────────────────────────────────└─> provenance
-```
+Optique produces the sparse CLI patch. The environment adapter, c12 loader,
+and derived-value source produce their own sparse contributions. The resolver
+merges them in the declared order while recording provenance. The complete Zod
+schema then validates the resolved configuration and applies remaining defaults.
+Record those defaults in the same evidence model so the runtime value and its
+explanation come from one resolution process.
 
 Recommended precedence:
 
@@ -179,16 +193,23 @@ The public merge API may list inputs highest-to-lowest for readability. A
 pairwise merger that evaluates append/prepend operations must usually walk
 lowest-to-highest internally:
 
-```ts
-export function mergeConfigInputs<T>(
-	...highestToLowest: readonly (T | null | undefined)[]
-): T {
-	let resolved = {} as T;
+The application owns `mergePair`, `resolveOperations`, and `isPlainRecord`; their implementations
+must enforce the array and union rules below. This fragment returns a sparse
+patch. Only the final schema can establish that required fields exist.
+
+```ts example=fragment
+/** Resolves sparse source layers without manufacturing required fields. */
+export function mergeConfigInputs(
+	...highestToLowest: readonly (Record<string, unknown> | null | undefined)[]
+): Record<string, unknown> {
+	let resolved: Record<string, unknown> = {};
 	for (const layer of highestToLowest.toReversed()) {
 		if (layer == null) continue;
-		resolved = mergePair(layer, resolved);
+		const next = resolveOperations(mergePair(layer, resolved));
+		if (!isPlainRecord(next)) throw new TypeError("Config patch must remain an object");
+		resolved = next;
 	}
-	return resolveStandaloneOperations(resolved);
+	return resolved;
 }
 ```
 
@@ -197,26 +218,42 @@ preserve loader control fields long enough for `extends`, environment branches,
 and config factories to resolve. Strict patch validation belongs after c12 has
 finished producing application data.
 
+Normalize each application layer before applying the next. Otherwise, a
+lowest-priority `{ $append: ["file"] }` can remain an operation object instead
+of becoming the array inherited by a later append. The concrete resolver
+validates the resulting sparse patch before the complete runtime schema.
+
 ## A field descriptor pattern
 
 Repeated literals drift. For important source-bearing fields, store shared
 facts without pretending all libraries consume the same object:
 
 ```ts
+/** Shares timeout facts while leaving each adapter's behavior explicit. */
 const timeoutField = {
+	/** Public option spelling registered with Optique. */
 	cli: "--timeout",
+	/** Environment key read only by the executable's source adapter. */
 	env: "APP_TIMEOUT",
-	configPath: ["network", "timeoutSeconds"] as const,
+	/** Canonical path in both the sparse patch and complete config. */
+	configPath: ["timeoutSeconds"] as const,
+	/** Help text states the effect and the unit. */
 	description: "Abort an HTTP request after this many seconds.",
+	/** Final runtime fallback, displayed in help without filling sparse patches. */
 	documentedDefault: 30,
+	/** Shared validation for contributed and defaulted values. */
 	valueSchema: z.number().int().positive(),
 } as const;
 
+/** Preserves absence until all source layers have been considered. */
 const CliPatchSchema = z.object({
+	/** Request timeout in seconds when this invocation supplies it. */
 	timeoutSeconds: timeoutField.valueSchema.optional(),
 });
 
+/** Produces the complete timeout policy consumed by the HTTP adapter. */
 const RuntimeConfigSchema = z.object({
+	/** Positive request deadline in seconds; the HTTP adapter converts units. */
 	timeoutSeconds: timeoutField.valueSchema.default(
 		timeoutField.documentedDefault,
 	),
@@ -232,6 +269,7 @@ library upgrade cannot silently change all interfaces.
 Return the usable config and its explanation together:
 
 ```ts
+/** Identifies which resolution stage contributed a value. */
 type SourceKind =
 	| "cli"
 	| "environment"
@@ -240,35 +278,55 @@ type SourceKind =
 	| "runtime-default"
 	| "recovery";
 
+/** Public-safe evidence recorded when a source contributes a field. */
 interface Contribution {
+	/** Stage that supplied the value, including explicit recovery policies. */
 	readonly source: SourceKind;
+	/** Stable ID joining this contribution to its source descriptor. */
 	readonly sourceId: string;
+	/** Canonical config path, independent of an alias used in argv or a file. */
 	readonly path: readonly (string | number)[];
+	/** Action applied to the inherited value at this path. */
 	readonly operation: "set" | "append" | "prepend" | "replace" | "default";
+	/** True only when the source explicitly contained this field. */
 	readonly explicit: boolean;
+	/** Value after the route's secret policy has removed sensitive content. */
 	readonly redactedValue: unknown;
 }
 
+/** Records the surviving contributions and the values replaced at one field path. */
 interface FieldDecision {
-	readonly winner: Contribution;
+	/** One scalar/branch winner, or all surviving array contributors in application order. */
+	readonly contributors: readonly Contribution[];
+	/** Lower-priority contributions replaced at this path, in resolution order. */
 	readonly shadowed: readonly Contribution[];
 }
 
-interface ResolvedConfigEnvelope<T> {
+/** In-memory result; raw config may contain secrets and is never printed directly. */
+interface ConfigResult<T> {
+	/** Version of the evidence format consumed by explain renderers. */
 	readonly schemaVersion: 1;
+	/** Executable config, retained only in the owning command's memory. */
 	readonly value: T;
+	/** Canonical field paths mapped to public-safe resolution evidence. */
 	readonly decisions: Readonly<Record<string, FieldDecision>>;
+	/** Source inventory used to explain contributors without loading them again. */
 	readonly sources: readonly {
+		/** ID used by each contribution from this source. */
 		readonly sourceId: string;
+		/** Source stage; this does not by itself imply precedence. */
 		readonly kind: SourceKind;
+		/** Public-safe location, omitted when location disclosure is not allowed. */
 		readonly location?: string;
 	}[];
 }
 ```
 
-The machine envelope is versioned. Human `config explain` output is a rendering
-of it, not a second resolver. Redact structured contributions before formatting
-or passing them to LogTape.
+The serialized explain envelope uses the versioned evidence fields and a
+separately redacted config view. It must not serialize `ConfigResult.value`
+directly. Human `config explain` output renders the same evidence rather than
+running a second resolver. Redact structured values and source locations before
+formatting or passing them to LogTape.
 
 ## Merge and provenance algorithm
 
@@ -301,7 +359,7 @@ for (const layer of lowestToHighest) {
 	}
 }
 
-applyMissingDerivedContributions(valueDraft, decisionDraft, derivedPatch);
+applyDerived(valueDraft, decisionDraft, derivedPatch);
 
 const beforeDefaults = structuredClone(valueDraft);
 const value = RuntimeConfigSchema.parse(beforeDefaults);
@@ -386,6 +444,6 @@ hidden compatibility aliases, repeated options, and negated flags.
 | Secret contribution | Redacted in human output, JSON, logs, and errors |
 | Recovery fallback | Marked `recovery`, never `runtime-default` |
 
-See [testing.md](testing.md) for executable test layers and
+See [testing.md](../../../references/testing.md) for executable test layers and
 [benchmarking.md](benchmarking.md) for measuring the cost of resolution and
 provenance without weakening these invariants.

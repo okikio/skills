@@ -1,13 +1,13 @@
 # Atomicity, idempotency, outbox, and reconciliation
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 ## Contents
@@ -42,12 +42,17 @@ differ, state the gap and build idempotency plus reconciliation.
 Prefer store operations shaped around invariants, not individual tables:
 
 ```ts
+/** Durable operations whose related records must commit in one transaction. */
 export interface WorkflowStore {
-  readonly acceptStart: (input: AcceptStartInput) => Promise<AcceptedStart>
-  readonly claimReady: (input: ClaimReadyInput) => Promise<readonly Lease[]>
-  readonly completeWaitAndEnqueueResume: (
+  /** Commits the start identity, initial timeline and ready intent, or returns the same accepted start. */
+  readonly accept: (input: AcceptStartInput) => Promise<AcceptedStart>
+  /** Atomically leases ready work and returns the generations needed to fence completion. */
+  readonly claim: (input: ClaimReadyInput) => Promise<readonly Lease[]>
+  /** Chooses one wait winner and commits its resume intent and timeline together. */
+  readonly completeWait: (
     input: CompleteWaitInput,
   ) => Promise<WaitCompletionResult>
+  /** Publishes stage progress only after the required output receipts are durable. */
   readonly commitStage: (input: CommitStageInput) => Promise<StageCommit>
 }
 ```
@@ -84,11 +89,11 @@ An idempotency record needs:
 - created/expiry timestamps;
 - policy for retry after permanent failure.
 
-```text
-same key + same fingerprint -> return existing operation
-same key + different fingerprint -> explicit conflict
-expired key -> documented new-operation or conflict policy
-```
+| Request | Required outcome |
+| --- | --- |
+| Same key and fingerprint | Return the existing operation. |
+| Same key, different fingerprint | Return an explicit conflict. |
+| Expired key | Apply the documented new-operation or conflict policy. |
 
 Workflow-start idempotency and Activity idempotency are different. Give each
 external effect its own operation key, preferably accepted by the provider. If a
@@ -98,17 +103,10 @@ provider times out ambiguously, query by that key before retrying.
 
 Use an outbox when a committed domain mutation must cause work/event publication:
 
-```text
-BEGIN
-  update domain row
-  insert outbox event with unique event_id and aggregate revision
-COMMIT
-
-publisher claims outbox row
-  -> publishes idempotently
-  -> records broker/engine acknowledgement
-  -> marks published
-```
+Within one database transaction, update the domain row and insert an outbox
+event with a unique `event_id` and aggregate revision. Commit both together.
+The publisher then claims that outbox row, publishes it idempotently, records
+the broker or engine acknowledgement, and marks the row published.
 
 Outbox requirements:
 
@@ -235,7 +233,6 @@ outcome.
 - PostgreSQL transaction documentation: https://www.postgresql.org/docs/current/tutorial-transactions.html
   and locking clauses: https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE
   (primary sources, checked 2026-07-17).
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/workflows/postgres_store.ts`,
-  `control_plane.ts`, and `worker/loops.ts` (observed and counterexample evidence).
 - Temporal Activity guidance: https://docs.temporal.io/develop/typescript/activities
   (primary source; external-effect idempotency remains application-owned).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/outbox/postgres.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

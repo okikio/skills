@@ -72,6 +72,9 @@ from them creates more surface for semantic drift.
 
 ### A readable static literal
 
+Use the tag to remove source indentation from a static query. The query retains
+its driver-specific parameter placeholder.
+
 ```ts
 import { undent } from "@okikio/undent";
 
@@ -87,6 +90,8 @@ This strips source-code indentation. It does not validate or parameterize SQL.
 
 ### A runtime-loaded string
 
+Use the same imported `undent` instance to normalize text read from a file:
+
 ```ts
 const source = await Deno.readTextFile("template.sql");
 const normalizedIndent = undent.string(source);
@@ -95,6 +100,9 @@ const normalizedIndent = undent.string(source);
 Use `.string()` rather than pretending a dynamic value is a template segment.
 
 ### A multiline value that is already left-aligned
+
+Wrap a left-aligned value with `align()` so its later lines follow the insertion
+column in the surrounding template:
 
 ```ts
 import { align, undent } from "@okikio/undent";
@@ -111,6 +119,8 @@ const result = undent`
 It does not remove indentation already present inside the value.
 
 ### A snippet with baked-in indentation
+
+Use `embed()` when the inserted value needs both dedenting and alignment:
 
 ```ts
 import { embed, undent } from "@okikio/undent";
@@ -192,9 +202,14 @@ Use `${undent.indent}` as the first interpolation on its own line when a code
 generator needs a deliberate baseline instead of inferred common indentation.
 
 ```ts
-function emitFunction(name: string): string {
+/**
+ * Render a documented predicate with a deliberate indentation baseline.
+ * The caller supplies a trusted, valid JavaScript identifier, not user input.
+ */
+function emit(name: string): string {
   return undent`
     ${undent.indent}
+    /** Return the ready state of this generated example. */
     export function ${name}() {
       return true;
     }
@@ -359,7 +374,4 @@ and then passes that output through the consumer whose contract it must satisfy.
 
 ## Sources and freshness
 
-- Attachment: `undent.zip/mod.ts`, `unicode.ts`, README, tests, and release scripts from `undent.zip`, inspected 2026-07-17.
-- Registry identity: [`@okikio/undent` on JSR](https://jsr.io/@okikio/undent); the detailed API in this reference is grounded in the attached `0.3.3` source, not inferred from the registry landing page.
-
-The exact export map, options, Unicode tables, and cache implementation are version-sensitive. APIs not present in the attached source remain unverified.
+Reference scope: reviewed 0.3.3 source, with public identity at [JSR `@okikio/undent`](https://jsr.io/@okikio/undent). This dated reference is not a claim that 0.3.3 is the latest published version. Resolve the installed artifact and verify its export map, options, Unicode tables and cache behavior before copying examples. An API absent from that artifact remains unverified.

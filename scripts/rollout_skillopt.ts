@@ -1,16 +1,11 @@
-import {
-  dirname,
-  isAbsolute,
-  join,
-  relative,
-  resolve,
-} from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { booleanArgument, stringArgument } from "../src/args.ts";
 import { ModelRegistrySchema } from "../src/model.ts";
 import { redactValue } from "../src/redact.ts";
 import { EvalResultSchema } from "../src/evaluation.ts";
 import * as rollout from "../src/rollout.ts";
+import * as rolloutResources from "../src/rollout_resources.ts";
 import { verifyWorkspace } from "../src/workspace.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -49,7 +44,7 @@ if (verified.failures.length > 0) {
 const workspace = verified.workspace;
 const caseRecord = workspace.cases.find((record) => record.id === caseId);
 if (!caseRecord) throw new Error(`Unknown workspace case: ${caseId}`);
-const evaluation = await rollout.loadCase(
+const evaluation = await rolloutResources.loadCase(
   workspaceRoot,
   caseId,
   caseRecord.digest,
@@ -88,9 +83,13 @@ if (!requiresJudge && judgeId) {
     `Case ${caseId} uses ${evaluation.oracleStrength} and does not require a qualitative judge`,
   );
 }
-if (judgeId && !judgeModel) throw new Error(`Unknown judge adapter: ${judgeId}`);
+if (judgeId && !judgeModel) {
+  throw new Error(`Unknown judge adapter: ${judgeId}`);
+}
 if (requiresJudge && judgeModel && !judgeModel.requests.includes("judge")) {
-  throw new Error(`Judge adapter ${judgeModel.id} does not support judge requests`);
+  throw new Error(
+    `Judge adapter ${judgeModel.id} does not support judge requests`,
+  );
 }
 if (requiresJudge && judgeModel && !judgeModel.enabled && !allowDisabled) {
   throw new Error(

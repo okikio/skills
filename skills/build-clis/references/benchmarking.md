@@ -242,18 +242,31 @@ Record enough context to reproduce the claim:
 ```ts
 import * as z from "zod";
 
+/** Reproducible evidence for one measured command or resolver workload. */
 export const BenchmarkRecordSchema = z.object({
+	/** Format version for stored benchmark reports. */
 	schemaVersion: z.literal(1),
-	commit: z.string().min(7),
+	/** Full Git object ID so the measured source is unambiguous. */
+	commit: z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/u),
+	/** Runtime name and exact version used to execute the workload. */
 	runtime: z.string(),
+	/** Operating system used for the measurement. */
 	platform: z.string(),
+	/** CPU architecture of the measured process. */
 	architecture: z.string(),
+	/** Distribution form; source and installed results are separate claims. */
 	artifact: z.enum(["source", "installed", "compiled"]),
+	/** Committed fixture ID or content digest identifying the workload. */
 	fixture: z.string(),
+	/** Named operation and measurement, such as installed-help-startup. */
 	metric: z.string(),
+	/** Median elapsed time in milliseconds. */
 	medianMs: z.number().nonnegative(),
+	/** Observed 95th percentile in milliseconds when the sample count supports it. */
 	p95Ms: z.number().nonnegative().optional(),
+	/** Number of independent samples included in the reported distribution. */
 	samples: z.number().int().positive(),
+	/** Material conditions, noise, or limitations needed to interpret the result. */
 	notes: z.array(z.string()).default([]),
 });
 ```
@@ -268,6 +281,6 @@ The handoff should state:
 6. Whether the result is conclusive.
 7. Any unmeasured claim, such as Windows startup or network behavior.
 
-See [testing.md](testing.md) for correctness gates and
+See [testing.md](../../../references/testing.md) for correctness gates and
 [defaults-provenance.md](defaults-provenance.md) for the resolution invariants
 that benchmarks must preserve.

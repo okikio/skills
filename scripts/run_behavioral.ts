@@ -3,9 +3,10 @@ import { fileURLToPath } from "node:url";
 import { booleanArgument, stringArgument } from "../src/args.ts";
 import { BehavioralSuiteSchema } from "../src/suite.ts";
 import { EvalResultSchema } from "../src/evaluation.ts";
-import { SkillOptWorkspaceSchema } from "../src/workspace.ts";
+import { verifyWorkspace } from "../src/workspace.ts";
+import { checkWorkspaces } from "../src/report.ts";
 import * as command from "../src/command.ts";
-import * as rollout from "../src/rollout.ts";
+import * as rollout from "../src/rollout_resources.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const suiteInput = stringArgument("suite", "evals/behavioral-suite.json")!;
@@ -22,6 +23,7 @@ if (!/^[a-z0-9][a-z0-9-]*$/.test(session)) {
   throw new Error("Session must be a lowercase identifier");
 }
 const resume = booleanArgument("resume");
+const prepareOnly = booleanArgument("prepare-only");
 const concurrency = Number(stringArgument("concurrency", "2"));
 if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 3) {
   throw new Error("Concurrency must be 1..3");
@@ -46,7 +48,7 @@ async function invoke(script: string, args: string[], required = true) {
     "run",
     "--config",
     join(root, "deno.json"),
-    "--node-modules-dir=manual",
+    "--node-modules-dir=none",
     "--allow-read",
     "--allow-write",
     "--allow-run",
@@ -76,7 +78,8 @@ if (resume) {
     throw new Error("Resume requires the unchanged suite case/run matrix");
   }
 } else {
-  await Deno.mkdir(join(root, directory), { recursive: true });
+  await Deno.mkdir(join(root, dirname(directory)), { recursive: true });
+  await Deno.mkdir(join(root, directory));
   await Deno.writeTextFile(
     suiteSnapshot,
     `${JSON.stringify(suite, null, 2)}\n`,
@@ -107,14 +110,37 @@ const jobs: {
   workspace: string;
   caseId: string;
   role: "baseline" | "candidate";
+  judge: boolean;
+  caseDigest: string;
+  corpusDigest: string;
   seed: number;
   repetition: number;
 }[] = [];
 let hasUnseenCase = false;
-for (const workspace of manifests) {
-  const manifest = SkillOptWorkspaceSchema.parse(
-    JSON.parse(await Deno.readTextFile(join(root, workspace))),
-  );
+// Verify both exports before the first provider request, including on resume.
+const verified = await Promise.all(
+  manifests.map((path) => verifyWorkspace(join(root, path))),
+);
+for (const item of verified) {
+  if (item.failures.length) throw new Error(item.failures.join("\n"));
+}
+checkWorkspaces(verified.map((item) => item.workspace));
+for (const [index, workspace] of manifests.entries()) {
+  const manifest = verified[index].workspace;
+  const mode = index === 0 ? "evaluate" : "release";
+  const ids = mode === "evaluate" ? suite.evaluateCases : suite.releaseCases;
+  if (
+    manifest.mode !== mode || manifest.targetSkill !== suite.targetSkill ||
+    manifest.optimizationUnit !== "root-router" ||
+    manifest.companionSkills.length !== suite.companions.length ||
+    manifest.companionSkills.some((skill) =>
+      !suite.companions.includes(skill)
+    ) ||
+    manifest.cases.length !== ids.length ||
+    manifest.cases.some(({ id }) => !ids.includes(id))
+  ) {
+    throw new Error(`Export does not match the ${mode} suite matrix`);
+  }
   for (const item of manifest.cases) {
     const evaluation = await rollout.loadCase(
       join(root, workspace, ".."),
@@ -127,6 +153,10 @@ for (const workspace of manifests) {
         jobs.push({
           workspace,
           caseId: item.id,
+          caseDigest: item.digest,
+          corpusDigest: manifest.caseSetDigest,
+          judge: evaluation.oracleStrength === "mixed" ||
+            evaluation.oracleStrength === "trajectory-rubric",
           role,
           seed: suite.seeds[repetition],
           repetition,
@@ -141,10 +171,16 @@ if (!hasUnseenCase) {
   );
 }
 console.log(
-  `Running ${jobs.length} real target/judge pairs; ${
-    jobs.length / 2
-  } paired observations per variant.`,
+  `Session ${session} has ${jobs.length} target calls and ${
+    jobs.filter((job) => job.judge).length
+  } judge calls planned.`,
 );
+if (prepareOnly) {
+  console.log(
+    `Verified ${manifests.length} workspace(s) without dispatching models. Resume with --session ${session} --resume.`,
+  );
+  Deno.exit(0);
+}
 let completed = 0;
 const pending = [...jobs];
 async function worker() {
@@ -160,15 +196,14 @@ async function worker() {
       if (!(error instanceof Deno.errors.NotFound)) throw error;
     }
     if (!existing) {
-      await invoke("rollout_skillopt.ts", [
+      const attempt = await invoke("rollout_skillopt.ts", [
         "--workspace",
         job.workspace,
         "--case",
         job.caseId,
         "--model",
         "codex-target",
-        "--judge",
-        "codex-judge",
+        ...(job.judge ? ["--judge", "codex-judge"] : []),
         "--variant",
         `${suite.id}-${job.role}`,
         "--run-id",
@@ -181,13 +216,30 @@ async function worker() {
         output,
         ...(job.role === "baseline" ? ["--without-target"] : []),
       ], false);
+      if (!attempt.success) {
+        try {
+          await Deno.stat(join(root, output, "result.json"));
+        } catch (error) {
+          throw new Error(
+            `Rollout ${runId} produced no result: ${
+              attempt.stderr.slice(-2500)
+            }`,
+            { cause: error },
+          );
+        }
+      }
     }
     let saved = EvalResultSchema.parse(
       JSON.parse(await Deno.readTextFile(join(root, output, "result.json"))),
     );
     if (
       saved.runId !== runId || saved.caseId !== job.caseId ||
-      saved.seed !== job.seed || saved.repetition !== job.repetition
+      saved.seed !== job.seed || saved.repetition !== job.repetition ||
+      saved.caseDigest !== job.caseDigest ||
+      saved.corpusDigest !== job.corpusDigest ||
+      saved.variantId !== `${suite.id}-${job.role}` ||
+      saved.modelId !== "codex-target" ||
+      saved.judgeModelId !== (job.judge ? "codex-judge" : undefined)
     ) throw new Error("Resume identity mismatch");
     if (saved.error?.startsWith("Judge failed:")) {
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -208,9 +260,7 @@ async function worker() {
       );
     }
 
-    const result = EvalResultSchema.parse(
-      JSON.parse(await Deno.readTextFile(join(root, output, "result.json"))),
-    );
+    const result = saved;
     if (result.error) {
       pending.length = 0;
       throw new Error(

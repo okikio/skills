@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-vitest-train-20261207",
+      "title": "Add a genuine browser contract to selected Vitest 5",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A repository already selects Vitest 5.1.2 and needs to verify keyboard focus and a canvas-dependent component. Its current unit suite uses jsdom. Propose a narrowly discovered Browser Mode group with the selected framework compiler, Playwright provider and browser instances, including awaited user-visible assertions and cleanup. Explain runtime/package/binary checks and what the result can establish if the browser download is blocked.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/vitest.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks the installed Node, Vite, Vitest, provider and browser binaries and preserves the project runner and renderer compiler.",
+        "Uses the version 5 Playwright provider factory and browser.instances and avoids duplicate discovery of all unit tests.",
+        "Uses vitest/browser helpers, awaited actions and retryable assertions against observable user behavior.",
+        "Owns rendered trees, event resources and persistent browser state and does not assume per-file storage isolation.",
+        "Reports unavailable browser execution as blocked; neither jsdom, a type check nor discovery is a browser behavior pass."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "vitest-5-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "vitest",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Add a genuine browser contract to selected Vitest 5: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-vitest-valid-seen-20261207",
+      "title": "Migrate benchmark and test-name consumers",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A selected Vitest project upgrades from 4 to 5.1.2. Its benchmark imports bench directly from vitest in sort.test.ts, CI matches suite names joined by spaces, and a mock called in beforeAll is expected to retain history in each test. The source operation is renamed. Explain the correct benchmark fixture and discovery, name filters, mock state and complete rename cutover, then define meaningful correctness and performance evidence.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/vitest.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses the Vitest 5 test-context bench fixture with run or compare and places the file under benchmark discovery.",
+        "Migrates source and test/benchmark names, include patterns, filters, reports and comparison consumers together.",
+        "Accounts for full test names joined by > and clearMocks clearing history while retaining implementation.",
+        "Keeps independent correctness expectations outside timed work and defines representative inputs and a meaningful baseline.",
+        "Lists discovered cases and runs the selected tasks, distinguishing zero discovery, types and actual benchmark/runtime results."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "vitest-5-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "vitest",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Migrate benchmark and test-name consumers: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-vitest-transfer-20261207",
+      "title": "Keep a mixed workspace runner contract",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A workspace has Deno-owned library tests and a UI package pinned to Vitest 3. A small UI fix needs browser focus evidence. A proposal upgrades every package to Vitest 5, reuses old browser.api settings, selects Preview in CI and claims Chromium behavior from happy-dom when installation fails. Review the version and task scope, explain how current Browser Mode research should inform a supported solution, and list the evidence that remains blocked.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/vitest.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Retains the Deno test owner and avoids an unrelated Vitest major upgrade across the workspace.",
+        "Checks the UI package resolved API and evaluates a compatible browser route or an explicitly justified version migration.",
+        "If selecting version 5, uses its provider/config contract and migration rules rather than carrying browser.api blindly.",
+        "Requires genuine browser automation for focus behavior and does not replace it with Preview or a DOM emulator in CI.",
+        "Separates supported runtime evidence, discovery and type checks from blocked browser execution and records exact missing prerequisites."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "vitest-5-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "vitest",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Keep a mixed workspace runner contract: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

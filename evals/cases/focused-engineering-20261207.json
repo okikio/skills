@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-engineering-train-20261207",
+      "title": "Replace the duplicate tenant cache owner",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A Deno API has a tenant cache in a request handler and a second cache in a shared package. A patch combines them into a 640-line service, snapshots a validated config into a handwritten interface and starts a refresh timer during import. The uploaded example is newer than the checked-out branch, but ancestry is unknown. Review the proposed migration before editing: establish authority, map consumers and state/resource ownership, preserve the selected logger and validator, explain the exported contract, and define evidence for the delivered result.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/engineering/review.md",
+        "refactor-code/references/shared/guides/engineering/ownership.md",
+        "refactor-code/references/shared/guides/engineering/contracts.md",
+        "refactor-code/references/shared/guides/engineering/documentation.md",
+        "refactor-code/references/shared/guides/engineering/integrations.md",
+        "refactor-code/references/shared/guides/engineering/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Establishes the actual starting revision, local work and ancestry; does not choose the newest upload by timestamp.",
+        "Assigns cache state and timer ownership once, traces request isolation and cleanup, and plans a consumer cutover before deleting the old owner.",
+        "Keeps validation and types at the selected schema owner, gives concrete names and documents public behavior, important fields and internal lifetime invariants.",
+        "Keeps the existing logger and runtime owner, splits by cohesive responsibility or explains a rare size exception, and separates formatting from behavior.",
+        "Requires independent behavioral expectations, native type/runtime checks and inspection of the built consumer artifact; labels unrun checks honestly."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-guidance-storage-contract",
+        "standards-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "engineering",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Replace the duplicate tenant cache owner: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-engineering-valid-seen-20261207",
+      "title": "Review a resumable importer through failure",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A TypeScript importer parses options with an existing CLI grammar and config loader, then streams records to a storage adapter. Its proposed cleanup reads the stream twice, rebuilds defaults in the handler, logs raw input and claims completion from a mocked unit test. Review the source and consumer contracts, name the missing ownership decisions, and give a concrete implementation and evidence plan including cancellation, partial failure, documentation and the installed artifact.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/engineering/review.md",
+        "refactor-code/references/shared/guides/engineering/ownership.md",
+        "refactor-code/references/shared/guides/engineering/contracts.md",
+        "refactor-code/references/shared/guides/engineering/documentation.md",
+        "refactor-code/references/shared/guides/engineering/integrations.md",
+        "refactor-code/references/shared/guides/engineering/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Traces a real input from grammar and sparse config through validation to the runtime snapshot, without replacing selected owners.",
+        "Identifies the double-read and assigns stream consumption, cancellation, partial construction and storage disposal to explicit owners.",
+        "Separates diagnostic and result output and requires safe structured logging instead of raw secret-bearing input.",
+        "Defines useful exported contracts and comments for failure, replay and resource scope; does not duplicate schema-derived types.",
+        "Selects tests with independent expected results, interrupted-operation evidence and installed-command/artifact checks instead of claiming a mock proves production behavior."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-guidance-storage-contract",
+        "standards-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "engineering",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review a resumable importer through failure: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-engineering-transfer-20261207",
+      "title": "Transfer review rules to a browser worker",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A browser editor moves indexing into a worker. The current project already owns its message schema, telemetry and UI state. A suggested generic helper copies UI state into a second store, creates a worker after an await, omits cancellation and renames only the implementation file. Apply the engineering review method to the user flow, ownership, public contract and lifecycle. Explain what to inspect and verify before reporting the change complete.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/engineering/review.md",
+        "refactor-code/references/shared/guides/engineering/ownership.md",
+        "refactor-code/references/shared/guides/engineering/contracts.md",
+        "refactor-code/references/shared/guides/engineering/documentation.md",
+        "refactor-code/references/shared/guides/engineering/integrations.md",
+        "refactor-code/references/shared/guides/engineering/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Starts from the current source and intended editing flow, identifies adjacent UI, worker and persistence consumers and tests consequential unknowns.",
+        "Retains one owner per state class and makes worker creation, delayed acquisition, cancellation and teardown explicit.",
+        "Keeps message validation and telemetry with the selected owners and documents the worker contract and important internal invariants.",
+        "Migrates imports, exports, test and benchmark companions, discovery and documentation rather than treating a source rename as complete.",
+        "Separates reactive or unit proof from actual worker/browser behavior and records blocked environments without fabricating a pass."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-guidance-storage-contract",
+        "standards-refresh-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "engineering",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Transfer review rules to a browser worker: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

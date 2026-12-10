@@ -49,18 +49,16 @@ Report each state accurately. Do not turn “implemented but unverified” into
 
 For every changed flag/argument/config/env field, record:
 
-```text
-public spelling
- -> parser term or source adapter
- -> raw/sparse source type
- -> normalization/coercion
- -> precedence/merge
- -> final schema field
- -> handler request field
- -> downstream consumer
- -> help/config explain/docs
- -> tests
-```
+1. public spelling.
+2. parser term or source adapter.
+3. raw/sparse source type.
+4. normalization/coercion.
+5. precedence/merge.
+6. final schema field.
+7. handler request field.
+8. downstream consumer.
+9. help/config explain/docs.
+10. tests.
 
 Pay special attention to renamed fields. Search old and new names through
 exports, docs, environment variables, persisted config, completion/man output,
@@ -119,15 +117,13 @@ prefixes or global sink redaction.
 
 Trace root signal creation to every active resource:
 
-```text
-OS signal
- -> AbortController
- -> handler
- -> HTTP/subprocess/browser/worker/queue
- -> cleanup
- -> logger flush
- -> exit code
-```
+1. OS signal.
+2. AbortController.
+3. handler.
+4. HTTP/subprocess/browser/worker/queue.
+5. cleanup.
+6. Dispose the selected diagnostic sinks.
+7. exit code.
 
 Also inspect partial initialization. If resource 3 fails after resources 1 and 2
 were acquired, both earlier resources must be released. A cleanup error must not

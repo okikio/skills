@@ -142,7 +142,7 @@ tests before claiming compliance.
 
 ### Archive names do not prove change
 
-The retained old/new finance archives normalize to identical contents. Describe
+Two retained application archives normalized to identical contents. Describe
 one evidence body with duplicate provenance, not a migration history.
 
 ### Documentation can outrun exports
@@ -193,7 +193,7 @@ communicate exact affected versions. Do not overwrite immutable history.
 - Run negative tests: missing optional peer, wrong host, unavailable dependency,
   invalid config, cancellation, disposal, and rollback.
 - Ensure evals require ownership, version/status, failure/exclusion, and
-  executable proof—not one keyword.
+  executable proof rather than one keyword.
 - Verify optimizer training and held-out splits are isolated.
 - Review Markdown diffs without formatting unrelated text.
 - Report blocked external-model/service/platform checks honestly.

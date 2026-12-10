@@ -5,15 +5,17 @@ description: Design, implement, refactor, review, diagnose, or verify HTTP APIs 
 
 # Build APIs and service modules
 
-## Select the complete task
+## Read the applicable contracts
 
-Read [applying standards](guides/applying-standards.md) before domain work.
-Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
-for naming, schemas, tests, documentation, validation, and completion. Apply
-rules by purpose; test-runner imports and trivial private fixtures are not
-public runtime APIs. If a companion is absent, use the bundled compact defaults
-and inspect local instructions rather than inventing unavailable guidance.
+Read this entrypoint, [software quality](../../guides/software-quality.md), and
+[applying standards](../../guides/applying-standards.md) before domain work.
+Comments, documentation, naming, imports, readability, and correctness apply
+without a separate companion selection. Read required references and the detailed
+rules for each decision in scope; recover truncated reads and report material
+unavailable guidance. Select domain and runtime companions by the contracts being
+changed, and keep one discovery pass, plan, and completion verdict. Stop loading
+references once the applicable rules and source behavior are understood. If a
+companion is unavailable, use the bundled defaults and repository instructions.
 
 This skill owns the transport-to-domain contract and service composition of an
 HTTP API. A route is not complete because a schema and handler file exist. It
@@ -21,7 +23,7 @@ must be registered, reachable through the real middleware stack, authorized,
 connected to its resource owner, represented accurately in generated contracts,
 and exercised through an executable request.
 
-`deliver-software` owns the overall change and final verdict.
+The shared quality contract owns the overall change and final verdict.
 `explore-ecosystems` owns dependency topology. `build-data` owns database/query
 semantics. `build-workflows` owns durable background execution. Keep those
 owners distinct.
@@ -30,34 +32,12 @@ owners distinct.
 
 Trace every material endpoint through one concrete path:
 
-```text
-method + route
-    |
-    v
-registration
-    |
-    v
-middleware order
-    |
-    v
-request validation
-    |
-    v
-authentication -> authorization
-    |
-    v
-domain capability
-    |
-    +--> database/query
-    +--> workflow
-    +--> provider
-    |
-    v
-response/problem mapping
-    |
-    v
-OpenAPI + executable request tests
-```
+1. Match the method and route to its registration.
+2. Trace the middleware order and request validation.
+3. Authenticate the caller and authorize the requested operation.
+4. Reach the domain capability and its selected database, workflow, or provider.
+5. Map the result or failure to the HTTP response.
+6. Compare the reachable contract with OpenAPI and executable request tests.
 
 Any missing link is an unresolved contract, not an invitation to invent one.
 
@@ -113,7 +93,7 @@ route actually implements it.
 7. **Own resources at the composition root.** Pools, auth clients, workflow
    runtimes, long-lived HTTP clients, and application LogTape configuration are
    not rebuilt per request and are closed/drained deliberately.
-8. **Effect is conditional.** `@okikio/effect` announces
+8. **Effect is conditional.** `@okikio/capability/effect` announces
    declared side effects; it is distinct from the Effect TypeScript runtime.
    If the repository selected the Effect runtime, keep services,
    Layers, typed errors, Scope/finalizers, and request runtime composition
@@ -223,3 +203,12 @@ is proven, documented responses match executable behavior, generated API
 artifacts agree with the mounted service, and deployment/streaming behavior has
 been tested where claimed. Report unrun external-provider or deployment gates
 explicitly.
+
+## Project procedures
+
+When the project adopts this playbook, use its procedure and evidence gates: [Service readiness](../../handbook/services/README.md).
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

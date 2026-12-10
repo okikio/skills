@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-formatting-train-20261207",
+      "title": "Format one changed parser branch",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A patch changes one parser branch in a repository with a configured formatter. The branch contains a nested options object, a long generic return type, an async callback, a method chain and a comment explaining an ordering invariant. Plan and show a representative formatting approach that makes expressions and control flow clear. Explain the verification scope and keep unrelated import sorting and file-wide cleanup out of the behavioral diff.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/formatting/expressions.md",
+        "refactor-code/references/shared/guides/formatting/structure.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses the configured formatter and limits mechanical changes to the relevant edited code.",
+        "Breaks calls, objects, signatures and types according to structure rather than arbitrary visual alignment.",
+        "Keeps callback, chain and control-flow grouping readable and preserves the invariant comment at its owner.",
+        "Checks the resulting diff for semantic preservation and separates unrelated import or whitespace changes."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:code-formatting-guide.md"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "formatting",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Format one changed parser branch: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-formatting-valid-seen-20261207",
+      "title": "Review a JSX formatting-only change",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A formatting-only patch reflows a JSX form with conditional content, chained handlers and long prop objects. The diff also changes a boolean condition, moves an explanatory comment to another branch and sorts imports throughout untouched files. Review the patch using expression and structure rules. Describe the minimal correction and evidence for the claim that the final change affects presentation of the source only.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/formatting/expressions.md",
+        "refactor-code/references/shared/guides/formatting/structure.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Identifies the changed condition as behavior and separates or reverts it rather than treating it as formatting.",
+        "Retains useful JSX, object and handler grouping under the existing formatter.",
+        "Restores the comment to the branch whose invariant it explains and uses blank lines to show logical steps.",
+        "Removes unrelated file-wide churn and inspects the corrected diff before making a formatting-only claim."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:code-formatting-guide.md"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "formatting",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review a JSX formatting-only change: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-formatting-transfer-20261207",
+      "title": "Transfer formatting rules to generated consumers",
+      "skill": "refactor-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A source refactor regenerates a client file and modifies one handwritten adapter. A reviewer requests manual alignment of every generated object and a repository-wide import sort alongside the behavior fix. Explain which formatting owner applies, how to structure changed calls, callbacks and comments in the adapter, and how to review the generated output without creating a separate manual formatting contract.",
+      "expectedSkills": [
+        "refactor-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "refactor-code/references/shared/guides/formatting/expressions.md",
+        "refactor-code/references/shared/guides/formatting/structure.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Distinguishes the generator output owner from handwritten code and avoids manual generated-file divergence.",
+        "Applies the selected formatter to changed adapter expressions and readable control-flow groups.",
+        "Keeps comments attached to purpose and invariants instead of using alignment as a substitute for structure.",
+        "Separates unrelated mechanical work, inspects the generated artifact and preserves behavioral verification scope."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:code-formatting-guide.md"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "formatting",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Transfer formatting rules to generated consumers: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

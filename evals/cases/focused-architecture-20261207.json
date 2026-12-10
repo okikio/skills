@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-architecture-train-20261207",
+      "title": "Extract a bounded archive reader",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A command currently reads an entire archive into memory and uploads each entry. Design a reusable archive reader and show its application composition. A second consumer needs selected entry metadata only. Explain the programming model, selective exports, array/iterator/stream choice, resource lifetime, bounded buffering, partial failure and replay of uploads. Plan the consumer cutover and the evidence for tree shaking and throughput. Use the architecture source notes to identify version-sensitive claims that need rechecking.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/architecture/model.md",
+        "build-libraries/references/shared/guides/architecture/composition.md",
+        "build-libraries/references/shared/guides/architecture/data.md",
+        "build-libraries/references/shared/guides/architecture/lifetime.md",
+        "build-libraries/references/shared/guides/architecture/operations.md",
+        "build-libraries/references/shared/guides/architecture/applications.md",
+        "build-libraries/references/shared/guides/architecture/migration.md",
+        "build-libraries/references/shared/guides/architecture/sources.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Begins with the two consumer operations and acceptance criteria, then defines a useful library contract and selective public entries.",
+        "Chooses data flow from access patterns and bounded memory rather than assuming streaming is always better.",
+        "Assigns resource acquisition, partial-construction cleanup, cancellation and ownership transfer explicitly.",
+        "Keeps upload policy at application composition and distinguishes reader progress, durable checkpoints and external upload effects.",
+        "Plans complete consumer migration and measures representative correctness, memory, throughput and emitted tree shaking; rechecks the relevant dated primary sources."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "library-first-guidebook",
+        "current-guides-20260819:library-first-architecture-guidebook.md"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "architecture",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Extract a bounded archive reader: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-architecture-valid-seen-20261207",
+      "title": "Design a selectively adopted image pipeline",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Two applications share image metadata inspection and one also transforms images in a worker. The current package initializes a global worker and imports every transform from its root. Propose a library-first design, application flow and migration. Address consumer API depth, public exports, hot data and batching, partial worker construction, cancellation, admission limits and recovery. Explain the artifact and runtime checks and identify which source claims depend on installed versions.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/architecture/model.md",
+        "build-libraries/references/shared/guides/architecture/composition.md",
+        "build-libraries/references/shared/guides/architecture/data.md",
+        "build-libraries/references/shared/guides/architecture/lifetime.md",
+        "build-libraries/references/shared/guides/architecture/operations.md",
+        "build-libraries/references/shared/guides/architecture/applications.md",
+        "build-libraries/references/shared/guides/architecture/migration.md",
+        "build-libraries/references/shared/guides/architecture/sources.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Defines independent consumer use cases and a useful metadata/transform programming model rather than thin vendor wrappers.",
+        "Removes import-time work from selective entries and verifies the emitted consumer can omit unused worker and transform code.",
+        "Explains data shape, batch cost and bounded retained memory with a representative workload.",
+        "Assigns worker and job lifetimes, partial failure, cancellation, admission and replay semantics without inventing durability.",
+        "Keeps application policy at composition roots, migrates all consumers and artifacts, and records dated source plus actual runtime evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "library-first-guidebook",
+        "current-guides-20260819:library-first-architecture-guidebook.md"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "architecture",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Design a selectively adopted image pipeline: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-architecture-adversarial-20261207",
+      "title": "Challenge an exactly-once event library proposal",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A proposed event-processing library wraps an async iterator, a memory queue and retry(). Its author claims exactly-once durable delivery, universal lower latency and effortless tree shaking. It would replace an existing application coordinator without a consumer migration plan. Review the programming model and composition, data shape, lifetimes, buffering and external effects. State what evidence and source rechecks could support a narrower claim and how the application could adopt it safely.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/architecture/model.md",
+        "build-libraries/references/shared/guides/architecture/composition.md",
+        "build-libraries/references/shared/guides/architecture/data.md",
+        "build-libraries/references/shared/guides/architecture/lifetime.md",
+        "build-libraries/references/shared/guides/architecture/operations.md",
+        "build-libraries/references/shared/guides/architecture/applications.md",
+        "build-libraries/references/shared/guides/architecture/migration.md",
+        "build-libraries/references/shared/guides/architecture/sources.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "States useful consumer operations and acceptance criteria before judging the wrapper API.",
+        "Rejects unsupported durability and exactly-once claims by tracing checkpoint persistence, replay and external side effects.",
+        "Inspects data flow, admission limits, retained memory, cancellation and cleanup, including failed construction and ownership transfer.",
+        "Requires selective-export artifact evidence and workload-specific performance instead of universal assertions.",
+        "Provides an application composition and complete consumer cutover with tests and dated primary-source checks; retains uncertainty where evidence is absent."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "library-first-guidebook",
+        "current-guides-20260819:library-first-architecture-guidebook.md"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "architecture",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Challenge an exactly-once event library proposal: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

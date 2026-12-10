@@ -44,7 +44,7 @@ Define the public contract with `exports`:
 
 ```json
 {
-  "name": "@kaiju/analysis",
+  "name": "@example/analysis",
   "type": "module",
   "exports": {
     ".": {
@@ -81,9 +81,10 @@ A root barrel is acceptable when re-exporting side-effect-free core modules.
 It becomes harmful when it imports adapters, registrations, polyfills, generated
 catalogues, or dependency-heavy defaults.
 
-Avoid eager namespace objects:
+Avoid this eager namespace object. It imports unrelated adapters into one
+retained value even when the consumer needs only analysis:
 
-```ts
+```ts example=counterexample
 export const library = {
   analyzeDomains,
   createBrowserCollector,
@@ -107,14 +108,15 @@ Import-time effects include:
 - filesystem or network work;
 - decorators or static initialization with observable effects.
 
-Prefer explicit functions:
+Expose an explicit operation instead. This declaration shows the public
+contract; the registry implementation and detector definitions stay with their
+owning modules:
 
 ```ts
-export function registerBuiltInDetectors(
+/** Adds the package's built-in detectors only when the caller explicitly requests mutation. */
+export declare function register(
   registry: DetectorRegistry,
-): void {
-  // The caller requested mutation.
-}
+): void;
 ```
 
 Declare package metadata truthfully:

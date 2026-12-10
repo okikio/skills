@@ -9,19 +9,11 @@ Use this reference for the application-level configuration contract. Load
 Do not model configuration as one deep merge. Keep at least three shapes
 separate:
 
-```text
-authored layer
-  partial values, source syntax, append/prepend/replace operations,
-  dynamic factory input, source metadata
-        |
-        v
-resolved sparse patch
-  normal project values only, no source-only operations, no product defaults
-        |
-        v
-runtime config
-  complete validated values, product defaults/transforms applied
-```
+| Stage | Accepted values |
+| --- | --- |
+| Authored layer | Partial values, source syntax, array operations, dynamic factory input, and source metadata |
+| Resolved sparse patch | Project values with source-only operations removed and no product defaults inserted |
+| Runtime configuration | Complete validated values with product defaults and transformations applied |
 
 Domain code consumes the runtime config. It should never need to know what
 `$append`, c12 metadata, or a CLI parser source object means.
@@ -57,12 +49,11 @@ Operations such as append/prepend often require implementation evaluation from
 lowest to highest so the high-precedence operation receives the already-resolved
 inherited value.
 
-```text
-file ['a']
- -> env prepend ['env']
- -> CLI append ['cli']
- = ['env', 'a', 'cli']
-```
+| Source | Operation | Resolved array |
+| --- | --- | --- |
+| File | Supply `['a']` | `['a']` |
+| Environment | Prepend `['env']` | `['env', 'a']` |
+| CLI | Append `['cli']` | `['env', 'a', 'cli']` |
 
 Do not confuse evaluation traversal with precedence.
 
@@ -145,7 +136,7 @@ A useful field decision can explain:
 field: log.level
 winner: cli --log-level=debug
 shadowed:
-  env KAIJU_LOG_LEVEL=info
+  env PROJECT_LOG_LEVEL=info
   project config=warn
 operation contributions: none
 normalized runtime value: debug

@@ -18,27 +18,34 @@ describe("isolated skill reader", () => {
   it("returns exact UTF-8 bytes and hashes without Python or cache diagnostics", async () => {
     const root = await Deno.makeTempDir({ prefix: "reader space ' " });
     try {
-      const skill = join(root, "skills", "deliver-software");
+      const skill = join(root, "skills", "refactor-code");
       await Deno.mkdir(skill, { recursive: true });
       const content = "# Apply the contract\nUnicode: café 🦕\n";
       await Deno.writeTextFile(join(skill, "SKILL.md"), content);
       const args = await reader.install(root, root);
       const result = await read(args, root, [
-        ".agents/skills/deliver-software/SKILL.md",
+        ".agents/skills/refactor-code/SKILL.md",
       ]);
       expect(result.code).toBe(0);
       expect(new TextDecoder().decode(result.stderr)).toBe("");
       const output = new TextDecoder().decode(result.stdout);
       const [marker] = output.split("\n");
       expect(JSON.parse(marker.slice("SKILLOPT_READ ".length))).toEqual({
-        path: "deliver-software/SKILL.md",
+        path: "refactor-code/SKILL.md",
         sha256: await hash.file(join(skill, "SKILL.md")),
       });
       expect(output.slice(marker.length + 1)).toBe(content + "\n");
+      // Some bundles place supporting Markdown beside SKILL.md.
+      await Deno.writeTextFile(join(skill, "cli.md"), "Root reference.");
+      const reference = await read(args, root, ["refactor-code/cli.md"]);
+      expect(reference.code).toBe(0);
+      expect(new TextDecoder().decode(reference.stdout)).toContain(
+        "Root reference.",
+      );
       const quoted = await new Deno.Command("/bin/bash", {
         args: [
           "-c",
-          reader.commandText([...args, "deliver-software/SKILL.md"]),
+          reader.commandText([...args, "refactor-code/SKILL.md"]),
         ],
         env: { DENO_DIR: join(root, "cache") },
         stdout: "piped",
@@ -53,7 +60,7 @@ describe("isolated skill reader", () => {
   it("refuses traversal, escaped symlinks and partial multi-file reads", async () => {
     const root = await Deno.makeTempDir();
     try {
-      const skill = join(root, "skills", "deliver-software");
+      const skill = join(root, "skills", "refactor-code");
       await Deno.mkdir(join(skill, "references"), { recursive: true });
       await Deno.writeTextFile(join(skill, "SKILL.md"), "skill");
       await Deno.writeTextFile(join(root, "outside.md"), "private");
@@ -64,9 +71,9 @@ describe("isolated skill reader", () => {
       const args = await reader.install(root, root);
       for (
         const names of [
-          ["deliver-software/../../outside.md"],
-          ["deliver-software/references/escape.md"],
-          ["deliver-software/SKILL.md", "missing/SKILL.md"],
+          ["refactor-code/../../outside.md"],
+          ["refactor-code/references/escape.md"],
+          ["refactor-code/SKILL.md", "missing/SKILL.md"],
         ]
       ) {
         const result = await read(args, root, names);

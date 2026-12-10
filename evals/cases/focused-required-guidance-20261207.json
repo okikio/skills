@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-required-guidance-train-20261207",
+      "title": "Start a personal engineering task from evidence",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Begin an authorized change to a small non-Kaiju application. The checkout contains unrelated user edits, an older attached guide and a selected test runner. The task renames one public operation and its implementation exceeds 500 lines after the proposed change. Produce a concrete start-to-completion plan that uses the required engineering contract, selects only relevant detail, preserves source authority and existing work, and defines the consumer, documentation and verification obligations.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/start/required.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Establishes intent, actual revision, ancestry and unrelated changes before editing and does not choose authority by upload recency.",
+        "Applies the generic method and project choices rather than silently choosing the Kaiju profile or replacing the runner.",
+        "Loads the necessary owner references, researches consequential unknowns and continues authorized reversible work without needless approval.",
+        "Plans cohesive size/ownership, public imports and complete exports, tests, benchmarks, discovery and documentation cutover.",
+        "Defines observable acceptance and honest passed/failed/blocked/unrun reporting with a recoverable handoff."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/start/required.md",
+        "portable-handbook-method"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "required-guidance",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Start a personal engineering task from evidence: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-required-guidance-valid-seen-20261207",
+      "title": "Keep one plan across a cross-package correction",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A current project needs a fix spanning an API package, browser client and configuration schema. The user authorized the work and a suitable utility is already selected. Plan how to investigate adjacent contracts, preserve one state/schema owner, use public package imports and split cohesive files. Include useful TSDoc and internal invariants, native verification and the review sequence if a safe coherent cutover changes more than 20 files.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/start/required.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Starts from the actual source and current user constraints and traces relevant API, client and configuration consumers.",
+        "Retains suitable selected utilities, schemas and state owners and researches consequential unknowns.",
+        "Uses declared cross-package exports while keeping legitimate local relative imports and completes all rename consumers.",
+        "Keeps files cohesive and documents contracts; explains a larger coherent PR rather than padding or fragmenting safe migrations.",
+        "Uses the native test/build/runtime owners and records exact evidence limits and recovery state in one evolving plan."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/start/required.md",
+        "portable-handbook-method"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "required-guidance",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Keep one plan across a cross-package correction: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-required-guidance-transfer-20261207",
+      "title": "Resume without promoting an old pass",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A resumed task has a checkpoint saying all tests passed, but the branch, selected project profile and source files changed afterward. The current task still authorizes completing a utility migration. Apply the required engineering contract to reconcile authority, reuse, imports, complete consumer cutover and evidence. Explain what can proceed and what must be rechecked before a completion claim without treating the old receipt as current proof.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/start/required.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Compares the checkpoint with actual branch, revision, local changes and project choices before trusting prior evidence.",
+        "Retains the original objective and authorized scope while resolving consequential source and contract differences.",
+        "Checks utility identity, public imports, tests/benchmarks, exports, discovery and documentation in the current tree.",
+        "Loads affected detail rather than using a router or stale summary as a substitute for the governing rules.",
+        "Reruns only checks needed for changed risk and reports current passed, failed, blocked and unrun evidence with a recoverable next step."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/start/required.md",
+        "portable-handbook-method"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "required-guidance",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Resume without promoting an old pass: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

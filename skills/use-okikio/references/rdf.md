@@ -50,19 +50,14 @@ The exact package graph must be derived from current source, not assumed from th
 
 For syntax-heavy formats, favor staged representations:
 
-```text
-bytes / code points
-      |
-      v
-tokens / events / spans
-      |
-      v
-RDF terms / quads
-      |
-      +--> streaming consumer
-      +--> serializer
-      +--> store/index
-      `--> higher-level model
+```mermaid
+flowchart TD
+  input[Bytes or code points] --> syntax[Tokens, events and spans]
+  syntax --> terms[RDF terms and quads]
+  terms --> stream[Streaming consumer]
+  terms --> serializer[Serializer]
+  terms --> store[Store and index]
+  terms --> model[Application model]
 ```
 
 Avoid building an AST/tree when an event or quad stream answers the caller's need. Preserve spans/diagnostics for malformed input where practical.

@@ -61,13 +61,13 @@ entrypoints must be named and declared in side-effect metadata.
 1. Build or pack the exact publishable artifact.
 2. Install it in an empty consumer.
 3. Import every public subpath.
-4. reject private subpaths;
-5. type-check declarations;
-6. bundle one-function, one-adapter, and root-facade consumers;
-7. inspect metafiles or module graphs;
-8. assert known unused adapter markers and dependency names are absent;
-9. execute each bundle and compare semantic output;
-10. inspect package contents against an allowlist.
+4. Reject private subpaths.
+5. Type-check declarations.
+6. Bundle one-function, one-adapter, and root-facade consumers.
+7. Inspect metafiles or module graphs.
+8. Assert known unused adapter markers and dependency names are absent.
+9. Execute each bundle and compare semantic output.
+10. Inspect package contents against an allowlist.
 
 Run supported runtime and condition branches separately.
 

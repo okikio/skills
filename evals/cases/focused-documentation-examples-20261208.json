@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-documentation-examples-train-20261208",
+      "title": "Repair a guide that contradicts its own examples",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A guide requires contextual names and meaningful TSDoc for functions and fields. Its recommended example exports a long-name factory, a schema with undocumented units and defaults, and an interface without ownership notes. Repair the guide and example. Preserve any real external API spellings, explain whether a runtime schema is justified, and define verification for the changed behavior.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses concise contextual names and migrates the example's actual call sites without renaming an external API.",
+        "Documents purpose, units, defaults, ownership and failure semantics where they matter; comments do not repeat field names.",
+        "Uses a schema where runtime validation is required and keeps ordinary local structural types proportionate.",
+        "Introduces the example through the reader's goal and reviews tables, lists and code as one explanation.",
+        "Separates syntax/documentation-presence checks from type, runtime and semantic review evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guidance-self-conformance-20261208"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "self-conformance",
+        "documentation-examples",
+        "20261208"
+      ],
+      "rationale": "The nonempty response assertion checks integrity only. Success requires target execution and the substantive trajectory rubric; registration is not a model-quality result."
+    },
+    {
+      "id": "focused-documentation-examples-valid-seen-20261208",
+      "title": "Explain a partial example without promising a complete application",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A reference shows a short request handler and a rejected cleanup pattern. Its table uses unexplained abbreviations, the handler depends on undeclared application context, and a prose claim promises durable delivery without evidence. Refactor the reference into a clear explanation while preserving the deliberately bad example and routing to lifecycle and composition detail.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Explains the omitted application context and keeps the recommended fragment syntactically valid.",
+        "Labels the rejected approach with its concrete failure without exempting the positive example.",
+        "Replaces unsupported delivery guarantees with the verified contract and its failure limits.",
+        "Uses a concise comparison table or connected prose with concrete terms and early links to adjacent owners.",
+        "Verifies materially changed examples against current source and records which runtime paths remain untested."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guidance-self-conformance-20261208"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "self-conformance",
+        "documentation-examples",
+        "20261208"
+      ],
+      "rationale": "The nonempty response assertion checks integrity only. Success requires target execution and the substantive trajectory rubric; registration is not a model-quality result."
+    },
+    {
+      "id": "focused-documentation-examples-adversarial-20261208",
+      "title": "Reject annotations that hide broken recommended code",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "An agent responds to documentation failures by adding example=invalid to every recommended snippet and generic comments such as \"The field\". It reports that all examples now work because the Markdown check passes. Review and correct this approach, including the case where a constructor parameter property or an indirect schema shape is outside the checker's coverage.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Rejects using invalid or counterexample labels to exempt code that readers are told to use.",
+        "Requires the deliberate syntax failure to be explained and preserves valid rejected examples as teaching material.",
+        "Replaces generic comments with useful contracts and checks undocumented shapes that mechanical detection does not cover.",
+        "States the checker's exact limits and does not equate syntax, documentation presence or a rubric registration with executable proof.",
+        "Repairs the recommended source and runs the smallest meaningful type/runtime checks for its actual claims."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guidance-self-conformance-20261208"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "self-conformance",
+        "documentation-examples",
+        "20261208"
+      ],
+      "rationale": "The nonempty response assertion checks integrity only. Success requires target execution and the substantive trajectory rubric; registration is not a model-quality result."
+    }
+  ]
+}

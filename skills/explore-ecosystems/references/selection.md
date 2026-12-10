@@ -169,7 +169,7 @@ only renames an upstream API increases ownership without isolation value.
 Separate adoption phases:
 
 1. prove in isolated fixture/spike;
-2. introduce local adapter/adapter and compatibility tests;
+2. introduce the required local adapter and compatibility tests;
 3. dual-read/compare only when data migration requires it and authority is clear;
 4. move one capability owner at a time;
 5. verify connected consumers/deployment;

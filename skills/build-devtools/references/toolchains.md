@@ -13,12 +13,18 @@ Before changing tooling, map the current owners:
 | Type checking | repository tasks and compiler config | Deno, TypeScript |
 | Lint and format | repository tasks/config | Oxc, Deno, Biome, ESLint/Prettier |
 | Transform and bundle | build config, package exports | Oxc, Unplugin, Vite, Rollup, tsdown |
-| Browser tests | test config | Playwright |
-| Package tests | imports and tasks | `node:test` + `@std/expect` in current Okikio/Kaiju repos |
-| Benchmarks | benchmark files/tasks | Mitata when selected |
+| Browser tests | runner config, provider and actual task | Vitest Browser Mode with its selected provider, or Playwright Test for its application journeys |
+| Package tests | imports and tasks | `node:test` + `@std/expect` for Deno-first portable packages, unless the project selects another runner |
+| Benchmarks | benchmark files/tasks and runner version | Mitata or Vitest benchmarks when selected |
 | Release | CI, release config, registry metadata | repository-selected release tooling |
 
 Do not infer the owner from a dependency name alone. Verify the task that actually runs in development and CI.
+
+For Vitest work, read the focused [version and browser reference](../../test-code/references/vitest.md).
+Match the installed runner, Vite peer, browser provider, renderer compiler and
+browser binary. A Playwright dependency can supply browser automation to
+Vitest without making Playwright Test the suite's runner. Preserve the actual
+configuration and discovery contract when moving or renaming test files.
 
 ## One owner per concern by default
 
@@ -64,6 +70,12 @@ mise run verify
 
 The names are examples, not requirements. Read the repository before invoking or creating tasks.
 
+Before adding package discovery or dispatch code, apply the
+[native-tool procedure](../../../handbook/engineering/native-tools.md).
+Use native member selection and package-owned tasks where they meet the
+contract. Keep any additional orchestration tied to a demonstrated missing
+behavior and migrate its callers before removing it.
+
 ## Oxc is a coherent selected toolchain, not a universal dependency
 
 When a repository has selected Oxc, reuse its parser/linter/formatter/transform capabilities where they satisfy the requirement. Before introducing Babel, ESLint, Prettier, or another compiler path, identify the concrete missing capability and the cost of a second configuration and AST pipeline.
@@ -101,18 +113,9 @@ For public generic APIs, add compile fixtures that prove both accepted inference
 
 When code, schemas, Unicode tables, command manuals, route maps, or type files are generated:
 
-```text
-authoritative input
-      |
-      v
- deterministic generator
-      |
-      v
- generated artifact
-      |
-      v
- freshness check
-```
+A deterministic generator transforms the authoritative input into its owned
+artifact. The freshness check regenerates in memory or a temporary location and
+compares that candidate with the committed output.
 
 Do not edit generated output by hand and then separately patch the generator. Change the authority, regenerate, inspect the diff, and verify reproducibility.
 
@@ -127,6 +130,11 @@ A local task and CI task with similar names are not proof of parity. Compare:
 - generated-artifact checks;
 - browser/runtime matrix;
 - package/build artifact inspection.
+
+When a test or benchmark moves, include native discovery, task filters,
+fixture/setup paths, snapshots, reports, coverage and cache inputs in that
+comparison. Confirm that affected cases still run. A cache hit or zero-test
+success cannot establish the renamed capability's behavior.
 
 A required CI job must protect an identified failure domain. Examples:
 

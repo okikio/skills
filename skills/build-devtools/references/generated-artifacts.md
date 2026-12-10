@@ -42,17 +42,15 @@ Produce a generator for which all of the following statements are true:
 
 Generation is a small compiler pipeline, not a convenient file-copy command:
 
-```text
-locate source
-  -> acquire exact bytes
-  -> authenticate identity and integrity
-  -> parse into an internal model
-  -> validate semantics and invariants
-  -> render deterministically
-  -> compare with current output
-  -> check or atomic replace
-  -> validate the consumer
-```
+1. locate source.
+2. acquire exact bytes.
+3. authenticate identity and integrity.
+4. parse into an internal model.
+5. validate semantics and invariants.
+6. render deterministically.
+7. compare with current output.
+8. check or atomic replace.
+9. validate the consumer.
 
 ## Ownership model
 
@@ -88,6 +86,7 @@ The safe default is check mode. Mutation requires an explicit `--write`,
 validation, and render functions; only the final action differs.
 
 ```ts
+/** Selects observation-only drift checking or an explicitly requested publication. */
 type Mode = "check" | "write";
 
 const source = await acquirePinnedSource(signal);
@@ -95,14 +94,21 @@ const model = parseAndValidate(source.bytes);
 const next = render(model); // stable sort, stable newline, no current time
 const current = await readText(output);
 
-if (next === current) Deno.exit(0);
-if (mode === "check") {
+if (next === current) {
+  // Let the executable finish normally so its cleanup remains reachable.
+  Deno.exitCode = 0;
+} else if (mode === "check") {
   reportSemanticDrift(current, next, source.provenance);
-  Deno.exit(1);
+  Deno.exitCode = 1;
+} else {
+  await atomicReplace(output, next);
 }
-
-await atomicReplace(output, next);
 ```
+
+[`Deno.exitCode`](https://docs.deno.com/examples/exit_codes/) records the status
+while allowing the executable's cleanup to finish. The acquisition and writer
+helpers above are application-owned; they must release their own resources on
+failure and preserve the previous output until replacement succeeds.
 
 Do not implement check mode by running write mode and asking Git whether the
 tree changed. That mutates user files, may trigger formatters/watchers, loses
@@ -133,12 +139,11 @@ range compression or property order may be textually different but semantically
 equal; an equal record count may still hide a replacement. Reports should show
 missing/extra keys and representative samples, not only "generated file differs".
 
-The attached Undent Unicode generator demonstrates the stronger pattern: it
-resolves the Unicode version from `latest/ucd/ReadMe.txt`, downloads both the
-mutable latest and matching versioned `EastAsianWidth.txt`, compares SHA-256,
-parses only relevant properties, checks range drift, validates the target module,
-and separates check from `--write`. Reuse the method, not its package-specific
-constants.
+For an Undent-style Unicode generator, use this verification pattern: resolve the Unicode version from `latest/ucd/ReadMe.txt`, download both the
+mutable latest and matching versioned `EastAsianWidth.txt`, compare SHA-256,
+parse relevant properties, check range drift, validate the target module,
+and separate check from `--write`. Resolve package-specific constants from
+the actual generator.
 
 ## External-source acquisition
 
@@ -191,25 +196,35 @@ spread expressions, computed values, branches, and arbitrary calls can throw or
 be outside its model. Detect supported shapes, preserve the original source,
 and return a manual patch instruction when the shape is unsupported.
 
-```ts
-import { loadFile, writeFile } from "magicast";
+This fragment uses the application-owned `atomicReplace` from the generator
+contract above. It renders the candidate before touching the authored file:
+
+```ts example=fragment
+import { generateCode, loadFile } from "magicast";
 
 const module = await loadFile("build.config.ts");
 const exported = module.exports.default;
-const config = exported.$type === "function-call"
+const config = exported?.$type === "function-call"
   ? exported.$args[0]
   : exported;
 
-if (!config || typeof config !== "object") {
+if (!config || config.$type !== "object") {
   throw new Error("Unsupported build config shape; update entries manually");
 }
 
-config.entries ??= [];
+if (!("entries" in config)) config.entries = [];
+if (config.entries?.$type !== "array") {
+  throw new Error("Unsupported entries expression; update entries manually");
+}
 if (!config.entries.includes("./src/worker")) {
   config.entries.push("./src/worker");
 }
-await writeFile(module, "build.config.ts");
+await atomicReplace("build.config.ts", generateCode(module).code);
 ```
+
+Check property presence before inserting a default. In the inspected Magicast
+version, an authored `null` can read as `undefined` through the proxy; the `in`
+check preserves that distinction so unsupported values are rejected.
 
 Never load an executable JS/TS configuration simply to edit it. Runtime loading
 executes user code and converts syntax/comments into values that cannot be

@@ -6,7 +6,7 @@ date: "July 2026"
 lang: en-CA
 ---
 
-> **Current standards note (2026-08-19):** Use [Okikio Engineering Standards](./engineering-standards.md) for current cross-project naming, schema/type, comments/TSDoc, formatting, testing, logging, dependency, compatibility, validation, and delivery rules. This document remains authoritative for its domain-specific design and dated implementation evidence where it is more specific.
+# CLI conventions and ecosystem roles
 
 ## Apply the audit to the selected CLI
 
@@ -24,13 +24,13 @@ structured values. An old example's single redaction pipeline does not decide
 those products. Select the tests that prove the affected channel, interaction,
 lifetime, or installed-artifact claim.
 
-# Executive conclusion
+## Executive conclusion
 
-The Command Line Interface Guidelines validates the guidebook’s core architecture. Both approaches insist on predictable exit status, clean stdout and stderr contracts, composability, early validation, automation-safe interaction, documented configuration precedence, useful help, robust cancellation, and realistic packaged-artifact testing.
+The Command Line Interface Guidelines supports the guidebook’s core architecture. Both describe predictable exit status, clean stdout and stderr contracts, composability, early validation, automation-safe interaction, documented configuration precedence, useful help, robust cancellation, and realistic packaged-artifact testing.
 
 The article also reveals a meaningful gap. Version 1.0 of the guidebook concentrated on the software architecture beneath a CLI: portable handlers, schemas, adapters, source resolution, logging, lifecycle, tests, and release tooling. The article concentrates on the interface experienced over many invocations: command language, default help, progress, state visibility, typo recovery, dangerous operations, standard streams, secrets, pagers, XDG paths, resumability, deprecation, uninstall, and telemetry consent.
 
-The correct conclusion is not to replace the guidebook’s pattern. It is to add a human-interface policy layer around it.
+The audit recommends adding explicit human-interface policy to the portable execution model.
 
 ```text
 Existing guidebook strength
@@ -43,7 +43,7 @@ Revised guidebook
   portable execution core + production command-line interface policy
 ```
 
-# Evaluation method
+## Evaluation method
 
 Every major recommendation in the article was classified as one of five states:
 
@@ -56,54 +56,54 @@ Every major recommendation in the article was classified as one of five states:
 The ecosystem review followed a strict ownership rule:
 
 - **Optique** owns executable grammar, parsing, source binding, help, suggestions, completion, and man-page generation.
-- **LogTape** owns result and diagnostic transport, categories, filters, redaction, formatter and sink selection, contexts, durable diagnostics, testing, and optional telemetry export.
+- **LogTape**, when selected, owns diagnostic categories, filters, formatter and sink selection, contexts, testing, disposal and optional telemetry export. Stable results keep their own encoding and exposure contract.
 - **UnJS packages** fill focused host-adapter roles such as configuration, XDG RC files, environment detection, network resilience, persistence, paths, URLs, package metadata, builds, and source-preserving config edits.
 - **The portable core** owns schemas, risk policy, outcome policy, operation plans, checkpoints, telemetry consent, deprecation contracts, and domain behaviour.
 
 The review deliberately avoids stacking overlapping frameworks. Citty is an alternative to Optique, not an additional parser. Consola is an alternative terminal logger, not an additional transport beside LogTape.
 
-# What the article validates
+## What the article validates
 
-## Composability and channel discipline
+### Composability and channel discipline
 
-The article’s essential contract is the same one already implemented in the guidebook:
+The article and guidebook describe the same essential output contract:
 
-```text
-primary result       -> stdout
-messages/diagnostics -> stderr
-success               -> exit 0
-failure               -> stable non-zero exit
-```
+| Output or outcome | Channel |
+| --- | --- |
+| Primary result | stdout |
+| Messages and diagnostics | stderr |
+| Success | Exit status zero |
+| Failure | Stable nonzero exit status |
 
-The guidebook goes further by routing both results and diagnostics through LogTape categories, preserving one redaction, testing, and lifecycle model while still writing exact raw bytes to stdout for machine results.
+The application can render exact result bytes directly to stdout and send diagnostics to LogTape. A shared writer may coordinate output and disposal, but diagnostic redaction must not silently remove fields from a stable result contract.
 
-## Parser-generated help and documentation
+### Parser-generated help and documentation
 
-The article recommends an argument-parsing library, extensive help, subcommand help, examples, terminal documentation, and man pages. The guidebook already selects Optique and derives parsing, help, completion, and man pages from one model.
+The article recommends an argument-parsing library, extensive help, subcommand help, examples, terminal documentation, and man pages. The guidebook selects Optique and derives parsing, help, completion, and man pages from one model.
 
-## Early validation
+### Early validation
 
-The article says all user input will eventually be bad and should be rejected before harmful work begins. The guidebook already has authored, sparse-patch, and resolved-request schemas, with Zod or Valibot behind Standard Schema.
+The article says all user input will eventually be bad and should be rejected before harmful work begins. The guidebook describes authored, sparse-patch, and resolved-request schemas, with Zod or Valibot behind Standard Schema.
 
-## Automation-safe prompts
+### Automation-safe prompts
 
 Both documents require prompts to be optional, TTY-aware, and disabled in scripts. The guidebook’s `PromptService` and Clack adapter already create the correct dependency boundary.
 
-## Configuration precedence
+### Configuration precedence
 
-Both documents require an explicit precedence chain. The guidebook already combines Optique source contexts with c12 layers, defu merge policy, and provenance.
+Both documents require an explicit precedence chain. The guidebook describes how to combine Optique source contexts with c12 layers, defu merge policy, and provenance.
 
-## Cancellation and cleanup
+### Cancellation and cleanup
 
-The article expects Ctrl-C to work promptly and cleanup to be bounded. The guidebook already has a root `AbortController`, explicit resource ownership, LogTape flushing, and subprocess cancellation tests.
+The article expects Ctrl-C to work promptly and cleanup to be bounded. The guidebook describes a root `AbortController`, explicit resource ownership, LogTape flushing, and subprocess cancellation tests.
 
-## Real validation
+### Real validation
 
-The article repeatedly treats observable behaviour as the standard. The guidebook already requires unit, property, adapter, in-process, subprocess, completion, man, packed-package, and compiled-artifact tests.
+The article repeatedly treats observable behaviour as the standard. The guidebook recommends unit, property, adapter, in-process, subprocess, completion, man, packed-package, and compiled-artifact tests.
 
-# What the article strengthens
+## What the article strengthens
 
-## Help has information architecture
+### Help has information architecture
 
 Version 1.0 generated help but did not say enough about what the default page should contain. The article adds a valuable distinction:
 
@@ -114,9 +114,9 @@ Version 1.0 generated help but did not say enough about what the default page sh
 - web docs and issue paths are visible
 - help remains reachable from every subcommand
 
-This is now represented as help metadata and a root invocation policy rather than being left to formatter defaults.
+Represent this as help metadata and an explicit policy for invoking the root command.
 
-## Human output and machine output are separate products
+### Human output and machine output are separate products
 
 Version 1.0 separated stdout and diagnostics, but the article identifies more output contracts:
 
@@ -126,19 +126,19 @@ Version 1.0 separated stdout and diagnostics, but the article identifies more ou
 - JSONL supports streams
 - scripts should be directed to stable modes
 
-The revised guidebook adds a schema-owned output policy and separate LogTape result categories.
+Use a schema-owned output policy and explicit renderers for stable results. Select diagnostic routes separately.
 
-## Interruption needs escalation
+### Interruption needs escalation
 
-The original guidebook handled SIGINT. The article adds the practical two-stage interaction: the first Ctrl-C begins graceful cancellation, while a second Ctrl-C forces a prompt exit. The revised pattern adds a shutdown policy and cleanup deadline.
+The original guidebook handled SIGINT. The article adds the practical two-stage interaction: the first Ctrl-C begins graceful cancellation, while a second Ctrl-C forces a prompt exit. The audit proposes a shutdown policy and cleanup deadline.
 
-## Errors are part of documentation
+### Errors are part of documentation
 
-The original guidebook had outcome schemas and structured diagnostics. The article strengthens the human contract: rewrite expected failures, group repeated errors, put actionable information where the user sees it, and create a low-friction bug-report path. The revised guide adds `UserFacingErrorSchema` and redacted support bundles.
+The original guidebook had outcome schemas and structured diagnostics. The article strengthens the human contract: rewrite expected failures, group repeated errors, put actionable information where the user sees it, and create a low-friction bug-report path. The audit proposes an `ErrorSchema` for expected user-facing failures and support bundles with an explicit exposure policy.
 
-# What the article adds
+## What the article adds
 
-## Command-language governance
+### Command-language governance
 
 The article makes flag and argument design a first-class compatibility concern:
 
@@ -153,37 +153,37 @@ The article makes flag and argument design a first-class compatibility concern:
 
 Optique provides multiple option names, aliases, hidden aliases, hidden visibility controls, parser-aware suggestions, and structural grammar. The application still needs a naming review policy and compatibility tests.
 
-## Dangerous-operation policy
+### Dangerous-operation policy
 
-The article’s mild, moderate, and severe distinction is one of its strongest contributions. The revised guide adds schema-owned risk levels, dry-run operation plans, `--force`, typed confirmation tokens, and plan/apply workflows.
+The article’s mild, moderate, and severe distinction is one of its strongest contributions. The audit proposes schema-owned risk levels, dry-run operation plans, `--force`, typed confirmation tokens, and plan/apply workflows.
 
-## Standard stream sentinels
+### Standard stream sentinels
 
-Supporting `-` for stdin or stdout is essential composability guidance missing from version 1.0. The revision adds a discriminated union for paths, stdin, stdout, and disabled values, plus a custom Optique parser.
+Supporting `-` for stdin or stdout is essential composability guidance missing from version 1.0. The audit proposes a discriminated union for paths, stdin, stdout, and disabled values, plus a custom Optique parser.
 
-## Secret-source policy
+### Secret-source policy
 
-The article correctly warns that secrets in argv and general environment variables leak. The revised guide adds `SecretSource` and `SecretReferenceSchema`, supporting files, stdin, no-echo prompts, sockets, and provider references. LogTape redaction remains defence in depth.
+The article correctly warns that secrets in argv and general environment variables leak. The audit proposes `SecretSource` and `SecretReferenceSchema`, supporting files, stdin, no-echo prompts, sockets, and provider references. LogTape redaction remains defence in depth.
 
-## Pager policy
+### Pager policy
 
-Long help, plans, and explanations may use a pager only for human TTY output. The revised guide adds an injectable `Pager` capability and `--no-pager`, while preserving LogTape as the result transport.
+Long help, plans, and explanations may use a pager only for human TTY output. The audit proposes an injectable `Pager` capability and `--no-pager`. Page only human output; retain exact stdout for machine results.
 
-## Explicit state and conversational workflows
+### Explicit state and conversational workflows
 
-The article frames repeated CLI invocations as a conversation. The revision adds status schemas, `next_commands`, plan/apply flows, resumable run commands, and config provenance as visible state.
+The article frames repeated CLI invocations as a conversation. The audit proposes status schemas, `nextCommands`, plan/apply flows, resumable run commands, and config provenance as visible state.
 
-## XDG paths and consentful edits
+### XDG paths and consentful edits
 
-The article gives config locations an explicit policy. The revision adds `ApplicationPathsSchema`, `PathPolicy`, rc9 for XDG user configuration, pathe for normalized paths, and consentful c12/magicast/confbox edits.
+The article gives config locations an explicit policy. The audit proposes `ApplicationPathsSchema`, `PathPolicy`, rc9 for XDG user configuration, pathe for normalized paths, and consentful c12/magicast/confbox edits.
 
-## Recovery and crash-only execution
+### Recovery and crash-only execution
 
-Version 1.0 tested idempotence but did not define a checkpoint architecture. The revision adds checkpoint schemas, `CheckpointStore`, unstorage adapters, request fingerprints, startup reconciliation, and resume semantics.
+Version 1.0 tested idempotence but did not define a checkpoint architecture. The audit proposes checkpoint schemas, `CheckpointStore`, unstorage adapters, request fingerprints, startup reconciliation, and resume semantics.
 
-## Distribution and removal
+### Distribution and removal
 
-The article recommends a single binary and easy uninstall. The revision now distinguishes:
+The article recommends a single binary and easy uninstall. The audit distinguishes these distribution options:
 
 - Deno compile for self-contained Deno binaries
 - Node single executable applications for bundled Node executables
@@ -192,13 +192,13 @@ The article recommends a single binary and easy uninstall. The revision now dist
 - nypm for project package-manager operations
 - explicit install, smoke-test, checksum, signing, and uninstall validation
 
-## Telemetry consent
+### Telemetry consent
 
-Version 1.0 mentioned optional LogTape remote sinks but did not define consent. The revision adds `TelemetryPolicySchema`, makes remote sinks opt-in or enterprise-policy controlled, and separates operational diagnostics from product analytics.
+Version 1.0 mentioned optional LogTape remote sinks but did not define consent. The audit proposes `TelemetryPolicySchema`, makes remote sinks opt-in or enterprise-policy controlled, and separates operational diagnostics from product analytics.
 
-# Ecosystem capability map
+## Ecosystem capability map
 
-## Optique
+### Optique
 
 Optique is the best fit for the guidebook’s command-language adapter because it provides more than token parsing:
 
@@ -219,7 +219,7 @@ Optique is the best fit for the guidebook’s command-language adapter because i
 
 Optique cannot decide whether deleting a production tenant is severe, whether telemetry is ethical, or what “plain output” means for a domain. Those stay in schemas and product policy.
 
-## LogTape
+### LogTape
 
 LogTape maps unusually well to the article’s “say enough, but not too much” principle:
 
@@ -230,19 +230,19 @@ LogTape maps unusually well to the article’s “say enough, but not too much�
 - filters implement quiet, silent, verbose, subsystem, and output-mode policies
 - pretty formatting creates human diagnostics without changing the record
 - stream, file, rotating file, OpenTelemetry, Sentry, syslog, CloudWatch, and Windows Event Log sinks address different deployment needs
-- redaction protects every route
+- diagnostic redaction follows the fields and exposure policy of each configured route
 - testing packages assert observable records
 - lint rules can prevent interpolation, unawaited logging, and eager debug work
 
-The strongest pattern is still one transport with multiple categories. Do not introduce Consola for friendly output beside LogTape. Implement friendly rendering as a LogTape formatter or sink.
+When LogTape owns diagnostics, use its formatters and sinks for human diagnostic output. Do not add a second logger without a separate requirement. A stable result writer is a different contract and need not pass through the logger.
 
-## c12 and defu
+### c12 and defu
 
 c12 supports the article’s configuration hierarchy through project files, RC sources, global RC, package metadata, environment variants, dotenv, `extends`, provenance, watching, and custom loading. defu supplies nested defaults and custom mergers.
 
 The guidebook’s main improvement over generic c12 usage is its explicit merge algebra. Array replacement, concatenation, and deduplication are domain decisions and are tested through real extension chains.
 
-## std-env
+### std-env
 
 std-env is a useful terminal and automation adapter because it identifies:
 
@@ -255,23 +255,23 @@ std-env is a useful terminal and automation adapter because it identifies:
 
 It does not replace direct per-stream TTY checks, because stdout and stderr may be routed differently. It supplies shared contextual signals to the host adapter.
 
-## rc9 and pathe
+### rc9 and pathe
 
 rc9 gives the user-level configuration layer read, write, and update operations in XDG-aware locations. pathe normalizes cross-platform path operations. Combined behind `PathPolicy` and `ConfigEditor`, they keep platform rules out of handlers.
 
-## ofetch
+### ofetch
 
 ofetch supplies cross-runtime fetch behaviour, timeout, retries, retry delay, response parsing, and interceptors. Its safer default is not to retry payload-changing methods automatically. The guidebook layers Temporal durations, abort signals, idempotency policy, and LogTape events around it.
 
-## unstorage and ohash
+### unstorage and ohash
 
 unstorage gives checkpoints and caches a runtime-neutral key-value boundary with memory, filesystem, browser, worker, database, and remote drivers. ohash can fingerprint normalized requests and operation plans. Neither decides resumability semantics; schemas do.
 
-## magicast and confbox
+### magicast and confbox
 
 magicast supports source-preserving JavaScript and TypeScript config changes. confbox handles structured formats. They are suitable only after the application shows the proposed edit, obtains consent, writes atomically, and validates the result with the authored configuration schema.
 
-## pkg-types, nypm, and unbuild
+### pkg-types, nypm, and unbuild
 
 These packages address packaging rather than runtime command semantics:
 
@@ -281,16 +281,16 @@ These packages address packaging rather than runtime command semantics:
 
 They complement, but do not replace, Deno compile or Node single executable applications.
 
-## Citty and Consola
+### Citty and Consola
 
 Both are capable UnJS tools, but the guidebook should not adopt them by accumulation:
 
 - Citty is a lightweight alternative parser with generated usage, nested and lazy subcommands, aliases, hooks, and plugins. Choose it instead of Optique when the command grammar is smaller and the richer Optique source, schema, completion, and man ecosystem is unnecessary.
-- Consola is an alternative console logger and reporter. Adding it beside LogTape would split transport and weaken the guidebook’s core guarantee.
+- Consola is an alternative console logger and reporter. Adding it beside LogTape duplicates diagnostic ownership unless a concrete integration requires both.
 
-# Detailed checklist by article section
+## Detailed checklist by article section
 
-## Philosophy
+### Philosophy
 
 | Recommendation | Status | Guidebook action |
 |---|---|---|
@@ -304,13 +304,13 @@ Both are capable UnJS tools, but the guidebook should not adopt them by accumula
 | empathy | product policy | review wording and first-use usability |
 | break conventions intentionally | product policy | document exceptions and test them |
 
-## Basics, help, and documentation
+### Basics, help, and documentation
 
 | Recommendation | Status | Guidebook action |
 |---|---|---|
 | use parser library | validated | Optique adapter |
 | correct exit status | validated | stable outcome policy |
-| primary output to stdout | validated | LogTape result category |
+| primary output to stdout | validated | explicit result writer |
 | messages to stderr | validated | diagnostic route |
 | extensive requested help | validated | Optique help both surfaces |
 | concise default help | new | root invocation policy |
@@ -325,7 +325,7 @@ Both are capable UnJS tools, but the guidebook should not adopt them by accumula
 | web docs | strengthened | durable versioned docs |
 | terminal docs and man pages | validated | Optique help/man |
 
-## Output and errors
+### Output and errors
 
 | Recommendation | Status | Guidebook action |
 |---|---|---|
@@ -336,7 +336,7 @@ Both are capable UnJS tools, but the guidebook should not adopt them by accumula
 | brief success feedback | expanded | state/result policy |
 | explain state changes | new | operation result and status schemas |
 | current-state command | new | status family |
-| suggest next commands | new | `next_commands` field |
+| suggest next commands | new | `nextCommands` field |
 | explicit external effects | expanded | operation plans and capability checks |
 | intentional colour | expanded | schema-owned colour policy |
 | disable colour off-TTY/NO_COLOR | new | std-env plus policy precedence |
@@ -350,7 +350,7 @@ Both are capable UnJS tools, but the guidebook should not adopt them by accumula
 | debug path for unexpected errors | expanded | redacted support bundle |
 | effortless bug report | new | issue URL and prefilled metadata |
 
-## Arguments, interactivity, and subcommands
+### Arguments, interactivity, and subcommands
 
 | Recommendation | Status | Guidebook action |
 |---|---|---|
@@ -375,7 +375,7 @@ Both are capable UnJS tools, but the guidebook should not adopt them by accumula
 | noun/verb consistency | product policy | command vocabulary table |
 | no ambiguous names | expanded | naming tests and suggestions |
 
-## Robustness and future-proofing
+### Robustness and future-proofing
 
 | Recommendation | Status | Guidebook action |
 |---|---|---|
@@ -394,7 +394,7 @@ Both are capable UnJS tools, but the guidebook should not adopt them by accumula
 | no arbitrary abbreviations | new rule | explicit aliases only |
 | avoid external time bombs | expanded | offline and pinned remote policy |
 
-## Signals, configuration, environment, naming, distribution, analytics
+### Signals, configuration, environment, naming, distribution, analytics
 
 | Recommendation | Status | Guidebook action |
 |---|---|---|
@@ -418,11 +418,11 @@ Both are capable UnJS tools, but the guidebook should not adopt them by accumula
 | no telemetry without consent | new | telemetry policy and sink gating |
 | consider analytics alternatives | new | docs/download/support measurement |
 
-# Revised production priorities
+## Revised production priorities
 
 The highest-value additions are not all equal. Adopt them in this order:
 
-## Priority 1: correctness and automation
+### Priority 1: correctness and automation
 
 1. human/plain/JSON/JSONL modes
 2. stdout/stderr and TTY separation
@@ -432,7 +432,7 @@ The highest-value additions are not all equal. Adopt them in this order:
 6. dangerous-action risk and dry-run schemas
 7. first/second interrupt lifecycle
 
-## Priority 2: discovery and trust
+### Priority 2: discovery and trust
 
 1. concise default help
 2. examples-first full help
@@ -442,7 +442,7 @@ The highest-value additions are not all equal. Adopt them in this order:
 6. status and next-command results
 7. deprecation lifecycle
 
-## Priority 3: long-running production workflows
+### Priority 3: long-running production workflows
 
 1. progress event model
 2. central parallel-progress coordinator
@@ -451,7 +451,7 @@ The highest-value additions are not all equal. Adopt them in this order:
 5. crash-only startup reconciliation
 6. XDG paths and consentful config edits
 
-## Priority 4: distribution and governance
+### Priority 4: distribution and governance
 
 1. compile or package smoke tests
 2. install/uninstall validation
@@ -459,15 +459,15 @@ The highest-value additions are not all equal. Adopt them in this order:
 4. telemetry consent
 5. offline and remote-config trust tests
 
-# Final assessment
+## Final assessment
 
-Version 1.0 was already a strong production software architecture. The article shows that “productionized” must also describe the user’s repeated relationship with the command.
+The architecture review supports a portable execution core with explicit interface policy. Check the command across repeated invocations, automation and recovery before claiming it is ready for production.
 
 The revised definition is:
 
-> A productionized CLI is a portable application boundary with schema-owned data, explicit capabilities, one observable output transport, and a human-first public language that remains discoverable, composable, safe, recoverable, and compatible over time.
+> A production CLI has a portable execution core, validated data, explicit capabilities and deliberate output channels. Its public commands remain discoverable, composable and recoverable. Compatibility follows the product’s declared contract.
 
-# Sources
+## Sources
 
 1. Command Line Interface Guidelines: <https://clig.dev/>
 2. Productionized CLI Pattern Guidebook v1.0.

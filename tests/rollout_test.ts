@@ -1,7 +1,7 @@
 import { expect } from "@std/expect";
 import { describe, it } from "node:test";
 import { EvalCaseSchema } from "../src/corpus.ts";
-import * as rollout from "../src/rollout.ts";
+import * as rolloutResources from "../src/rollout_resources.ts";
 import { ModelAdapterSchema } from "../src/model.ts";
 import {
   JudgeRequestSchema,
@@ -149,16 +149,17 @@ describe("SkillOpt provider protocol", () => {
     const workspace = await Deno.makeTempDir();
     let prepared: string | undefined;
     try {
-      prepared = await rollout.createSkills(workspace, undefined, []);
+      prepared = await rolloutResources.createSkills(workspace, undefined, []);
       const info = await Deno.stat(`${prepared}/skills`);
       expect(info.isDirectory).toBe(true);
       const entries = [];
-      for await (const entry of Deno.readDir(`${prepared}/skills`)) entries.push(entry);
+      for await (const entry of Deno.readDir(`${prepared}/skills`)) {
+        entries.push(entry);
+      }
       expect(entries).toHaveLength(0);
     } finally {
       if (prepared) await Deno.remove(prepared, { recursive: true });
       await Deno.remove(workspace, { recursive: true });
     }
   });
-
 });

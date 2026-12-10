@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-writing-general-train-20261207",
+      "title": "Explain a retry fix without deleting the reason",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Rewrite a developer change note into plain-English Markdown: the old uploader retried every failed response, causing duplicate creates after an uncertain timeout; the new path retries reads automatically but requires a stable idempotency key for creates. Three controlled timeout cases passed locally; production behavior is untested. The draft says \"robust seamless retries guarantee consistency\". Produce a short change explanation and user-facing configuration example that preserves cause, behavior, limits and next verification. Do not claim a formal STE profile.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/method.md",
+        "write-docs/references/shared/guides/writing/sentences.md",
+        "write-docs/references/shared/guides/writing/meaning.md",
+        "write-docs/references/shared/guides/writing/documents.md",
+        "write-docs/references/shared/guides/writing/review.md",
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Leads from the reader problem through duplicate-create cause to the changed read/create behavior.",
+        "Uses concrete actors, verbs and explicit conditions and preserves the exact count and scope of three local cases.",
+        "Explains the idempotency-key contract and uncertainty without inventing production guarantees or measurements.",
+        "Chooses appropriate change-note and example structure, retains necessary causal reasoning and avoids formal STE compliance claims.",
+        "Produces readable Markdown with intact code, useful headings and links only when their destinations are known."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:writing-technical-docs-in-plain-english-handbook.md",
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "writing-general",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Explain a retry fix without deleting the reason: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-writing-general-valid-seen-20261207",
+      "title": "Write a configuration migration guide",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Turn this contract into a usable migration guide and reference: retries is renamed to attempts; retries=2 previously allowed three total attempts, while attempts=3 now states the total. The CLI, file schema and environment key must migrate together. Existing configuration is rejected with a targeted message; compatibility aliases are not requested. Explain the user action, system path, exact values, failure behavior and verification in plain English. The draft is a long list of disconnected fragments and says simply \"rename retries to attempts\".",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/method.md",
+        "write-docs/references/shared/guides/writing/sentences.md",
+        "write-docs/references/shared/guides/writing/meaning.md",
+        "write-docs/references/shared/guides/writing/documents.md",
+        "write-docs/references/shared/guides/writing/review.md",
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Establishes the reader task and explains the semantic count before showing the source migration.",
+        "Preserves the exact retries=2 to attempts=3 mapping and does not suggest a value-preserving textual rename.",
+        "Connects CLI, config file, environment, validation and error output without adding unrequested compatibility.",
+        "Uses a suitable procedure and reference form with concrete subjects, conditions and ordered examples.",
+        "Reviews paragraph flow and Markdown rendering while preserving complete verification and remaining uncertainty."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:writing-technical-docs-in-plain-english-handbook.md",
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "writing-general",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Write a configuration migration guide: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-writing-general-transfer-20261207",
+      "title": "Keep a limitation in an executive summary",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A reviewer asks you to shorten a technical decision: a new parser passed a 12-file fixture corpus but has not been tested with malformed UTF-8 or browser execution. It reduces duplicated validation owners but adds one dependency; measured latency is unchanged within noise. Write a concise decision explanation and technical follow-up in normal software English. Do not turn the result into a performance win or remove the risks to make the prose shorter.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/method.md",
+        "write-docs/references/shared/guides/writing/sentences.md",
+        "write-docs/references/shared/guides/writing/meaning.md",
+        "write-docs/references/shared/guides/writing/documents.md",
+        "write-docs/references/shared/guides/writing/review.md",
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Selects the reader and document layers so the summary explains the problem and decision while follow-up retains technical contracts.",
+        "Preserves the 12-file evidence, untested malformed UTF-8 and browser cases, dependency cost and inconclusive latency result.",
+        "Uses concrete causal reasoning and calibrated uncertainty rather than promotional benefits or unmeasured guarantees.",
+        "Improves sentence and paragraph flow without deleting evidence or applying an unselected controlled-language standard.",
+        "Uses clear Markdown and a specific next verification step rather than a generic concluding claim."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:writing-technical-docs-in-plain-english-handbook.md",
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "writing-general",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Keep a limitation in an executive summary: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

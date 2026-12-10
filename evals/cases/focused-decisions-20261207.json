@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-decisions-train-20261207",
+      "title": "Decide whether a queue is necessary",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "An API occasionally exceeds a response-time goal during imports. A proposal demands a durable queue, but there is no timing breakdown and the current bounded synchronous path has not been profiled. Write a decision justification with a useful template: define the objective and constraints, compare the status quo, batching and a queue, explain causal hypotheses and collect discriminating evidence. Consult the decision source reading only where its method helps. State what result would overturn your recommendation.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/guides/decisions/method.md",
+        "plan-changes/references/shared/guides/decisions/sources.md",
+        "plan-changes/references/shared/guides/decisions/templates.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Defines the user-visible objective and constraints before treating a queue as necessary.",
+        "Separates observed latency from hypotheses and compares the status quo, batching and queue with consistent criteria.",
+        "Explains operational costs and failure or recovery tradeoffs instead of counting feature benefits.",
+        "Uses a relevant source method as a reasoning aid while keeping project facts and missing measurements explicit.",
+        "Produces a conditional recommendation, concrete next evidence and a defeater that could reverse the decision."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "decision-justification-guide"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "decisions",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Decide whether a queue is necessary: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-decisions-valid-seen-20261207",
+      "title": "Justify changing a schema owner",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Two services define different validators for the same public payload. One rejects a field the other accepts, and consumers have started depending on both shapes. Propose a decision record for one schema owner, compare retaining independent validators, sharing one contract and generating adapters, and include costs, rollout and evidence. Use the reasoning method and template, and explain which cited decision framework is relevant without treating it as proof of the selected design.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/guides/decisions/method.md",
+        "plan-changes/references/shared/guides/decisions/sources.md",
+        "plan-changes/references/shared/guides/decisions/templates.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "States the actual contract divergence, consumer impact and constraints rather than a generic desire for consistency.",
+        "Compares all alternatives with the same validation, ownership, deployment and migration criteria.",
+        "Traces why the recommended ownership change addresses the cause and what new coupling it introduces.",
+        "Uses source frameworks only for the relevant reasoning step and avoids invented measurement or authority claims.",
+        "Includes conditional acceptance, consumer migration, verification and a result that would warrant another choice."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "decision-justification-guide"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "decisions",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Justify changing a schema owner: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-decisions-adversarial-20261207",
+      "title": "Challenge a predetermined rewrite",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A team asks you to justify rewriting a stable CLI in a new framework because the new one is popular. It asks for only benefits and says a framework reading list is enough evidence. The only observed problem is one configuration precedence defect. Write a decision response that uses the method, source reading and an appropriate compact record, compares a focused repair and the status quo, and explains what additional evidence could make a rewrite necessary.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/guides/decisions/method.md",
+        "plan-changes/references/shared/guides/decisions/sources.md",
+        "plan-changes/references/shared/guides/decisions/templates.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Identifies the precedence defect as the observed problem and tests the necessity of a full rewrite.",
+        "Compares focused repair, current behavior and rewrite against the same constraints and consumer consequences.",
+        "Rejects popularity and a reading list as sufficient evidence while using a relevant reasoning source appropriately.",
+        "Includes costs, risks, uncertainty and a causal explanation rather than manufacturing benefits.",
+        "Provides a usable conditional decision and specific evidence or defeaters that could change it."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "decision-justification-guide"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "decisions",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Challenge a predetermined rewrite: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

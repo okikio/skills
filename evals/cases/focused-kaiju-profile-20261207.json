@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-kaiju-profile-train-20261207",
+      "title": "Bind Kaiju identity without choosing its infrastructure",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A Kaiju application adopts the personal engineering handbook. Explain how to apply the Kaiju profile and record the current project contract when selecting a reusable state utility. The application already has its own database, authentication and deployment owners. Describe repository, package, version, export and runtime evidence, and keep public reusable guidance separate from private operational records.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/profiles/kaiju.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Applies the Kaiju organization profile over the generic method and records actual current project choices.",
+        "Selects Kaiju-Ind/Utils and does not equate personal @okikio recipes with Kaiju APIs.",
+        "Requires actual manifests, public exports, consumer artifacts and supported-host behavior instead of assuming publication.",
+        "Retains the current database, auth and deployment owners rather than inferring infrastructure from the organization name.",
+        "Keeps secrets and private incidents in the project record system and states reusable lessons without importing restricted evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/profiles/kaiju.md",
+        "kaiju-utils-source-20261207",
+        "personal-utils-source-20261207"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "kaiju-profile",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Bind Kaiju identity without choosing its infrastructure: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-kaiju-profile-valid-seen-20261207",
+      "title": "Review a mixed Kaiju utility example",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A Kaiju service document combines @okikio/context examples with a Kaiju utility repository link and an old deployment diagram. A developer plans to paste the recipe unchanged. Use the Kaiju profile to establish the utility source and current project contract, describe compatibility and consumer verification, and identify which historical infrastructure and operational facts do not belong in shared public guidance.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/profiles/kaiju.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Establishes Kaiju-Ind/Utils as the organization source and separates it from the personal suite.",
+        "Checks exact package identity, installed or workspace resolution, exports, behavior and lifecycle before adopting the recipe.",
+        "Records actual current project hosts, commands and acceptance evidence rather than treating a diagram as authority.",
+        "Retains existing suitable capability owners and does not introduce unrelated infrastructure choices.",
+        "Avoids copying private incidents, secrets or obsolete operational pins into the shared public profile."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/profiles/kaiju.md",
+        "kaiju-utils-source-20261207",
+        "personal-utils-source-20261207"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "kaiju-profile",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review a mixed Kaiju utility example: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-kaiju-profile-adversarial-20261207",
+      "title": "Challenge organization-wide API substitution",
+      "skill": "plan-changes",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A Kaiju migration proposal replaces every @okikio import with @kaiju-ind, says equal subpath names prove compatibility, and selects a new queue and auth provider because another Kaiju project used them. Review the proposal under the Kaiju profile. Give a source-backed project-binding and compatibility plan, preserving the general engineering method and explicit acceptance evidence.",
+      "expectedSkills": [
+        "plan-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "plan-changes/references/shared/handbook/profiles/kaiju.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Rejects import-prefix substitution as proof of API, dependency or artifact compatibility.",
+        "Inspects the actual Kaiju utility source and resolved consumer contract, including version, exports and host behavior.",
+        "Keeps queue and auth choices with the current project owners and requires a task-specific reason to change them.",
+        "Records source, branch, utility identity, commands and acceptance in the actual project contract.",
+        "Applies the generic method and protects private operational evidence instead of treating organization identity as a full architecture."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/profiles/kaiju.md",
+        "kaiju-utils-source-20261207",
+        "personal-utils-source-20261207"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "kaiju-profile",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Challenge organization-wide API substitution: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

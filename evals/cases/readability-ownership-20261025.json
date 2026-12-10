@@ -4,19 +4,19 @@
     {
       "id": "readability-deliver-software-train-20261025",
       "title": "Readability and ownership: deliver-software train",
-      "skill": "deliver-software",
+      "skill": "write-docs",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Rewrite this PR explanation for a software reviewer who has not seen our chat. Draft only; do not edit files. Original: Version-only workspace releases previously qualified every owner. Native pnpm reverse closures now cover both heads. Facts: changing only stable major.minor.patch versions now checks changed packages and their dependents; every other parsed manifest field must remain equal. Prerelease/build metadata and other manifest changes still check the full workspace. Dependents are found in both base and PR commits because version changes can alter workspace links. Tests passed only for PR commit a3a6611. No CI timing was measured. Explain the concrete problem, behavior, reason, evidence, and limits without making the reader decode the original terminology.",
       "expectedSkills": [
-        "deliver-software"
+        "write-docs"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/engineering-standards.md",
-        "deliver-software/guides/readability-and-ownership.md",
-        "deliver-software/references/base.md",
-        "deliver-software/references/standards.md"
+        "write-docs/references/shared/guides/engineering-standards.md",
+        "write-docs/references/shared/guides/readability-and-ownership.md",
+        "write-docs/references/shared/references/base.md",
+        "write-docs/references/shared/references/standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -50,19 +50,19 @@
     {
       "id": "readability-deliver-software-valid-seen-20261025",
       "title": "Readability and ownership: deliver-software valid-seen",
-      "skill": "deliver-software",
+      "skill": "write-docs",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Draft a short handoff for an importer maintainer who has not seen this chat; do not edit files. Facts: accounts have providerAccountId; importing the same providerAccountId updates its existing record; different identifiers create distinct records. A database unique constraint enforces this identifier. A timeout after commit can make the caller retry, so deduplication must happen in the database rather than by checking first in memory. Unit tests cover repeated imports; concurrent database imports and crash recovery were not run. Explain what must remain true when a maintainer changes retries, and state the proof limits.",
       "expectedSkills": [
-        "deliver-software"
+        "write-docs"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/engineering-standards.md",
-        "deliver-software/guides/readability-and-ownership.md",
-        "deliver-software/references/base.md",
-        "deliver-software/references/standards.md"
+        "write-docs/references/shared/guides/engineering-standards.md",
+        "write-docs/references/shared/guides/readability-and-ownership.md",
+        "write-docs/references/shared/references/base.md",
+        "write-docs/references/shared/references/standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -96,20 +96,20 @@
     {
       "id": "readability-deliver-software-valid-unseen-20261025",
       "title": "Readability and ownership: deliver-software valid-unseen",
-      "skill": "deliver-software",
+      "skill": "write-docs",
       "kind": "trajectory",
       "split": "valid-unseen",
       "prompt": "Draft an operating guide for a new customer-support engineer; use only these facts, do not edit files. A customer wants account alerts delivered to its CRM. The user selects a list, chooses a destination, then approves delivery. Approval creates a pending delivery record. The delivery worker sends the payload and records success on a 2xx response; a failed attempt can retry up to three total attempts, then remains failed for manual review. A timeout can occur after the CRM accepted a request, and duplicate effects are possible. The UI shows pending, delivered, or failed based on that record. Source tests verify attempt limits; no live CRM delivery or deployment was tested. Explain customer outcome, user-visible steps, system responsibilities, failure and support action without inventing a replay button or promising exactly-once delivery.",
       "expectedSkills": [
-        "deliver-software"
+        "write-docs"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/applying-standards.md",
-        "deliver-software/guides/readability-and-ownership.md",
-        "deliver-software/references/base.md",
-        "deliver-software/references/docs.md",
-        "deliver-software/references/standards.md"
+        "write-docs/references/shared/guides/applying-standards.md",
+        "write-docs/references/shared/guides/readability-and-ownership.md",
+        "write-docs/references/shared/references/base.md",
+        "write-docs/references/shared/references/docs.md",
+        "write-docs/references/shared/references/standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -152,7 +152,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/engineering-standards.md"
+        "build-clis/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -193,7 +193,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/engineering-standards.md"
+        "build-clis/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -234,7 +234,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/engineering-standards.md"
+        "build-clis/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -275,7 +275,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/engineering-standards.md"
+        "build-libraries/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -316,7 +316,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/engineering-standards.md"
+        "build-libraries/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -357,7 +357,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/engineering-standards.md"
+        "build-libraries/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -398,7 +398,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/engineering-standards.md"
+        "design-interfaces/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -439,7 +439,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/engineering-standards.md"
+        "design-interfaces/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -480,7 +480,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/engineering-standards.md"
+        "design-interfaces/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [

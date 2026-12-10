@@ -1,13 +1,12 @@
 # API contracts, validation, OpenAPI, and problems
 
-## Current utility scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts and read the
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution and read the
 service reference for definitions, compilation, and Fetch runtime ownership.
 The rules below apply to the selected implementation, not a required app layout.
 Hono validation examples apply only to a Hono-owned validation path; compiled
-services supply validated `input` and their own rejection contract. Historical
-sources establish their dated observations, not current exports or defects.
+services supply validated `input` and their own rejection contract. Verify each example against the resolved artifact before implementation.
 
 
 ## Contents
@@ -26,16 +25,14 @@ sources establish their dated observations, not current exports or defects.
 
 Keep these layers distinct and traceable:
 
-```text
-wire bytes / URL / headers
-  -> source-specific transport parser
-  -> runtime schema validation
-  -> normalized application input
-  -> domain capability
-  -> domain result or typed failure
-  -> HTTP response variant
-  -> OpenAPI operation and generated client expectations
-```
+1. wire bytes / URL / headers.
+2. source-specific transport parser.
+3. runtime schema validation.
+4. normalized application input.
+5. domain capability.
+6. domain result or typed failure.
+7. HTTP response variant.
+8. OpenAPI operation and generated client expectations.
 
 The schema nearest the wire owns wire syntax. A domain schema owns domain
 meaning. They can share fragments, but do not pretend a query-string boolean and
@@ -54,27 +51,34 @@ Use Zod v4 schemas as the source of truth where the repository has selected Zod,
 then infer types with `z.input`, `z.output`, or the repository's helpers:
 
 ```ts
-export const CreateImportJsonSchema = z.object({
-  upload_id: z.uuid(),
+/** Accepted create-import body; unknown fields are rejected before admission. */
+export const ImportSchema = z.strictObject({
+  /** Existing upload owned by the authorized organization. */
+  uploadId: z.uuid(),
+  /** Destination field names mapped to source column names. */
   mapping: z.record(z.string(), z.string()),
 })
 
-export type CreateImportJsonInputType = z.input<typeof CreateImportJsonSchema>
-export type CreateImportJsonType = z.output<typeof CreateImportJsonSchema>
+/** Body accepted before schema defaults or transformations are applied. */
+export type ImportInputType = z.input<typeof ImportSchema>
+/** Validated body passed to the import capability. */
+export type ImportType = z.output<typeof ImportSchema>
 ```
 
 Input and output types differ when a schema coerces, defaults, transforms, or
 brands. Choose deliberately.
 
-Use Standard Schema at a validator-neutral library API:
+Use Standard Schema at a validator-neutral library API. The application-owned
+`ValidationError` retains structured issues for the transport error mapper:
 
 ```ts
-export async function validateWith<TSchema extends StandardSchemaV1>(
+/** Parses untrusted input and retains the selected validator's output type. */
+export async function parse<TSchema extends StandardSchemaV1>(
   schema: TSchema,
-  input: StandardSchemaV1.InferInput<TSchema>,
+  input: unknown,
 ): Promise<StandardSchemaV1.InferOutput<TSchema>> {
   const result = await schema["~standard"].validate(input)
-  if (result.issues) throw new BoundaryValidationError(result.issues)
+  if (result.issues) throw new ValidationError(result.issues)
   return result.value
 }
 ```
@@ -99,7 +103,8 @@ Define separate schemas for each source read by the handler:
 Register matching middleware before reading a validated Hono source:
 
 ```ts
-export const Middleware = [
+/** Source validators that must precede this Hono route's handler. */
+export const middleware = [
   createValidator("param", Definition.schemas.Param),
   createValidator("query", Definition.schemas.Query),
   createValidator("json", Definition.schemas.Json),
@@ -125,10 +130,14 @@ zero, repeated values, and invalid values observably different where the API
 contract needs them.
 
 ```ts
-export const ListQuerySchema = z.object({
-  limit: z.string().regex(/^\d+$/).transform(Number).pipe(z.int().min(1).max(200)).default("50"),
+/** Query strings normalized into a bounded page request. */
+export const ListQuerySchema = z.strictObject({
+  /** Maximum returned rows, from 1 through 200. @default 50 */
+  limit: z.string().regex(/^\d+$/).transform(Number).pipe(z.int().min(1).max(200)).default(50),
+  /** Opaque continuation token; absence requests the first page. */
   cursor: z.string().min(1).optional(),
-  include_archived: z.enum(["true", "false"]).transform((value) => value === "true").default("false"),
+  /** Whether archived rows are eligible under the same authorization scope. @default false */
+  includeArchived: z.enum(["true", "false"]).transform((value) => value === "true").default(false),
 })
 ```
 
@@ -136,6 +145,11 @@ This is an example, not a universal coercion policy. If a query parser supplies
 arrays for repeated keys, decide whether to reject or support them before the
 transform. Do not let JavaScript's `Boolean("false")` or permissive `Number("")`
 define the public API.
+
+In Zod 4, `.default()` supplies an already parsed output value. That is why
+these defaults are a number and a boolean. Use `.prefault()` when a missing
+input must pass through the parser and transforms. See the
+[Zod default contract](https://zod.dev/api#defaults).
 
 Use `.strict()`, `.passthrough()`, or explicit catchalls according to forward
 compatibility and security needs. Security-sensitive command inputs usually
@@ -153,11 +167,18 @@ declared response schema with unexamined direct JSON serialization on selected
 branches. Match all documented problem variants as well as successful ones.
 
 ```ts
-const Responses = {
+/** Declared HTTP outcomes; accepted work includes a status-resource location. */
+const responses = {
   202: {
+    /** Media type for the durable-acceptance receipt. */
     contentType: "application/json",
+    /** Receipt schema; it does not claim that background work has completed. */
     schema: AcceptedImportSchema,
-    headers: z.object({ location: z.string().url() }),
+    /** Public status URL returned after durable acceptance. */
+    headers: z.strictObject({
+      /** Absolute URL through which the caller can inspect the accepted work. */
+      location: z.url(),
+    }),
   },
   401: problem("unauthorized"),
   403: problem("forbidden"),
@@ -276,12 +297,10 @@ under a new schema while an older worker remains responsible for the run.
 
 ## Sources and freshness
 
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/endpoint/`,
-  `utils/middleware/validation.ts`, `utils/response/`, and `utils/query/`
-  (observed executable contracts and tests).
 - Standard Schema specification: https://github.com/standard-schema/standard-schema
   (primary source; validate the installed specification version).
 - Zod v4 documentation: https://zod.dev/ (primary source; examples assume v4).
 - OpenAPI Specification: https://spec.openapis.org/oas/latest.html (primary source;
   generator/library support can lag the latest specification).
 - RFC 9457 Problem Details: https://www.rfc-editor.org/rfc/rfc9457.html (stable standard).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/endpoint/mod.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

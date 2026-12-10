@@ -12,30 +12,14 @@ Classify each statement as implemented, tested, target design, or historical.
 
 Where the repository uses the newer model, keep these concepts distinct:
 
-```text
-protocol / native API
-        |
-        v
-      client
- protocol-specific operations
-        |
-        v
-      driver
- backend-native storage behavior
- capabilities / limits / metrics
-        |
-        v
-      adapter
- driver -> filesystem primitives
-        |
-        v
-   FileSystemType
- canonical filesystem behavior
-        |
-        v
-      bridge
- filesystem -> ecosystem contract
-```
+| Layer | Responsibility |
+| --- | --- |
+| Protocol or native API | Define the backend's available operations. |
+| Client | Send protocol-specific requests and interpret their responses. |
+| Driver | Own backend storage behavior, capabilities, limits and metrics. |
+| Adapter | Translate driver behavior into filesystem primitives. |
+| `FileSystemType` | Supply the selected canonical filesystem semantics. |
+| Bridge | Implement another ecosystem's contract using the filesystem. |
 
 A client understands a protocol. A driver is independently useful backend storage behavior. An adapter projects a driver into the filesystem primitive set. `FileSystemType` owns portable filesystem semantics. A bridge lets another ecosystem consume the filesystem.
 

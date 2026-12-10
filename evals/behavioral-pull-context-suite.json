@@ -1,11 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "pull-context-20261018",
-  "targetSkill": "deliver-software",
+  "targetSkill": "prepare-pull-requests",
   "companions": [],
   "evaluateCases": [
-    "pull-context-journey-train",
-    "pull-context-ownership-seen",
+    "pull-context-delivery-unseen",
     "pull-context-transfer",
     "pull-context-small-fix"
   ],

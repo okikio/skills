@@ -25,15 +25,13 @@ data-oriented.
 
 Document the actual data path before selecting classes or package APIs:
 
-```text
-TargetDefinition[]
-  -> normalized target IDs
-  -> observation batches
-  -> detector index probes
-  -> fact candidates
-  -> aggregation state
-  -> persisted fact batches
-```
+1. TargetDefinition[].
+2. normalized target IDs.
+3. observation batches.
+4. detector index probes.
+5. fact candidates.
+6. aggregation state.
+7. persisted fact batches.
 
 For each transform record:
 
@@ -54,11 +52,17 @@ Optimize the dominant transform, not the most visually complex type.
 Public APIs should remain understandable and stable:
 
 ```ts
+/** In-memory observation exposed to consumers before any packed representation. */
 export interface Observation {
+  /** Stable target identity understood by the caller. */
   readonly target: string;
+  /** Domain category that determines how value is interpreted. */
   readonly signalType: string;
+  /** Observed value normalized under the signal category's contract. */
   readonly value: string;
+  /** Source observation time, independent of later batch processing. */
   readonly observedAt: Temporal.Instant;
+  /** Optional provenance reference; callers need not retain the full evidence payload. */
   readonly evidence?: EvidenceReference;
 }
 ```
@@ -66,10 +70,15 @@ export interface Observation {
 A hot internal batch may use encoded identifiers or columnar arrays:
 
 ```ts
-interface ObservationColumns {
+/** Private columns with equal lengths; each index describes one observation. */
+interface Columns {
+  /** Indexes into the batch's target dictionary. */
   readonly targetIds: Uint32Array;
+  /** Indexes into the bounded signal-category dictionary. */
   readonly signalTypeIds: Uint16Array;
+  /** Indexes into the value dictionary retained for this batch's lifetime. */
   readonly valueIds: Uint32Array;
+  /** Unix epoch milliseconds; conversion must document any loss of Temporal precision. */
   readonly timestamps: Float64Array;
 }
 ```
@@ -85,14 +94,21 @@ explanation, provenance, errors, or final output.
 Instead of attaching large evidence objects to every hot record:
 
 ```ts
-interface HotCandidate {
+/** Small record scanned by the detector kernel; evidence remains in a separate owner. */
+interface Candidate {
+  /** Encoded target identity valid within the current dictionary lifetime. */
   readonly targetId: number;
+  /** Rule index in the immutable compiled rule set. */
   readonly ruleId: number;
+  /** Score from 0 through 1 under the detector's declared confidence model. */
   readonly confidence: number;
+  /** Index into the evidence store; the store must outlive every candidate that refers to it. */
   readonly evidenceId: number;
 }
 
+/** Cold provenance retained once instead of copied through every hot record. */
 interface EvidenceStore {
+  /** Stable indexed references for the current run or batch. */
   readonly entries: readonly EvidenceReference[];
 }
 ```
@@ -172,9 +188,13 @@ I/O. A batch can also increase latency and peak memory.
 Define a batch policy:
 
 ```ts
+/** Admission limits chosen together from memory, throughput and latency requirements. */
 export interface BatchPolicy {
+  /** Maximum records retained before a batch is emitted. */
   readonly maxRecords: number;
+  /** Maximum encoded bytes retained by one batch, including its payloads. */
   readonly maxBytes: number;
+  /** Milliseconds a partial batch may wait before emission. */
   readonly maxDelayMs: number;
 }
 ```

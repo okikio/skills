@@ -67,17 +67,13 @@ Separate portable core from host adapters when the capability split is real.
 Prefer one authoritative implementation and generate only the distributions
 that differ mechanically. Record the graph:
 
-```text
-source modules + public export inventory + version
-  -> source-runtime package (for example JSR)
-  -> Node package build
-      -> ESM/CJS runtime files
-      -> declarations and maps
-      -> copied license/readme/changelog/assets
-      -> package.json generated from explicit policy
-  -> packed archives
-  -> registry publications
-```
+Start with the source modules, supported exports, and release version. Build
+each promised distribution separately:
+
+- A source-runtime package, such as the selected JSR package.
+- A Node package with its declared ESM or CommonJS files, declarations, source maps, copied assets, and generated package metadata.
+
+Inspect the packed archives before publishing them to their selected registries.
 
 One source does not mean one artifact can serve every host. It means behavioral
 changes are authored once and transformation stages are deterministic. Each

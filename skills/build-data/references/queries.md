@@ -1,13 +1,13 @@
 # Query execution, safety, pagination, and count semantics
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 Use this reference when translating a normalized query contract into SQL, SPARQL, search requests, or another storage protocol. The query layer must preserve server authority, public semantics, parameter safety, ordering, resource bounds, and error classification. A typed builder does not prove those properties.
@@ -35,16 +35,14 @@ Use this reference when translating a normalized query contract into SQL, SPARQL
 
 Keep these layers separate:
 
-```text
-transport decoder
-  -> normalized query specification
-  -> endpoint/domain policy
-  -> storage field/operator registry
-  -> storage-specific expression compiler
-  -> query execution and cancellation
-  -> row/binding decoding
-  -> response pagination/count metadata
-```
+1. transport decoder.
+2. normalized query specification.
+3. endpoint/domain policy.
+4. storage field/operator registry.
+5. storage-specific expression compiler.
+6. query execution and cancellation.
+7. row/binding decoding.
+8. response pagination/count metadata.
 
 Transport syntax does not own database identifiers. A public field such as `createdAt` maps through an allowlisted registry to a specific SQL column or SPARQL variable/pattern. The server owns tenant, organization, lifecycle, visibility, and other non-overridable constraints.
 
@@ -52,27 +50,70 @@ The current `@okikio/query` package owns checked query definitions and their sup
 
 ## Normalized query model
 
-Use one internal model after source decoding:
+Use one internal model after source decoding. This type sketch explains an
+adapter's input contract. In an implementation, infer it from the selected query
+schema; do not copy it as a second independently maintained record. It is not
+the exported `@okikio/query` type or an exhaustive list of that package's operators:
 
 ```ts
-type QuerySpec = {
+/** Parsed query supplied to one backend adapter after public validation. */
+type QueryType = {
+  /** Null disables filtering; an empty array requests no additional predicates. */
   filters: null | Array<{
+    /** Public field resolved through the storage-owned allowlist. */
     field: string
+    /** Operation allowed for this field by the selected backend. */
     operator: 'eq' | 'ne' | 'gt' | 'gte' | 'lt' | 'lte' |
       'between' | 'in' | 'nin' | 'contains' | 'icontains' |
       'startswith' | 'endswith' | 'is_null' | 'is_not_null'
+    /** Validated operand; absent only for operators such as is_null. */
     value?: unknown
   }>
-  sorts: null | Array<{ field: string; direction: 'asc' | 'desc'; tiebreaker: boolean }>
-  fields: null | { type: 'simple'; fields: string[] } |
-    { type: 'jsonapi'; fields: Record<string, string[]> }
+  /** Ordered keys, including the server-owned immutable identity when needed. */
+  sorts: null | Array<{
+    /** Public order key resolved through the storage registry. */
+    field: string
+    /** Comparison direction used by both ORDER BY and the cursor predicate. */
+    direction: 'asc' | 'desc'
+    /** True only for the unique server-selected final key. */
+    tiebreaker: boolean
+  }>
+  /** Public response fields; null means field selection is unavailable. */
+  fields: null | {
+    /** One collection's scalar field selection. */
+    type: 'simple'
+    /** Public field names; internal authorization fields stay server-owned. */
+    fields: string[]
+  } | {
+    /** Resource-keyed selection using JSON:API field semantics. */
+    type: 'jsonapi'
+    /** Resource type names mapped to their selected public fields. */
+    fields: Record<string, string[]>
+  }
+  /** One mutually exclusive pagination strategy selected by the endpoint. */
   pagination:
-    | { type: 'offset'; offset: number; limit: number }
-    | { type: 'cursor'; limit: number; cursor?: string; decodedCursor?: CursorData }
+    | {
+      /** Bounded offset traversal, with concurrent-write instability documented. */
+      type: 'offset'
+      /** Rows skipped after applying the full order. */
+      offset: number
+      /** Maximum rows returned, already checked against the endpoint limit. */
+      limit: number
+    }
+    | {
+      /** Continuation from a position in one deterministic order. */
+      type: 'cursor'
+      /** Maximum rows returned; execution may read one extra row for continuation. */
+      limit: number
+      /** Caller token; absent on the first page. */
+      cursor?: string
+      /** Authenticated and context-checked token payload, never a trusted raw decode. */
+      decodedCursor?: CursorType
+    }
 }
 ```
 
-Disabled features need explicit semantics. The retained query factory normalizes disabled filters/sorts/fields to `null`; that is useful if handlers/executors distinguish “feature unavailable” from an empty client request. Do not silently accept a public filter and then ignore it. Either reject it or document the disabled contract.
+Disabled features need explicit semantics. If a consumer represents unavailable filters, sorts or fields as `null`, distinguish that from an empty request. Reject supplied unsupported parameters or document their treatment; do not silently accept a filter and ignore it.
 
 Cap complexity before compilation: number of filters/sorts/selected fields, values in `in`, nesting if supported, offset, limit, decoded cursor size, query timeout, and maximum response rows/bytes.
 
@@ -81,7 +122,8 @@ Cap complexity before compilation: number of filters/sorts/selected fields, valu
 Public fields need storage-owned mappings:
 
 ```ts
-const accountQueryFields = {
+/** Maps public account fields to code-owned expressions and permitted operations. */
+const queryFields = {
   status: {
     expression: account.status,
     filter: { type: 'enum', operators: ['eq', 'in'], values: ACCOUNT_STATUS },
@@ -110,7 +152,7 @@ Registry rules:
 - identifier/expression values come from code-owned registry entries only;
 - sortable/selectable/filterable are separate capabilities.
 
-An empty registry must have intentional semantics. The retained tests sometimes treat an empty allowlist as “allow any.” That is dangerous at a public storage compiler unless the expression mapping still prevents arbitrary identifiers. Prefer explicit deny-all or a separately named unrestricted internal mode.
+An empty registry must have intentional semantics. Prefer deny-all for public input. An unrestricted internal mode needs an explicit name and a separate trusted caller; an empty configuration must not accidentally authorize arbitrary identifiers.
 
 ## Server-owned constraints
 
@@ -122,7 +164,7 @@ const authority = and(
   ne(account.status, 'deleted'),
 )
 
-const userPredicate = compileFilters(spec.filters, accountQueryFields)
+const userPredicate = compileFilters(spec.filters, queryFields)
 const where = and(authority, userPredicate)
 ```
 
@@ -179,16 +221,33 @@ next page predicate:
 Cursor payload should bind to the semantics it resumes:
 
 ```ts
-interface CursorV2 {
-  version: 2
-  resource: 'accounts'
-  sort: Array<{ field: string; direction: 'asc' | 'desc' }>
-  position: Record<string, string | number>
-  filterDigest: string
-  authorityDigest?: string
-  issuedAt: string
-  expiresAt: string
-}
+/** Serialized position bound to one account query and authorization scope. */
+const CursorSchema = z.strictObject({
+  /** Decoder version; unsupported versions are rejected rather than guessed. */
+  version: z.literal(2),
+  /** Resource whose ordering and identity rules apply to this cursor. */
+  resource: z.literal('accounts'),
+  /** Ordered comparison keys, including the unique tie-breaker. */
+  sort: z.array(z.strictObject({
+    /** Public field name checked against the endpoint's sort registry. */
+    field: z.string(),
+    /** Comparison direction also used by the continuation predicate. */
+    direction: z.enum(['asc', 'desc']),
+  })),
+  /** Last row's comparison values, encoded without changing their ordering. */
+  position: z.record(z.string(), z.union([z.string(), z.number()])),
+  /** Digest of the canonical filters; prevents reuse for a different query. */
+  filterDigest: z.string(),
+  /** Digest of the server-authorized scope; recheck current permission separately. */
+  authorityDigest: z.string(),
+  /** UTC issue time used to audit the token's age. */
+  issuedAt: z.iso.datetime(),
+  /** UTC deadline after which the caller must start a new traversal. */
+  expiresAt: z.iso.datetime(),
+})
+
+/** Decoded cursor after schema validation and cryptographic/context checks. */
+type CursorType = z.output<typeof CursorSchema>
 ```
 
 Sign or authenticate opaque cursors where clients must not tamper with cursor positions. Canonicalize payloads before HMAC. Use constant-time signature comparison where the runtime provides it. Rotate secrets with a key/version identifier. Never include secret or private row data merely because the token is base64url encoded.
@@ -242,18 +301,16 @@ Map expected failures such as invalid cursor, expired cursor, unsupported field,
 
 ## Integration sequence
 
-```text
-decode query/json/form source
-  -> validate and normalize public query spec
-  -> resolve current authorization/tenant authority
-  -> map public fields/operators through storage registry
-  -> compile parameterized SQL/SPARQL/search request
-  -> execute with timeout/cancellation/resource bounds
-  -> decode rows/bindings and fetch one extra row if using cursor continuation
-  -> construct signed next/previous cursor from actual position rows
-  -> execute declared count strategy
-  -> shape stable response metadata
-```
+1. decode query/json/form source.
+2. validate and normalize public query spec.
+3. resolve current authorization/tenant authority.
+4. map public fields/operators through storage registry.
+5. compile parameterized SQL/SPARQL/search request.
+6. execute with timeout/cancellation/resource bounds.
+7. decode rows/bindings and fetch one extra row if using cursor continuation.
+8. construct signed next/previous cursor from actual position rows.
+9. execute declared count strategy.
+10. shape stable response metadata.
 
 ## Failure cases
 
@@ -307,4 +364,4 @@ For SPARQL, run queries against the selected QLever/Blazegraph/other engine; par
 
 ## Sources and freshness
 
-Grounded in the retained new/old finance `utils/query` schemas, filtering, sorting, field-selection, cursor pagination, composite query factory, tests/benchmarks, `utils/execution/{db,sparql}.ts`, PopModern SPARQL/search endpoints, and `@okikio/sparql` consumer evidence, reviewed 2026-07-17. Several implementation choices are counterexamples requiring correction or proof, especially empty allowlists, cursor context binding, raw SPARQL composition, and datatype comparisons. Recheck public exports and engine/builder behavior at installed versions.
+Primary utility source: [`query`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/query/mod.ts) and [`query/postgres`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/query/postgres.ts). The PostgreSQL adapter compiles SQL and parameters; it does not execute queries. The conceptual model in this guide is application-owned. Consult the selected database's official documentation and test identifier safety, cursor context, count policy and datatype comparisons against its installed version.

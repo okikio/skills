@@ -1,98 +1,81 @@
-# Current Task, activity, workflow, and effect ownership
+# Compose observed, local and durable work
 
-## Choose by the recovery claim
+Choose the recovery requirement before the library. A display subscription,
+one running operation and a saved workflow have different owners and failure
+modes. The public [okikio/utils source](https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7)
+provides focused contracts; [adoption](../../use-utils/references/adoption.md)
+explains why source versions alone do not establish installable releases.
 
-| Need | Owner | What it does not establish |
+## Select by what must survive
+
+| Requirement | Candidate | Required evidence |
 | --- | --- | --- |
-| Cancel/deadline/cleanup for one scope | Context | Persisted execution |
-| Pause/resume/cancel one local operation and await cleanup | Task | Restart on another process |
-| Typed job with resources and placement | Activity and selected engine/provider | Durable dispatch without a durable adapter |
-| Named program yielding recorded instructions | Workflow and scheduler | Exactly-once arbitrary external effects |
-| Recorded completions | History | Atomicity with an external write |
-| Admission/claim/attempt ownership | Dispatch and executor | Persistence from an in-memory implementation |
-| Required consequence announcement | Effect emitter/outbox | Automatic transaction with earlier business writes |
-| Optional lifecycle diagnostics | Observer/telemetry | Authoritative acceptance or terminal result |
+| Observe local changes | `@okikio/observables` | Buffer/error policy, unsubscribe and producer ownership |
+| Current progress value | `@okikio/context/state` | One writer, read-only observations and disposed subscriptions |
+| Cancellation/deadline/cleanup | `@okikio/context` | Cooperative stop and joined owned cleanup |
+| Pause/resume one local operation | `@okikio/task` | Checkpoints and settlement after cleanup |
+| Named checked work on a selected engine | `@okikio/activity` | Resource ownership, placement and engine acceptance |
+| Replay recorded steps | `@okikio/workflow` | Stable identity, compatible history, selected dispatch and executor |
+| Recover after process loss | Explicit durable storage/queue/outbox adapter | Fresh process, claim fencing, replay and external-effect policy |
 
-The current `okikio/utils` workspace uses singular `workflow`, separate
-`activity`, and the Context/Task/resource model. Choose these current public
-contracts rather than an application-specific worker loop or archived adapter.
+Use [utility lifetime and workflow contracts](../../use-utils/references/workflows.md)
+for exact APIs. Do not reuse a historical private workflow control plane merely
+because its name resembles the current package. The third-party `effect` and
+`@effect/workflow` libraries have their own versions and contracts; utility
+`capability/effect` is a required-announcement protocol, not that runtime.
 
-## Local Task mental model
+## Keep control and observation separate
 
-`task.start()` accepts an ordinary work function and returns a live control
-handle. `pause()` needs a cooperative checkpoint; it cannot freeze an arbitrary
-provider call. `resume()` releases that gate. `cancel()` communicates through
-the lifetime signal. `done` settles after Task-owned cleanup. A Task borrows an
-injected resource collection; it does not independently dispose its clients.
+An Observable subscription owns its observation, not the database, process or
+socket that emits values. Unsubscribing does not automatically revoke accepted
+work. State cells own writes; projections own subscriptions. Progress is a
+latest-value report unless an actual log contract guarantees replay.
 
-A process-local Task is useful for an interactive import without a persisted
-scheduler. Do not add a workflow engine when those weaker semantics suffice.
-Conversely, a Task cannot satisfy a cross-process restart requirement by being
-named or by retrying an async function.
+Task pause/resume is cooperative. Cancellation signals a lifetime; it is not
+proof that arbitrary provider work stopped. Await `done` and the relevant
+resource receipts before claiming cleanup. If callers need a shared close
+receipt, use a joined owner such as `dispose.once()` rather than repeated
+`AsyncDisposableStack.disposeAsync()` calls.
 
-## Workflow instruction mental model
+## Trace durable acceptance
 
-An import-safe definition declares ID, version, input/result schemas,
-activities, and dependencies. An implementation is a generator program that
-yields requests such as `yield* activity.request(Definition, input)`. The
-scheduler resolves instruction identity against history, reuses compatible
-completion, or admits new work to dispatch. An executor supplies a selected
-provider/engine and publishes the admitted attempt's result.
+Write down the owner and receipt for each transition:
 
-The generator is not a live stack snapshot. Replay restores accepted instruction
-results. Inspect instruction keys, path identity, version/input compatibility,
-bounded parallelism, cancellation, and failure/compensation semantics before
-claiming recoverability. A new definition object with an equal ID is not
-automatically the trusted original.
+1. Business state and required announcement are accepted.
+2. A worker claims an attempt under an expiry/fencing rule.
+3. The provider performs an effect under a stable logical identity.
+4. Completion is recorded so later replay can reuse it.
+5. Cancellation, retry or repair reconciles uncertain outcomes.
 
-The current workspace README example uses `dispatch.memory()` and
-`history.memory()`. Replaying the same logical run while those stores are alive
-can reuse completed jobs. It does not demonstrate persistence across owner
-process loss or recovery from a crash between an external write and recording
-its completion. Production needs compatible durable history/dispatch owners,
-attempt fencing, and replay-safe external effects.
+A queue does not make an arbitrary provider effect exactly-once. A transaction
+covers only its actual participants. Use an outbox when the business mutation
+and announcement must commit together, then give delivery explicit retry,
+deduplication and retention rules. Preserve logical effect identity across
+attempts; a new retry number is not a new business action.
 
-## Exact exports and identities
+Define version/input compatibility before replay. Changing a definition's code
+or schema without changing its stable ID does not prove old history is valid.
+Persisted state, workflow history and optional telemetry remain separate facts.
 
-The focused `@okikio/{task,workflow,activity,context,resource,effect}` packages
-are experimental at inspected `0.0.0`. Workflow publicly exports `/dispatch`
-and `/history`. Applications can use the corresponding `@okikio/utils/*`
-facades. Resolve exact root/subpath exports; no local manifest proves release.
+## Test the specific recovery claim
 
-`@okikio/effect` is a declared side-effect announcement model. The separate
-`effect` npm ecosystem is a computation/runtime library. A service using the
-former does not therefore need Effect Layers or `@effect/workflow`.
+For local work, use explicit signals and logical clocks to test checkpoints,
+concurrent cancellation and cleanup failure. For durable work, kill the process
+at the relevant handoff and start a fresh owner against the real adapter.
+Exercise duplicate and stale claims, provider ambiguity, retries, changed
+inputs/versions, compensation and operator repair.
 
-## Acceptance and crash windows
-
-An emitter's successful return means it accepted responsibility under its own
-contract. A memory callback, durable queue, and transactional outbox provide
-different guarantees. Reuse a stable logical occurrence key across retries;
-an attempt number is not the logical side-effect identity.
-
-Inspect the exact transition from business write to acceptance, from claim to
-external effect, and from effect to recorded completion. A queue adapter and
-stable key alone cannot create exactly-once semantics at an arbitrary sink.
-After durable acceptance, caller cancellation must follow the operation's
-continuation policy rather than pretending it revokes an accepted fact.
-
-## Verification ladder
-
-For a local Task, test checkpoints, cancellation, cleanup, and `done` settlement
-with explicit signals instead of timing guesses. For workflow/recovery claims,
-test history replay, changed version/input, duplicate/stale claims, provider
-failure, cancellation, and the affected crash window. Add real process-loss
-and fresh-owner reconstruction when claiming persistence. Use the actual adapter
-and authoritative sink for transaction and fencing claims.
-
-Select the current package implementation and adapter for the required recovery
-claim. Historical repair has its own explicitly selected source. Compose
-`build-workflows` for durable design and `build-libraries` for public utility API
-and lifecycle changes. Report source inspection separately from runtime proof.
+A type check or in-memory test cannot prove PostgreSQL atomicity, multi-worker
+fencing or provider idempotency. Follow
+[build-workflows](../../build-workflows/SKILL.md) for design and the final verdict.
 
 ## Sources and freshness
 
-Inspected 2026-10-14: current `okikio/utils` Task, workflow,
-activity, history, dispatch, Context, resource, and effect manifests/public
-modules and relevant README examples. Workspace examples demonstrate local
-behavior; no complete suite, external adapter, or deployment was run here.
+Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
+[Context](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/task/mod.ts),
+[Activity](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/activity/mod.ts), [Workflow](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts),
+[dispatch](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/dispatch.ts),
+[history](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/history.ts), and
+[storage export map](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/package.json).
+See [Observables](observables.md) for that standalone library's versioned
+subscription and operator contract.

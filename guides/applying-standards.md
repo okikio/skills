@@ -10,9 +10,9 @@ are different.
 ## Select all affected owners
 
 Select by changed decisions, not a skill-count limit. For repository engineering,
-use `deliver-software` when installed for authority, naming, schemas, tests,
-documentation, validation, and one final verdict. Domain skills own the public
-behavior. Add these companions only when their decisions are in scope:
+read [software quality](software-quality.md) for authority, naming, schemas,
+comments, tests, documentation, validation and completion. Select the requested
+capability and affected domain owners; no umbrella skill is required. Add these companions only when their decisions are in scope:
 
 | Changed decision | Companion |
 | --- | --- |
@@ -27,7 +27,8 @@ behavior. Add these companions only when their decisions are in scope:
 | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
 | Generator, CI/task, build or release tooling | `build-devtools` |
 | Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
-| Current Okikio utility package API or programming model | `use-okikio` |
+| Packages from `okikio/utils`, when selected by the consumer | `use-utils` |
+| Okikio library such as `@okikio/undent` | `use-okikio` |
 | Material dependency choice or integration | `explore-ecosystems` |
 
 Choose the runtime of the code being reviewed, not the tools you happen to run
@@ -37,7 +38,7 @@ package does not make Deno a supported consumer.
 
 Domain, renderer, and runtime are independent choices. A Solid application
 regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
-`deliver-software`: state placement does not settle tracked reads or the test
+the shared quality contract: state placement does not settle tracked reads or the test
 execution contract. Add `design-interfaces` only if visual judgment is requested.
 Read the selected companion SKILL files before making their decisions; knowing
 a framework or command already does not replace the installed guidance. A
@@ -74,7 +75,7 @@ ordinary obvious choices.
 | Purpose | Apply when | Do not infer |
 | --- | --- | --- |
 | Names make an operation exact at the call site | Use short concrete operations in a coherent namespace; preserve protocol/provider names until an explicit mapping | Every import must be a namespace; `describe`, `it`, `expect`, schemas, and types can remain direct |
-| Schemas own validated data | Use strict Zod v4 for first-party serialized contracts, infer schema-owned types, document meaningful fields; use Standard Schema for validator-neutral integration | Every ephemeral object, callback, live handle, or test fixture needs a schema |
+| Schemas own validated data | Preserve the selected validator; Zod v4 is a default for new TypeScript contracts. Infer schema-owned types, document meaningful fields, and use Standard Schema for validator-neutral integration | Every ephemeral object, callback, live handle, or test fixture needs a schema |
 | Documentation teaches semantics | Document public APIs and non-obvious internal invariants, units, defaults, ownership, failure, and limits | Trivial test setup needs an essay or a mechanical coverage comment |
 | Formatting exposes structure | Follow the local formatter on changed code; expand meaningful groups and long expressions | Unrelated files or Markdown should be reformatted |
 | Tests protect observable behavior | Identify the regression and smallest meaningful proof; preserve visible setup and the selected runner | Mirror private lines or run every scenario for every change |
@@ -96,12 +97,12 @@ computations, async work, and the owner that disposes them. Do not solve a stale
 read by copying React's render/effect recipe. Load the selected renderer
 reference for exact primitives and verify the changed reactive behavior.
 
-For current utility APIs, start from the `okikio/utils` workspace: focused
-`@okikio/*` packages own implementations; `@okikio/utils/*` forwards their public
-entries. Core and application archives supply context for explicit historical
-work, not competing defaults. Verify the consumer's resolved revision and
-exports. A source hash establishes which snapshot was read, not that it remains
-current or has been published.
+For utility APIs from [okikio/utils](https://github.com/okikio/utils), select
+`use-utils` and inspect the consumer's actual resolver and export map. The public
+source establishes implementation at a commit; registry metadata and installed
+artifacts establish release availability. Preserve another existing utility
+owner when it already fits. Historical workspace identities do not override
+the current consumer contract.
 
 Start with the value the caller needs. A CSV parse does not require Context,
 Task, or workflow. When service contracts are needed, distinguish import-safe

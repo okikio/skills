@@ -11,6 +11,9 @@
   "catalog": {
     "typescript": "^5.9.0"
   },
+  "fmt": {
+    "exclude": ["**/*.md"]
+  },
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true,

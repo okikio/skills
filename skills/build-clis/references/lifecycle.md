@@ -8,25 +8,11 @@ resume, or maps failures to exit status.
 
 The executable composition root owns the root lifetime:
 
-```text
-OS/process signal
-       |
-       v
-AbortController / execution context
-       |
-       +--> handler
-       +--> HTTP
-       +--> subprocess
-       +--> browser/context/page
-       +--> queue/work unit
-       +--> file/database/client
-       |
-       v
-ordered cleanup / logger flush
-       |
-       v
-stable process exit
-```
+The executable converts an OS or process signal into its cancellation context.
+Pass that context to handlers, HTTP requests, subprocesses, browser resources,
+queues, work units, and owned file or database operations. Stop new work, perform
+ordered cleanup, dispose selected diagnostic sinks, and return the documented
+process status. Each adapter must implement cancellation for its own resources.
 
 Do not install independent signal handlers in every library. Do not create a new
 root controller in each nested operation unless it is intentionally a child
@@ -47,16 +33,9 @@ ownership clearer. Otherwise preserve the same contract with `try/finally`.
 Injected resources are borrowed by default unless the API explicitly transfers
 ownership.
 
-```text
-caller owns database/client
-      |
-      +--> CLI handler borrows
-      |        |
-      |        +--> operation completes
-      |        +--> resource remains open
-      |
-      +--> composition root disposes later
-```
+A handler borrows the caller's database or client for its operation. Completing
+the command leaves that resource open. The composition root disposes it when
+the caller's larger scope ends.
 
 A resource the command itself creates normally belongs to that command/root and
 must be closed on success, failure, cancellation, and partial initialization.
@@ -92,8 +71,8 @@ Do not hard-code Unix signal assumptions into a runtime-neutral core.
 
 ## Public failure ownership
 
-Domain/use-case code should return or throw structured failures. One executable
-the executable root maps them to human/machine diagnostics and exit classes.
+Domain code returns or throws structured failures. The executable root maps
+them to human or machine diagnostics and stable exit classes.
 
 Useful distinct classes can include:
 
@@ -139,22 +118,27 @@ local checkpointing is a workflow engine.
 ## Resource-specific checks
 
 ### HTTP
+
 Abort response/body reads, release connections according to the client, and do
 not retry after terminal cancellation.
 
 ### Subprocess
+
 Propagate cancellation, close stdio, terminate child process trees according to
 host semantics, and await/reap the process.
 
 ### Browser
+
 Close page/context/browser in ownership order. Do not leave child Chromium
 processes after a command error.
 
 ### Files
+
 Close handles/streams. For staged outputs, distinguish abort/discard from final
 commit/close.
 
 ### LogTape
+
 Application root configures logging. Flush asynchronous sinks and reset/dispose
 configuration according to the selected lifecycle. Reusable writers should not
 hard-code Deno-only stdout/stderr if the core claims runtime neutrality.

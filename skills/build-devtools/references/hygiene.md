@@ -54,12 +54,12 @@ For every suspicious path classify:
 
 Inspect repository instructions, Git status/history, ignore rules, manifests,
 imports, task references, workflows, package `files`, Docker contexts, deployment
-config, and release scripts. Use content/magic, size, mode, and digest—not only
+config, and release scripts. Use content/magic, size, mode, and digest, not only
 extension. A file named `data.db` may be a required test fixture or leaked
 production-like state; a file named `tool` may be source or an 84 MB executable.
 
 Before calling two archives different versions, compare normalized relative
-paths and hashes. The retained `old-finance` and `new-finance` archives contain
+paths and hashes. Two retained application archives with different names contained
 identical source content despite different archive identities; inventing an
 evolution story would be a provenance error.
 

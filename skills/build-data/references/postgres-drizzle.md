@@ -1,13 +1,13 @@
 # PostgreSQL and Drizzle operational design
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 Use this reference for PostgreSQL schema, Drizzle ORM runtime, Drizzle Kit migrations, `postgres.js` client ownership, cross-schema relations, concurrency, and production verification. Treat Drizzle's schema types, query runtime, driver, and Kit artifacts as related but distinct systems.
@@ -68,15 +68,21 @@ For tenant-owned relationships, consider composite keys so the database can prev
 
 ```ts
 // Fragment: schema/table builders come from the selected Drizzle version.
+/** Accounts are uniquely addressable within their owning organization. */
 const account = applicationSchema.table('account', {
+  /** Stable account identity used by both the primary key and tenant reference. */
   id: text().primaryKey(),
+  /** Owning tenant; caller authorization is checked separately. */
   organizationId: text('organization_id').notNull(),
 }, (t) => [
   unique('account_org_id_uq').on(t.organizationId, t.id),
 ])
 
+/** Entries cannot reference an account in another organization. */
 const entry = applicationSchema.table('entry', {
+  /** Tenant copied into the composite foreign key. */
   organizationId: text('organization_id').notNull(),
+  /** Account identity whose organization must match this entry. */
   accountId: text('account_id').notNull(),
 }, (t) => [
   foreignKey({
@@ -96,7 +102,7 @@ do not accept an organization ID merely because a matching database row exists.
 
 ## Drizzle schema and import ownership
 
-In monorepos, inspect actual dependency resolution and class/type identity before centralizing Drizzle imports. Duplicate incompatible copies can break assignability and runtime identity. Choose the consumer's dependency owner; a historical `@utils/db/drizzle` barrel is not a required package or current utility export.
+In monorepos, inspect actual dependency resolution and class/type identity before centralizing Drizzle imports. Duplicate incompatible copies can break assignability and runtime identity. Choose the consumer's dependency owner; an application barrel is a local dependency decision, not a required public utility export.
 
 Separate exports:
 
@@ -117,25 +123,34 @@ Drizzle relations are application query metadata, not PostgreSQL foreign keys. D
 The composition root should own the client and Drizzle wrapper:
 
 ```ts
+/** Owns one native pool and the ORM facade that borrows it. */
 interface DatabaseResource<DB, Client> {
-  db: DB
-  client: Client
-  close: (options?: { timeoutSeconds?: number }) => Promise<void>
+  /** Query facade; it does not independently own the native pool. */
+  readonly db: DB
+  /** Pool retained for driver-specific operations and host shutdown. */
+  readonly client: Client
+  /** Drains pending queries, then closes sockets after the given seconds. @default 5 */
+  close(timeoutSeconds?: number): Promise<void>
 }
 
-function createDatabaseResource(config: DatabaseConfig): DatabaseResource<Database, Sql> {
+/** Opens an owned pool from validated host options; the caller must close it. */
+function openDatabase(config: DatabaseType): DatabaseResource<Database, Sql> {
   const client = postgres(config.url, {
     max: config.maxConnections,
     prepare: config.prepare,
     connect_timeout: config.connectTimeoutSeconds,
     idle_timeout: config.idleTimeoutSeconds,
   })
-  const db = drizzle({ client, schema, logger: config.logger })
-  return { db, client, close: () => client.end({ timeout: 5 }) }
+  const db = drizzle({ client, schema })
+  return { db, client, close: (timeoutSeconds = 5) => client.end({ timeout: timeoutSeconds }) }
 }
 ```
 
-Use the installed driver's exact option and close signatures. This example is an ownership shape, not a copy-paste API guarantee.
+This fragment omits the repository's imports and table schema. Resolve those
+from the installed Drizzle/driver versions. The `DatabaseType` below owns only
+the options this factory actually maps. Add TLS, statement limits and redacted
+query logging through the selected driver/ORM APIs when the host requires them.
+Postgres.js defines its [shutdown timeout in seconds](https://github.com/porsager/postgres#connection).
 
 Decide:
 
@@ -149,23 +164,29 @@ Decide:
 - shutdown order and in-flight drain;
 - query logging/redaction owned by the application's observability layer.
 
-The retained `createDatabase()` constructs the client internally and returns only Drizzle. That can hide `client.end()`; repair the ownership rather than assuming the wrapper closes itself. It correctly separates optional LogTape sink configuration from database construction in the newer client file, while the retained server contains import-time logging configuration as a counterexample. Do not force LogTape if the consumer selected another observability owner.
+If a factory constructs a native client and returns only an ORM facade, check how the host reaches its close operation. Return or retain an explicit disposer and make shutdown ownership clear. Configure logging at host startup, not during import or pool construction. Preserve the consumer's selected observability library.
 
 ## Configuration model
 
 Validate lazily at the composition scope:
 
 ```ts
-interface DatabaseConfig {
-  url: string
-  maxConnections: number
-  prepare: boolean
-  connectTimeoutSeconds: number
-  idleTimeoutSeconds: number
-  statementTimeoutMs: number
-  ssl: 'disable' | 'require' | 'verify-full'
-  logQueries: boolean
-}
+/** Explicit pool options parsed by the host before construction. */
+const DatabaseSchema = z.strictObject({
+  /** PostgreSQL connection URL; credentials must not appear in logs or public errors. */
+  url: z.url({ protocol: /^postgres(?:ql)?$/ }),
+  /** Maximum open connections for this host instance, within the deployment budget. */
+  maxConnections: z.int().positive(),
+  /** Enables prepared statements only when the selected pooler supports them. */
+  prepare: z.boolean(),
+  /** Maximum seconds allowed for establishing a connection. */
+  connectTimeoutSeconds: z.number().positive(),
+  /** Seconds before an idle connection closes; zero disables idle expiry. */
+  idleTimeoutSeconds: z.number().nonnegative(),
+})
+
+/** Validated pool options consumed by openDatabase. */
+type DatabaseType = z.output<typeof DatabaseSchema>
 ```
 
 Importing schema or types should not require environment access, open a connection, or configure global logging. Tests and CLIs should be able to inject an explicit URL/client. Redact credentials from errors and diagnostic configuration.
@@ -200,7 +221,7 @@ At the consuming version, confirm config keys and CLI behavior. The operational 
 
 Use generated SQL migrations as reviewed history. `push` can be useful for disposable exploration but bypasses the same reviewed artifact sequence; do not use it as durable production history by accident.
 
-If intentionally rebuilding the baseline, remove/regenerate the complete migration metadata set coherently. The retained guide notes that deleting only parts of `drizzle/meta` can leave a missing journal. Never repair migration state by guessing which generated files are disposable.
+If the task authorizes rebuilding a baseline, regenerate SQL, snapshots and the journal as one coherent history. Preserve the recoverable previous state and verify the result on a disposable database. Never repair migration state by guessing which generated files are disposable.
 
 ## Transactions and concurrency
 
@@ -242,30 +263,32 @@ Do not send raw SQL, connection URLs, table layout, or driver messages to client
 
 ## Integration sequence
 
-```text
-composition root parses config
-  -> constructs owned postgres.js client
-  -> wraps it in Drizzle with one schema/version
-  -> verifies readiness/migration compatibility
-  -> injects DB capability into services/workers
-  -> runs parameterized transactions/queries
-  -> maps stable database errors
-  -> stops intake, drains work, closes client
-```
+1. composition root parses config.
+2. constructs owned postgres.js client.
+3. wraps it in Drizzle with one schema/version.
+4. verifies readiness/migration compatibility.
+5. injects DB capability into services/workers.
+6. runs parameterized transactions/queries.
+7. maps stable database errors.
+8. stops intake, drains work, closes client.
 
 Schema release:
 
-```text
-schema edit -> generate -> review SQL/snapshot -> empty install -> upgrade fixture
-  -> application integration -> production rollout/observe -> forward repair if needed
-```
+1. schema edit.
+2. generate.
+3. review SQL/snapshot.
+4. empty install.
+5. upgrade fixture.
+6. application integration.
+7. production rollout/observe.
+8. forward repair if needed.
 
 ## Failure and repair
 
 | Signature | Defect | Repair evidence |
 |---|---|---|
 | Migration generates but clean install fails | generation treated as application proof | empty DB apply and schema introspection |
-| Composite FK fails despite unique index | index/constraint semantics confused | named table unique constraint and applied FK |
+| Composite FK creation fails | referenced columns lack a supported unique key | inspect the constraint or qualifying non-partial unique index and apply the FK |
 | Second migration recreates same uniqueness | duplicate declaration | inspect schema and generated diff |
 | Two packages produce incompatible Drizzle types | duplicate version/runtime identity | lockfile resolution and central version owner |
 | Process hangs after tests | client close inaccessible | explicit resource close and zero open-handle test |
@@ -298,7 +321,7 @@ Test:
 
 ## Executable verification
 
-Discover and run the owning repository's pinned generation and migration tasks. Confirm their working directory, configuration, and database target. Do not copy another application's task runner or `utils/db` path.
+Discover and run the owning repository's pinned generation and migration tasks. Confirm their working directory, configuration, and database target. Use the consumer's task runner and actual migration owner.
 
 In a disposable database, apply committed migrations, inspect `pg_constraint`, `pg_indexes`, schemas, and migration history, then run real service queries. Upgrade a copied prior schema. Run two or more concurrent clients against uniqueness and claim paths. Stop the process during in-flight work and assert the pool closes or the documented timeout expires.
 
@@ -316,9 +339,4 @@ In a disposable database, apply committed migrations, inspect `pg_constraint`, `
 
 ## Sources and freshness
 
-PostgreSQL constraint and migration criteria and Drizzle examples remain
-version-sensitive. Verify the installed ORM/Kit/driver, generated SQL, and real
-database behavior. Current `okikio/utils` supplies generic mechanisms; it does
-not prescribe a database schema, Drizzle facade, migration folder, or task runner.
-Historical application observations in the source ledger are provenance, not
-current database API authority.
+Primary references: [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html), [Drizzle migrations](https://orm.drizzle.team/docs/migrations) and [Drizzle transactions](https://orm.drizzle.team/docs/transactions). Verify the installed ORM, Kit, driver and server, then inspect generated SQL and real database behavior. The public utility source does not prescribe an application schema, generic database factory, migration folder or task runner.

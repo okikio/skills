@@ -9,35 +9,11 @@ lifecycle APIs.
 
 A production CLI is a small application with several different contracts:
 
-```text
-argv / environment / config / prompt
-              |
-              v
-       source interpretation
-              |
-              v
-   sparse normalized source values
-              |
-              v
-       precedence resolution
-              |
-              v
-      validated runtime request
-              |
-              v
-          use-case code
-              |
-      +-------+--------+
-      |                |
-      v                v
- live resources     stable result
-      |                |
-      v                v
- diagnostics       stdout/artifact
-      |
-      v
- cleanup / exit
-```
+1. Interpret arguments, environment, configuration, and prompts as sparse source values.
+2. Resolve precedence and validate the complete runtime request.
+3. Pass that request to the application operation.
+4. Keep live resources, diagnostics, and requested results under their distinct owners.
+5. Await the selected stdout or artifact writer, then complete cleanup and exit handling.
 
 The layers can live in one module for a small command. They still need distinct
 ownership so defaults, errors, resources, and output do not leak across them.
@@ -122,9 +98,9 @@ const request = RequestSchema.parse(resolved);
 const result = await inspect(ctx, request, dependencies);
 ```
 
-rather than handlers that reach into ambient process state:
+This counterexample reads ambient process state inside the portable handler:
 
-```ts
+```ts example=counterexample
 async function inspect() {
   const path = Deno.args[0];
   const token = Deno.env.get('TOKEN');
@@ -199,6 +175,7 @@ Verify architecture through behavior:
 6. verify generated help/completion/man without executing project work;
 7. verify packaged/compiled entrypoint uses the same domain behavior.
 
-Grounded in the current CLI guidebooks, Kaiju config handoff, current engineering
-standards, and official package documentation registered in the skill source
-ledger. Version-sensitive APIs must be rechecked against the installed package.
+Use the shared CLI guides, the active repository's configuration contract, and
+official package documentation registered in the skill source ledger. Historical
+configuration examples illustrate ownership. Recheck version-sensitive APIs
+against the installed package.

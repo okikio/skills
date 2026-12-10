@@ -1,290 +1,284 @@
----
-name: apple-design
-description: Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.
----
+# Apple-inspired interaction design
 
-# Apple Design
+These are maintained web design notes adapted from imported material about
+*Designing Fluid Interfaces* (WWDC 2018) and *The Details of UI Typography*
+(WWDC 2020). The examples and numeric values are starting points to test, not
+current Apple API contracts or claims about shipped Apple values. The source
+license remains in [sources/apple-design/LICENSE](sources/apple-design/LICENSE).
 
-## Initial Response
+Read [design judgment](judgment.md) for hierarchy and purpose,
+[shared motion](../../build-web/references/motion.md) for implementation and
+cleanup, and [touch interactions](../../build-web/references/touch-interactions.md)
+for gesture ownership. A visual technique does not replace native control
+semantics, keyboard behavior or a product's established design.
 
-When this skill is first invoked without a specific question, respond only with:
+A direct interaction has a continuous explanation: an action produces feedback,
+the visible object follows the input, and the result remains understandable if
+the user cancels or changes direction. Motion should support that explanation.
 
-> I'm ready to help you build fluid, Apple-style interfaces on the web, my knowledge comes from Apple's WWDC design talks, translated for the web.
+## Respond at the point of interaction
 
-Do not provide any other information until the user asks a question.
-
-How Apple builds interfaces that stop feeling like a computer and start feeling like an extension of you. This knowledge comes from Apple's WWDC design talks — chiefly *Designing Fluid Interfaces* (WWDC 2018) — distilled and translated into the web platform (CSS, Pointer Events, `requestAnimationFrame`, spring libraries like Motion/Framer Motion).
-
-The through-line: **an interface feels alive when motion starts from the current on-screen value, inherits the user's velocity, projects momentum forward, and can be grabbed and reversed at any instant.** Springs are the tool that makes all of this natural, because they are inherently interruptible and velocity-aware.
-
-## The Core Idea
-
-> "When we align the interface to the way we think and move, something magical happens — it stops feeling like a computer and starts feeling like a seamless extension of us."
-
-An interface is fluid when it behaves like the physical world: things respond instantly, move continuously, carry momentum, resist at boundaries, and can be redirected mid-motion. Everything below is a way to get closer to that.
-
-Apple frames design as serving four human needs: **safety/predictability, understanding, achievement, and joy.** Every rule here serves one of them.
-
-## 1. Response — kill latency
-
-The moment lag appears, the feeling of directness "falls off a cliff." Response is the foundation everything else is built on.
-
-- **Respond on pointer-down, not on release.** Highlight a button the instant it's pressed. Waiting for `click`/touch-up to show feedback feels dead.
-- **Be vigilant about every latency.** Audit debounces, artificial timers, transition waits, and the ~300ms tap delay. Anything on the input path that isn't essential is a regression.
-- **Feedback must be continuous *during* the interaction, not just at the end.** For a drag, slider, or drawer, update the UI 1:1 with the pointer the whole way through — never animate only when the gesture completes.
+Show pressed feedback while a native button is active. Commit its action through
+normal button activation so keyboard users, cancellation and assistive
+technology retain the same behavior. Do not move a destructive command from
+`click` to `pointerdown` to make it feel faster.
 
 ```css
-/* Feedback lives on the press, and it's instant */
+/* Color feedback remains available when movement is reduced. */
 .button:active {
-  transform: scale(0.97);
-  transition: transform 100ms ease-out;
+  background: var(--button-pressed);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active {
+    transform: scale(0.97);
+  }
 }
 ```
 
-## 2. Direct manipulation — 1:1 tracking
+The theme owns the normal and pressed color tokens and their contrast. Treat
+0.97 as an example scale, not a required design constant. Audit artificial
+waits, debounce rules and asynchronous transitions on the actual input path.
+A delay needed to avoid duplicate work should have a clear owner and purpose.
 
-> "Touch and content should move together."
+## Track a gesture and its cancellation together
 
-When the user drags something, it must stay glued to the finger — and respect the offset from *where they grabbed it*. Snapping to the element's center on grab breaks the illusion immediately.
+Preserve the offset where the user grabbed an object. Capture the active
+pointer when the gesture requires continued tracking outside the element, and
+release it on completion or cancellation. Track the pointer identifier so a
+second pointer cannot take over the first gesture.
 
-- Use Pointer Events with `setPointerCapture` so tracking continues even when the pointer leaves the element's bounds.
-- Track a short **velocity/position history** (last few `pointermove` events), not just the current point — you'll need velocity at release.
+A gesture owner needs more than a `pointermove` handler:
 
-```js
-el.addEventListener('pointerdown', (e) => {
-  el.setPointerCapture(e.pointerId);
-  const grabOffset = e.clientY - el.getBoundingClientRect().top; // respect where they grabbed
-  // ...track position + timestamp history for velocity
+- Define which movements belong to scrolling and which belong to the control.
+  Set `touch-action` for that decision before the gesture begins.
+- Record position and time samples if release velocity matters. Ignore invalid
+  or zero time intervals and use consistent units.
+- Handle `pointercancel`, lost capture, unmount and navigation. Restore a valid
+  state and release any listeners, timers or animation frames.
+- Keep a keyboard or single-pointer alternative for dragging when the task
+  permits one. A decorative drag must not prevent the primary action.
+
+A movement threshold can distinguish a tap from a drag. Choose it for the
+actual control, pointer types and scrolling behavior; 10 px is an experiment,
+not a universal threshold. Avoid double-tap gestures unless their benefit
+justifies delaying or disambiguating a single tap.
+
+## Interrupt from the visible state
+
+When a user reverses a movement, continue from what is currently displayed.
+Starting at an old logical target causes a jump. Keep the model, visible
+position and animation controls under one owner so cancellation does not leave
+them disagreeing.
+
+CSS transitions can reverse toward a new state. Keyframes and WAAPI need an
+explicit cancellation or retargeting policy. A physics spring can preserve
+velocity through a changing target when its API supports that behavior. Test
+re-grabbing, fast reversals and cancellation rather than choosing an animation
+API by reputation.
+
+For two-dimensional movement, keep both coordinates and velocity components
+consistent. Independent X and Y springs are useful when their targets or
+velocities differ. They still share the gesture's start, cancellation and
+completion ownership.
+
+## Choose spring parameters for their actual API
+
+A damping ratio describes the behavior of a physical spring: 1 is critically
+damped, values below 1 can overshoot, and values above 1 settle without
+oscillation. That ratio is different from a library's damping coefficient.
+Do not pass `damping: 1` to Motion and assume it means a damping ratio of 1.
+
+Use a discrete transition for a simple hover or color change. Use a physics
+spring when momentum, retargeting or a drag handoff is part of the interaction.
+A duration-based spring is useful for coordinated visual timing, but it does
+not necessarily preserve the input velocity. In Motion, duration-based spring
+settings ignore velocity; use its physics settings when velocity matters.
+
+The following Motion fragment omits the owned `position`, `target`,
+`releaseVelocity` and DOM node. Position is in pixels and velocity is in pixels
+per second. The numbers are sample tuning values, not critical-damping claims.
+The gesture owner must stop this animation before taking back direct control.
+
+```ts example=fragment
+import { animate } from "motion";
+
+// The gesture owner keeps these controls until completion or cancellation.
+const movement = animate(position, target, {
+  type: "spring",
+  stiffness: 300,
+  damping: 32,
+  velocity: releaseVelocity,
+  onUpdate: (value) => {
+    node.style.transform = `translateY(${value}px)`;
+  },
 });
 ```
 
-## 3. Interruptibility — the single most important principle
+For an API that expects normalized velocity, divide velocity by the remaining
+distance only after guarding a zero or near-zero distance. Motion's velocity
+option uses the animated value's units per second. Check the installed
+[Motion transition contract](https://motion.dev/docs/react-transitions)
+before translating a platform example.
 
-> "The thought and the gesture happen in parallel."
+## Project a release before choosing its destination
 
-Every animation must be interruptible and redirectable at any moment. A user must be able to grab a moving element mid-flight and reverse it without waiting for the animation to finish. A closing modal the user grabs again should follow the finger — not finish closing first, then reopen.
+For a flickable sheet or card, choose a valid destination from the release
+position and velocity together. Nearest-to-release snapping can ignore the
+user's direction. Projection should still obey allowed positions and the
+product's commit threshold; velocity sign alone does not decide every action.
 
-- **Never lock out input during a transition.**
-- **Always animate from the *presentation* (current) value, never the target value.** On interrupt, read the element's live on-screen transform and start the new animation from there. Starting from the logical/target value causes a visible jump.
-- **Avoid CSS transitions and `@keyframes` for anything gesture-driven** — they can't be smoothly grabbed and reversed mid-flight. Springs animate from the current value by default, which is exactly what interruption needs.
-- **When a gesture reverses, blend velocity — don't hard-cut it.** Replacing one animation with another at a reversal creates a velocity discontinuity, a "brick wall." Spring libraries that carry velocity through a re-target avoid it. (This is what iOS's *additive animations* do natively; on the web, choose a spring library that re-targets from the current velocity.)
-- **Decompose 2D motion into independent X and Y springs.** A single spring on a 2D distance desyncs when X and Y have different velocities.
+This exponential-decay heuristic returns a signed distance in pixels. Its decay
+factor is defined per millisecond, which explains the conversion from pixels
+per second. It models a particular decay curve, not a platform guarantee.
 
-## 4. Behavior over animation — use springs
-
-> "Think of animation as a conversation between you and the object, not something prescribed by the interface."
-
-A pre-scripted, fixed-duration animation can't respond to new input. A spring can — new input just changes the target, and the motion stays continuous. Reach for springs for anything a user can touch.
-
-Apple deliberately replaced the physics triplet (mass/stiffness/damping) with two designer-friendly parameters. Think in these:
-
-- **Damping ratio** — controls overshoot. `1.0` = critically damped, no bounce, smooth settle. `< 1.0` = overshoots and oscillates. Lower = bouncier.
-- **Response** — how quickly the value reaches the target, in seconds. Lower = snappier. **This is not "duration"** — a spring has no fixed duration; its settle time emerges from the parameters.
-
-**Defaults:**
-- Start most UI at **damping `1.0`** (critically damped) — graceful and non-distracting.
-- Add bounce (**damping ~`0.8`**) **only when the gesture itself carried momentum** (a flick, a throw, a drag release). Overshoot on a menu that just faded in feels wrong; overshoot on a card you flicked feels right.
-
-**Concrete values Apple ships:**
-
-| Interaction | Damping | Response |
-| --- | --- | --- |
-| Move / reposition (e.g. PiP) | `1.0` | `0.4` |
-| Rotation | `0.8` | `0.4` |
-| Drawer / sheet | `0.8` | `0.3` |
-
-**Web mapping (Motion / Framer Motion):** the `bounce` + `duration` spring API maps closely to Apple's damping + response. A safe house style is `damping: 1.0` springs everywhere by default; reserve bounce for momentum-driven, physical interactions.
-
-```js
-import { animate } from 'motion';
-
-// Critically damped default (no overshoot)
-animate(el, { y: 0 }, { type: 'spring', bounce: 0, duration: 0.4 });
-
-// Momentum interaction — a little bounce, only because a flick preceded it
-animate(el, { y: target }, { type: 'spring', bounce: 0.2, duration: 0.4 });
-```
-
-## 5. Velocity handoff — the seam between drag and animation
-
-When a gesture ends, the animation must **continue at the finger's exact velocity**, so there's no visible seam between dragging and animating. This is the detail that most separates "fluid" from "fine."
-
-Pass the pointer's release velocity as the spring's initial velocity. Some spring APIs want **relative** velocity — normalize it by the remaining distance to the target:
-
-```
-relativeVelocity = gestureVelocity / (targetValue − currentValue)
-```
-
-Example: element at `y=50`, target `y=150` (100px to go), finger moving 50px/s → initial spring velocity = `50 / 100 = 0.5`. Framer Motion / Motion take absolute px/s velocity directly (`velocity` option), so you usually hand it the raw value.
-
-## 6. Momentum projection — animate to where the gesture is *going*
-
-> "Take a small input and make a big output."
-
-Don't snap to the nearest boundary from the *release point*. Use velocity to **project the resting position** — exactly like scroll deceleration — then snap to the target nearest that projected point. This is what makes a flick feel like it throws the element.
-
-Apple's exact projection function (from the *Designing Fluid Interfaces* sample code):
-
-```js
-// decelerationRate ≈ 0.998 for normal scroll feel; 0.99 for snappier
-function project(initialVelocity /* px/s */, decelerationRate = 0.998) {
-  return (initialVelocity / 1000) * decelerationRate / (1 - decelerationRate);
-}
-
-const projectedEndpoint = currentPosition + project(releaseVelocity);
-const target = nearestSnapPoint(projectedEndpoint);   // choose target from the projection
-animateSpringTo(target, { velocity: releaseVelocity }); // then hand off velocity (§5)
-```
-
-Note: the physics-textbook `v²/(2·decel)` is *not* what Apple ships — use the exponential-decay form above. This is the standard behavior in good bottom-sheets and carousels (Vaul, Embla).
-
-## 7. Spatial consistency — symmetric paths, anchored origins
-
-> "If something disappears one way, we expect it to emerge from where it came."
-
-- **Enter and exit along the same path.** A panel that slides in from the right must dismiss to the right. In-from-right / out-the-bottom feels disconnected and confusing.
-- **Anchor interactions to their source.** A menu, popover, or sheet should originate from the element that triggered it — set `transform-origin` to the trigger, so the spatial relationship between button and content is obvious. (This is the same origin-awareness point as popovers scaling from their trigger, not their center.)
-- **Mirror the easing on reversible transitions** so the outbound path matches the return path (use inverse cubic-bézier control points for the two directions).
-
-## 8. Hint in the direction of the gesture
-
-Humans predict a final state from a trajectory. Intermediate motion should telegraph where things are going — Control Center modules "grow up and out toward your finger." Make the in-between frames point at the outcome, not just interpolate blindly to it.
-
-## 9. Rubber-banding — soft boundaries
-
-At an edge, resist progressively instead of stopping hard. A hard stop reads as "frozen"; continuous resistance reads as "responsive, but there's nothing more here." Apply damping that increases the further past the boundary the user drags.
-
-```js
-// The further past the bound, the less the element follows — real things slow before they stop
-function rubberband(overshoot, dimension, constant = 0.55) {
-  return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+```ts
+/** Estimate the remaining distance for a per-millisecond exponential decay. */
+function project(velocity: number, decay = 0.998): number {
+  if (!Number.isFinite(velocity) || !Number.isFinite(decay) || decay <= 0 || decay >= 1) {
+    throw new RangeError("Use finite velocity and a decay between zero and one.");
+  }
+  return (velocity / 1000) * decay / (1 - decay);
 }
 ```
 
-## 10. Gesture design details (the "feel" checklist)
+Add that distance to the current position, choose a permitted snap target,
+and hand the release velocity to the animation owner. Test stationary,
+positive, negative and fast releases near each limit. Constant-deceleration
+projection uses a different model; do not mix its formula with this factor.
 
-- **Tap:** highlight on touch-*down* (instant), commit on touch-*up*. Add ~10px of hysteresis/hit padding around the target, and allow cancel-by-dragging-away and back.
-- **Drag/swipe:** require a small movement threshold (hysteresis, ~10px) before committing to a direction, then track 1:1.
-- **Detect all plausible gestures in parallel from the first move**, then confidently cancel the losers once intent is clear. Avoid recognizers that only report a *final* state (`swipeleft`-type events) — they throw away the continuous tracking you need for feedback.
-- **Minimize disambiguation delays.** Double-tap detection unavoidably delays single taps; only pay that cost where double-tap truly exists.
+## Resist overscroll without changing the logical limit
 
-## 11. Frame-level smoothness
+A visual overscroll can indicate that the user reached an edge. Keep the
+committed value inside its allowed range and apply resistance only to the
+visual offset. Use the actual viewport or control extent for the model.
 
-Smoothness is about *what's in the frames*, not just the frame rate.
+```ts
+/** Compress a signed visual overshoot while preserving its direction. */
+function rubberband(distance: number, extent: number, resistance = 0.55): number {
+  if (!Number.isFinite(distance) || !Number.isFinite(extent) || extent <= 0 ||
+      !Number.isFinite(resistance) || resistance < 0) {
+    throw new RangeError("Use finite distance, positive extent and nonnegative resistance.");
+  }
+  return (distance * extent * resistance) /
+    (extent + resistance * Math.abs(distance));
+}
+```
 
-- Keep the per-frame positional change below the perception threshold to avoid strobing.
-- For very fast motion, a subtle **motion blur / stretch** encodes speed and reads better than a hard sharp streak.
-- `requestAnimationFrame` is the web's display-synced clock (Apple uses `CADisplayLink`). Animate only compositor-friendly properties — `transform` and `opacity` — and hint with `will-change` where motion is imminent.
+Zero resistance produces no visual overshoot. A positive value limits the
+response as distance grows. Test both directions and release behavior, and
+retain a clear non-motion indication when reduced motion is enabled.
 
-## 12. Materials & depth — translucency conveys hierarchy
+## Keep movement spatially understandable
 
-Apple uses translucent materials as a floating functional layer that brings structure without stealing focus. On the web, approximate with `backdrop-filter`.
+A reversible panel usually enters and exits along the same path. Anchor a
+popover's transform origin near its trigger when that helps explain their
+relationship. Viewport collision handling can move the popover, so use its
+actual rendered placement rather than a fixed origin copied from a mockup.
 
-- **Build nav/toolbars/sheets as translucent layers** (`backdrop-filter: blur()` + a semi-transparent background) with content scrolling underneath — not opaque bars that consume a fixed strip.
-- **Material weight encodes hierarchy:** darker/heavier materials separate structural regions (sidebars); lighter materials draw attention to interactive elements (buttons). **Never stack a light translucent surface on another** — legibility collapses.
-- **Bigger surfaces should read as thicker:** stronger blur + a deeper shadow than small chips. Consider context-aware shadow — heavier over busy/text content for separation, lighter over plain backgrounds.
-- **Dim to focus, separate to keep flow.** A modal task pairs the surface with a dimming scrim and pushes the background back/down. A parallel, non-blocking panel uses translucency and offset *without* a scrim so the flow isn't broken. For stacked sheets, progressively dim and push back each parent layer.
-- **Vibrancy keeps text legible over changing backgrounds.** Over blurred/translucent surfaces, don't use flat gray text — use higher-contrast, slightly heavier weight, and a small letter-spacing bump. Put color on a solid layer, not the translucent foreground.
-- **Scroll edge effects, not hard dividers.** Instead of a 1px border under a sticky header, fade a small blur/gradient mask where content meets floating chrome — only where floating UI actually overlaps content.
-- **Materialize, don't just fade.** For glass/blur surfaces, animate blur radius and scale together on enter/exit, so the surface reads as a real material arriving rather than a plain opacity fade.
+Intermediate movement should point toward the result. A card expanding into
+details can preserve position and identity; unrelated motion across the screen
+can make that connection harder to follow. Symmetry is a design choice, not a
+reason to force identical timing on opening and closing.
+
+Use `requestAnimationFrame` for browser-synchronized updates. Prefer transform
+and opacity where they express the movement, then profile the actual element
+and device. Large layers, filters and compositing can still be expensive.
+Apply `will-change` only for a measured benefit and remove it after the work.
+
+## Use material and depth to explain hierarchy
+
+A translucent surface can suggest content beneath a floating layer. Solid
+surfaces remain appropriate for legibility, performance and the product style.
+Do not replace a usable navigation bar with translucency merely to resemble a
+platform screenshot.
+
+When translucency is useful, test the foreground over the busiest expected
+background. Contrast depends on the composited result. Stacking translucent
+surfaces or animating a blur can make both contrast and rendering cost harder
+to predict. Provide a solid base and an optional enhancement.
 
 ```css
 .toolbar {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.4); /* bright top edge = light catching the material */
+  color: #111;
+  background: #fff;
+  border-block-end: 1px solid #767676;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .toolbar {
+      background: rgb(255 255 255 / 0.92);
+      backdrop-filter: blur(12px);
+    }
+  }
 }
 ```
 
-## 13. Multimodal feedback — motion + sound + haptics
+These colors illustrate a solid fallback; a product implementation should use
+its existing semantic tokens and verify the final contrast. A modal requires
+correct focus and background interaction behavior as well as visual depth.
+A non-modal panel should preserve access to the surrounding task.
 
-Three rules for combining senses (from *Designing Audio-Haptic Experiences*):
+## Preserve feedback across preferences and capabilities
 
-1. **Causality** — it must be obvious what caused the feedback. Trigger it on the actual causal event (the toggle flipping, the item snapping home), and match its character to the action's physicality.
-2. **Harmony** — the visual, the sound, and the haptic must fire on the **same frame**. Latency between them destroys the illusion. Don't let a CSS transition lag the audio/haptic (Vibration API).
-3. **Utility** — add feedback only where it earns its place. Reserve haptics/sound for meaningful moments (success, error, commit, snap). Over-feedback trains users to ignore all of it.
+Use reduced motion to remove large translation, elastic overshoot and parallax.
+Keep useful static state changes; a short fade is optional, not mandatory.
+When the preference changes during an animation, stop or finish the owned work
+and restore the correct state, focus and cleanup. A CSS rule does not cancel a
+running JavaScript animation.
 
-## 14. Reduced motion & accessibility
+Provide solid surfaces as the base when transparency support or preferences
+are unavailable. Check higher-contrast and forced-color modes on the actual
+controls. Avoid a global `transform: none !important`: transforms can also
+position a panel, so removing them can break the layout.
 
-Reduced motion doesn't mean *no* feedback — it means a gentler, non-vestibular equivalent. Respond to three independent signals and bake them into your components:
+Optional sound and haptics need a clear cause, appropriate timing and a user
+preference. Browser and device support varies; they cannot be the only signal
+for success, failure or a required action. Do not promise frame-perfect
+synchronization among independent hardware systems.
 
-- **`prefers-reduced-motion: reduce`** — replace slides/springs/parallax with short opacity **cross-fades or static transitions**. Drop elastic/overshoot. Keep opacity/color changes that aid comprehension.
-- **`prefers-reduced-transparency: reduce`** — make translucent surfaces frostier/solid: raise background opacity, drop the blur.
-- **`prefers-contrast: more`** — near-solid backgrounds with a defined, contrasting border.
+## Build typography as a readable system
 
-Also: avoid full-viewport moving backgrounds, slow looping oscillations (near 0.2 Hz / one cycle per 5s), and abrupt brightness jumps (ease dark↔light theme changes). Make large moving objects semi-transparent while they travel, and fade big surfaces out during a large reposition and back in once settled.
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  .sheet { transition: opacity 200ms ease; transform: none !important; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .toolbar { background: white; backdrop-filter: none; }
-}
-```
-
-## 15. Typography — optical sizing, tracking, leading
-
-Apple designs type to change shape with size; the same discipline applies on the web. (From *The Details of UI Typography*, WWDC 2020.)
-
-- **Tracking (letter-spacing) is size-specific — never one value for all sizes.** Large display text wants *negative* tracking (letters read too far apart as they grow); small text wants slightly *positive* tracking for legibility. A fixed `letter-spacing` is wrong somewhere. Tighten headings, leave body near `0`.
-- **Leading (line-height) tracks size inversely.** Tight on large headings, looser on body copy. Increase it for scripts with tall ascenders/descenders; tighten it for dense, information-heavy UI.
-- **Build hierarchy from weight + size + leading as a set,** not size alone. Emphasize with weight — it adds presence without taking more space.
-- **Respect the user's text-size setting** (Dynamic Type). Scale layout *with* the text — spacing in `rem`/`em`, not fixed px — so a larger font doesn't break the layout.
-- **Default to the platform's system font** before a custom face; it already ships optical sizing, tracking tables, and legibility tuning. Override only with a reason.
+Choose family, size, weight, line height and spacing together. Tracking and
+optical sizing depend on the font and script; negative tracking is not a rule
+for every heading. Use the existing design's type system and inspect actual
+content, including long labels, numbers and translated text.
 
 ```css
-:root { font: 100%/1.5 system-ui, sans-serif; } /* body: system font, comfortable leading */
+:root {
+  font: 100%/1.5 system-ui, sans-serif;
+}
 
 .display {
   font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.05;        /* tight leading for large text */
-  letter-spacing: -0.02em;  /* negative tracking as it grows */
+  line-height: 1.1;
   font-optical-sizing: auto;
 }
 ```
 
-## 16. Design foundations — the eight principles
+These are starting values for a specimen, not universal reading settings.
+Test zoom and text-size changes with the surrounding controls, spacing and
+wrapping. Font optical sizing only has an effect when the selected font
+supports it. A system font is a useful default when the product has no chosen
+family; it does not justify replacing an established brand font.
 
-The motion and craft above serve Apple's eight design principles (*Principles of Great Design*, WWDC 2026). Use these as the names you reason with:
+## Review the whole task
 
-1. **Purpose.** Make with intention; decide what *not* to build. Every feature asks for the user's time, attention, and trust — spend that budget only where it pays off.
-2. **Agency.** Keep people in control: offer choices, don't force a single path. Back it with forgiveness — easy undo for slips, a confirmation dialog only for genuinely destructive, irreversible actions (use sparingly; overusing it trains people to click through).
-3. **Responsibility.** Act in the user's interest. Privacy: ask at the right moment, only for what's needed, transparently. Safety: anticipate misuse and harm — especially with AI (an allergy-aware recipe app must not suggest a harmful ingredient). Add previews, confirmations, disclaimers; cut a feature whose risk outweighs its value.
-4. **Familiarity.** Build on what people already know. Use metaphors that are neither too literal nor too abstract (a trash can means delete), and honor their physics. Be consistent: things that look the same must behave the same and live in the same place (close is always top-left on macOS) so people can predict what happens next. Only break a familiar pattern if you can prove it's better — then test it, don't assume.
-5. **Flexibility.** Design for different contexts, devices, and the full range of abilities. Adapt to the platform (iPhone = quick touch; desktop = deep workflows with precise pointer control) and to the situation. Design inclusively (age, language, expertise, accessibility). When no single layout fits everyone, let people personalize — rearrange controls, hide what they don't use.
-6. **Simplicity — not minimalism.** Strip the unnecessary so the core purpose shines; burying everything in one place looks minimal but isn't simple. Be concise (plain language, no jargon, fewer steps) and clear (use hierarchy — order, spacing, contrast — so the most important thing is the most obvious). Every element earns its place; sometimes *adding* context simplifies (a video scrubber that shows time remaining). Show the common path first, advanced options one level deeper.
-7. **Craft.** Uncompromising attention to detail builds trust. Beautiful typography, colors that adapt to light/dark, clear iconography, and responsive animations that give immediate, natural feedback. Nothing is random — every spacing, timing, and alignment value is a deliberate choice you can defend. Jittery scroll, misaligned icons, and layouts that break on rotation read as carelessness. Craft needs iteration and longevity — keep evolving the design as features and hardware change.
-8. **Delight.** The result of getting the other seven right, not confetti tacked on top. Decide the emotion you want people to feel (calm, confident, excited) and reinforce it in every decision.
+Use these questions to connect visual craft to the user's goal:
 
-Tactical rules that serve these:
+| Concern | Review question |
+| --- | --- |
+| Purpose | Does the screen help the user complete a concrete task? |
+| Agency | Can the user cancel, undo or recover at the appropriate points? |
+| Responsibility | Does the design expose consequences and preserve privacy? |
+| Familiarity | Do labels, placement and behavior support a predictable model? |
+| Flexibility | Does the task work across supported devices, inputs and abilities? |
+| Simplicity | Is the common path clear, with detail available when needed? |
+| Craft | Do content, layout, timing and state transitions agree? |
+| Delight | Does the finished interaction support the intended feeling without distraction? |
 
-- **Feedback comes in four kinds:** status, completion, warning, error. Confirm meaningful actions, expose ongoing status, warn before problems, validate inline (not on submit).
-- **Wayfinding.** Every screen should answer: Where am I? Where can I go? What's there? How do I get out? Never trap the user.
-- **Grouping & mapping.** Proximity implies relationship; place a control near what it affects and arrange controls to mirror what they change. If you need a label to explain a control, the mapping is weak.
-- **Direct, specific labels beat safe generic ones.** Name nav items for their contents ("Progress", "Library"), not vague umbrellas ("Home"). Specificity creates predictability.
-
-## 17. Process
-
-- **Prototype interactively — an interactive demo is worth "a million static designs."** You discover the interface by building and playing with it; a working prototype also sets a concrete bar that prevents a mediocre final implementation.
-- **Design interaction and visuals together.** "You shouldn't be able to tell where one ends and the other begins." Motion is not a layer added after the pixels.
-- **Test with real people in real context**, and review motion with fresh eyes — play it in slow motion / frame-by-frame to catch what's invisible at full speed.
-
-## Quick Reference
-
-| Need | Technique | Concrete value |
-| --- | --- | --- |
-| Default UI spring | Critically damped, no overshoot | `damping 1.0`, `response 0.3–0.4` |
-| Momentum / flick spring | Under-damped, slight bounce | `damping ~0.8`, `response 0.3–0.4` |
-| Gesture → spring velocity | Hand off release velocity | `gestureVelocity / (target − current)` if normalized |
-| Flick landing point | Project momentum | `current + (v/1000)·d/(1−d)`, `d ≈ 0.998` |
-| Interrupt cleanly | Start from presentation (live) value | read the on-screen transform |
-| Avoid reversal "brick wall" | Carry velocity through re-target | spring that blends velocity |
-| Reversible transition | Mirror the easing curve | inverse cubic-bézier |
-| Decide reverse vs. commit | Use velocity **sign**, not position | at release |
-| 1:1 drag | Pointer Events + capture | respect the grab offset |
-| Feedback | On pointer-down, continuous | never only at the end |
-| Boundary | Rubber-band, don't hard-stop | progressive resistance |
-| Translucent chrome | `backdrop-filter` layer | content scrolls under |
-| Type tracking | Size-specific, never fixed | tighten large text (`-0.02em`), body near `0` |
-| Reduced motion | Cross-fade, not slide/spring | `@media (prefers-reduced-motion)` |
+Prototype the interaction with real content, then test cancellation, reversal,
+keyboard use and recovery with the same care as its successful path. Inspect
+motion frame by frame when a transition feels wrong. Keep the decision record
+focused on what changed for the user and the evidence that supports it.

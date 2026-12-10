@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "readability-ownership-20261025",
-  "targetSkill": "deliver-software",
+  "targetSkill": "write-docs",
   "companions": [],
   "evaluateCases": [
     "readability-deliver-software-valid-unseen-20261025"

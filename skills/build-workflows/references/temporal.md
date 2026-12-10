@@ -1,13 +1,13 @@
 # Temporal TypeScript architecture and operations
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 ## Contents
@@ -72,13 +72,18 @@ Activity contract and implementation:
 
 ```ts
 // activities/imports.ts
+/** Side effects available to the import workflow; implementations run outside replay. */
 export interface ImportActivities {
+  /** Stores parsed content outside history and returns bounded artifact references. */
   readonly parseUpload: (input: ParseUploadInput) => Promise<ParsedArtifact>
+  /** Commits a batch using the stable operation key so a retried call cannot duplicate it. */
   readonly publishBatch: (input: PublishBatchInput) => Promise<PublishResult>
+  /** Reconciles required receipts and publishes the terminal import summary. */
   readonly finalizeImport: (input: FinalizeInput) => Promise<ImportSummary>
 }
 
-export function makeImportActivities(deps: ImportActivityDeps): ImportActivities {
+/** Binds activities to host-owned parser and store clients without acquiring resources. */
+export function createActivities(deps: ImportActivityDeps): ImportActivities {
   return {
     parseUpload: async (input) => await deps.parser.parse(input),
     publishBatch: async (input) => await deps.store.publishIdempotently(input),
@@ -105,6 +110,7 @@ const { parseUpload, publishBatch, finalizeImport } =
     },
   })
 
+/** Coordinates retryable activities; durable I/O remains inside their implementations. */
 export async function publishImport(input: PublishImportInput): Promise<ImportSummary> {
   const artifact = await parseUpload(input)
 
@@ -129,23 +135,31 @@ This is illustrative. A real parser should usually store a large manifest/blob
 outside history and return references, not thousands of batches in a workflow
 result. Validate exact SDK option names against the installed version.
 
-Worker:
+The Node worker borrows one connection until polling and activity execution
+stop. Its `finally` block also closes the connection if worker construction
+fails. Decode the module URL through `fileURLToPath` so spaces and platform path
+syntax remain correct:
 
 ```ts
 import { NativeConnection, Worker } from "@temporalio/worker"
+import { fileURLToPath } from "node:url"
 import * as activities from "../activities/imports.ts"
 
 const connection = await NativeConnection.connect({ address: config.address })
-const worker = await Worker.create({
-  connection,
-  namespace: config.namespace,
-  taskQueue: "imports-v1",
-  workflowsPath: new URL("../workflows/mod.ts", import.meta.url).pathname,
-  activities: activities.makeImportActivities(resources),
-  maxConcurrentActivityTaskExecutions: config.activityConcurrency,
-})
-
-await worker.run()
+try {
+  const worker = await Worker.create({
+    connection,
+    namespace: config.namespace,
+    taskQueue: "imports-v1",
+    workflowsPath: fileURLToPath(new URL("../workflows/publish-import.ts", import.meta.url)),
+    activities: activities.createActivities(resources),
+    maxConcurrentActivityTaskExecutions: config.activityConcurrency,
+  })
+  await worker.run()
+} finally {
+  // The worker must release its reference before the host closes this connection.
+  await connection.close()
+}
 ```
 
 Host/runtime details differ across Node and Deno. Verify the Temporal TypeScript
@@ -226,13 +240,18 @@ import {
   setHandler,
 } from "@temporalio/workflow"
 
+/** Approval message whose processing is observed through progress or the result. */
 export const approve = defineSignal<[ApproveInput]>("approve")
+/** Read-only view of the workflow's current approval and mapping state. */
 export const progress = defineQuery<Progress>("progress")
+/** Validated mapping replacement that returns the previous mapping version. */
 export const correctMapping = defineUpdate<MappingVersion, [CorrectMappingInput]>(
   "correctMapping",
 )
 
+/** Waits for approval while exposing deterministic query and update handlers. */
 export async function reviewedImport(input: ReviewedImportInput) {
+  // These values belong to this workflow history and are reconstructed on replay.
   let approved: ApproveInput | undefined
   let mapping = input.mapping
 
@@ -442,6 +461,7 @@ find it.
   and https://docs.temporal.io/develop/safe-deployments
 - TypeScript SDK API: https://typescript.temporal.io/ (package/API signatures are
   version-sensitive; typecheck examples against the installed SDK).
-- Attachment, verified 2026-07-17: `evidence/app/new-finance/.agents/research/inngest_effect_architecture_handoff.md`
-  (comparative design evidence only; the supplied repositories do not implement
-  a Temporal runtime).
+- [Worker connection ownership](https://typescript.temporal.io/api/namespaces/worker)
+  and [Node file URL conversion](https://nodejs.org/api/url.html#urlfileurltopathurl-options)
+  establish the host cleanup and path-conversion pattern. The example still
+  needs the consumer's actual SDK, workflow bundle and Temporal service tests.

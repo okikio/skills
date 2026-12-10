@@ -1,13 +1,12 @@
 # Effect services and Layers
 
-## Current utility scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts and read the
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution and read the
 service reference for definitions, compilation, and Fetch runtime ownership.
 The rules below apply to the selected implementation, not a required app layout.
 Hono validation examples apply only to a Hono-owned validation path; compiled
-services supply validated `input` and their own rejection contract. Historical
-sources establish their dated observations, not current exports or defects.
+services supply validated `input` and their own rejection contract. Verify each example against the resolved artifact before implementation.
 
 
 ## Contents
@@ -54,19 +53,23 @@ Define a service around domain capabilities, not a concrete library:
 ```ts
 import { Context, Effect } from "effect"
 
-export interface FamilyServiceShape {
+/** Family operations after current membership has established the caller's scope. */
+export interface Families {
+  /** Retrieves the authorized family or reports an expected store/domain failure. */
   readonly get: (
     scope: FamilyScope,
   ) => Effect.Effect<Family, FamilyNotFound | FamilyStoreUnavailable>
+  /** Commits preferences, then records an audit event; audit failure does not undo the commit. */
   readonly updatePreferences: (
     scope: FamilyScope,
     patch: PreferencesPatch,
-  ) => Effect.Effect<Family, FamilyNotFound | PreferencesConflict>
+  ) => Effect.Effect<Family, FamilyNotFound | PreferencesConflict | FamilyStoreUnavailable | AuditUnavailable>
 }
 
+/** Dependency tag through which programs request the family capability. */
 export class FamilyService extends Context.Tag("app/FamilyService")<
   FamilyService,
-  FamilyServiceShape
+  Families
 >() {}
 ```
 
@@ -77,6 +80,7 @@ transactions from low-level store operations.
 An implementation can depend on other services in its Layer construction:
 
 ```ts
+/** Borrows the host's store and audit service instead of acquiring them per request. */
 export const FamilyServiceLive = Layer.effect(
   FamilyService,
   Effect.gen(function* () {
@@ -98,7 +102,11 @@ export const FamilyServiceLive = Layer.effect(
 )
 ```
 
-The example is structural. Confirm the exact Effect version's `Context.Tag`,
+The example is structural. Its application-owned error types include store and
+audit failures. The audit call follows the preference commit, so audit failure
+cannot roll that commit back. Use an outbox in the store transaction when both
+records must be durable together; do not blindly retry the whole mutation.
+Confirm the exact Effect version's `Context.Tag`,
 `Layer.effect`, and service helper APIs before copying syntax.
 
 ## Layer construction
@@ -119,6 +127,7 @@ within a build graph; rebuilding the graph per request can recreate pools,
 clients, and background fibers.
 
 ```ts
+/** Owns one database client for the Layer scope and closes it when that scope ends. */
 export const DatabaseLive = Layer.scoped(
   Database,
   Effect.acquireRelease(
@@ -138,16 +147,14 @@ within a bound, or fails the host. Do not silently discard cleanup errors.
 
 Compose from leaves toward the host:
 
-```text
-Config
-  -> Log/trace exporters
-  -> Database and external clients
-  -> Stores/gateways
-  -> Domain services
-  -> Workflow clients
-  -> HTTP handlers
-  -> Host runtime
-```
+1. Config.
+2. Log/trace exporters.
+3. Database and external clients.
+4. Stores/gateways.
+5. Domain services.
+6. Workflow clients.
+7. HTTP handlers.
+8. Host runtime.
 
 At every Layer construction point, answer:
 
@@ -161,6 +168,7 @@ At every Layer construction point, answer:
 Use a single application Layer exported from the service's runtime module:
 
 ```ts
+/** Host graph that shares store, database and observability dependencies. */
 export const AccountsLive = Layer.mergeAll(
   FamilyServiceLive,
   PreferencesServiceLive,
@@ -183,12 +191,17 @@ Give expected errors stable discriminants and safe fields:
 ```ts
 import { Data } from "effect"
 
+/** The requested family is absent within the caller's authorized scope. */
 export class FamilyNotFound extends Data.TaggedError("FamilyNotFound")<{
+  /** Requested identity, suitable for internal correlation under the logging policy. */
   readonly familyId: string
 }> {}
 
+/** The caller's revision no longer matches the current preferences. */
 export class PreferencesConflict extends Data.TaggedError("PreferencesConflict")<{
+  /** Family whose preferences must be reloaded before another update. */
   readonly familyId: string
+  /** Revision the caller used as its optimistic-write precondition. */
   readonly expectedRevision: number
 }> {}
 ```
@@ -218,6 +231,7 @@ whole process: transaction, temporary file, stream subscription, lease,
 connection, or child fiber group.
 
 ```ts
+/** Borrows a temporary export file for one effect and removes it on every scoped exit. */
 export const withExportFile = <A, E, R>(
   use: (file: ExportFile) => Effect.Effect<A, E, R>,
 ) => Effect.scoped(
@@ -246,12 +260,14 @@ Resolve config once at the host composition root. A Layer may consume a validate
 service, but should not independently reload `.env`, c12 files, or process env.
 
 ```ts
+/** Validated host configuration supplied once before request execution. */
 export class AccountsConfig extends Context.Tag("app/AccountsConfig")<
   AccountsConfig,
   z.output<typeof AccountsConfigSchema>
 >() {}
 
-export const AccountsConfigLayer = (input: unknown) =>
+/** Parses explicit host input; invalid configuration fails before serving traffic. */
+export const configLayer = (input: unknown) =>
   Layer.succeed(AccountsConfig, AccountsConfigSchema.parse(input))
 ```
 
@@ -299,6 +315,7 @@ app.use("*", async (c, next) => {
   await next()
 })
 
+/** Ends admission before draining requests and disposing their shared runtime. */
 const close = async () => {
   stopAdmission()
   await drainRequests()
@@ -315,6 +332,7 @@ indefinitely by default.
 Provide small deterministic Layers:
 
 ```ts
+/** Deterministic family service for tests that do not claim storage or audit behavior. */
 export const FamilyServiceTest = Layer.succeed(FamilyService, {
   get: (scope) => Effect.succeed(familyFixture(scope.familyId)),
   updatePreferences: (_scope, patch) => Effect.succeed(updatedFamily(patch)),
@@ -354,19 +372,17 @@ Test:
 - Do not wrap an already managed pool with a finalizer that closes it per call.
 - Do not mix multiple logging transports without an explicit routing owner.
 
-The uploaded code pins `effect` 3.21.x and `@effect/workflow` 0.18.x while its
-Deno imports use major ranges. Current official Effect material describes
-Workflows as alpha. Confirm exact APIs against the installed versions and pin a
-tested compatibility set before production use. The patterns in this reference
-are stable architectural guidance; copied API syntax still requires typecheck.
+The code examples follow the Effect 3 API family. Resolve the exact installed
+Effect and integration package versions before copying signatures. Pin a tested
+compatibility set for production use; a major-range import is not an exact pin.
+The architecture applies across implementations, but the API syntax needs the
+consumer's typecheck and lifecycle tests.
 
 ## Sources and freshness
 
-- Effect official documentation: https://effect.website/docs/ and monorepo
-  https://github.com/Effect-TS/effect (primary sources, checked 2026-07-17).
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/workflows/`,
-  especially tests using `Layer`, `ManagedRuntime`, and `WorkflowEngine.layerMemory`
-  (observed source; not production durability evidence).
-- Version line: uploaded manifests pin `effect` `^3.21.3`. `Context.Tag`,
-  `Layer`, `ManagedRuntime`, Scope, and helper signatures are version-sensitive;
-  typecheck every example against the repository lockfile.
+- [Effect documentation](https://effect.website/docs/) and [Effect source](https://github.com/Effect-TS/effect) are the primary API references.
+- [`@effect/workflow` 0.18.2 metadata](https://registry.npmjs.org/@effect/workflow/0.18.2) was rechecked 2026-11-26 for the versioned workflow example. Its Effect peer range is `^3.21.2`; it also declares RPC, Platform and Experimental peer dependencies.
+
+This reference does not assert the latest release or a durable adapter. `Context.Tag`,
+`Layer`, `ManagedRuntime`, Scope and workflow integration signatures are
+version-sensitive. Verify the actual lockfile and public artifact.

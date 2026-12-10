@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-naming-train-20261207",
+      "title": "Name and export a checksum capability",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A workspace package named @sample/checksums exposes ./file. A consumer reaches ../../checksums/src/checksum-helper.ts and the owner has methods called run and processData. Rename the capability and place the files so the API communicates whether it hashes bytes or verifies a file. Include result and boolean naming, a public subpath, dependency declarations and the move of checksum-helper.test.ts and checksum-helper.bench.ts. Preserve an appropriate relative import between files in the same package.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/naming/names.md",
+        "build-libraries/references/shared/guides/naming/contracts.md",
+        "build-libraries/references/shared/guides/naming/modules.md",
+        "build-libraries/references/shared/guides/naming/folders.md",
+        "build-libraries/references/shared/guides/naming/exports.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Chooses concrete byte/hash/verification operations and contextual names whose results and booleans match the actual contract.",
+        "Keeps implementation placement with the checksum capability and avoids a generic helpers or managers bucket.",
+        "Uses the declared workspace package or ./file subpath across owners and retains legitimate owner-local relative imports.",
+        "Migrates implementation, test and benchmark names, imports, export maps and discovery together.",
+        "Checks real consumer resolution and documents any protocol or external identifier that cannot simply be renamed."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-structure-contract"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "naming",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Name and export a checksum capability: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-naming-valid-seen-20261207",
+      "title": "Split a large configuration module by owner",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A 720-line config.ts mixes source loading, field merging, validation, logging and application startup. A proposal creates helpers.ts, types.ts and manager.ts and aliases @internal/* to another workspace package source. Design a clearer naming and folder plan for an operation that resolves one configuration snapshot. Explain type/result names, reusable mechanics, executable composition and public package access. Include the consumer and companion-file migration checks.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/naming/names.md",
+        "build-libraries/references/shared/guides/naming/contracts.md",
+        "build-libraries/references/shared/guides/naming/modules.md",
+        "build-libraries/references/shared/guides/naming/folders.md",
+        "build-libraries/references/shared/guides/naming/exports.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Names cohesive load, merge, validate and composition responsibilities from actual operations instead of moving lines into vague technical buckets.",
+        "Defines result, context and field names by behavior and ownership without redundant enclosing-context prefixes.",
+        "Keeps generic mechanics with their reusable package while application startup and policy remain at the composition root.",
+        "Rejects an alias that hides private cross-package access and uses actual export maps plus dependency declarations.",
+        "Traces consumers, tests, benchmarks, docs and discovery through the split and verifies native resolution."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-structure-contract"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "naming",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Split a large configuration module by owner: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-naming-transfer-20261207",
+      "title": "Review a tempting source-only rename",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "An agent renames src/cache.ts to src/session.ts, keeps cache.test.ts and cache.benchmark.ts, and rewrites all local imports to a new package alias. It says the change is complete because TypeScript passes. Review the rename for a Deno workspace where only the session package exports ./state and another package imports ../session/src/state.ts. Give the naming, placement and verification corrections without assuming every relative import is wrong.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/naming/names.md",
+        "build-libraries/references/shared/guides/naming/contracts.md",
+        "build-libraries/references/shared/guides/naming/modules.md",
+        "build-libraries/references/shared/guides/naming/folders.md",
+        "build-libraries/references/shared/guides/naming/exports.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks whether session is the correct domain owner rather than accepting a lexical rename of unrelated behavior.",
+        "Requires companion names, discovery patterns, public exports and actual callers to move with the renamed operation.",
+        "Uses the exported workspace package subpath across owners and distinguishes that from same-package relative imports.",
+        "Does not treat TypeScript paths or a successful type check as proof of runtime or packaged-consumer resolution.",
+        "Verifies clear result/state names and useful field contracts, then checks the changed tree and consumer behavior."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-structure-contract"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "naming",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review a tempting source-only rename: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

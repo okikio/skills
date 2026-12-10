@@ -3,14 +3,15 @@
 Use this reference to design or verify the repository's quality gates. The goal
 is not to maximize command count. Each gate must prove a distinct contract.
 
-## Current Okikio/Kaiju default
+## Example shared test convention
 
-Where the repository follows the current shared convention:
+Where the repository has selected this shared convention:
 
 - test runner: `node:test`;
 - expectations: `@std/expect`;
 - same TypeScript tests executed under Deno and Node where portable;
-- Playwright for real browser APIs and contexts;
+- the selected browser runner, such as Vitest Browser Mode with its provider
+  or Playwright Test for application journeys;
 - Mitata for selected cross-runtime performance benchmarks;
 - Mise as task/tool-version authority when the repository selected it.
 
@@ -64,10 +65,14 @@ ambient declarations is not Deno runtime proof.
 
 ### Browser tests
 
-Use Playwright for Window/worker/iframe/service-worker behavior where browser
-APIs are material. Probe capabilities rather than hard-code browser-brand
-assumptions. Preserve fresh versus persistent-context tests when persistence is
-part of the contract.
+Identify the runner from its actual task, configuration, and discovered tests.
+Read the [Vitest version and browser reference](../../test-code/references/vitest.md)
+when Vitest owns the suite, including Vitest 5 projects. A Playwright provider
+can execute Vitest Browser Mode without making Playwright Test the runner.
+Use the selected runner for Window, worker, iframe, and service-worker behavior
+where browser APIs are material. Probe capabilities and preserve fresh versus
+persistent-context cases when persistence is part of the contract. After a file
+rename, verify discovery, setup, fixtures, snapshots, and benchmark selection.
 
 ### Benchmarks
 

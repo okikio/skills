@@ -2,10 +2,10 @@
 
 ## Mental model
 
-A gateway owns a network hop. It derives method/path ownership from imported
-service definitions, then forwards requests under explicit edge policy. A
-mount describes the origin; it does not instantiate a service. Compilation
-checks static route/policy data, not upstream business behavior.
+A gateway owns a network hop. It derives method/path routing from live service
+definitions or an explicitly admitted artifact, then applies host forwarding
+policy. A mount describes the origin; it does not instantiate a service.
+Compilation checks static route/policy data, not upstream business behavior.
 
 The origin still owns validation, domain authorization, and storage. Edge
 authentication is not permission to a domain record. For a local Fetch handler,
@@ -13,21 +13,26 @@ use in-process composition rather than creating a network gateway.
 
 ## Current utility composition
 
-Resolve current `okikio/utils` public entries and the consumer revision:
+Resolve `@okikio/server/gateway` from the verified source or installed artifact.
+Use `use-utils` to check publication separately from the source version:
 
-```text
-exact ServiceDefinition + origin -> gateway.mount
-mounts + edge policies -> gateway.define -> gateway.compile
-compiled graph + transport/adapters -> gateway.create -> fetch(Request)
-```
+| Stage | Inputs | Operation and result |
+| --- | --- | --- |
+| Mount | Exact `ServiceDefinition` and origin | `gateway.mount` creates the mount. |
+| Compile | Mounts and edge policies | `gateway.define` and `gateway.compile` produce the graph. |
+| Serve | Compiled graph and transport adapters | `gateway.create` exposes `fetch(Request)`. |
 
-Imported definitions are the route source. A provided service manifest can
-check deployment drift; it does not replace the imported route contract.
-The deployment host owns sockets, process lifetime, and upstream startup.
+Imported definitions supply route identity for `mount()`. The explicit
+`mountArtifact()` path instead validates and snapshots an owner-projected
+routing manifest and OpenAPI document. The host must select admitted route IDs,
+resolve the origin, bind foreign authentication IDs and map caller security
+schemes. Serialized data never impersonates a local definition object.
+The deployment host owns sockets, process lifetime and upstream startup.
 
-Inspect the current manifest and public module rather than importing an
-unexported `server/gateway/openapi` or client path. Telemetry adapters belong
-to the telemetry package; the application owns backend configuration.
+The inspected manifest declares `@okikio/server/gateway/openapi`,
+`@okikio/server/gateway/artifact` and `@okikio/server/client`. Check the consumer's
+resolved export map before using them. Telemetry adapters belong to the
+telemetry package; the application owns backend configuration.
 
 ## Forwarding policy
 
@@ -76,7 +81,10 @@ authorization or real reverse-proxy streaming.
 
 ## Sources and freshness
 
-Inspected 2026-10-14: current `okikio/utils` server/gateway manifests,
-public modules, definition/compiler/runtime, README, and gateway
-tests. These are local source observations. Verify the selected tree, transport,
-adapter, and deployment before asserting stronger guarantees.
+Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
+[gateway exports](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/gateway/mod.ts),
+[artifact admission](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/gateway/artifact.ts),
+[credential defaults](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/gateway/definition.ts), and
+[package subpaths](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/package.json).
+These are source contracts, not registry-publication or deployment results.
+Verify the selected transport, adapter, origin and listener for stronger claims.
