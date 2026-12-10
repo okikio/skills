@@ -181,6 +181,20 @@ export async function checkProject(
           `${lines} lines exceed ${config.maxLines}; split by responsibility or record a specific readability exception.`,
       });
     }
+    const owner = packageOwner(path, owners);
+    if (owner && config.maxPackageDepth !== undefined) {
+      const directory = posix.dirname(path);
+      const withinPackage = posix.relative(owner.directory, directory);
+      const depth = withinPackage ? withinPackage.split("/").length : 0;
+      if (depth > config.maxPackageDepth) {
+        issues.push({
+          path,
+          rule: "package-depth",
+          message:
+            `${depth} nested folders inside ${owner.name} exceed ${config.maxPackageDepth}; simplify the package layout or record an exact exception.`,
+        });
+      }
+    }
     if (SCRIPT.test(path)) {
       issues.push(...inspectScript(path, text, owners, config));
     }

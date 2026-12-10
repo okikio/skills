@@ -53,6 +53,15 @@ describe("native guidance installation", () => {
         );
         expect(digest).toBe(result.sourceDigest);
         expect(await verifyInstallation(output)).toEqual(result);
+        const mise = await Deno.readTextFile(join(output, ".agents/mise.toml"));
+        expect(mise).toContain('deno = "2.9.6"');
+        expect(mise).toContain('depends = ["integrity", "docs"]');
+        expect(
+          result.files.some((record) =>
+            record.path === ".agents/mise.toml" &&
+            record.ownership === "guidance"
+          ),
+        ).toBe(true);
         const sourceConfig = JSON.parse(
           await Deno.readTextFile(join(root, "deno.json")),
         );

@@ -1,0 +1,22 @@
+# The guidance collection uses the same runtime as its existing CI pin.
+[tools]
+deno = "2.9.6"
+node = "24.22.3"
+
+[tasks.lint]
+run = "deno task --frozen-lockfile lint"
+
+[tasks.types]
+run = "deno task --frozen-lockfile types"
+
+[tasks.format]
+run = "deno task --frozen-lockfile format:check"
+
+[tasks.validate]
+run = "deno task --frozen-lockfile validate"
+
+[tasks.test]
+run = "deno task --frozen-lockfile test"
+
+[tasks.check]
+depends = ["lint", "types", "format", "validate", "test"]

@@ -7,6 +7,7 @@ const OwnerPathSchema = z.union([z.literal("."), RelativePathSchema]);
 /** Mechanically defined checks; semantic design and writing remain review work. */
 export const ProjectRuleSchema = z.enum([
   "file-size",
+  "package-depth",
   "workspace-import",
   "package-export",
   "export-docs",
@@ -22,6 +23,14 @@ const ExceptionSchema = z.strictObject({
   path: RelativePathSchema,
   /** Concrete reason and owner; a blank waiver cannot disable a check. */
   reason: z.string().trim().min(12),
+});
+
+/** A project-owned discovery route, not proof that its current revision is used. */
+const RelatedSystemSchema = z.strictObject({
+  /** Repository identity, without URL credentials or clone options. */
+  repository: z.string().regex(/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/),
+  /** Concrete contracts that justify consulting this repository. */
+  contracts: z.array(z.string().trim().min(1)).min(1),
 });
 
 /**
@@ -48,6 +57,10 @@ export const ProjectConfigSchema = z.strictObject({
   ]),
   /** Upper review threshold; smaller cohesive files remain valid. @default 500 */
   maxLines: z.number().int().positive().max(500).default(500),
+  /** Maximum nested directory count inside a named package; absent during adoption until reviewed. */
+  maxPackageDepth: z.number().int().nonnegative().max(4).optional(),
+  /** Related repositories to consult only when their contracts affect the task. */
+  relatedSystems: z.array(RelatedSystemSchema).default([]),
   /** Public declarations need useful documentation; this checks presence only. */
   requireExportDocs: z.boolean().default(true),
   /** Exact package names or subpaths prohibited by a verified project decision. */
@@ -64,6 +77,18 @@ export const ProjectConfigSchema = z.strictObject({
       path: ["utilities"],
       message: `The ${value.profile} profile uses ${expected}`,
     });
+  }
+  const repositories = new Set<string>();
+  for (const system of value.relatedSystems) {
+    const name = system.repository.toLowerCase();
+    if (repositories.has(name)) {
+      context.addIssue({
+        code: "custom",
+        path: ["relatedSystems"],
+        message: `Duplicate related repository: ${system.repository}`,
+      });
+    }
+    repositories.add(name);
   }
   const seen = new Set<string>();
   for (const item of value.exceptions) {
@@ -101,6 +126,7 @@ export function projectDefaults(
     schemaVersion: 1,
     profile,
     utilities: profile === "kaiju" ? "Kaiju-Ind/Utils" : "okikio/utils",
+    maxPackageDepth: 4,
   });
 }
 

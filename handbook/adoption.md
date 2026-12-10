@@ -166,3 +166,27 @@ obsolete entry points after migrating their current consumers.
 Keep project facts in project records and reusable methods in the collection.
 Historical reports, private incident evidence, credentials and session-specific
 storage links do not belong in a public guidance package.
+
+## Use a reproducible guidance toolchain
+
+The source collection's `mise.toml` pins the same Deno version as CI. From its
+root, `mise install` prepares that tool and `mise run check` executes independent
+lint, type, format, validation and test tasks. The existing Deno lockfile remains
+the dependency authority. Native Deno commands remain an alternative at the
+same version. A fresh cache needs the relevant registry access.
+
+A generated installation includes `.agents/mise.toml`, isolated from the consumer's
+existing root toolchain. To run its integrity and documentation gates, enter
+`.agents/` and run `mise install`, then `mise run check`. Run `mise run project`
+for changed-source checks against the consumer's current HEAD, or pass
+`--base BASE_REVISION` for a review comparison. These are guidance checks, not
+replacement product tests. Keep required checks uncached unless their complete
+inputs and admissible results can be proved. Deno still reuses its dependency
+cache. The consumer must adopt the gates into its own local tasks and required CI.
+
+New project bindings set `maxPackageDepth` to four directories inside a named
+package. Existing configurations can introduce it after reviewing actual
+framework or generated paths. The source checker reports `package-depth` and
+exact-file exceptions separately. The `relatedSystems` array records relevant
+repository identities and contract descriptions; it neither fetches everything
+nor authorizes any write. A current project-specific binding is authoritative.

@@ -28,3 +28,21 @@ for a generated installation, record its manifest and source revision. Keep
 project-specific checker settings and decisions outside the shared source tree.
 
 Review this profile when a supported host, dependency, data contract or delivery promise changes. Update affected consumers and checks together. An old successful run can remain evidence for its recorded conditions without proving the new configuration.
+
+## Identify connected systems
+
+A repository is a system, not an assumption of independence. Use the project-owned
+`relatedSystems` inventory in `.config/guidance/project.json` when available.
+Each entry names a repository and the contracts it supplies. Treat it as a
+routing aid, not a claim that all its contracts are used or that its current
+main branch is deployed. Inspect actual workflow `uses` references, lockfiles,
+exports, clients, infrastructure configuration and callers to select the relevant
+repositories and revisions. Record missing sources and their effect on the task.
+For public and authorized private sources use the available Git, GitHub connector,
+or registry tools. Prefer read access for research and scoped write access for
+an authorized publication. Never copy credential values into project records.
+
+Keep the inventory small and maintained by the project. A change to shared tooling
+requires checking its consumers, while a local wording change need not inspect
+all connected systems. Use the system plan for relationships, the workstream
+plan for coordinated changes and the task plan for executable details.

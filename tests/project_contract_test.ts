@@ -4,7 +4,7 @@ import { delimiter, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { checkProject } from "../src/project.ts";
-import { projectDefaults } from "../src/project_config.ts";
+import { ProjectConfigSchema, projectDefaults } from "../src/project_config.ts";
 
 /** These cases isolate ownership, selection and policy from documentation checks. */
 const importsOnly = {
@@ -81,6 +81,48 @@ async function repository(
 }
 
 describe("project contract changes", () => {
+  it("limits depth and rejects duplicate system names across letter case", () => {
+    expect(
+      ProjectConfigSchema.safeParse({ ...importsOnly, maxPackageDepth: 5 })
+        .success,
+    ).toBe(false);
+    expect(
+      ProjectConfigSchema.safeParse({
+        ...importsOnly,
+        relatedSystems: [
+          { repository: "owner/Utils", contracts: ["Public exports"] },
+          { repository: "owner/utils", contracts: ["Published artifacts"] },
+        ],
+      }).success,
+    ).toBe(false);
+    expect(projectDefaults("kaiju").maxPackageDepth).toBe(4);
+  });
+
+  it("checks package-relative folder depth without counting workspace prefixes", async () => {
+    await repository(workspace, async (root) => {
+      const allowed = "packages/math/src/browser/pool/cache/state.ts";
+      const deep = "packages/math/src/browser/pool/cache/read/state.ts";
+      await write(root, allowed, "export const value = 1;\n");
+      await write(root, deep, "export const value = 2;\n");
+      const report = await checkProject(root, importsOnly);
+      expect(report.issues.map(({ path, rule }) => [path, rule])).toEqual([
+        [deep, "package-depth"],
+      ]);
+      const waived = await checkProject(root, {
+        ...importsOnly,
+        exceptions: [{
+          path: deep,
+          rule: "package-depth",
+          reason: "Framework-controlled route fixture",
+        }],
+      });
+      expect(waived.issues).toEqual([]);
+      expect(waived.waived.map(({ path, rule }) => [path, rule])).toEqual([
+        [deep, "package-depth"],
+      ]);
+    });
+  });
+
   it("requires renamed companions to exist beyond the staged index", async () => {
     await repository({
       ...workspace,

@@ -64,6 +64,26 @@ jobs:
 `;
 }
 
+/** Installed tools run from the guidance directory, without changing consumer tooling. */
+function installedMise(): string {
+  return `# Use from .agents; keep the consuming project's own toolchain separate.
+[tools]
+deno = "2.9.6"
+
+[tasks.integrity]
+run = "deno task --frozen-lockfile install:verify --root .."
+
+[tasks.docs]
+run = "deno task --frozen-lockfile docs:check"
+
+[tasks.check]
+depends = ["integrity", "docs"]
+
+[tasks.project]
+run = "deno task --frozen-lockfile project:check --root .."
+`;
+}
+
 /**
  * Materialize a complete project layout into a new directory. Source folders
  * remain canonical; Codex and Claude get complete ordinary-file resource graphs.
@@ -190,6 +210,7 @@ export async function materializeInstallation(
       "guidance",
       "deno.json",
     );
+    await write(".agents/mise.toml", installedMise(), "guidance");
     const requiredPath = "handbook/start/required.md";
     const required = await Deno.readTextFile(
       join(staging, ".agents", requiredPath),
