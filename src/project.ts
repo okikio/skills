@@ -1,4 +1,4 @@
-import { isAbsolute, posix, relative, resolve, sep } from "node:path";
+import { isAbsolute, join, posix, relative, resolve, sep } from "node:path";
 import type { ProjectConfigType, ProjectIssue } from "./project_config.ts";
 import { excluded } from "./project_config.ts";
 import { projectChanges, projectText } from "./project_git.ts";
@@ -20,7 +20,10 @@ export interface ProjectReport {
   /** Unwaived violations cause the command to fail. */
   readonly issues: readonly ProjectIssue[];
   /** Reviewed exceptions remain visible rather than disappearing as green checks. */
-  readonly waived: readonly (ProjectIssue & { readonly reason: string })[];
+  readonly waived: readonly (ProjectIssue & {
+    readonly reason: string;
+    readonly expiresOn?: string;
+  })[];
   /** Informational review notes; file-count targets are never quotas. */
   readonly notes: readonly string[];
 }
@@ -39,6 +42,37 @@ const sourceExtension =
 
 /** Manifest changes can invalidate unchanged consumers of a public package path. */
 const packageManifest = /(?:^|\/)(?:package\.json|deno\.jsonc?)$/;
+
+/** Keep role suffixes such as `.test.ts` separate from the file's domain name. */
+const naming = {
+  "kebab-case": /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+  snake_case: /^[a-z0-9]+(?:_[a-z0-9]+)*$/,
+};
+
+/**
+ * Inspect placement without decoding binary outputs. A deleted file can
+ * remain in the index even when a directory has replaced it locally.
+ */
+async function artifactLocation(
+  root: string,
+  path: string,
+  artifacts: ProjectConfigType["artifacts"],
+): Promise<ProjectIssue | undefined> {
+  const match = artifacts.find(({ suffix }) => path.endsWith(suffix));
+  if (!match || path.startsWith(`${match.directory}/`)) return;
+  try {
+    if ((await Deno.lstat(join(root, path))).isDirectory) return;
+  } catch (error) {
+    if (error instanceof Deno.errors.NotFound) return;
+    throw error;
+  }
+  return {
+    path,
+    rule: "artifact-location",
+    message:
+      `Configure the generator to write ${match.suffix} outputs under ${match.directory}/.`,
+  };
+}
 
 /**
  * Resolve the policy's declared and real paths without requiring an on-disk file
@@ -139,6 +173,42 @@ export async function checkProject(
   const importOnly: string[] = [];
   const issues: ProjectIssue[] = [];
   const notes: string[] = [];
+  // Capture one date for the entire run. Expiration invalidates a waiver even
+  // when Git shows no edits to the policy or the file it covers.
+  const today = new Date().toISOString().slice(0, 10);
+  const active = config.exceptions.filter(({ path, rule, expiresOn }) => {
+    if (!expiresOn || expiresOn > today) return true;
+    issues.push({
+      path,
+      rule: "expired-exception",
+      message:
+        `The ${rule} exception expired on ${expiresOn} UTC. Remove it or review the reason and expiry.`,
+    });
+    return false;
+  });
+  for (const path of new Set(config.requiredFiles)) {
+    if (
+      !changes.files.includes(path) ||
+      await projectText(root, path) === undefined
+    ) {
+      issues.push({
+        path,
+        rule: "required-file",
+        message: `Restore ${path} as a tracked or unignored project file.`,
+      });
+    }
+  }
+  if (config.artifacts.length) {
+    // Match the longest suffix first, regardless of policy declaration order.
+    const artifacts = config.artifacts.toSorted((a, b) =>
+      b.suffix.length - a.suffix.length
+    );
+    for (const path of fullPolicy ? changes.files : changed) {
+      if (excluded(path, config) || changes.submodules.includes(path)) continue;
+      const issue = await artifactLocation(root, path, artifacts);
+      if (issue) issues.push(issue);
+    }
+  }
   if (fullPolicy) {
     notes.push(
       policy.external
@@ -196,6 +266,21 @@ export async function checkProject(
       }
     }
     if (SCRIPT.test(path)) {
+      const style = config.scriptNaming;
+      if (
+        style &&
+        !posix.basename(path).split(".").every((part) =>
+          naming[style].test(part)
+        )
+      ) {
+        issues.push({
+          path,
+          rule: "file-name",
+          message: `Use ${style} for each segment of ${
+            posix.basename(path)
+          } and migrate its consumers.`,
+        });
+      }
       issues.push(...inspectScript(path, text, owners, config));
     }
   }
@@ -273,13 +358,13 @@ export async function checkProject(
       });
     }
   }
-  const waived: (ProjectIssue & { reason: string })[] = [];
+  const waived: (ProjectIssue & { reason: string; expiresOn?: string })[] = [];
   const enforced = issues.filter((issue) => {
-    const exception = config.exceptions.find((entry) =>
+    const exception = active.find((entry) =>
       entry.rule === issue.rule && entry.path === issue.path
     );
     if (!exception) return true;
-    waived.push({ ...issue, reason: exception.reason });
+    waived.push({ ...issue, ...exception });
     return false;
   });
   notes.push(
