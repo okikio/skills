@@ -144,7 +144,7 @@ skills or apply a role brief's fixed output template over user/host requirements
 | CLI grammar/streams/exits | build-clis |
 | Reusable APIs/exports/ownership | build-libraries |
 | Mise, CI, generators and harness mechanics | build-devtools |
-| Deno execution or Deno/JSR package contracts | deno-software, including read-only reviews of Deno code |
+| Deno runtime or Deno/JSR package decisions, including read-only review | deno-software |
 | Python runtime/tooling | python-software; preserve the local Python runner and external field spelling |
 | Rust packages, binaries, memory, SIMD, Wasm, FFI or Cargo | rust-software; require actual operations on declared native and Wasm hosts |
 | Generic utility mechanics in any project | use-utils and its project selector: personal `okikio/utils` or Kaiju `Kaiju-Ind/Utils`; verify actual exports and publication separately |

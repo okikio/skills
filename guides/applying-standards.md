@@ -26,22 +26,18 @@ capability and affected domain owners; no umbrella skill is required. Add these 
 | Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
 | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
 | Generator, CI/task, build or release tooling | `build-devtools` |
-| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+| Deno runtime behavior, Deno/JSR imports, permissions, publication, task or test execution contract | `deno-software` |
 | Packages from `okikio/utils`, when selected by the consumer | `use-utils` |
 | Okikio library such as `@okikio/undent` | `use-okikio` |
 | Material dependency choice or integration | `explore-ecosystems` |
 
-Choose the runtime of the code being reviewed, not the tools you happen to run
-in this session. A read-only review of a Deno-run workflow still needs
-`deno-software`. A rejected Deno example in an explicitly Node/browser-only
-package does not make Deno a supported consumer.
-
-Domain, renderer, and runtime are independent choices. A Solid application
-regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
-the shared quality contract: state placement does not settle tracked reads or the test
-execution contract. Add `design-interfaces` only if visual judgment is requested.
-Read the selected companion SKILL files before making their decisions; knowing
-a framework or command already does not replace the installed guidance. A
+A read-only review of how Deno resolves a workspace import needs the runtime
+guide. A Solid regression that loses form state on navigation needs
+`build-web-apps` for state and `build-web` for browser behavior. Include
+`deno-software` if the cause involves Deno's test environment or resolution.
+Running an established Deno task alone adds no new design decision. Add
+`design-interfaces` for visual judgment. Consult each affected skill before
+deciding its part of the change. A
 byte-identical copy of this application guide needs only one read per task.
 
 Do not activate a skill for incidental mentions. Calling a known query helper

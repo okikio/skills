@@ -855,7 +855,7 @@
       "status": "normative",
       "role": "Portable product questions, operation mapping and complete lifecycle evidence for Rust data design",
       "verifiedDate": "2026-12-10",
-      "sha256": "bbd139ed5b34b9f2651d091dd2d3ed1ebd109f0b091c94f90ea34ed7827ee742",
+      "sha256": "9bed20f6a14d0190e6c9615dad2345585bbe35a28369f3162e1a635035d289ef",
       "claimPaths": [
         "guides/rust/data-oriented-design.md"
       ],
@@ -1724,7 +1724,7 @@
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
       "verifiedDate": "2026-12-10",
-      "sha256": "6275b61b3ea032d3e3cf97a7634ffc37caeabaf1efefc46dca1dc9ebbc165e77"
+      "sha256": "88d0173f6ff31e347b52d7499f3f3bdbb29a8b1149a9bbc042e1660790513b6f"
     },
     {
       "id": "guide-cli-guidelines-audit-and-expansion",

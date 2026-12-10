@@ -9,16 +9,8 @@ metadata:
 
 # Accessibility (a11y)
 
-## Read the relevant standards first
+Apply [software quality](../../guides/software-quality.md) to the affected work.
 
-Read this entrypoint and [software quality](../../guides/software-quality.md),
-then the detailed owners for the decisions in scope. Comments, documentation,
-naming, imports, readability and correctness apply even without a separate
-companion skill. Read every resource marked required for the operation and
-recover truncated required reads. Select domain and runtime companions into
-one shared plan and verdict; stop expanding references once the applicable
-contracts and source behavior are understood. Report material guidance that
-is unavailable.
 Comprehensive accessibility guidelines based on WCAG 2.2 and Lighthouse accessibility audits. Goal: make content usable by everyone, including people with disabilities.
 
 ## Evidence-led audit workflow

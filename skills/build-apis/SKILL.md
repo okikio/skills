@@ -5,17 +5,9 @@ description: Design, implement, refactor, review, diagnose, or verify HTTP APIs 
 
 # Build APIs and service modules
 
-## Read the applicable contracts
-
-Read this entrypoint, [software quality](../../guides/software-quality.md), and
-[applying standards](../../guides/applying-standards.md) before domain work.
-Comments, documentation, naming, imports, readability, and correctness apply
-without a separate companion selection. Read required references and the detailed
-rules for each decision in scope; recover truncated reads and report material
-unavailable guidance. Select domain and runtime companions by the contracts being
-changed, and keep one discovery pass, plan, and completion verdict. Stop loading
-references once the applicable rules and source behavior are understood. If a
-companion is unavailable, use the bundled defaults and repository instructions.
+Use [software quality](../../guides/software-quality.md) for shared obligations
+and [applying standards](../../guides/applying-standards.md) to find the owners
+of decisions that cross domains.
 
 This skill owns the transport-to-domain contract and service composition of an
 HTTP API. A route is not complete because a schema and handler file exist. It

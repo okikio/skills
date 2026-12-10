@@ -5,26 +5,11 @@ description: Design, implement, migrate, review, diagnose, or verify content-fir
 
 # Build content-first sites
 
-## Read the relevant standards first
+Apply [software quality](../../guides/software-quality.md) to the affected work.
 
-Read this entrypoint and [software quality](../../guides/software-quality.md),
-then the detailed owners for the decisions in scope. Comments, documentation,
-naming, imports, readability and correctness apply even without a separate
-companion skill. Read every resource marked required for the operation and
-recover truncated required reads. Select domain and runtime companions into
-one shared plan and verdict; stop expanding references once the applicable
-contracts and source behavior are understood. Report material guidance that
-is unavailable.
 
-## Select the complete task
-
-Read [applying standards](../../guides/applying-standards.md) before domain work.
-Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use the shared quality contract when installed
-for naming, schemas, tests, documentation, validation, and completion. Apply
-rules by purpose; test-runner imports and trivial private fixtures are not
-public runtime APIs. If a companion is absent, use the bundled compact defaults
-and inspect local instructions rather than inventing unavailable guidance.
+Use [applying standards](../../guides/applying-standards.md) to select companions
+when the change crosses domains.
 
 This skill owns the publishing contract of a content-first web surface: content
 authority, page composition, render mode, discovery metadata, feeds, redirects,
