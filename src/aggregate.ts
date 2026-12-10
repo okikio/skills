@@ -9,6 +9,7 @@ export const MetricSchema = z.strictObject({
   /** Number of concrete observations used to compute `value`. */
   samples: z.number().int().positive(),
 });
+/** Parsed normalized score or rate with its observation count preserved. */
 export type MetricType = z.infer<typeof MetricSchema>;
 
 /** Mean numeric measurement whose unit is supplied by the containing field. */
@@ -18,22 +19,30 @@ export const MeanSchema = z.strictObject({
   /** Number of concrete observations contributing to the mean. */
   samples: z.number().int().positive(),
 });
+/** Parsed nonnegative mean; its containing field supplies the measurement unit. */
 export type MeanType = z.infer<typeof MeanSchema>;
 
 /** Micro-averaged selection quality for routed skills or references. */
 export const SelectionMetricSchema = z.strictObject({
+  /** Correct observed selections divided by all observed selections; 1 if empty. */
   precision: z.number().min(0).max(1),
+  /** Observed expected selections divided by all expectations; 1 if empty. */
   recall: z.number().min(0).max(1),
+  /** Expected selections observed, summed across rollout selection sets. */
   truePositive: z.number().int().nonnegative(),
+  /** Observed selections absent from their rollout's expected set. */
   falsePositive: z.number().int().nonnegative(),
+  /** Expected selections missing from their rollout's observed set. */
   falseNegative: z.number().int().nonnegative(),
 });
+/** Parsed routing quality with the counts needed to interpret both ratios. */
 export type SelectionMetricType = z.infer<typeof SelectionMetricSchema>;
 
 /** Required-read coverage with optional supporting reads counted separately. */
 export const ReferenceMetricSchema = SelectionMetricSchema.extend({
   supportingRead: z.number().int().nonnegative(),
 });
+/** Read precision and recall with the separate count of optional supporting reads. */
 export type ReferenceMetricType = z.infer<typeof ReferenceMetricSchema>;
 
 /** Score families derived from exact case metadata and normalized rollout data. */
@@ -71,32 +80,49 @@ export const ReportMetricsSchema = z.strictObject({
   /** Pass rate over cases explicitly tagged `verification`. */
   verification: MetricSchema.optional(),
 });
+/** Parsed quality measurements; absent optional families have no sampled cases. */
 export type ReportMetricsType = z.infer<typeof ReportMetricsSchema>;
 
 /** Runtime and artifact-size measurements kept separate from quality scores. */
 export const ReportCostSchema = z.strictObject({
+  /** Mean target-adapter invocation time in milliseconds, separate from judging. */
   targetDurationMs: MeanSchema,
+  /** Mean judge-adapter duration in milliseconds over calls that reported it. */
   judgeDurationMs: MeanSchema.optional(),
+  /** Mean number of provider-reported tool calls per rollout. */
   toolCalls: MeanSchema,
+  /** Mean number of provider-reported process commands per rollout. */
   commands: MeanSchema,
+  /** Mean final-answer string length in UTF-16 code units. */
   outputCharacters: MeanSchema,
+  /** Mean target input tokens over reported values; absence is not zero use. */
   inputTokens: MeanSchema.optional(),
+  /** Mean target output tokens over reported values; absence is not zero use. */
   outputTokens: MeanSchema.optional(),
+  /** Mean judge input tokens over reported values, independent of target cost. */
   judgeInputTokens: MeanSchema.optional(),
+  /** Mean judge output tokens over reported values, independent of target cost. */
   judgeOutputTokens: MeanSchema.optional(),
+  /** Mean number of changed fixture paths per rollout. */
   changedFiles: MeanSchema,
+  /** Mean added lines reported by the fixture comparison. */
   addedLines: MeanSchema,
+  /** Mean deleted lines reported by the fixture comparison. */
   deletedLines: MeanSchema,
   /** Complete file bytes in the installed target skill tree. Zero for a no-skill baseline. */
   targetSkillBytes: z.number().int().nonnegative(),
 });
+/** Parsed cost evidence whose sample counts distinguish partial telemetry. */
 export type ReportCostType = z.infer<typeof ReportCostSchema>;
 
 /** Exact seed/repetition pair executed for every case in one aggregate report. */
 export const RunKeySchema = z.strictObject({
+  /** Requested provider seed; the provider still determines repeatability. */
   seed: z.number().int(),
+  /** Zero-based repetition identity paired across compared variants. */
   repetition: z.number().int().nonnegative(),
 });
+/** One seed/repetition identity required for every case in a complete report. */
 export type RunKeyType = z.infer<typeof RunKeySchema>;
 
 /**
@@ -116,6 +142,7 @@ export const AggregateReportSchema = z.strictObject({
   benchmarkId: z.string().min(1),
   optimizationUnit: z.enum(["root-router", "reference"]),
   targetSkill: SkillIdSchema,
+  /** Selected reference path; omitted when the optimization unit is the router. */
   targetReference: z.string().optional(),
   /** Null only when this variant deliberately omits the target skill. */
   targetSkillRevision: z.string().regex(/^[a-f0-9]{64}$/).nullable(),
@@ -131,7 +158,9 @@ export const AggregateReportSchema = z.strictObject({
   judgeAdapterVersion: z.string().optional(),
   variantRole: z.enum(["baseline", "candidate"]),
   variantId: z.string(),
+  /** Actual installed inventory; a no-target baseline can retain companions. */
   installedSkills: z.array(SkillIdSchema),
+  /** SHA-256 tree identities for exactly the installed skill inventory. */
   installedSkillRevisions: z.record(
     SkillIdSchema,
     z.string().regex(/^[a-f0-9]{64}$/),
@@ -328,4 +357,5 @@ export const AggregateReportSchema = z.strictObject({
     });
   }
 });
+/** Validated paired-report artifact, including matrix identity and sample counts. */
 export type AggregateReportType = z.infer<typeof AggregateReportSchema>;

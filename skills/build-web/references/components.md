@@ -1,5 +1,12 @@
 # Component systems, primitives, styles, and assets
 
+These are anonymized illustrative examples adapted from historical project
+reviews. Local paths, identifiers, and commands describe example ownership;
+they do not establish maintained APIs or executed evidence for this project.
+Trace the active consumer, verify public package sources for the installed
+version, and run the relevant checks before adoption.
+
+
 Use this reference when selecting, generating, copying, repairing, or verifying UI components. A component file is the visible tip of a renderer, primitive, style, token, icon, font, and accessibility contract.
 
 ## Contents
@@ -7,6 +14,7 @@ Use this reference when selecting, generating, copying, repairing, or verifying 
 - Component evidence inventory
 - Generated component contract
 - Primitive selection
+- When the component already uses Sonner
 - Component API design
 - Styling and token ownership
 - Accessibility and interaction
@@ -31,7 +39,13 @@ For every component family inspect:
 - accessible semantics, keyboard map, focus ownership, portal/layer behavior, and form integration;
 - which files are generated and which are application-owned.
 
-The Kaiju website's `components.json` identifies a Kobalte style, Solid-oriented aliases, Lucide icons, and a custom Zaidan registry. The finance app uses React and Base UI. Similar names such as `dialog.tsx` or `button.tsx` do not make their implementations interchangeable.
+Trace the route's imports into the application's feature compositions and
+reusable primitives. A registry file such as `components.json` owns registry
+aliases, and the application's `package.json` declares the renderer and
+component dependencies.
+Verify the local primitive and its callers before importing a recipe from
+another renderer. For example, a site may use Solid and Kobalte;
+similarly named dialogs and buttons are not interchangeable.
 
 ## Generated component contract
 
@@ -73,6 +87,11 @@ For Solid Primitives, treat the repository as an ecosystem of granular packages 
 - transitions/presence: `presence`, `transition-group`, `spring`;
 - network/persistence: `fetch`, `broadcast-channel`, `cookies`, `db-store`.
 
+For frontend library discovery, Emil's [curated UI library list](https://github.com/emilkowalski/skills/blob/5206a950b715e0cabe7043ea0b2304332b91494e/skills/pick-ui-library/SKILL.md)
+is a starting point. Check native behavior and local primitives first, then
+verify candidate renderer support, installed exports, accessibility, SSR,
+and maintenance before recommending a change.
+
 Package existence does not prove production maturity or suitability. Determine:
 
 - `make*` low-level/non-reactive primitive versus `create*` reactive owner;
@@ -85,19 +104,41 @@ Package existence does not prove production maturity or suitability. Determine:
 
 Do not install the whole ecosystem. Select the narrow capability and verify its actual exported API in the installed version.
 
+## When the component already uses Sonner
+
+For missing, duplicated, misplaced, or wrongly styled toasts, trace the
+call through the installed Sonner API to the app's Toaster owner and theme.
+Check that the calling surface and Toaster mount together; before adding a
+second Toaster or raising z-index, inspect host lifetime and stacking. For
+async actions, keep a single notification identity through pending and
+terminal states, and report success only after the operation accepts it.
+Errors that need action should also be reachable in the owning UI. Verify
+toast visibility, screen reader announcement, and keyboard access in the
+actual modal or page that triggers it.
+
+Use Emil's [Sonner recipes](https://github.com/emilkowalski/skills/blob/5206a950b715e0cabe7043ea0b2304332b91494e/skills/ask-sonner/SKILL.md)
+for the symptom at hand and verify API details against the installed version.
+
 ## Component API design
 
 Prefer an API that exposes state and semantics rather than implementation accidents:
 
 ```ts
+/** Controlled visibility supplied by the surrounding interaction owner. */
 type DialogController = {
+  /** Current visibility; the dialog does not keep a second authoritative copy. */
   open: boolean;
+  /** Requests visibility change after the primitive applies dismissal policy. */
   onOpenChange(open: boolean): void;
 };
 
-type ConfirmDeleteProps = DialogController & {
+/** Inputs for a confirmation view; the server still authorizes deletion. */
+type ConfirmProps = DialogController & {
+  /** Human-readable resource name shown in the consequence and action label. */
   resourceName: string;
+  /** A deletion is awaiting its authoritative result; prevents duplicate action. */
   pending: boolean;
+  /** Performs deletion and rejects on failure so the owner can show recovery. */
   onConfirm(): Promise<void>;
 };
 ```
@@ -233,7 +274,7 @@ Never claim parity with a shadcn or upstream component by matching its public pr
 
 ## Sources and freshness
 
-- Uploaded evidence reviewed 2026-07-17: `kaiju-website(6).zip`, `new-finance-app(1).zip`, `kaiju-site-scope(17).zip`, `solid-primitives(2).zip`.
+- Historical source scope: site, application, and Solid Primitives reviews from 2026-07-17, adapted into anonymized component examples.
 - Solid Primitives official catalog: https://primitives.solidjs.community/ (reviewed 2026-07-17).
 - Solid props and `splitProps`: https://docs.solidjs.com/concepts/components/props (reviewed 2026-07-17).
 - Astro Icon and Unplugin Icons are detailed in `build-sites/references/icons.md`.

@@ -115,7 +115,9 @@ async function runGate(
     cwd: root,
     args: [
       "run",
-      "--node-modules-dir=manual",
+      "--node-modules-dir=none",
+      "--config",
+      join(root, "deno.json"),
       "--allow-read",
       "scripts/gate_skillopt.ts",
       "--baseline",

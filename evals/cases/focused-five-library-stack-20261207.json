@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-five-library-stack-train-20261207",
+      "title": "Resolve one CLI snapshot across five owners",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A CLI selects Optique, c12, defu, Zod and LogTape. Define the end-to-end path for cache=false supplied by the CLI, a config-file target list and application defaults. Explain parser presence, c12 control fields, list merge policy, partial versus final validation, one runtime snapshot and safe result/diagnostic output. Show how to audit the integration with a concrete value trace.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/five-library-stack/model.md",
+        "build-clis/references/five-library-stack/merging.md",
+        "build-clis/references/five-library-stack/execution.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Assigns grammar, loading, merging, validation and diagnostics to their selected library and application owners.",
+        "Preserves explicit false and sparse absence and distinguishes parser, runtime and application default categories.",
+        "Preserves loader control fields and chooses array policy explicitly instead of inheriting defu behavior blindly.",
+        "Validates the final resolved snapshot once and consumes it in execution without re-resolving in handlers.",
+        "Traces values and failures through structured safe diagnostics, result output and native command verification."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "cli-guidebook",
+        "optique-official",
+        "c12-official",
+        "defu-official",
+        "logtape-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "five-library-stack",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Resolve one CLI snapshot across five owners: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-five-library-stack-valid-seen-20261207",
+      "title": "Review dynamic configuration in the stack",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "An Optique command loads a dynamic c12 configuration factory, merges profiles with defu and validates with Zod. A proposed audit evaluates the factory a second time to infer provenance, applies defaults during partial validation and logs every object with LogTape. Explain a corrected pipeline, including source shapes, loader metadata, union/list policy and one execution snapshot. Give tests that expose the faulty behavior.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/five-library-stack/model.md",
+        "build-clis/references/five-library-stack/merging.md",
+        "build-clis/references/five-library-stack/execution.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Keeps source-presence information and explains which stage may apply each kind of default.",
+        "Inspects factory evaluation and records provenance while resolving instead of rerunning the factory.",
+        "Keeps c12 control metadata distinct and defines list and discriminated-union merge behavior.",
+        "Separates sparse input validation from final schema validation and executes one resolved snapshot.",
+        "Requires redacted diagnostic fields and tests evaluation count, conflicting sources, invalid values and output channels."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "cli-guidebook",
+        "optique-official",
+        "c12-official",
+        "defu-official",
+        "logtape-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "five-library-stack",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review dynamic configuration in the stack: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-five-library-stack-adversarial-20261207",
+      "title": "Reject a mandatory stack rewrite",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A stable CLI already owns parsing and logging, while a new command needs layered configuration. A reviewer insists every CLI must install the five-library stack, normalize all source objects with final defaults and use a generic deep merge. Apply the stack reference as an ownership and integration method. Explain what to retain, what evidence would justify a dependency change and how to prove sparse values and final execution behavior.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/five-library-stack/model.md",
+        "build-clis/references/five-library-stack/merging.md",
+        "build-clis/references/five-library-stack/execution.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Treats the stack as selected integration guidance and retains established project owners unless the actual capability requires change.",
+        "Explains source shapes and default categories and rejects final defaults in higher-priority sparse patches.",
+        "Distinguishes loading controls, field merge algebra and schema validation rather than endorsing generic deep merge.",
+        "Defines one resolved runtime snapshot and appropriate result versus diagnostic ownership.",
+        "Proposes concrete source-value and installed-command tests and avoids unverified package/API assumptions."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "cli-guidebook",
+        "optique-official",
+        "c12-official",
+        "defu-official",
+        "logtape-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "five-library-stack",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject a mandatory stack rewrite: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

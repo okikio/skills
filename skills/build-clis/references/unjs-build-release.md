@@ -113,16 +113,23 @@ planning, authorization, execution, and verification separate.
 
 ```ts
 // nypm 0.6.8
-import {
-  addDependency,
-  detectPackageManager,
-  type PackageManager,
-} from "nypm"
+import { addDependency, detectPackageManager, type PackageManager } from "nypm"
 
+/** Reviewable package-manager invocation; it does not itself authorize execution. */
+interface InstallPlan {
+  /** Exact manager detected for the package that owns the dependency. */
+  readonly manager: PackageManager
+  /** Executable selected by nypm for the dry operation. */
+  readonly command: string
+  /** Separate argv entries, passed without shell interpolation. */
+  readonly args: string[]
+}
+
+/** Builds a dry dependency-add plan in the explicitly selected package directory. */
 export async function planAdd(
   cwd: string,
   names: readonly string[],
-): Promise<{ manager: PackageManager; command: string; args: string[] }> {
+): Promise<InstallPlan> {
   const manager = await detectPackageManager(cwd, {
     includeParentDirs: false,
   })
@@ -167,17 +174,40 @@ targeted AST edit preserves more human structure than serializing a new file.
 // magicast 0.5.3
 import { generateCode, loadFile } from "magicast"
 
-const module = await loadFile<{ default: { integrations?: string[] } }>(
+/** Expected static config export; inspect the AST shape before relying on this type. */
+type ConfigModule = {
+  /** Default application config supported by this targeted edit. */
+  default: {
+    /** Optional integration names preserved in their authored order. */
+    integrations?: string[]
+  }
+}
+
+const module = await loadFile<ConfigModule>(
   "project.config.ts",
 )
-module.exports.default.integrations ??= []
-module.exports.default.integrations.push("telemetry")
+const config = module.exports.default
+if (config.$type !== "object") throw new Error("Unsupported config export")
+// The typed getter returns a proxy; the setter accepts the plain array value.
+if (!("integrations" in config) && !Reflect.set(config, "integrations", [])) {
+  throw new Error("Cannot add integrations to this config")
+}
+if (config.integrations?.$type !== "array") {
+  throw new Error("Unsupported integrations expression")
+}
+if (!config.integrations.includes("telemetry")) {
+  config.integrations.push("telemetry")
+}
 
 const preview = generateCode(module).code
 // Validate preview, show a diff, and write atomically only after authorization.
 ```
 
-For an authorized direct write, 0.5.3 exports `writeFile(module, filename)`. The
+Property presence distinguishes an absent field from an authored `null`, which
+the inspected proxy can expose as `undefined`. The insertion also avoids
+duplicating an existing integration. For an authorized direct write, 0.5.3
+exports `writeFile(module, filename)`; use an atomic writer when the application
+promises preservation on failure. The
 core/browser-safe subpath exposes parsing/generation without filesystem helpers:
 
 ```ts
@@ -331,15 +361,21 @@ project configuration.
 ```ts
 // rc9 3.0.1
 import { readUserConfig, updateUserConfig } from "rc9"
+import * as z from "zod"
 
-type UserPreferences = {
-  color?: "auto" | "always" | "never"
-}
+/** Validates this command's preference while preserving unrelated user keys. */
+const PreferencesSchema = z.looseObject({
+  /** Human-output color override; absence leaves host detection eligible. */
+  color: z.enum(["auto", "always", "never"]).optional(),
+})
 
-const current = readUserConfig<UserPreferences>({ name: ".kaijurc" })
-const updated = updateUserConfig<UserPreferences>(
+/** Validated authored preferences passed back to the user-config adapter. */
+type PreferencesType = z.output<typeof PreferencesSchema>
+
+const current = PreferencesSchema.parse(readUserConfig({ name: ".projectrc" }))
+const updated = updateUserConfig<PreferencesType>(
   { ...current, color: "never" },
-  { name: ".kaijurc" },
+  { name: ".projectrc" },
 )
 ```
 
@@ -361,13 +397,7 @@ std-env provides portable hints:
 
 ```ts
 // std-env 4.2.0
-import {
-  hasTTY,
-  isCI,
-  isMinimal,
-  providerInfo,
-  runtime,
-} from "std-env"
+import { hasTTY, isCI, isMinimal, providerInfo, runtime } from "std-env"
 
 const environment = { runtime, isCI, isMinimal, hasTTY, providerInfo }
 ```
@@ -386,36 +416,37 @@ an authorization or security trust transition.
 
 ### Reviewable dependency installation
 
-```text
-Optique parses semantic dependency/workspace terms
-  -> repository evidence selects the owning manifest
-  -> nypm detects the package manager
-  -> nypm dry mode produces exact command and args
-  -> LogTape result channel presents the plan
-  -> authorization permits apply
-  -> manifest and lockfile are re-read and checked
-```
+1. Optique parses semantic dependency/workspace terms.
+2. repository evidence selects the owning manifest.
+3. nypm detects the package manager.
+4. nypm dry mode produces exact command and args.
+5. selected result writer presents the plan and reports publication failure.
+6. authorization permits apply.
+7. manifest and lockfile are re-read and checked.
 
 ### Safe scaffold
 
-```text
-pinned giget source -> fresh staging directory -> archive/source record
-  -> inspect paths, manifests, scripts, licenses, and generated files
-  -> Magicast previews bounded config edits if needed
-  -> nypm dry plan -> authorized dependency install
-  -> repository checks and packed/build artifact verification
-  -> merge reviewed files into target
-```
+1. pinned giget source.
+2. fresh staging directory.
+3. archive/source record.
+4. inspect paths, manifests, scripts, licenses, and generated files.
+5. Magicast previews bounded config edits if needed.
+6. nypm dry plan.
+7. authorized dependency install.
+8. repository checks and packed/build artifact verification.
+9. merge reviewed files into target.
 
 ### Release
 
-```text
-clean source -> unbuild clean build -> pack/install consumer tests
-  -> changelogen read-only plan -> reviewed version and notes
-  -> authorized manifest/changelog update -> repeat build and tests
-  -> separate commit/tag/push/publish authorization
-  -> registry/install verification and release record
-```
+1. clean source.
+2. unbuild clean build.
+3. pack/install consumer tests.
+4. changelogen read-only plan.
+5. reviewed version and notes.
+6. authorized manifest/changelog update.
+7. repeat build and tests.
+8. separate commit/tag/push/publish authorization.
+9. registry/install verification and release record.
 
 ## Failure signatures
 
@@ -459,8 +490,8 @@ Primary sources inspected 2026-07-17:
   changelogen 0.6.2, automd 0.4.3, giget 3.3.0, magicast 0.5.3, rc9 3.0.1,
   and std-env 4.2.0;
 - official repositories under <https://github.com/unjs>;
-- `live-browser-cli(41).zip` package manifests and lockfile as repository
-  evidence, not proof that every package is installed or used.
+- Historical CLI manifests and lockfile, reviewed 2026-07-17 and represented
+  here by anonymized examples. A lockfile entry does not prove active use.
 
 The npm tarball URLs and integrity values are recorded in `evals/sources.json`.
 Recheck installed declarations before using a different version. In particular,

@@ -1,13 +1,12 @@
 # API query contracts and collection endpoints
 
-## Current utility scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts and read the
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution and read the
 service reference for definitions, compilation, and Fetch runtime ownership.
 The rules below apply to the selected implementation, not a required app layout.
 Hono validation examples apply only to a Hono-owned validation path; compiled
-services supply validated `input` and their own rejection contract. Historical
-sources establish their dated observations, not current exports or defects.
+services supply validated `input` and their own rejection contract. Verify each example against the resolved artifact before implementation.
 
 
 Use this reference when an HTTP/API endpoint exposes filtering, sorting, field selection, pagination, counts, search, or graph queries. It owns public syntax and semantic compatibility. Compose with `build-data/references/queries.md` for storage compilation and execution.
@@ -52,11 +51,9 @@ Changing default order, cursor payload interpretation, count from exact to estim
 
 Query parameters, JSON bodies, and form data have different wire shapes. Decode one selected source and normalize into one internal query specification:
 
-```text
-query: filter[status][in]=open,blocked&sort=-created_at&fields=id,status
-  -> transport decoder
-  -> normalized filters/sorts/fields/pagination
-```
+For example, decode
+`filter[status][in]=open,blocked&sort=-created_at&fields=id,status` through the
+transport parser, then produce normalized filters, sorts, fields, and pagination.
 
 Do not merge sources by an undocumented precedence such as JSON over query over form. If an endpoint accepts multiple sources, define whether duplicate components conflict, one source wins, or the request is rejected.
 
@@ -74,31 +71,45 @@ Parsing and policy are separate:
 Make each collection endpoint's capabilities inspectable:
 
 ```ts
-const ListAccountsQuery = defineCollectionQuery({
+/** Account-list policy compiled by the application's selected query owner. */
+const accountQuery = defineQuery({
+  /** Parse only URL query parameters for this endpoint. */
   source: 'query',
+  /** Public filter registry; storage column names cannot expand this allowlist. */
   filters: {
+    /** Maximum predicates accepted in one request. */
     max: 12,
+    /** Fields whose documented operators the backend can implement. */
     fields: {
       status: { type: 'enum', operators: ['eq', 'in'], values: ACCOUNT_STATUS },
       openedAt: { type: 'date', operators: ['gte', 'lte'] },
     },
   },
   sorts: {
+    /** Public order keys; the server appends the immutable identity below. */
     allowed: ['createdAt', 'name'],
+    /** Newest accounts appear first when the caller omits sort. */
     default: [{ field: 'createdAt', direction: 'desc' }],
+    /** Unique stable key that prevents equal timestamps from skipping rows. */
     tiebreaker: 'id',
+    /** Maximum caller-selected order keys. */
     max: 3,
   },
   fields: {
+    /** Response fields the caller may request. */
     allowed: ['id', 'name', 'status', 'createdAt'],
+    /** Response fields selected when the caller omits fields. */
     defaults: ['id', 'name', 'status'],
   },
+  /** Cursor pages default to 20 rows and never exceed 100 rows. */
   pagination: { modes: ['cursor'], defaultLimit: 20, maxLimit: 100 },
+  /** The response promises continuation, not a total count. */
   count: 'none',
 })
 ```
 
-This is a conceptual contract. Use the consumer's selected schema/query library and verified APIs.
+`defineQuery` is an application-owned conceptual operation, not an asserted
+utility export. Use the consumer's selected query library and verified APIs.
 
 Disabled components must either reject supplied parameters or document that the component is unavailable and normalizes to `null`. Silently accepting ignored filters is a false API.
 
@@ -180,7 +191,7 @@ Define:
 - behavior under inserts, deletes, and updates;
 - page size and `limit + 1` continuation detection.
 
-The retained cursor schema contains sort field/value, tiebreaker/value, direction, and created time. Its inspected shape does not include a filter/resource digest. Do not copy it unchanged for a contract where cross-filter replay would be wrong.
+A cursor that contains only sort values, a tiebreaker, direction and creation time does not bind itself to a resource, filter or authorization scope. Include and validate that context when cross-query replay would change the contract.
 
 Offset/page pagination must define maximum offset and concurrent-write instability. It can be appropriate for bounded administration or snapshot-stable results.
 
@@ -207,13 +218,11 @@ Response contracts include status and headers as well as payload. Model success 
 
 Authentication identifies a session/user; it does not authorize requested organization, family, account, or dataset. The endpoint should resolve current authority and pass server-owned constraints to execution:
 
-```text
-valid session
-  -> current membership/permission
-  -> requested resource belongs to authorized organization
-  -> base query predicate
-  -> client filters within that scope
-```
+1. valid session.
+2. current membership/permission.
+3. requested resource belongs to authorized organization.
+4. base query predicate.
+5. client filters within that scope.
 
 Do not accept `organization_id` as a normal client filter that can broaden results. Avoid counts that reveal out-of-scope records. Search/SPARQL projections cannot substitute for current membership unless the architecture explicitly owns and validates that authority.
 
@@ -236,14 +245,20 @@ Version cursor payloads and reject unsupported versions rather than guessing.
 
 ## Integration example
 
+This Hono fragment reads values established by the registered middleware. The
+account store receives server-owned authority and the request's cancellation
+signal; the response mapper owns the public collection envelope.
+
 ```ts
-export const Middleware = [
+/** Authenticate and scope the request before parsing its collection query. */
+export const middleware = [
   requireSession(),
   requireOrganizationMembership(),
-  validate('query', ListAccountsQuery),
+  validate('query', accountQuery),
 ]
 
-export async function Handler(c: Context) {
+/** Lists accounts within the current organization and returns the public envelope. */
+export async function list(c: Context) {
   const query = c.req.valid('query')
   const authority = c.get('organizationAuthority')
   const result = await accounts.list({ query, authority, signal: c.req.raw.signal })
@@ -303,4 +318,4 @@ Start the actual service, issue encoded requests with `curl` or the repository c
 
 ## Sources and freshness
 
-Grounded in the retained finance `utils/query` implementation and extensive tests, endpoint/validation/response utilities, service-module authoring guides, and PopModern search/SPARQL consumers, reviewed 2026-07-17. Exact finance utility exports are observed private/workspace evidence unless independently published. Cursor, validator, Hono, OpenAPI, and generated-client behavior is version-sensitive and must be tested at installed versions.
+Public utility source: [`query`](https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/query) and [`server/endpoint`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/endpoint/mod.ts), inspected at the pinned revision. Source APIs do not prove registry availability. The conceptual contracts in this guide are application design criteria, not additional package exports. Verify wire encoding, cursor context, OpenAPI and generated clients in the consumer's selected version.

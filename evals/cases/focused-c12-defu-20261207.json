@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-c12-defu-train-20261207",
+      "title": "Prove dynamic layer evaluation count",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A selected c12 version loads a dynamic base and profile and uses defu during resolution. Each factory increments a counter. The product requires CLI arrays to replace lower-priority arrays and explicit false to survive. Design the pipeline and tests, separating loader controls from application data, recording source order/provenance, avoiding mutation and distinguishing partial from final validation.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/c12-defu/loading.md",
+        "build-clis/references/c12-defu/merging.md",
+        "build-clis/references/c12-defu/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Inspects installed loader behavior and explicitly separates source discovery/evaluation, loader merging and application policy.",
+        "Preserves c12 control fields and sparse data through the correct stages.",
+        "Uses counters and conflicting values to verify exactly how often factories evaluate and in what order.",
+        "Defines array replacement, explicit false and provenance rather than assuming defu defaults satisfy the product.",
+        "Tests source immutability, repeated resolution and partial/final validation with independent expected results."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "c12-official",
+        "defu-official",
+        "kaiju-config-handoff"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "c12-defu",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Prove dynamic layer evaluation count: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-c12-defu-valid-seen-20261207",
+      "title": "Extend a union-valued configuration field",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A config resolver adds transport={kind:\"http\",headers:{}} or transport={kind:\"file\",path:\"...\"}. A generic defu merge can leave fields from the previous variant, while a c12 profile controls extends and cwd. Explain field-specific merging, evaluation and provenance, preserve loader controls, and design the extension/validation tests so the final union is valid and input patches remain unchanged.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/c12-defu/loading.md",
+        "build-clis/references/c12-defu/merging.md",
+        "build-clis/references/c12-defu/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Keeps loader controls such as profile inheritance and resolution location separate from application transport data.",
+        "Checks the installed c12/defu algorithm and evaluates each required dynamic layer according to the actual contract.",
+        "Defines discriminant-aware replacement and removes incompatible variant fields instead of blindly deep-merging.",
+        "Records the winning source during merge and preserves sparse patches without mutation or premature defaults.",
+        "Tests both variant transitions, invalid inputs, repeat calls and every new field consumer through final validation."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "c12-official",
+        "defu-official",
+        "kaiju-config-handoff"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "c12-defu",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Extend a union-valued configuration field: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-c12-defu-adversarial-20261207",
+      "title": "Reject reloading configuration to explain it",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A CLI implements --explain-config by loading all sources again, deep-merging into the original file object and guessing provenance from final equality. A remote factory has side effects and arrays have product-specific replacement rules. Review this design against the loading, merging and verification chapters. State how explanation should use the original resolution evidence and how to prove the corrected behavior.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/c12-defu/loading.md",
+        "build-clis/references/c12-defu/merging.md",
+        "build-clis/references/c12-defu/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Identifies repeated evaluation and source mutation as observable faults rather than harmless debugging work.",
+        "Separates loader behavior and controls from application field policy and final schema validation.",
+        "Captures order and provenance during the original resolution without rerunning side effects or guessing from equal final values.",
+        "Makes array and union rules explicit and preserves absent versus supplied values.",
+        "Uses counter, frozen-input and repeated-explanation tests with exact expected outputs and inspects installed version semantics."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "c12-official",
+        "defu-official",
+        "kaiju-config-handoff"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "c12-defu",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject reloading configuration to explain it: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

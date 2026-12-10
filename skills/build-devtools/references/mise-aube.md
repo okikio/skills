@@ -126,9 +126,10 @@ test upgrades rather than claiming a pin.
 ## Mise tasks and freshness
 
 Tasks can live in `mise.toml` or executable files under configured task
-directories. For repository commands, prefer **small executable shell file
-tasks** when no explicit multi-command dependency graph is needed. A file task
-under `.mise/tasks/` can use an extensionless filename and Bash shebang (but should generally prefer `.sh` extensions for clarity):
+directories. For repository commands, prefer small executable shell tasks when
+no explicit multi-command dependency graph is needed. Under `.mise/tasks/`, use
+a `.sh` extension when the repository permits it; an extensionless file with a
+Bash shebang is also supported.
 
 ```bash
 #!/usr/bin/env bash
@@ -142,8 +143,9 @@ new command language, or dispatch another bespoke task graph. When order or
 parallel dependencies matter, declare them through Mise's own task model.
 Keep substantial reusable TypeScript logic in the owning package or a
 project-owned CLI. Do not grow `.mise/lib/` or a parallel `scripts/` tree into
-another application/runtime merely because Mise calls it. Keep a TS/MJS (prefer TS files over MJS, but generally stick to `.sh` files)
-file only when its selected host requires it.
+another application merely because Mise calls it. Use a TypeScript task only
+when the operation needs its runtime; otherwise keep the shell task as a thin
+invocation of the selected tool.
 
 File tasks retain language-aware editor support and can work for non-Mise
 users. Their `#MISE` or `# [MISE]` directives are syntax: a formatter that
@@ -218,7 +220,7 @@ shells on supported platforms.
 
 Aube is a versioned Node.js package manager, not a generic task helper. As of the
 2026-07-17 source review, the public npm package is `@endevco/aube` and the
-current release is 1.27.0. Commands include `aube`, `aubr` (`aube run`), and
+observed release was 1.27.0. Commands include `aube`, `aubr` (`aube run`), and
 `aubx` (`aube dlx`). Verify the current release before pinning.
 
 Aube uses an isolated `node_modules` layout by default, a content-addressed
@@ -284,8 +286,13 @@ catalog:
 
 catalogs:
   test:
-    vitest: ^3.0.0
+    vitest: ^5.1.2
 ```
+
+This example shows catalog syntax using Vitest 5.1.2, checked on 2026-12-07.
+Preserve an existing project's selected major version unless a runner
+migration is in scope. Read the [Vitest reference](../../test-code/references/vitest.md)
+before changing its provider, compiler, discovery or benchmark configuration.
 
 Workspace protocol declarations remain in each consumer manifest. Publishing
 or deploy flows rewrite them to concrete versions. Verify the packed manifest,
@@ -343,13 +350,11 @@ Aube can use project runtime declarations and can delegate runtime installation
 to Mise. Mise can also install Aube itself. Avoid an infinite or ambiguous owner
 loop:
 
-```text
-Mise installs the pinned Aube executable
-  -> Aube validates project packageManager/devEngines policy
-  -> one selected owner installs Node
-  -> Aube resolves and links JS dependencies
-  -> Mise or package scripts invoke canonical tasks
-```
+1. Mise installs the pinned Aube executable.
+2. Aube validates project packageManager/devEngines policy.
+3. one selected owner installs Node.
+4. Aube resolves and links JS dependencies.
+5. Mise or package scripts invoke canonical tasks.
 
 Choose whether Node is installed by Mise or Aube and set fallback behavior. An
 air-gapped CI environment should error rather than download an unexpected

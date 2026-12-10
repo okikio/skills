@@ -27,16 +27,21 @@ with configuration, observability, storage, packaging, or recovery.
 Prefer focused capabilities:
 
 ```ts
-export interface AnalyzeCapabilities {
+/** Borrowed capabilities required by the analysis use case. */
+export interface Analysis {
+  /** Produces observations under the caller's resource and cancellation limits. */
   readonly collect: CollectTargets;
+  /** Evaluates observation batches against the selected detector contract. */
   readonly detect: DetectBatches;
+  /** Commits required results and returns receipts before completion is reported. */
   readonly persist: PersistBatches;
 }
 ```
 
-Avoid one giant runtime:
+Avoid this giant runtime: its unknown fields erase ownership and force each
+consumer to reconstruct the application context.
 
-```ts
+```ts example=counterexample
 export interface RuntimeContext {
   readonly config: unknown;
   readonly logger: unknown;
@@ -81,7 +86,7 @@ Library code may use hierarchical LogTape categories and structured properties:
 ```ts
 import { getLogger, lazy } from "@logtape/logtape";
 
-const logger = getLogger(["kaiju", "analysis"]);
+const logger = getLogger(["project", "analysis"]);
 
 logger.debug("Compiled {ruleCount} rules", {
   ruleCount,
@@ -96,10 +101,26 @@ routes, context-local storage, flushing, and disposal.
 Keep domain events separate from diagnostics:
 
 ```ts
-export type AnalysisEvent =
-  | { readonly type: "analysis.started"; readonly runId: string }
-  | { readonly type: "batch.committed"; readonly batchId: string }
-  | { readonly type: "analysis.completed"; readonly runId: string };
+/** In-memory domain facts consumed by UI, logs or a separately validated event store. */
+export type AnalysisEventType =
+  | {
+    /** Admission of one logical analysis run. */
+    readonly type: "analysis.started";
+    /** Run identity retained through completion and retries. */
+    readonly runId: string;
+  }
+  | {
+    /** Required outputs for one batch are durable. */
+    readonly type: "batch.committed";
+    /** Batch identity used to locate and reconcile its receipts. */
+    readonly batchId: string;
+  }
+  | {
+    /** Every required result for the run has reconciled. */
+    readonly type: "analysis.completed";
+    /** Same logical identity emitted by analysis.started. */
+    readonly runId: string;
+  };
 ```
 
 Domain events are a stable operational contract. LogTape records are support and
@@ -115,13 +136,9 @@ language by accident.
 
 Preferred interface:
 
-```text
-application composition root
-  c12 discovery and layer loading
-  -> application-owned merge algebra
-  -> authored/resolved/runtime schema validation
-  -> focused resolved options passed into library
-```
+At the application composition root, load source layers through c12. Apply the
+application's merge policy and authored, sparse, and runtime schema checks.
+Pass only the focused resolved options into the library.
 
 The library receives values such as `AnalysisPolicy`, not a c12 result, current
 working directory, or defu callback. Preserve source provenance in the
@@ -179,13 +196,11 @@ values, `DeferredValue`, or process runner state.
 
 The CLI may be one first-party adapter:
 
-```text
-Optique parser + c12 resolution + LogTape configuration
-  -> AnalyzeDomainsRequest
-  -> @kaiju/analysis
-  -> result/failure/events
-  -> CLI renderer and exit mapping
-```
+1. Optique parser + c12 resolution + LogTape configuration.
+2. Schema-validated analysis request.
+3. @example/analysis.
+4. result/failure/events.
+5. CLI renderer and exit mapping.
 
 ## Optional integrations
 

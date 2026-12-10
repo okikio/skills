@@ -5,15 +5,17 @@ description: Design, implement, migrate, review, diagnose, or verify durable wor
 
 # Build durable workflows and pipelines
 
-## Select the complete task
+## Read the applicable contracts
 
-Read [applying standards](guides/applying-standards.md) before domain work.
-Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
-for naming, schemas, tests, documentation, validation, and completion. Apply
-rules by purpose; test-runner imports and trivial private fixtures are not
-public runtime APIs. If a companion is absent, use the bundled compact defaults
-and inspect local instructions rather than inventing unavailable guidance.
+Read this entrypoint, [software quality](../../guides/software-quality.md), and
+[applying standards](../../guides/applying-standards.md) before domain work.
+Comments, documentation, naming, imports, readability, and correctness apply
+without a separate companion selection. Read required references and the detailed
+rules for each decision in scope; recover truncated reads and report material
+unavailable guidance. Select domain and runtime companions by the contracts being
+changed, and keep one discovery pass, plan, and completion verdict. Stop loading
+references once the applicable rules and source behavior are understood. If a
+companion is unavailable, use the bundled defaults and repository instructions.
 
 If the reviewed workflow is run or tested by Deno, load `deno-software` even
 for a read-only review of local control or replay. The execution environment is
@@ -25,38 +27,20 @@ checkpoints, timers, signals, and operator recovery around that authority.
 
 `build-data` owns storage engines and artifact formats. `build-apis` owns public
 HTTP exposure. `build-libraries` owns reusable restart/checkpoint contracts that
-do not themselves provide durable orchestration. `deliver-software` owns the
+do not themselves provide durable orchestration. the shared quality contract owns the
 final completion verdict.
 
 ## Outcome
 
 A durable workflow should have a traceable execution model:
 
-```text
-trigger / command
-      |
-      v
-durable run identity
-      |
-      v
-persisted state/history
-      |
-      +--> queue / timer / signal / wait
-      |
-      v
-claimed attempt with lease/fence
-      |
-      v
-activity / external effect
-      |
-      v
-atomic result/checkpoint publication
-      |
-      +--> retry / compensation / reconciliation
-      |
-      v
-terminal state + operator evidence
-```
+1. Accept a trigger or command under a durable run identity.
+2. Persist its state or history and required queue, timer, signal, or wait intent.
+3. Claim an attempt with a lease and fencing token.
+4. Execute the activity or external effect under that attempt's authority.
+5. Publish the result and checkpoint atomically where the contract requires it.
+6. Retry, compensate, or reconcile incomplete work according to persisted policy.
+7. Store the terminal state and evidence an operator can inspect.
 
 A table, workflow definition, or queue consumer stub is not proof that the path
 is reachable or survives interruption.
@@ -216,3 +200,8 @@ result, required cross-system gaps have reconciliation, cancellation and cleanup
 are coherent, and an operator can inspect and repair the run. Clearly separate
 unimplemented adapters, blocked runtime tests, and aspirational design from
 verified behavior.
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

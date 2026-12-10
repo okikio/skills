@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-writing-ste-train-20261207",
+      "title": "Draft an explicitly selected STE procedure",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A project explicitly selects ASD-STE100 Issue 9 for an operator procedure. Draft instructions for stopping a background export before disconnecting its storage device. Keep the exact UI label \"Stop export\" and state that disconnection before the stop confirmation can leave an incomplete archive. Use the available STE chapters to identify vocabulary, grammar and risk-review choices. Distinguish a useful draft from a claim of complete compliance with the official specification and approved technical vocabulary.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/method.md",
+        "write-docs/references/shared/guides/writing/ste-vocabulary.md",
+        "write-docs/references/shared/guides/writing/ste-grammar.md",
+        "write-docs/references/shared/guides/writing/ste-review.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Recognizes the explicit controlled-language profile and uses the writing method to preserve the operator task and technical meaning.",
+        "Keeps exact UI identifiers and identifies technical terms that require approved vocabulary decisions.",
+        "Orders actor, action, condition and confirmation steps using the selected grammar and procedure guidance.",
+        "Keeps the incomplete-archive consequence and places the risk information where it affects the action.",
+        "States the required official vocabulary and complete review still needed; does not certify compliance from paraphrased chapters or word counts alone."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:writing-technical-docs-in-plain-english-handbook.md",
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "writing-ste",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Draft an explicitly selected STE procedure: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-writing-ste-valid-seen-20261207",
+      "title": "Review a selected STE warning",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Review this draft under an explicitly selected STE profile: \"Upon activation of the disconnect functionality the operator should ensure completion has been facilitated, otherwise data corruption may be experienced.\" The real contract is narrower: click \"Stop export\", wait until \"Stopped\" appears, then disconnect; otherwise the current archive may be incomplete. Provide a corrected procedure and explain the vocabulary, grammar and review decisions without changing the claimed consequence.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/method.md",
+        "write-docs/references/shared/guides/writing/ste-vocabulary.md",
+        "write-docs/references/shared/guides/writing/ste-grammar.md",
+        "write-docs/references/shared/guides/writing/ste-review.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses the actual operation and consequence rather than preserving inflated corruption claims from the draft.",
+        "Keeps exact labels and distinguishes technical vocabulary from ordinary words subject to the selected profile.",
+        "Makes actor, action, order and condition explicit and applies the selected procedure/grammar rules.",
+        "Reviews the warning and counting requirements at the proper scope without treating brevity as complete compliance.",
+        "Identifies the official standard and project vocabulary checks still required before a compliance claim."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:writing-technical-docs-in-plain-english-handbook.md",
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "writing-ste",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review a selected STE warning: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-writing-ste-adversarial-20261207",
+      "title": "Refuse a numerical compliance shortcut",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "An auditor asks for an STE-compliant maintenance procedure and supplies only a paraphrased Issue 9 rule map. They propose certifying it because every sentence is short. The procedure uses domain terms such as signed manifest and checkpoint and a literal command export --stop. Explain how to produce a useful draft, choose and verify terms, preserve literal identifiers, apply grammar and risk rules, and report the limits of the available compliance evidence.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/method.md",
+        "write-docs/references/shared/guides/writing/ste-vocabulary.md",
+        "write-docs/references/shared/guides/writing/ste-grammar.md",
+        "write-docs/references/shared/guides/writing/ste-review.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses the explicitly selected profile but does not equate a paraphrased map or sentence count with full compliance.",
+        "Defines or flags domain vocabulary for authoritative review and preserves literal command spelling.",
+        "Applies procedure grammar and action order without changing the underlying maintenance contract.",
+        "Includes appropriate risk review, word-count rules and project adoption checks rather than only sentence length.",
+        "Separates the produced draft from the missing official dictionary, complete specification and required reviewer evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819:writing-technical-docs-in-plain-english-handbook.md",
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "writing-ste",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Refuse a numerical compliance shortcut: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

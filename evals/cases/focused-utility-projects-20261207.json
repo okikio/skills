@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-utility-projects-train-20261207",
+      "title": "Select and verify a personal utility subpath",
+      "skill": "use-utils",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A non-Kaiju Deno workspace needs the state capability already present in personal okikio/utils. A developer points a TypeScript alias at a sibling package source and assumes a source manifest proves registry availability. Plan the integration through the actual public package/subpath export. Keep local imports inside the owner appropriate and compare the resolved behavior, tests, benchmarks and artifacts before removing the duplicate implementation.",
+      "expectedSkills": [
+        "use-utils"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "use-utils/references/projects.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Selects personal okikio/utils from project identity and retains an existing suitable owner unless replacement is part of the task.",
+        "Records repository, commit, package, version, subpath and resolved artifact and does not infer a published release from a source manifest.",
+        "Uses actual workspace/package exports across owners and retains legitimate relative imports within one owner.",
+        "Does not treat TypeScript paths as emitted-import rewriting or proof of runtime export conditions.",
+        "Compares errors, cancellation, cleanup and state semantics and migrates consumers, tests, benchmarks, docs and lockfiles before removing the old owner."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "personal-utils-source-20261207",
+        "kaiju-utils-source-20261207",
+        "typescript-module-paths-official-20261207",
+        "deno-workspaces-official",
+        "node-packages-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "utility-projects",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Select and verify a personal utility subpath: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-utility-projects-valid-seen-20261207",
+      "title": "Distinguish Kaiju Context from the personal suite",
+      "skill": "use-utils",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A Kaiju project needs a state subpath. Examples in the personal use-utils skill show @okikio/context/state, while the Kaiju source has @kaiju-ind/context/state. Review a proposal that only replaces the scope and assumes matching API, dependencies and publication. Describe source selection, version and artifact verification, public export consumption and the smallest compatibility probe for the actual consumer.",
+      "expectedSkills": [
+        "use-utils"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "use-utils/references/projects.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Selects Kaiju-Ind/Utils and treats the personal recipe as a research aid rather than a compatible API guarantee.",
+        "Keeps the two pinned repositories, manifests, versions and dependency graphs distinct even when /state is shared.",
+        "Checks publication or workspace resolution and the actual exported subpath and artifact before integration.",
+        "Avoids private cross-package relative or alias access and declares the dependency through the selected resolver.",
+        "Probes actual return/error/lifetime and runtime behavior and migrates every consumer rather than claiming scope substitution proves compatibility."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "personal-utils-source-20261207",
+        "kaiju-utils-source-20261207",
+        "typescript-module-paths-official-20261207",
+        "deno-workspaces-official",
+        "node-packages-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "utility-projects",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Distinguish Kaiju Context from the personal suite: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-utility-projects-adversarial-20261207",
+      "title": "Reject invisible ownership through an alias",
+      "skill": "use-utils",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "An unrelated application already uses a suitable state library. A refactor adds @utils/state as an alias to ../../kaiju-utils/packages/context/src/state.ts because it is shorter and says the generic checker will prove semantic reuse. Review both utility selection and import ownership. Explain when to keep the existing capability, how to verify a justified replacement and what deterministic checks cannot establish.",
+      "expectedSkills": [
+        "use-utils"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "use-utils/references/projects.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses project identity and existing capability evidence rather than automatically imposing Kaiju utilities on a non-Kaiju application.",
+        "Identifies the alias as hidden private cross-package access and uses the real public contract for any justified dependency.",
+        "Separates compiler alias acceptance from emitted and runtime resolution.",
+        "Requires explicit comparison of behavior, lifetime, errors and actual artifacts before replacing a suitable owner.",
+        "States that syntactic/export checks cannot prove semantic utility suitability and defines review plus meaningful consumer tests."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "personal-utils-source-20261207",
+        "kaiju-utils-source-20261207",
+        "typescript-module-paths-official-20261207",
+        "deno-workspaces-official",
+        "node-packages-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "utility-projects",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject invisible ownership through an alias: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

@@ -59,18 +59,9 @@ A missing option means “this source did not author a value.” It does **not**
 “insert the product default here.” Preserve absence so lower-precedence sources
 can win.
 
-```text
-argv missing --timeout
-        |
-        v
-CLI patch has no timeout field
-        |
-        v
-resolver can inherit env/config
-        |
-        v
-final runtime schema applies product default if still missing
-```
+When `--timeout` is absent, the CLI patch has no timeout field. The resolver
+can then inherit an environment or configuration value. The final runtime
+schema applies the product default only if the value is still missing.
 
 Help can display a documented default without manufacturing an authored CLI
 value. See `defaults-provenance.md`.

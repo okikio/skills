@@ -26,8 +26,9 @@ const claimPathsByArtifact = new Map<string, Set<string>>();
 let records = 0;
 for (const source of registry.sources) {
   if (!source.sha256) continue;
-  const local = isAbsolute(source.artifact) ||
-    source.artifact.startsWith("guides/") ||
+  // Absolute paths identify historical workstation evidence. CI can only
+  // reproduce the sources that ship with the checkout.
+  const local = source.artifact.startsWith("guides/") ||
     source.artifact.startsWith("evals/fixtures/") ||
     source.artifact === "START.md";
   if (localOnly !== local) continue;

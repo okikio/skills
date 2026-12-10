@@ -32,9 +32,9 @@ extrapolating from this map:
 - [fetch, state, hashing, and hooks](unjs-fetch-state.md);
 - [build, release, content, and project operations](unjs-build-release.md).
 
-The productionized CLI guidebook and its audit provide the capability map below.
-The attached CLI proves c12, defu, jiti, and related transitive packages are
-present; it does not prove every mapped package is installed or used.
+The capability map draws on the recorded CLI guidebook and historical audit.
+Those source reviews observed c12, defu, jiti, and related transitive packages;
+they do not establish the active repository's dependencies or consumers.
 
 ## Capability map
 
@@ -69,14 +69,12 @@ declarations. Several packages have much broader APIs than a CLI needs.
 
 Use c12, defu, and jiti together only through the application's config owner:
 
-```text
-c12 discovers layers
-  -> jiti evaluates allowed JS/TS modules
-  -> application validates authored exports
-  -> defu-based explicit merger resolves layers
-  -> application validates sparse patch
-  -> runtime schema applies defaults
-```
+1. c12 discovers layers.
+2. jiti evaluates allowed JS/TS modules.
+3. application validates authored exports.
+4. defu-based explicit merger resolves layers.
+5. application validates sparse patch.
+6. runtime schema applies defaults.
 
 Use rc9 for a distinct user-level RC source. Do not make c12 and rc9 both read
 and merge the same file. Record user RC below project and invocation sources
@@ -125,14 +123,21 @@ ownership after resolution.
 Use ofetch behind a structural client contract:
 
 ```ts
+/** Borrowed HTTP transport; the caller validates unknown wire data with its schema. */
 export interface HttpClient {
-	request<T>(options: {
+	/** Applies the configured deadline and maps transport failures without asserting a payload type. */
+	request(options: {
+		/** Validated destination selected by application endpoint policy. */
 		readonly url: URL;
+		/** Allowed HTTP method; mutation retry policy is decided separately. */
 		readonly method: string;
+		/** Borrowed root cancellation signal composed with the request deadline. */
 		readonly signal: AbortSignal;
+		/** Positive deadline in milliseconds for the complete request operation. */
 		readonly timeoutMs: number;
+		/** Operation identity only when the remote contract implements deduplication. */
 		readonly idempotencyKey?: string;
-	}): Promise<T>;
+	}): Promise<unknown>;
 }
 ```
 
@@ -154,9 +159,13 @@ Use unstorage as an adapter for caches or checkpoints when its driver matrix
 matches the runtime. Define schema and semantics above it:
 
 ```ts
+/** Schema-valid checkpoint adapter; backend atomicity and durability remain explicit contracts. */
 export interface CheckpointStore<T> {
+	/** Loads and validates persisted data, returning absence only for a missing key. */
 	read(key: string): Promise<T | undefined>;
+	/** Publishes committed progress and rejects if the backend cannot establish the required write. */
 	write(key: string, value: T): Promise<void>;
+	/** Removes the owned checkpoint without deleting unrelated state. */
 	remove(key: string): Promise<void>;
 }
 ```
@@ -171,9 +180,10 @@ For recovery, also define:
 - incompatible-request rejection;
 - corruption and migration behavior.
 
-In-memory and browser drivers do not provide cross-process durability. A remote
-driver does not automatically provide transactions. Match driver guarantees to
-the workflow claim.
+In-memory drivers do not survive process loss. Browser storage has its own
+persistence, quota, eviction, and access rules; verify the selected backend's
+failure model. A remote driver does not automatically provide transactions.
+Match driver guarantees to the workflow claim.
 
 Use ohash over normalized, schema-validated canonical data for plan/request
 fingerprints. Include version and relevant input identities. Do not hash secrets
@@ -200,14 +210,12 @@ workspace package, tag, or injected revision is authoritative.
 
 Use nypm when a CLI operates on another project's dependencies or scripts:
 
-```text
-detect package manager from manifests and locks
-  -> respect project choice and workspace root
-  -> show planned operation
-  -> invoke through injected subprocess and signal
-  -> stream redacted diagnostics
-  -> verify manifest/lock outcome
-```
+1. detect package manager from manifests and locks.
+2. respect project choice and workspace root.
+3. show planned operation.
+4. invoke through injected subprocess and signal.
+5. stream redacted diagnostics.
+6. verify manifest/lock outcome.
 
 Do not install with npm in a pnpm/Yarn/Bun/Deno project merely because the CLI
 itself runs on Node. Do not let nypm determine whether a dependency mutation was
@@ -263,40 +271,34 @@ structured event instead.
 
 ### Project-aware install command
 
-```text
-Optique parses package and dry-run terms
-  -> c12 loads project policy once
-  -> pkg-types locates workspace/package metadata
-  -> nypm detects the selected package manager
-  -> command creates an operation plan
-  -> LogTape transports plan/result and diagnostics
-  -> authorized apply invokes package manager with root abort signal
-  -> manifest and lockfile changes are verified
-```
+1. Optique parses package and dry-run terms.
+2. c12 loads project policy once.
+3. pkg-types locates workspace/package metadata.
+4. nypm detects the selected package manager.
+5. command creates an operation plan.
+6. result writer publishes the plan; LogTape observes diagnostics when selected.
+7. authorized apply invokes package manager with root abort signal.
+8. manifest and lockfile changes are verified.
 
 ### Recoverable network import
 
-```text
-Optique parses semantic timeout and resume selection
-  -> c12 resolves endpoint and cache policy
-  -> ufo validates/composes URLs
-  -> ofetch applies deadline, signal, and safe retry policy
-  -> unstorage persists versioned committed checkpoints
-  -> ohash binds checkpoint to normalized request/input identity
-  -> LogTape records redacted progress and exact stable result
-```
+1. Optique parses semantic timeout and resume selection.
+2. c12 resolves endpoint and cache policy.
+3. application validates URL policy and ufo composes permitted components.
+4. ofetch applies deadline, signal, and safe retry policy.
+5. unstorage persists versioned committed checkpoints.
+6. ohash binds checkpoint to normalized request/input identity.
+7. diagnostics observe progress; the selected result writer reports publication.
 
 ### Consentful config initialization
 
-```text
-Optique/Clack gathers missing non-secret values only on a TTY
-  -> c12 selects the owned config target
-  -> magicast or confbox builds a source-preserving edit
-  -> dry-run result shows the diff
-  -> atomic writer applies authorized change
-  -> c12 reloads the file
-  -> authored and runtime schemas validate it
-```
+1. Optique/Clack gathers missing non-secret values only on a TTY.
+2. c12 selects the owned config target.
+3. selected editor prepares the change with declared format-preservation limits.
+4. dry-run result shows the diff.
+5. atomic writer applies authorized change.
+6. c12 reloads the file.
+7. authored and runtime schemas validate it.
 
 ## Testing and failure signatures
 
@@ -327,7 +329,7 @@ adapter API can prove domain isolation but not ecosystem compatibility.
 - Official ecosystem index: <https://unjs.io/>, discovery pointer for maintained projects and current package documentation.
 - Official organization source: <https://github.com/unjs>, discovery pointer for individual package repositories and release histories.
 
-Freshness status: the capability assignments are grounded in the attached
-guidebooks. They are not proof that every package is installed, supports every
+Freshness status: the capability assignments come from the recorded historical
+guidebook review. They are not proof that every package is installed, supports every
 runtime, or retains the same API. Verify the selected package's official docs,
 exports, version, driver guarantees, and maintenance status before adoption.

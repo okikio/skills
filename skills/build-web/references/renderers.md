@@ -1,5 +1,12 @@
 # Renderers, islands, SSR, and hydration
 
+These are anonymized illustrative examples adapted from historical project
+reviews. Local paths, identifiers, and commands describe example ownership;
+they do not establish maintained APIs or executed evidence for this project.
+Trace the active consumer, verify public package sources for the installed
+version, and run the relevant checks before adoption.
+
+
 Use this reference when a route mixes Astro, Solid, React, plain scripts, custom elements, server islands, or client-side navigation. The goal is one DOM owner per subtree and deterministic server/client output.
 
 ## Contents
@@ -43,7 +50,7 @@ Choose the lowest owner that meets the behavior:
 6. A server island when personalized/dynamic server HTML can be deferred independently of a cacheable page.
 7. A full application router when long-lived navigation and application state dominate the surface.
 
-The Kaiju homepage demonstrates both sides: native `<details>` owns FAQ disclosure, while a Solid island owns a WebGL depth scene. Hydrating the FAQ would add a renderer without adding capability.
+The illustrative homepage separates two owners: native `<details>` owns FAQ disclosure, while a Solid island owns a WebGL depth scene. Hydrating the FAQ would add a renderer without adding capability.
 
 ## Astro client and server directives
 
@@ -76,17 +83,32 @@ The fallback must preserve layout and communicate state. A server island is not 
 
 ## Solid runtime contract
 
-Solid components execute once to create a reactive graph; they do not rerun like React functions. Preserve live access paths:
+Select the installed major through the [Solid router](solid/README.md) before
+choosing effects, stores, lifecycle APIs, or JSX syntax. The
+[reactive model](solid/reactivity.md) explains why an event callback can read
+current data without subscribing to it.
+
+This **Solid 1** example has two redraw triggers: reactive points and canvas
+size. `draw` is the application's imperative renderer. The tracked snapshot
+also observes point reads when the array comes from a reactive store:
 
 ```tsx
-import { createMemo, onCleanup, onMount, splitProps } from "solid-js";
+import { createEffect, createMemo, on, onCleanup, onMount, splitProps } from "solid-js";
 
-function Chart(props: { points: readonly number[]; class?: string }) {
+/** Redraws for point changes and size changes; the component owns its observer. */
+function Chart(props: {
+  /** Live series in chart order; reading each point establishes store tracking. */
+  points: readonly number[];
+  /** Optional presentation classes forwarded to the canvas. */
+  class?: string;
+}) {
   const [local, rest] = splitProps(props, ["points"]);
   const maximum = createMemo(() => Math.max(0, ...local.points));
 
   let canvas!: HTMLCanvasElement;
   onMount(() => {
+    createEffect(on(() => [...local.points], (points) => draw(canvas, points)));
+
     const observer = new ResizeObserver(() => draw(canvas, local.points));
     observer.observe(canvas);
     onCleanup(() => observer.disconnect());
@@ -96,15 +118,16 @@ function Chart(props: { points: readonly number[]; class?: string }) {
 }
 ```
 
-Do not write `const { points } = props` or `const points = props.points` when the value must remain reactive. Use direct property access, an accessor, `splitProps`, or `mergeProps`. Use:
+Changing points must redraw without a resize. Resizing must redraw the current
+points even when the data did not change. The maximum memo only updates its own
+consumers; it does not make the observer callback reactive. Verify these paths
+and observer disposal separately.
 
-- signals for mutable local state;
-- memos for pure derived state reused by consumers;
-- effects for synchronization with external systems, not for ordinary derivation;
-- `onMount` for browser-only setup after initial render;
-- `onCleanup` in the owning reactive scope for listeners, observers, timers, frames, subscriptions, roots, and animations.
-
-Returning a function from `onMount` is not Solid cleanup. Register `onCleanup` explicitly. Cleanup follows reactive ownership, which is not always the same as physical DOM insertion/removal; retained presence systems require a deliberate owner-retention design.
+In Solid 1, returning a function from `onMount` does not register cleanup.
+The [Solid 1 contract](solid/solid-1.md) owns this syntax; the
+[Solid 2 contract](solid/solid-2.md) uses split effects and returned cleanup.
+Retained presence systems must keep reactive ownership alive for the retained
+UI, even when DOM placement changes.
 
 ## React and cross-renderer handoffs
 
@@ -141,15 +164,23 @@ Server HTML and the first client render must agree on structure, ids, attributes
 - component libraries generating unstable ids;
 - auth/session capability determined again in the browser.
 
-Use an explicit server snapshot:
+Use an explicit server snapshot. This **Solid 1** excerpt uses application-owned
+preference controls and browser-reading logic:
 
 ```tsx
-type InitialPreferences = {
+/** Server-selected snapshot shared with the first client render. */
+type Preferences = {
+  /** Initial theme selected without a browser-only read. */
   colorScheme: "light" | "dark";
+  /** Whether optional spatial motion is initially disabled. */
   reducedMotion: boolean;
 };
 
-function PreferencesIsland(props: { initial: InitialPreferences }) {
+/** Enhances a matching server snapshot after the Solid 1 island mounts. */
+function PreferencesIsland(props: {
+  /** Immutable startup snapshot; later prop changes do not reset local state. */
+  initial: Preferences;
+}) {
   const [preferences, setPreferences] = createSignal(props.initial);
 
   onMount(() => {
@@ -171,13 +202,14 @@ Do not suppress hydration warnings without proving that the differing subtree is
 Astro client-side navigation can execute page initialization repeatedly. Register idempotently or bind cleanup to navigation:
 
 ```ts
+// One controller owns delegated listeners for the currently active page.
 let pageController: AbortController | undefined;
 
 document.addEventListener("astro:page-load", () => {
   pageController?.abort();
   pageController = new AbortController();
 
-  document.addEventListener("click", handleDelegatedClick, {
+  document.addEventListener("click", activateLink, {
     signal: pageController.signal,
   });
 });
@@ -218,7 +250,7 @@ Prefer event delegation to adding listeners to every link on every page load. Do
 
 - Astro template directives: https://docs.astro.build/en/reference/directives-reference/ (reviewed 2026-07-17).
 - Astro view transitions: https://docs.astro.build/en/guides/view-transitions/ (reviewed 2026-07-17).
-- Solid props: https://docs.solidjs.com/concepts/components/props (reviewed 2026-07-17).
-- Solid `onMount` and `onCleanup`: https://docs.solidjs.com/reference/lifecycle/on-mount and https://docs.solidjs.com/reference/lifecycle/on-cleanup (reviewed 2026-07-17).
-- Uploaded evidence: `kaiju-website(6).zip`, `solid-motion-experiments.zip`, `kaiju-site-scope(17).zip`, `new-finance-app(1).zip`.
+- Solid 1 effect and lifecycle: https://v1.solidjs.com/reference/basic-reactivity/create-effect and https://v1.solidjs.com/reference/lifecycle/on-cleanup (reviewed 2026-12-07).
+- Solid version-specific imports and behavior: [maintained selector](solid/README.md), reviewed 2026-12-07. The chart's data/resize distinction was exercised with real Solid 1.9.9 reactivity and a controlled observer callback; browser canvas and hydration were not part of that probe.
+- Historical source scope: marketing, application, and experimental motion reviews, adapted here into anonymized renderer-ownership examples.
 - Client directives, transition persistence, Solid runtime details, and experimental renderer adapters are version-sensitive. Verify installed versions before using an option not shown in repository source.

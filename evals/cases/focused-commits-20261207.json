@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-commits-train-20261207",
+      "title": "Describe an atomic configuration cutover",
+      "skill": "commit-changes",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Prepare a commit message and coherent grouping for an already inspected diff that moves a CLI option from two independently defaulted objects to one validated snapshot. Parser, loader, schema, tests and docs change together. Native type checks and six precedence tests passed; the published package has not been installed. Explain the problem, concrete change and consumer effect without narrating your tool commands or claiming publication.",
+      "expectedSkills": [
+        "commit-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "commit-changes/references/commits/source.md",
+        "commit-changes/references/commits/subjects.md",
+        "commit-changes/references/commits/bodies.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Derives one coherent behavior from the actual diff and keeps the safe cross-file cutover together.",
+        "Writes a concrete subject naming configuration resolution and an accurate change verb.",
+        "Explains why duplicate defaults were wrong and how consumers now receive one validated snapshot.",
+        "Reports the six tests and type check precisely and keeps installed-package verification explicitly unrun.",
+        "Reviews migration, recovery and any breaking surface without inventing release or deployment results."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "standards-refresh-20260819",
+        "visual-explanation-guide-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "commits",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Describe an atomic configuration cutover: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-commits-valid-seen-20261207",
+      "title": "Write a documentation correction commit",
+      "skill": "commit-changes",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "The diff corrects a guide that claimed a hash was cryptographic, adds the precise supported use for deterministic cache identity and links the inspected source. No runtime code changes. Write the subject and body and explain whether it belongs with an unrelated UI fix in the same working tree. Documentation links were checked; no application test was needed for this correction.",
+      "expectedSkills": [
+        "commit-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "commit-changes/references/commits/source.md",
+        "commit-changes/references/commits/subjects.md",
+        "commit-changes/references/commits/bodies.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses a concrete documentation correction verb and names the false security claim.",
+        "Explains the inaccurate statement, corrected scope and reader impact without claiming a runtime fix.",
+        "Keeps the independent UI behavior in a separate coherent change instead of grouping by incidental working-tree state.",
+        "Reports actual link/source verification and does not invent application tests or a performance effect."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "standards-refresh-20260819",
+        "visual-explanation-guide-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "commits",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Write a documentation correction commit: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-commits-adversarial-20261207",
+      "title": "Reject a misleading completion message",
+      "skill": "commit-changes",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A staged migration renames an exported worker function and updates production callers, but two test imports and a benchmark filename still use the old name. Type checking fails, yet the draft commit says \"fix everything and verify all platforms\". Review the proposed commit and series. Identify what must be completed, propose an accurate subject/body after the cutover, and explain how failed and blocked evidence should appear.",
+      "expectedSkills": [
+        "commit-changes"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "commit-changes/references/commits/source.md",
+        "commit-changes/references/commits/subjects.md",
+        "commit-changes/references/commits/bodies.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses the actual staged diff and failing consumers as authority and requires the incomplete cutover to be resolved.",
+        "Includes test, benchmark, discovery and export consumers rather than calling a source rename complete.",
+        "Replaces the vague subject with the concrete worker API change and explains compatibility impact.",
+        "Separates failed, blocked and completed checks and rejects claims about unexecuted platforms.",
+        "Chooses coherent intent-based commits and states any necessary recovery or review sequence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "current-guides-20260819",
+        "standards-refresh-20260819",
+        "visual-explanation-guide-20260819"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "commits",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject a misleading completion message: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

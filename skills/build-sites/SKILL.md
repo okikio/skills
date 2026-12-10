@@ -5,11 +5,22 @@ description: Design, implement, migrate, review, diagnose, or verify content-fir
 
 # Build content-first sites
 
+## Read the relevant standards first
+
+Read this entrypoint and [software quality](../../guides/software-quality.md),
+then the detailed owners for the decisions in scope. Comments, documentation,
+naming, imports, readability and correctness apply even without a separate
+companion skill. Read every resource marked required for the operation and
+recover truncated required reads. Select domain and runtime companions into
+one shared plan and verdict; stop expanding references once the applicable
+contracts and source behavior are understood. Report material guidance that
+is unavailable.
+
 ## Select the complete task
 
-Read [applying standards](guides/applying-standards.md) before domain work.
+Read [applying standards](../../guides/applying-standards.md) before domain work.
 Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
+plan, and verdict. For repository work, use the shared quality contract when installed
 for naming, schemas, tests, documentation, validation, and completion. Apply
 rules by purpose; test-runner imports and trivial private fixtures are not
 public runtime APIs. If a companion is absent, use the bundled compact defaults
@@ -20,7 +31,7 @@ authority, page composition, render mode, discovery metadata, feeds, redirects,
 assets, previews, and deployment behavior.
 
 When `build-web` is active, consume its renderer, component, motion, security,
-and browser map instead of repeating discovery. `deliver-software` owns the
+and browser map instead of repeating discovery. the shared quality contract owns the
 final completion verdict.
 
 For visual creation, redesign, or polish, select `design-interfaces` when
@@ -152,8 +163,8 @@ Verify the page as a publication artifact, not only as a component:
   compilers, local SVG collections, accessibility, and bundle control.
 - [fonts.md](references/fonts.md): Astro Fonts, Fontsource, local/variable
   fonts, privacy, preload, fallback metrics, and layout shift.
-- [casebook.md](references/casebook.md): Kaiju and ThunderStrike source-backed
-  patterns, counterexamples, and evidence classification.
+- [casebook.md](references/casebook.md): anonymized site architecture examples,
+  counterexamples, and evidence classification.
 
 Do not infer browser-extension support or application behavior from a site
 repository name. Route stateful product work to `build-web-apps`.
@@ -165,3 +176,14 @@ reachable, content and relation failures must be handled as designed, metadata
 and feeds must agree with route truth, interactive islands must work in the
 browser, assets must resolve from built output, and the selected deployment
 adapter must be verified for any deployment-specific claim.
+
+## Astro source and neighboring owners
+
+Read the maintained [Astro reference](references/astro.md) for the route/island decision in scope. Inspect the site or frontend app, the installed version, renderer imports, adapter and hydration directives. Historical audits and their scripts live in Git; they are not current gates.
+
+Select build-web for browser/renderer/island lifetime and hydration, build-web-apps for session/URL/cache/product state, design-interfaces for visual/motion judgment, accessibility for detailed access testing and shadcn for its installed components. A .tsx filename does not identify React; an Astro page does not authorize changing the existing UI. Keep framework examples subordinate to the actual repository.
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

@@ -63,11 +63,21 @@ revision does not explain the artifact.
 
 Useful lifecycle states:
 
-```text
-planned -> prepared -> tagged/release-created -> built -> published-per-target
-    -> post-publish-verified -> complete
-                         \-> failed-partial -> repair/deprecate/supersede
+```mermaid
+flowchart TD
+  Plan["Plan release"] --> Prepare["Prepare inputs"]
+  Prepare --> Tag["Create tag and release"]
+  Tag --> Build["Build artifacts"]
+  Build --> Publish["Publish each target"]
+  Publish --> Verify["Verify installed release"]
+  Verify --> Complete["Mark complete"]
+  Publish -->|Partial failure| Repair["Repair or supersede"]
+  Verify -->|Failed verification| Repair
 ```
+
+Completion follows post-publication verification. If only some targets publish
+or the installed release fails verification, retain the partial state and choose
+an explicit repair, deprecation, or superseding release.
 
 Persist target-specific state. A GitHub release existing does not mean npm, JSR,
 container, binary, documentation, or deployment succeeded. Never infer completion
@@ -213,11 +223,10 @@ be retained if reproducibility is claimed.
 
 For a workspace, build an explicit release graph:
 
-```text
-package A@1.2.3
-  -> package B@2.0.0 (runtime dependency)
-  -> adapter C@0.7.0 (peer relationship)
-```
+| Package | Related package | Relationship |
+| --- | --- | --- |
+| A at 1.2.3 | B at 2.0.0 | Runtime dependency |
+| A at 1.2.3 | Adapter C at 0.7.0 | Peer relationship |
 
 Decide fixed/independent versioning, internal range rewriting, publish order,
 cycle policy, unchanged-package behavior, canary naming, and failure recovery.

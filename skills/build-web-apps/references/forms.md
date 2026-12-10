@@ -8,7 +8,7 @@ Use this reference for native, Astro, React, Solid, TanStack Form, auth, file, p
 - Form state machine
 - Native form foundation
 - Validation timing and schemas
-- TanStack Form pattern from the finance app
+- TanStack Form pattern in a hybrid application
 - Async validation and races
 - Submission, idempotency, and optimistic state
 - Authentication and sensitive forms
@@ -134,31 +134,37 @@ Separate:
 Keep the schema in a browser-safe shared module only if it imports no secret/server resource. “Shared TypeScript” does not guarantee client safety. Server and client can use related schemas with deliberate transforms:
 
 ```ts
-const clientProfile = z.object({
+/** Browser-editable profile fields, parsed again by the server. */
+const ProfileSchema = z.object({
+  /** Public name after trimming; one to eighty characters. */
   displayName: z.string().trim().min(1).max(80),
 });
 
-const serverProfile = clientProfile.extend({
-  // Derived from session, never accepted from the browser.
-  actor: authorizedActorSchema,
+/** Service input assembled only after the server authorizes the actor. */
+const ProfileCommandSchema = ProfileSchema.extend({
+  /** Trusted actor supplied by the session policy, never copied from form input. */
+  actor: AuthorizedActorSchema,
 });
 ```
 
 Do not add `organizationId` to a public form schema if the server can derive the active organization.
 
-## TanStack Form pattern from the finance app
+## TanStack Form pattern in a hybrid application
 
-The uploaded finance app uses `@tanstack/react-form` 1.33 with Zod via form-level `onBlur` and `onSubmit` validators. Better Auth remains the request owner.
+One reviewed application uses `@tanstack/react-form` 1.33 with Zod via form-level `onBlur` and `onSubmit` validators. Better Auth remains the request owner.
 
 ```tsx
-const signInSchema = z.object({
-  email: z.email({ error: "Enter a valid email address." }).trim(),
+/** Client feedback rules for an email sign-in attempt. */
+const SignInSchema = z.object({
+  /** Account address after trimming surrounding whitespace before validation. */
+  email: z.string().trim().pipe(z.email({ error: "Enter a valid email address." })),
+  /** Existing password, preserved exactly; registration policy does not apply here. */
   password: z.string().min(1, { error: "Enter your password." }),
 });
 
 const form = useForm({
   defaultValues: { email: "", password: "" },
-  validators: { onBlur: signInSchema, onSubmit: signInSchema },
+  validators: { onBlur: SignInSchema, onSubmit: SignInSchema },
   onSubmit: async ({ value }) => {
     const result = await signIn.email({ ...value, callbackURL: "/" });
     if (result.error) setFormError(toPublicMessage(result.error));
@@ -182,11 +188,12 @@ Fields preserve native labels/autocomplete and show errors after touch:
           autoComplete="email"
           value={field.state.value}
           onBlur={field.handleBlur}
-          onChange={(event) => field.handleChange(event.target.value)}
+          onChange={(event) => field.handleChange(event.currentTarget.value)}
           aria-invalid={invalid}
+          aria-describedby={invalid ? `${field.name}-error` : undefined}
           required
         />
-        {invalid && <FieldError errors={field.state.meta.errors} />}
+        {invalid && <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />}
       </Field>
     );
   }}
@@ -202,17 +209,34 @@ Alternative auth actions use separate pending method state so social/passkey int
 Debounce is not cancellation. Use a sequence or `AbortController`:
 
 ```ts
-let validationSequence = 0;
-let validationController: AbortController | undefined;
+// These values belong to one mounted form, never a server-wide singleton.
+let sequence = 0;
+let controller: AbortController | undefined;
 
+/**
+ * Checks one submitted handle and applies only the latest request's answer.
+ * The adapter accepts an AbortSignal; unexpected failures remain visible to
+ * the caller's error path. The owner must call cancelValidation on disposal.
+ */
 async function validateHandle(handle: string) {
-  const sequence = ++validationSequence;
-  validationController?.abort();
-  validationController = new AbortController();
+  const request = ++sequence;
+  controller?.abort();
+  const current = new AbortController();
+  controller = current;
 
-  const result = await checkHandle(handle, validationController.signal);
-  if (sequence !== validationSequence) return;
-  applyValidationResult(handle, result);
+  try {
+    const result = await checkHandle(handle, current.signal);
+    if (current.signal.aborted || request !== sequence) return;
+    applyValidationResult(handle, result);
+  } catch (error) {
+    if (!current.signal.aborted && request === sequence) throw error;
+  }
+}
+
+/** Invalidates pending answers before ending this form's request lifetime. */
+function cancelValidation() {
+  sequence++;
+  controller?.abort();
 }
 ```
 
@@ -315,7 +339,7 @@ For long-lived drafts handle server version conflicts. Do not overwrite a change
 
 ## Sources and freshness
 
-- Uploaded `new-finance-app(1).zip` and `old-finance-app(1).zip` auth forms, Astro shells, TanStack Form 1.33 usage, and auth capability interface, reviewed 2026-07-17.
+- Uploaded a product application archive and an earlier archive of that application auth forms, Astro shells, TanStack Form 1.33 usage, and auth capability interface, reviewed 2026-07-17.
 - TanStack Form validation docs: https://tanstack.com/form/latest/docs/framework/react/guides/validation (reviewed 2026-07-17).
 - Modern Web Guidance forms/accessibility/security guides retrieved 2026-07-17.
 - TanStack Form, Astro navigation, Better Auth, and passkey APIs are version-sensitive. Verify installed package APIs and provider policy.

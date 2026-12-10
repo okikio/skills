@@ -43,50 +43,6 @@ A list of changed files, passing tests, or a claim that a review happened does
 not establish this check. Do not invent a defect to report or add a ritual
 checklist; a small coding fix needs only a short orientation and handoff.
 
-## Anchor progress updates in verified findings
-
-A progress update must help the reader judge movement on the problem they
-care about. Start with the observed customer failure and its consequence.
-Describe implementation as work completed, but do not treat it as proof that
-the failure is fixed. A confirmed failure, ruled-out explanation, or narrowed
-uncertainty is useful progress when the evidence supports that conclusion.
-
-Plan for these anchors before starting a long implementation. Identify what
-can be checked now, what needs integration or external access, and what cannot
-yet be determined. Run the smallest representative check that can answer the
-important question early; do not wait for every feature to be finished.
-When a check is blocked, name the exact missing prerequisite, what can still
-be learned independently, and the next action that can remove the block.
-Avoid extended periods of implementation with no observable customer-relevant
-finding. Do not manufacture certainty to make an update sound positive.
-
-For a short shareable update, choose roughly three distinct findings with the
-most value. Each should connect:
-
-- The original problem and why it matters to the person using the product.
-- What was actually tested or observed, when, and in which environment or
-  revision, at the detail needed to identify the evidence.
-- What the result establishes, including failures and remaining limits.
-- The next decisive check and the evidence needed to move forward.
-
-Keep suspected causes separate from established causes. A working proxy relay
-does not establish that proxy reputation caused a site's failure. Successful
-browser probes do not establish that the API returns useful content. A faster
-benchmark that includes failed pages does not establish faster useful results.
-Preserved content in a prototype does not establish preservation in the product.
-State whether the original failure was reproduced, changed, or remains untested.
-Report a completion estimate only with its evidence and dependencies; otherwise
-name the next measurable milestone and what its result will let us estimate.
-
-For example, write: "On 25 November, stock browsers reached our test page through
-the internal relay in Kubernetes and executed its JavaScript. This confirms the
-transport works without modifying the browsers. G2 access and the complete API
-result remain untested. Next, run the API against the original failing page and
-check useful content, metadata, error status, and elapsed time."
-This is a component finding with a clear limit, not a claim that difficult-site
-retrieval or overall latency is solved. Examples are illustrative, not current
-project status.
-
 ## Review readability at several levels
 
 | Level | Required result |
@@ -140,7 +96,8 @@ causality explicit. Simplified Technical English techniques can help with
 consistent terminology, clear actors, and direct instructions. Do not claim
 formal standards compliance without selecting and checking that standard.
 
-The linked conversation identified these recurring failures:
+These examples show how compressed wording can hide the behavior a reviewer
+needs to understand:
 
 | Compressed wording | Explanation the reader needs first |
 | --- | --- |
@@ -148,8 +105,8 @@ The linked conversation identified these recurring failures:
 | Native pnpm reverse closures. | Use pnpm to find packages that depend on the changed package, directly or through other packages. |
 | Public-API identity check. | Check that every package named in a release file exists in the workspace. |
 
-These are explanations from that PR critique, not universal replacements for
-those terms in every system. Check the actual behavior before reusing them.
+These are illustrative explanations, not universal replacements for those
+terms in every system. Check the actual behavior before reusing them.
 Introduce a precise technical term after its meaning is clear when the term
 helps the reader follow further detail.
 
@@ -189,30 +146,17 @@ from an independent review when authorized. Do not require a second agent or
 turn every final response into a checklist. The completion requirement is the
 reader's ability to take ownership, not the performance of a reporting ritual.
 
-## Source and maintenance
+## Adoption and maintenance
 
-This standard implements the user's standing readability request and the
-[Critique AI Slop Writing conversation](https://chatgpt.com/s/t_6addc92959cc81918ec379ce6eb8d5a5).
-The supplied `okikio-skills` checkout owns this guide and its registered portable
-copies. Edit the canonical guide here and run the library's guide sync task.
-This integration does not establish byte identity with the separate ChatGPT
-library checkpoint, which has not been retrieved.
+This guide owns the shared readability contract. Change the authored source,
+regenerate the affected skill bundles, and review the resulting content in the
+context where a reader will use it. A generated copy is not a second authority.
 
-## Keep the rule active in Codex
+A project can put a compact version in its existing instruction file so the
+requirement remains visible across capabilities. Merge it with the current
+instructions and follow the chosen agent host's documented discovery rules;
+do not assume every host uses the same paths, inheritance or startup behavior.
 
-The compact requirement belongs directly in personal and project `AGENTS.md`
-instructions so its application does not depend on skill selection or access to
-this full guide. The delivery skill also carries the start and completion checks.
-Keep its portable guide copy aligned with this standard when distributing it.
-
-Codex reads global instructions from its home directory and project instructions
-on startup. A non-empty `AGENTS.override.md` takes precedence over `AGENTS.md` at
-the same level. Preserve this requirement in any override that replaces those
-instructions. A separate Codex profile or another machine needs its own copy.
-See the [official instruction discovery documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
-
-After installation, start a fresh session in the intended project and ask it to
-identify the loaded instruction sources and the readability requirements at the
-start and end of work. Check the reported sources and actual subsequent work;
-a saved file or an instruction summary alone does not prove future compliance.
-Local Codex files do not establish account-wide ChatGPT configuration.
+After adoption, use a fresh session and a representative task. Inspect the
+loaded instruction sources and the resulting work. A saved file or an
+instruction summary alone does not establish activation or reader comprehension.

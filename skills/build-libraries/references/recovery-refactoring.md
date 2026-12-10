@@ -30,29 +30,40 @@ Effect dependency graph as durability.
 ## Checkpoint committed work
 
 A checkpoint should represent outputs that are durable and safe to treat as
-complete:
+complete. This schema composes the destination's existing `ReceiptSchema`; it
+does not introduce a second receipt format. Persist UTC timestamps as strings
+and decode them into runtime time objects only after validation:
 
 ```ts
-export interface AnalysisCheckpoint {
-  readonly schemaVersion: number;
-  readonly requestFingerprint: string;
-  readonly engineVersion: string;
-  readonly ruleSetVersion: string;
-  readonly committedCursor: string;
-  readonly outputReceipts: readonly OutputReceipt[];
-  readonly committedAt: Temporal.Instant;
-}
+/** Durable progress accepted only after its input, versions and receipts match. */
+export const CheckpointSchema = z.strictObject({
+  /** Decoder version used to reject or migrate incompatible stored records. */
+  schemaVersion: z.int().positive(),
+  /** Digest of canonical non-secret request fields that affect output. */
+  requestFingerprint: z.string(),
+  /** Analysis implementation version used for the committed batch. */
+  engineVersion: z.string(),
+  /** Exact rule semantics required to resume without mixing results. */
+  ruleSetVersion: z.string(),
+  /** Source-adapter position immediately after the last committed batch. */
+  committedCursor: z.string(),
+  /** Confirmed destination records for every required output. */
+  outputReceipts: z.array(ReceiptSchema),
+  /** UTC time after output durability and reconciliation were established. */
+  committedAt: z.iso.datetime(),
+});
+
+/** Stored checkpoint fields inferred from their executable decoder. */
+export type CheckpointType = z.output<typeof CheckpointSchema>;
 ```
 
 Commit order:
 
-```text
-process batch
-  -> write required outputs
-  -> verify receipts and identities
-  -> atomically advance checkpoint
-  -> release batch resources
-```
+1. process batch.
+2. write required outputs.
+3. verify receipts and identities.
+4. atomically advance checkpoint.
+5. release batch resources.
 
 If the process dies after output write but before checkpoint, replay occurs.
 Sinks must tolerate or reconcile duplicate effects. If checkpoint advances
@@ -136,9 +147,11 @@ rewriting every command simultaneously.
 Create tests or examples for a common consumer and an advanced consumer. Do not
 copy CLI types into the library API.
 
-### 3. Define request, result, failures, and events
+### 3. Define the consumer contracts
 
-Make these the first stable contracts. Keep stages and mutable context private.
+Start with the request and result the consumer needs. Add typed failures and
+events only when callers need their recovery or observation contract. Keep
+stages and mutable context private.
 
 ### 4. Classify the existing context
 

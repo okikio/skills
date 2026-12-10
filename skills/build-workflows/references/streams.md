@@ -1,13 +1,13 @@
 # Workflow event streams, cursors, and SSE projections
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 ## Contents
@@ -39,27 +39,52 @@ public contract. Project versioned safe events.
 
 ## Event and cursor contracts
 
+This example exposes stage progress and completion as distinct payloads. Extend
+the union with accepted, warning, failed and cancelled variants only when the
+product defines their safe public fields. Each variant retains the same scoped
+identity and durable sequence:
+
 ```ts
-export const RunEvent = z.object({
-  event_id: z.string(),
-  run_id: z.string(),
-  organization_id: z.string(),
+/** Shared event identity, validated before a public event is committed. */
+const EventIdentitySchema = z.strictObject({
+  /** Stable event identity used to deduplicate replayed delivery. */
+  eventId: z.string(),
+  /** Logical run whose stream owns the sequence. */
+  runId: z.string(),
+  /** Organization checked by server-owned stream authorization. */
+  organizationId: z.string(),
+  /** Durable position within this run; reconnect resumes strictly after it. */
   sequence: z.int().nonnegative(),
-  type: z.enum([
-    "run.accepted.v1",
-    "run.stage.v1",
-    "run.warning.v1",
-    "run.completed.v1",
-    "run.failed.v1",
-    "run.cancelled.v1",
-  ]),
-  occurred_at: z.iso.datetime(),
-  data: z.record(z.string(), z.unknown()),
+  /** UTC time of the authoritative transition rather than delivery time. */
+  occurredAt: z.iso.datetime(),
 })
+
+/** Safe public event variants; arbitrary internal payloads are rejected. */
+export const RunEventSchema = z.discriminatedUnion('type', [
+  EventIdentitySchema.extend({
+    /** Versioned stage-progress variant. */
+    type: z.literal('run.stage.v1'),
+    /** Product-facing progress that does not expose engine internals. */
+    data: z.strictObject({
+      /** Stable stage name understood by the client. */
+      stage: z.string(),
+      /** Work units whose required outputs are committed. */
+      completed: z.int().nonnegative(),
+    }),
+  }),
+  EventIdentitySchema.extend({
+    /** Versioned terminal-success variant. */
+    type: z.literal('run.completed.v1'),
+    /** Safe reference through which the authorized client can retrieve its result. */
+    data: z.strictObject({
+      /** Product result identity; the retrieval route performs current authorization. */
+      resultId: z.string(),
+    }),
+  }),
+])
 ```
 
-In a real implementation use a discriminated union so each event type owns a
-precise payload. Public payloads exclude raw exceptions, SQL/provider bodies,
+Each event type owns a precise payload. Public payloads exclude raw exceptions, SQL/provider bodies,
 secrets, and unauthorized artifacts.
 
 A cursor identifies a position within an authorized stream scope. Externally it
@@ -194,6 +219,4 @@ Test:
 - Temporal visibility/history and TypeScript workflow documentation:
   https://docs.temporal.io/develop/typescript and https://docs.temporal.io/visibility
   (primary sources; raw history is not treated as a public contract).
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/workflows/`
-  and `evidence/web/kaiju-site-scope/` (workflow timeline and product-scope
-  evidence; public stream projection design remains inferred until tested).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/streams/events.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

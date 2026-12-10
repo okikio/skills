@@ -42,16 +42,9 @@ serialize a tree back to wikitext.
 
 ## Architectural model
 
-The package is event-stream-first and range-first:
-
-```text
-TextSource
-  -> tokenizer
-  -> block events
-  -> inline-enriched events
-  -> optional tree materialization
-  -> filters, diagnostics, or downstream tools
-```
+The package reads a `TextSource` into token ranges, then block events and
+inline-enriched events. Consumers can inspect those events directly or
+materialize a tree for repeated structural queries.
 
 The event stream is the fundamental interchange format. A unist-shaped
 `wikist` tree is a consumer-facing convenience when random access outweighs
@@ -82,7 +75,9 @@ Use a cost ladder, not `parse()` by habit:
    multiple tree policies.
 7. `createSession()` when repeated lanes operate on the same immutable source.
 
-Examples:
+These alternatives show the result owned by each layer. The application supplies
+the immutable `source` and the indexing, collection and lint callbacks; those
+callbacks are not package exports. Choose the one layer the task needs.
 
 ```ts
 import {
@@ -101,7 +96,7 @@ for (const event of outlineEvents(source)) {
 }
 
 for (const event of events(source)) {
-  runStreamingRule(event);
+  lint(event);
 }
 
 const tree = parse(source);
@@ -346,9 +341,10 @@ The reviewed README, manifest include list, or design documents mention
 the root module does not export either function. Lazy tree building is also
 listed as in progress.
 
-This is an anti-hallucination rule:
+This counterexample imports planned functions that the reviewed revision does
+not export:
 
-```ts
+```ts example=counterexample
 // Do not write this against the reviewed revision.
 import { parseChunked, stringify } from "@okikio/wikitext";
 ```
@@ -402,7 +398,4 @@ should not promise MediaWiki equivalence or round-trip serialization.
 
 ## Sources and freshness
 
-- Attachment: `wikitext.zip/mod.ts`, `parse.ts`, `session.ts`, parser/tree/filter sources, README, architecture docs, and tests from `wikitext.zip`, inspected 2026-07-17.
-- Registry identity: [`@okikio/wikitext` on JSR](https://jsr.io/@okikio/wikitext); the detailed API is grounded in the attached experimental `0.0.0` repository.
-
-This package is experimental and version-sensitive. `stringify()`, `parseChunked()`, lazy tree building, edit-stable sessions, and any API absent from `mod.ts` are unimplemented or unverified at the reviewed revision.
+Reference scope: experimental 0.0.0 source, with public identity at [JSR `@okikio/wikitext`](https://jsr.io/@okikio/wikitext). This dated reference does not establish current publication or implementation status. At that reference scope, `stringify()`, `parseChunked()`, lazy tree building and edit-stable sessions were unimplemented or unverified. Inspect current exports and tests before relying on those capabilities.

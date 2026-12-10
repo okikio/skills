@@ -1,6 +1,6 @@
-/** Validates the internal structure and references of this Agent Skill. */
-
+/** Resolve this skill's files independently of the invoking working directory. */
 const root = new URL("../", import.meta.url);
+/** Files needed to install, explain, exercise, and identify this skill. */
 const required = [
   "SKILL.md",
   "references/01-foundations.md",

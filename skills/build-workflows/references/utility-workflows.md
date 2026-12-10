@@ -23,29 +23,25 @@ terminal result. A cooperative checkpoint cannot preempt an indivisible call.
 Do not infer durability from the word workflow, a retry loop, or two successful
 executions in one process. Do not require a workflow engine for every async job.
 
-## Current supplied utility model
+## Current utility source model
 
-The current `okikio/utils` workspace separates Context, Task, activity,
-workflow, resource, requirement, and effect capabilities. Its effect package
-announces consequences; it is distinct from the Effect TypeScript runtime.
+The Okikio Utils packages separate Context, Task, Activity and Workflow.
+Capability subpaths own resource, requirement and effect contracts.
+`@okikio/capability/effect` announces consequences; it is distinct from the
+third-party Effect TypeScript runtime.
 
-```text
-import-safe workflow/activity descriptions + exact implementations
-  -> generator yields instruction
-  -> scheduler checks history
-       -> compatible completion: reuse
-       -> new work: dispatch -> admitted executor/provider -> completion
-  -> resume program -> validate result -> awaited owned cleanup
-```
+1. Register import-safe workflow and activity descriptions with their exact implementations.
+2. Let the generator yield an instruction.
+3. Check history for a compatible completion. Reuse it when present; otherwise dispatch through an admitted executor or provider and record completion.
+4. Resume the program, validate its result, and await cleanup of owned resources.
 
 History records instruction outcomes, not live stack frames or provider sockets.
 Dispatch owns admission/claim attempts. The provider owns actual side effects.
 Placement selects eligible engines/hosts. Stable instruction and effect identity
 must survive retries according to the selected version and input contract.
 
-The current workspace example uses memory dispatch and history. It demonstrates replay
-while those owners live. Reconstructing a fresh process from durable stores is a
-separate proof, as is preventing duplication after a crash between an external
+A memory dispatch/history composition demonstrates replay while those owners
+live. Reconstructing a fresh process from durable stores is a separate proof, as is preventing duplication after a crash between an external
 write and recording the instruction result.
 
 ## Distinct lifetimes and authority
@@ -64,10 +60,11 @@ retries; do not substitute attempt identity for consequence identity.
 
 ## Select and verify the implementation
 
-The current focused `@okikio/*` packages are experimental at inspected `0.0.0`.
-Workflow exports `/dispatch` and `/history`; the facade forwards those public
-entries. Inspect root exports and exact tests before choosing a path. A local
-manifest does not prove publication. Use `use-okikio` for exact identity.
+The source manifest for `@okikio/workflow` declares `/dispatch`, `/history`
+and `/replay`; `@okikio/task` and `@okikio/scheduler` are separate packages.
+Inspect the actual resolver, exports and tests before choosing a path. Use
+`use-utils` for source identity and registry availability; a source version is
+not evidence that a release can be installed.
 
 Test only the layers affected by the claim: local checkpoint/control semantics;
 recorded instruction compatibility; bounded parallelism; stale claim rejection;
@@ -77,7 +74,10 @@ executed runtime or deployment evidence.
 
 ## Sources and limits
 
-Inspected 2026-10-14: current `okikio/utils` Context, Task, activity,
-workflow, history/dispatch, resource, and effect public modules and READMEs.
-This reference defines selection and proof criteria; it does not certify a
-durable external engine, database adapter, or deployed host.
+Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
+[Context](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/task/mod.ts),
+[Activity](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/activity/mod.ts),
+[Workflow](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts), and
+[package exports](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/package.json).
+These source contracts support the selection criteria. They do not certify a
+registry release, durable database integration or deployed host.

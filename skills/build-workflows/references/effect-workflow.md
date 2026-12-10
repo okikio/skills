@@ -1,13 +1,13 @@
 # Effect and `@effect/workflow`
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 ## Contents
@@ -27,37 +27,30 @@ public exports, required folder layouts, or a need for a workflow engine.
 
 ## Status and evidence limit
 
-Official Effect material currently describes Workflows as alpha. The uploaded
-repositories pin `effect` 3.21.x and `@effect/workflow` 0.18.x in package
-manifests, while Deno import maps use broad major ranges. Pin an exact tested pair
-before production use and re-check source/API semantics during upgrades.
+The example below is scoped to `@effect/workflow` 0.18.2 and compatible Effect
+3.21.x APIs. The published 0.18.2 manifest declares Effect `^3.21.2` plus RPC,
+Platform and Experimental peer dependencies. This is a versioned example, not a
+claim about the latest release. Resolve an exact compatible set and check it
+again during upgrades.
 
-The uploaded code proves:
-
-- `Workflow.make`, workflow `toLayer`, `WorkflowEngine.layerMemory`, and a
-  `ManagedRuntime` can execute and poll a test workflow;
-- a registration catalog exposes name, version, triggers, and runtime values;
-- an adapter seam can start, poll, interrupt, and resume workflows;
-- an in-memory control-plane path has focused tests.
-
-It does not prove durable production execution. The supplied
-`effect_sql_adapter.ts` returns explicit not-implemented errors for register,
-identity, start, poll, interrupt, and resume. Preserve that honest capability
-status until a restart-tested adapter exists.
+The public artifact exports `Workflow.make`, workflow `toLayer` and
+`WorkflowEngine.layerMemory`. A memory-engine test can establish local execution
+and registration. Durable production execution also needs a persistent adapter,
+committed transitions and restart/recovery evidence. Verify the selected adapter's
+start, poll, interruption and resume behavior; placeholder methods and type
+interfaces do not prove implementation.
 
 ## Core Effect architecture
 
 Use Effect services and Layers for capabilities around workflow execution:
 
-```text
-validated config
-  -> database / queue / telemetry Layers
-  -> stores and external service clients
-  -> activity implementations
-  -> workflow engine adapter
-  -> workflow registration Layer
-  -> API client runtime and worker runtime
-```
+1. validated config.
+2. database / queue / telemetry Layers.
+3. stores and external service clients.
+4. activity implementations.
+5. workflow engine adapter.
+6. workflow registration Layer.
+7. API client runtime and worker runtime.
 
 Keep API and worker runtimes independently constructible. They may share Layer
 factories but often have different permissions, resources, concurrency, and
@@ -70,39 +63,49 @@ Layer supplies deterministic fakes. Use `Layer.scoped` and
 
 ## Workflow definition and Layer
 
-The uploaded 0.18.x code uses this shape:
+This composition sketch uses the verified 0.18.2 workflow API. `ImportService`
+and `ImportServiceLive` are application-owned services supplied by the consumer:
 
 ```ts
 import { Workflow, WorkflowEngine } from "@effect/workflow"
 import { Effect, Layer, ManagedRuntime, Schema } from "effect"
 
-const ImportPayload = {
+/** Serializable identity fields used to admit one logical import. */
+const payload = {
+  /** Organization already authorized by the product endpoint. */
   organizationId: Schema.String,
+  /** Immutable upload identity that makes repeated starts comparable. */
   uploadId: Schema.String,
 }
 
-const ImportResult = Schema.Struct({
+/** Counts returned after the import service has reconciled its required outputs. */
+const ResultSchema = Schema.Struct({
+  /** Records committed to the required destination. */
   imported: Schema.Number,
+  /** Records retained with actionable rejection evidence. */
   rejected: Schema.Number,
 })
 
-export const PublishImportWorkflow = Workflow.make({
+/** Import definition; its registered name remains stable across local refactors. */
+export const PublishImport = Workflow.make({
   name: "PublishImportWorkflow",
-  payload: ImportPayload,
-  success: ImportResult,
+  payload,
+  success: ResultSchema,
   idempotencyKey: ({ organizationId, uploadId }) =>
     `${organizationId}:${uploadId}`,
 })
 
-export const PublishImportWorkflowLayer = PublishImportWorkflow.toLayer(
+/** Binds the workflow to the application-owned import service. */
+export const PublishLayer = PublishImport.toLayer(
   Effect.fn(function* (payload) {
     const imports = yield* ImportService
     return yield* imports.publish(payload)
   }),
 )
 
+/** Local execution graph for tests; the memory engine does not survive process loss. */
 export const WorkflowLive = Layer.mergeAll(
-  PublishImportWorkflowLayer,
+  PublishLayer,
 ).pipe(
   Layer.provideMerge(WorkflowEngine.layerMemory),
   Layer.provideMerge(ImportServiceLive),
@@ -168,17 +171,26 @@ retryable effects. Each activity contract needs:
 - bounded resources and cancellation.
 
 ```ts
-export interface SendReceiptEmailInput {
-  readonly organizationId: string
-  readonly receiptId: string
-  readonly operationKey: string
-}
+/** Serializable request for one retry-safe receipt delivery. */
+const ReceiptSchema = Schema.Struct({
+  /** Organization whose authorized receipt is being delivered. */
+  organizationId: Schema.String,
+  /** Existing receipt identity; the service loads the actual recipient and body. */
+  receiptId: Schema.String,
+  /** Stable provider/deduplication key reused after an ambiguous timeout. */
+  operationKey: Schema.String,
+})
 
+/** Receipt request inferred from its selected Effect Schema owner. */
+type ReceiptType = typeof ReceiptSchema.Type
+
+/** Capability that borrows a configured sender and reports expected delivery failures. */
 export class EmailService extends Context.Tag("app/EmailService")<
   EmailService,
   {
+    /** Requests delivery with the stable operation key and reports expected provider failures. */
     readonly sendReceipt: (
-      input: SendReceiptEmailInput,
+      input: ReceiptType,
     ) => Effect.Effect<ProviderMessageId, EmailRejected | EmailUnavailable>
   }
 >() {}
@@ -213,19 +225,17 @@ For a durable wait, persist or engine-own:
 Timeout, signal, and cancellation are a race. The winning transition and resume
 publication must be one transaction or repairable by a reconciler.
 
-The uploaded wait router performs:
+A wait router has an atomicity gap if it performs these as independent commits:
 
-```text
-mark wait timed out
-  -> enqueue timeout signal
-  -> append timeline
-  -> mark execution pending
-```
+1. mark wait timed out.
+2. enqueue timeout signal.
+3. append timeline.
+4. mark execution pending.
 
-These are separate calls. A crash after the first call removes the wait from due
-scans but never enqueues resume work. Treat this as a concrete atomicity gap to
-fix, not a pattern to copy. Prefer a store method that commits the winning wait
-transition, resume queue item, timeline event, and projection together.
+A crash after the first commit can remove the wait from due scans without
+enqueuing resume work. Commit the winning transition, resume queue item, timeline
+event and required projection together, or provide a reconciler that can find
+and repair the partial transition.
 
 ## Typed errors and retry
 
@@ -334,16 +344,10 @@ Until then expose the driver as experimental/unavailable, not production.
 
 ## Sources and freshness
 
-- Current-version source: pinned `@effect/workflow` 0.19.0 npm tarball and the
-  Effect site https://effect.website/ (checked 2026-07-17; current product
-  material labels Workflows alpha).
-- Exact example source: `new-finance-app(1).zip:utils/workflows` and
-  `better-auth.zip:.agents/research/inngest_effect_architecture_handoff.md`,
-  verified 2026-07-17 as observed tests plus research/design evidence.
-- Exact exported values and options including `Workflow.make`, `toLayer`,
-  `WorkflowEngine.layerMemory`, `Activity`, `DurableClock`, and `DurableDeferred`
-  are version-sensitive. Uploaded manifests pin `@effect/workflow` `^0.18.2` and
-  `effect` `^3.21.3`; the Deno import map's broad `@effect/workflow@0` range must
-  not be treated as a reproducible production pin.
-- The uploaded `runtime/effect_sql_adapter.ts` is explicit counterevidence: its
-  production operations are not implemented.
+- [`@effect/workflow` 0.18.2 metadata and published artifact](https://registry.npmjs.org/@effect/workflow/0.18.2), inspected 2026-11-26. `src/Workflow.ts` and `src/WorkflowEngine.ts` establish the example's make, layer and memory-engine surfaces.
+- [Effect workflow source](https://github.com/Effect-TS/effect/tree/main/packages/workflow) and [official documentation](https://effect.website/) for current development; resolve the consumer's actual version before adopting changes.
+
+`Workflow.make`, `toLayer`, `WorkflowEngine.layerMemory`, Activity, DurableClock
+and DurableDeferred are version-sensitive. This guide does not establish that an
+application SQL adapter exists or that production recovery has been tested.
+The application services and transition protocols are design responsibilities.

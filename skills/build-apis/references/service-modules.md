@@ -6,13 +6,14 @@ A service can begin as `(Request) => Response | Promise<Response>`. Add declared
 contracts when clients, hosts, gateways, and documentation need the same API
 facts. Use the smallest level that solves the use case:
 
-```text
-plain Fetch route -> optional HTTP middleware -> Response
+A plain Fetch route can apply HTTP middleware and return a `Response`.
+A composed service has a longer lifecycle:
 
-endpoint descriptions + exact handlers/resources
-  -> service implementation -> compile -> create Fetch runtime
-  -> host listener -> requests -> body completion -> owned cleanup
-```
+1. Bind endpoint descriptions to the exact handlers and resources.
+2. Compile the service implementation and create its Fetch runtime.
+3. Start the host listener and accept requests.
+4. Await response-body completion before releasing request-owned resources.
+5. Dispose resources owned by the host during shutdown.
 
 Definitions describe accepted inputs and results. Bindings supply behavior.
 Compilation links the imported graph and rejects missing/conflicting contracts.
@@ -24,16 +25,19 @@ the listener. These are different operations even when one file composes them.
 
 ## Select the actual API
 
-The current `okikio/utils` workspace owns `@okikio/server/*` and
-`@okikio/http/*`, inspected at experimental `0.0.0`. Generic mechanisms live
-under `packages/*`; this is not a requirement to reproduce an application's
-folder tree. `@okikio/utils/<package>` forwards focused public entries. Its
-root exposes inventory; `/all` deliberately loads the broad graph.
+The public [okikio/utils source](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/package.json) declares
+`@okikio/server` and `@okikio/http` source packages. Use `use-utils` to verify
+registry availability and the consumer's actual resolution before adopting
+an import. Source version `1.0.0` is not proof of a published release.
+`@okikio/utils/<package>` forwards focused entries; `/all` loads the broad graph.
+Package ownership does not prescribe an application's folder tree.
 
-Resolve the consumer manifest, public entrypoint, implementation, and tests.
-The current service exports `compile`, not `compileDefinition`; server client
-and gateway OpenAPI subpaths are not declared. Do not infer API availability
-from another repository or infer publication from a local manifest.
+Inspect the current export map, implementation and tests.
+`service.compile(implementation)` links executable bindings;
+`service.compileDefinition(definition)` prepares the definition graph without
+runtime handlers. Both are public. `server/client` and `server/gateway/openapi`
+are declared subpaths; `http/client` is absent. A source file alone does not
+create a package export.
 
 ## One complete current service
 
@@ -48,25 +52,34 @@ import '@okikio/dispose/polyfill';
 import * as endpoint from '@okikio/server/endpoint';
 import * as service from '@okikio/server/service';
 import * as response from '@okikio/http/response';
-import { z } from 'zod';
+import * as schema from '@okikio/schema';
 
-const GreetingSchema = z.strictObject({ message: z.string() });
-const QuerySchema = z.strictObject({ name: z.string().min(1) });
+/** Body returned only after the supplied name passes request validation. */
+const GreetingSchema = schema.object({
+  /** Human-readable greeting for the validated name. */
+  message: schema.string(),
+});
+/** Query accepted by the greeting endpoint. */
+const QuerySchema = schema.object({
+  /** Nonempty display name; it is not an authenticated identity. */
+  name: schema.string({ minLength: 1 }),
+});
+/** Shared response identity used by both the definition and its handler. */
 const Greeting = response.ok(GreetingSchema, {
   id: 'greeting.ok', description: 'A greeting for the supplied name.',
 });
-const Greet = endpoint.get({
-  id: 'greeting.get', path: '/greeting', query: QuerySchema,
-  responses: [Greeting],
-});
+/** Import-safe route description; constructing it starts no listener. */
+const Greet = endpoint.get({ id: 'greeting.get', path: '/greeting', query: QuerySchema, responses: [Greeting] });
+/** Service prefix and endpoint identities shared by compilation and clients. */
 const Api = service.define({ id: 'greeting-api', path: '/api', endpoints: [Greet] });
+/** Binds behavior to the exact endpoint and response objects declared above. */
 const implementation = service.implement(Api, {
   endpoints: [endpoint.handler(Greet, ({ input }) =>
     response.create(Greeting, { message: `Hello, ${input.query.name}!` }))],
 });
 await using runtime = service.create(service.compile(implementation), { host: {} });
-const result = await runtime.fetch(new Request('https://service.invalid/api/greeting?name=Sam'));
-console.log(result.status, await result.text());
+const reply = await runtime.fetch(new Request('https://service.invalid/api/greeting?name=Sam'));
+console.log(reply.status, await reply.text()); // 200 {"message":"Hello, Sam!"}
 ```
 
 The request runs in process; it starts no network listener. The response body is
@@ -117,7 +130,7 @@ availability does not authenticate an actor or implement a permission check;
 the live host supplies that behavior. Keep generic execution context lifetime
 separate from endpoint `input`, `host`, and `resources`.
 
-`@okikio/effect` declares required side-effect announcements;
+`@okikio/capability/effect` declares required side-effect announcements;
 they are not the Effect TypeScript runtime. An observer records lifecycle
 metadata. A required effect needs an accepting emitter. Neither log delivery
 nor sequential calls create a transactional outbox.
@@ -149,8 +162,11 @@ authorization. Read the gateway reference when a network hop is involved.
 
 ## Sources and freshness
 
-Inspected 2026-10-14: current `okikio/utils` HTTP/server/resource manifests,
-public modules, READMEs, `docs/server.md`, endpoint bindings, service compiler/
-runtime, and gateway/resource tests. These establish local source contracts,
-not publication or deployment. Recheck current exports and the consumer revision
-before an upgrade; an archived application is not the forward contract.
+Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
+[service exports](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/mod.ts),
+[compilation](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/compile.ts),
+[HTTP responses](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/http/response/mod.ts), and
+[resources](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/capability/resource/mod.ts).
+The example targets those public source entries. It does not assert a published
+package, listener or deployment. Recheck the consumer and run its request,
+rejection and cleanup paths before claiming the integration works.

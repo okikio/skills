@@ -1,13 +1,12 @@
 # HTTP runtime, middleware, errors, and resources
 
-## Current utility scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts and read the
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution and read the
 service reference for definitions, compilation, and Fetch runtime ownership.
 The rules below apply to the selected implementation, not a required app layout.
 Hono validation examples apply only to a Hono-owned validation path; compiled
-services supply validated `input` and their own rejection contract. Historical
-sources establish their dated observations, not current exports or defects.
+services supply validated `input` and their own rejection contract. Verify each example against the resolved artifact before implementation.
 
 
 ## Contents
@@ -89,16 +88,12 @@ provider payloads in generic context or log properties.
 
 One root error mapper owns unexpected failure completion. Translation sequence:
 
-```text
-expected domain error
-  -> stable problem variant
-unexpected typed infrastructure error
-  -> safe 5xx problem + structured redacted cause
-defect / unknown throw
-  -> safe 500 + Cause/stack in controlled diagnostics
-response already committed
-  -> abort/close stream + diagnostic; never attempt second response
-```
+| Failure | Public response | Diagnostic handling |
+| --- | --- | --- |
+| Expected domain error | Stable problem variant | Preserve the declared domain cause. |
+| Typed infrastructure error | Safe 5xx problem | Retain a structured, redacted cause. |
+| Defect or unknown throw | Safe 500 problem | Keep the Cause or stack in controlled diagnostics. |
+| Response already committed | Abort or close the stream | Record the failure; never send a second response. |
 
 Handlers can map expected domain errors close to the route, but they should not
 emit the same final error log and rethrow into the root logger. Use the selected
@@ -207,5 +202,4 @@ Define:
   interruption/runtime APIs require installed-version verification).
 - LogTape official documentation: https://logtape.org/ (primary source; use only
   when the repository selects LogTape as transport).
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/server/` and
-  `utils/middleware/` (observed source and request tests).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/mod.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

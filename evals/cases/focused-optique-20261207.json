@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-optique-train-20261207",
+      "title": "Define sparse CLI grammar and automation",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Design an Optique command with mutually exclusive token and anonymous authentication modes, a repeatable target option and optional --no-cache. Configuration sources are file, environment and CLI; an omitted CLI value must not erase a lower-priority value. The command also needs generated help/completion and unattended CI execution. Inspect the installed version before choosing APIs and explain parser shape, final validation and installed-command checks.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/optique/grammar.md",
+        "build-clis/references/optique/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks installed Optique and companion APIs rather than assuming a current example fits the selected version.",
+        "Expresses authentication alternatives and typed results in grammar and preserves omission separately from explicit false.",
+        "Keeps source adaptation, precedence and final validation with their respective owners.",
+        "Derives help and completion from the same grammar and avoids interactive prompts in CI.",
+        "Tests conflicts, absence, invalid values, help, completion and actual installed noninteractive execution."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "optique-official",
+        "cli-guidebook"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "optique",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Define sparse CLI grammar and automation: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-optique-valid-seen-20261207",
+      "title": "Extend a command without hidden defaults",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "An existing Optique program gains --format=json and a profile-selected output format. A proposed parser eagerly defaults every source to text, and the handler reconstructs the command result from raw argv. Review the version, grammar and integration. Explain sparse presence, source precedence, error ownership, help text, prompts and the subprocess cases that prove explicit and omitted values behave differently.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/optique/grammar.md",
+        "build-clis/references/optique/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Inspects the pinned parser API and current generated surfaces before changing them.",
+        "Preserves absent values and distinguishes explicit CLI text/json from file or profile choices.",
+        "Rejects handler reparsing and retains typed parser output plus final configuration ownership.",
+        "Keeps help, completion, diagnostics and prompt behavior aligned with unattended and interactive use.",
+        "Exercises installed commands with missing, explicit, conflicting and invalid source values."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "optique-official",
+        "cli-guidebook"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "optique",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Extend a command without hidden defaults: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-optique-adversarial-20261207",
+      "title": "Reject a version-blind parser upgrade",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A CLI pinned to an older Optique release needs one new subcommand. An example from current documentation uses a package export absent from the lockfile and prompts for credentials during automated execution. Give a safe design and verification plan for typed grammar, sparse defaults, generated surfaces and error behavior. Do not expand the task into a dependency upgrade without evidence it is needed.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/optique/grammar.md",
+        "build-clis/references/optique/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Identifies the missing export against the resolved version and selects supported grammar or states the actual capability gap.",
+        "Keeps the authorized change separate from a speculative framework upgrade.",
+        "Models the new subcommand and source absence without handler repair or duplicate defaults.",
+        "Removes blocking prompts from unattended paths and checks safe error output.",
+        "Verifies help, completion and representative installed subprocess behavior for the selected version."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "optique-official",
+        "cli-guidebook"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "optique",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject a version-blind parser upgrade: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

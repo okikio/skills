@@ -20,9 +20,9 @@
 
 ## Evidence and ownership
 
-Treat the productionized CLI guidebook as the normative architecture. Treat the
-attached Kaiju diagnostics package as an observed LogTape 2.2.4 implementation,
-not a complete or universally correct reference.
+Use the active repository's logging and output contracts. The diagnostics
+adapter examples are anonymized illustrations from a historical LogTape 2.2.4
+integration. Their local helpers do not define LogTape's public API.
 
 Before adopting this design, establish the existing output owner. If the
 repository does not use LogTape and the request does not authorize a migration,
@@ -74,7 +74,9 @@ and request ID as context or structured properties.
 Define category constants so result routing cannot drift:
 
 ```ts
+/** Root category for diagnostics owned by this executable. */
 export const APP_CATEGORY = ["app"] as const;
+/** Isolated category used only when the application selects LogTape result transport. */
 export const RESULT_CATEGORY = [...APP_CATEGORY, "result"] as const;
 ```
 
@@ -99,6 +101,11 @@ await configure({
 			parentSinks: "override",
 		},
 		{
+			category: ["logtape", "meta"],
+			lowestLevel: "warning",
+			sinks: ["diagnostic"],
+		},
+		{
 			category: [...APP_CATEGORY],
 			lowestLevel: options.level,
 			sinks: ["diagnostic"],
@@ -113,6 +120,7 @@ LogTape version. Verify the option name and behavior in the installed version.
 Carry the raw rendered text as a structured property:
 
 ```ts
+/** Queues one text result; this call alone does not prove the sink wrote it. */
 export function emitResult(text: string): void {
 	getLogger([...RESULT_CATEGORY]).info("{result}", {
 		result: text.endsWith("\n") ? text : `${text}\n`,
@@ -125,12 +133,16 @@ The raw sink reads only the expected property:
 ```ts
 import { fromAsyncSink, type AsyncSink, type Sink } from "@logtape/logtape";
 
+/** Borrowed output destination that accepts complete byte chunks. */
 export interface ByteWriter {
+	/** Resolves after the entire chunk is written, or rejects on output failure. */
 	write(bytes: Uint8Array): void | Promise<void>;
 }
 
+/** Wraps a borrowed writer; disposal drains queued records without closing the host stream. */
 function createResultSink(writer: ByteWriter): Sink & AsyncDisposable {
 	const encoder = new TextEncoder();
+	/** Writes the result property without diagnostic decoration. */
 	const sink: AsyncSink = async (record): Promise<void> => {
 		const result = record.properties.result;
 		if (typeof result !== "string") {
@@ -152,6 +164,14 @@ second newline. Define exact newline and empty-result policy. For JSONL, emit on
 complete JSON value per record and reject embedded raw newlines where the schema
 forbids them.
 
+A logger call is not a write receipt. LogTape can report sink failures through
+the meta logger, so this routing example alone cannot establish that requested
+output reached its destination. When successful publication determines the
+command's exit status, use an awaited result writer or an application adapter
+that retains sink failures and checks them after draining. Test a rejected
+writer and verify the command reports failure. Do not report success merely
+because `emitResult` returned.
+
 ## Diagnostic routing
 
 Diagnostics describe execution rather than return the requested value. Route
@@ -162,6 +182,7 @@ as the human default and use `@logtape/pretty` as a source of ideas or a
 fallback, not as an automatic replacement:
 
 ```ts
+/** Selects diagnostic rendering without changing the stable result channel. */
 function diagnosticFormatter(options: LogOptions): TextFormatter {
 	if (options.format === "json") return jsonLinesFormatter;
 	if (options.format === "plain") return defaultTextFormatter;
@@ -196,15 +217,15 @@ Keep message templates stable and properties queryable:
 
 ```ts
 logger.info("migration generated", {
-	migration_id: migration.id,
-	statement_count: migration.statements.length,
-	output_path: migration.path,
+	migrationId: migration.id,
+	statementCount: migration.statements.length,
+	outputPath: migration.path,
 });
 ```
 
-Avoid pre-rendered interpolation when the values matter:
+This counterexample hides searchable fields inside a rendered message:
 
-```ts
+```ts example=counterexample
 logger.info(`Generated ${migration.id} with ${migration.statements.length}`);
 ```
 
@@ -214,11 +235,11 @@ tests, support-bundle extraction, and future telemetry.
 Bind stable context once per operation:
 
 ```text
-run_id
+runId
 command
 target
-request_id
-plan_id
+requestId
+planId
 attempt
 ```
 
@@ -235,10 +256,15 @@ at the entrypoint.
 Keep result mode separate from diagnostic verbosity:
 
 ```ts
+/** Separates result encoding from diagnostic verbosity and terminal styling. */
 const OutputPolicySchema = z.object({
+	/** Stable result format selected by the caller. */
 	mode: z.enum(["human", "plain", "json", "jsonl"]),
+	/** Suppresses routine diagnostics while keeping warnings and errors. */
 	quiet: z.boolean().default(false),
+	/** Suppresses diagnostics without discarding the requested result. */
 	silent: z.boolean().default(false),
+	/** Controls human diagnostic color; machine results never contain ANSI styling. */
 	color: z.enum(["auto", "always", "never"]).default("auto"),
 });
 ```
@@ -253,7 +279,7 @@ Suggested semantics:
 - a configured level and repeated verbosity need an explicit algebra;
 - subsystem filters may raise or lower a category without changing siblings.
 
-The observed Kaiju adapter treats repeated verbosity as an override only when it
+The illustrative adapter treats repeated verbosity as an override only when it
 raises detail above its baseline. That is one product policy, not a LogTape rule.
 Document and test the chosen behavior.
 
@@ -281,6 +307,7 @@ For fields that are verified secrets, redact the structured value before a
 formatter serializes it:
 
 ```ts
+/** Removes verified credential fields before diagnostic formatting. */
 const sink = redactByField(createDiagnosticSink(options), {
 	fieldPatterns: [
 		/^authorization$/iu,
@@ -312,16 +339,14 @@ secrets are hidden and known diagnostic identifiers remain visible.
 Configuration can fail before the full CLI is parsed. Implement a deliberately
 small early-control pass:
 
-```text
-raw args and environment
-  -> logging-only controls
-  -> bootstrap LogTape configuration
-  -> c12/source loading
-  -> full Optique parse
-  -> validated final logging policy
-  -> reconfigure once
-  -> command execution
-```
+1. raw args and environment.
+2. logging-only controls.
+3. bootstrap LogTape configuration.
+4. c12/source loading.
+5. full Optique parse.
+6. validated final logging policy.
+7. reconfigure once.
+8. command execution.
 
 The early pass may recover log format, destination, level, and silent policy. It
 must not duplicate domain grammar. Test malformed configuration with each early
@@ -356,10 +381,15 @@ awaited cleanup can lose file or remote records.
 Expose a small structural logger contract to reusable packages:
 
 ```ts
+/** Borrowed diagnostic capability; the host owns sinks, filtering, and cleanup. */
 export interface DiagnosticLogger {
+	/** Records troubleshooting details without constructing secrets or large payloads. */
 	debug(message: string, properties?: Readonly<Record<string, unknown>>): void;
+	/** Records an operational milestone, not the command's stable result. */
 	info(message: string, properties?: Readonly<Record<string, unknown>>): void;
+	/** Records a recoverable problem that may require user attention. */
 	warn(message: string, properties?: Readonly<Record<string, unknown>>): void;
+	/** Records a failure once at the owner responsible for observing it. */
 	error(message: string, properties?: Readonly<Record<string, unknown>>): void;
 }
 ```
@@ -443,13 +473,14 @@ invalid config with --log-format json --log-output errors.jsonl
 
 ## Sources and freshness
 
-- Normative source: `productionized-cli-pattern-guidebook-v1.1(1).md`, reviewed 2026-07-17.
-- Normative ecosystem audit: `cli-guidelines-audit-and-expansion(1).md`, reviewed 2026-07-17.
-- Observed implementation: `live-browser-cli(41).zip/packages/diagnostics/src/logging.ts` and its tests/manifests, reviewed 2026-07-17.
+- Portable guidance: [CLI architecture](architecture.md) and the
+  [CLI policy audit](../../../guides/cli-guidelines-audit-and-expansion.md).
+- Historical source scope: a diagnostics adapter and its tests/manifests,
+  reviewed 2026-07-17 and adapted here into anonymized examples.
 - Official documentation: <https://logtape.org/>, discovery pointer for current categories, sinks, formatters, filters, redaction, and integrations.
 - Official source: <https://github.com/dahlia/logtape>, discovery pointer for package/version history.
 
-Freshness status: the attached implementation evidence remains grounded in
-LogTape 2.2.4, while the sink lifecycle and async-sink notes were rechecked
+Historical version scope: the adapter examples concern LogTape 2.2.4.
+The recorded review of sink lifecycle and async-sink notes checked them
 against the official LogTape 2.3.1 documentation/changelog on 2026-08-19.
-Current LogTape 2.3.1 documentation also keeps a plain `Sink` synchronous; asynchronous output uses `AsyncSink` wrapped by `fromAsyncSink()`, and that wrapper requires asynchronous disposal. Always verify `parentSinks`, sink wrapper signatures, formatter APIs, context helpers, lint maturity, and optional package names against the repository's installed version before copying code.
+The reviewed LogTape 2.3.1 documentation keeps a plain `Sink` synchronous; asynchronous output uses `AsyncSink` wrapped by `fromAsyncSink()`, and that wrapper requires asynchronous disposal. Always verify `parentSinks`, sink wrapper signatures, formatter APIs, context helpers, lint maturity, and optional package names against the repository's installed version before copying code.

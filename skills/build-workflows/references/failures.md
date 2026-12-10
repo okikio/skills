@@ -1,13 +1,13 @@
 # Workflow and pipeline failure diagnosis
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 Use this reference when durable work is stuck, duplicated, lost, falsely successful, unrecoverable, or only scaffolded. Prove reachability, atomicity, restart, reconciliation, and operator control. More workflow terminology cannot repair a missing commit protocol.
@@ -29,15 +29,13 @@ Use this reference when durable work is stuck, duplicated, lost, falsely success
 
 ## Capability evidence ladder
 
-```text
-types/definition
-  -> registry
-  -> active control-plane path
-  -> durable state transition
-  -> deployed worker/runtime dispatch
-  -> restart/reconciliation
-  -> operator repair
-```
+1. types/definition.
+2. registry.
+3. active control-plane path.
+4. durable state transition.
+5. deployed worker/runtime dispatch.
+6. restart/reconciliation.
+7. operator repair.
 
 Classify each feature independently: starts, event fan-out, queue claims, retries, schedules, waits, signals, cancellation, replay, runtime persistence, pipelines, and observability. A rich type model does not prove any worker calls it.
 
@@ -191,4 +189,4 @@ Unit tests against a memory store/adapter are useful for control logic but do no
 
 ## Sources and freshness
 
-Grounded in the retained finance workflow README, definitions, control plane, store interfaces, PostgreSQL store, schema, workers, memory and placeholder SQL Effect adapters, endpoint helpers, and PopModern multi-stage/multi-sink ETL counterexamples, reviewed 2026-07-17. The retained workflow documentation describes intended behavior more strongly than several code paths currently guarantee; source inspection and failpoint tests take precedence. Runtime and driver behavior is version-sensitive.
+Public utility source: [`workflow`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts), [`task`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/task/mod.ts) and [`storage`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/mod.ts). The failure signatures describe risks to investigate, not defects attributed to these packages. Trace the consumer's actual adapter and transaction participants, then reproduce the relevant crash window or lifecycle failure at the installed version.

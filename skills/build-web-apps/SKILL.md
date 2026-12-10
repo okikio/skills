@@ -5,11 +5,22 @@ description: Design, implement, refactor, review, diagnose, or verify stateful w
 
 # Build stateful web applications
 
+## Read the relevant standards first
+
+Read this entrypoint and [software quality](../../guides/software-quality.md),
+then the detailed owners for the decisions in scope. Comments, documentation,
+naming, imports, readability and correctness apply even without a separate
+companion skill. Read every resource marked required for the operation and
+recover truncated required reads. Select domain and runtime companions into
+one shared plan and verdict; stop expanding references once the applicable
+contracts and source behavior are understood. Report material guidance that
+is unavailable.
+
 ## Select the complete task
 
-Read [applying standards](guides/applying-standards.md) before domain work.
+Read [applying standards](../../guides/applying-standards.md) before domain work.
 Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
+plan, and verdict. For repository work, use the shared quality contract when installed
 for naming, schemas, tests, documentation, validation, and completion. Apply
 rules by purpose; test-runner imports and trivial private fixtures are not
 public runtime APIs. If a companion is absent, use the bundled compact defaults
@@ -23,7 +34,7 @@ security, even in one application. Application state and renderer behavior are
 separate decisions; load both owners before editing a reactive computation.
 A server-only cache-key review need not load browser guidance. Select
 `deno-software` when Deno runs the repository or tests, even when no manifest
-changes. `deliver-software` owns repository completion.
+changes. the shared quality contract owns repository completion.
 
 For visual creation, redesign, or polish, select `design-interfaces` when
 installed. It owns visual judgment; this skill retains its implementation
@@ -136,8 +147,8 @@ browser flow when the claim is about navigation, hydration, focus, or lifecycle.
 
 - [tanstack.md](references/tanstack.md): TanStack Start, Router, Query, Form,
   Table, Virtual, SSR, cache ownership, and ecosystem integration.
-- [solid.md](references/solid.md): Solid reactivity, owners, cleanup, SSR,
-  primitives, resources, and renderer-specific behavior.
+- [solid.md](references/solid.md): select the installed Solid major, preserve
+  application state ownership, and verify Solid Primitives integrations.
 - [auth.md](references/auth.md): Better Auth, server/client plugin symmetry,
   sessions, organizations, cookies, authorization, and failure states.
 - [forms.md](references/forms.md): validated form state, async races, mutations,
@@ -154,3 +165,8 @@ the intended state model, server authorization is proven, remote cache identity
 and invalidation behave correctly, failure states are usable, SSR/hydration are
 verified where claimed, browser resources clean up, and the key product flow has
 run in a real browser with representative state.
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

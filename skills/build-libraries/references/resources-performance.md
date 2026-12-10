@@ -27,8 +27,11 @@ watcher, or temporary workspace has a specific cleanup obligation.
 Prefer disposable handles:
 
 ```ts
+/** Temporary pool ownership released by async disposal, including failed operations. */
 export interface BrowserLease extends AsyncDisposable {
+  /** Borrowed browser; release the lease instead of closing this shared process. */
   readonly browser: Browser;
+  /** Acquisition identity used to detect stale or duplicate release attempts. */
   readonly leaseId: string;
 }
 ```
@@ -82,11 +85,16 @@ releases its writer lock.
 Prefer distinct APIs or an explicit option:
 
 ```ts
-export type Ownership = "borrow" | "transfer";
+/** Borrow preserves the caller's stream; transfer gives cleanup to the writer. */
+export type OwnershipType = "borrow" | "transfer";
 
-export function createArchiveWriter(
+/** Creates an archive writer; transfer begins only after successful construction. */
+export function createWriter(
   destination: WritableStream<Uint8Array>,
-  options: { readonly ownership: Ownership },
+  options: {
+    /** Selects who closes or aborts the destination after writes and cleanup. */
+    readonly ownership: OwnershipType;
+  },
 ): ArchiveWriter;
 ```
 
@@ -99,16 +107,14 @@ resources become the callee's responsibility after successful transfer.
 
 A cancellation path should:
 
-```text
-abort signal observed
-  -> stop admitting work
-  -> cancel or drain bounded in-flight work
-  -> close iterator/stream cleanup points
-  -> settle or abort writes according to contract
-  -> dispose owned resources
-  -> flush bounded diagnostics
-  -> return stable cancellation failure
-```
+1. abort signal observed.
+2. stop admitting work.
+3. cancel or drain bounded in-flight work.
+4. close iterator/stream cleanup points.
+5. settle or abort writes according to contract.
+6. dispose owned resources.
+7. flush bounded diagnostics.
+8. return stable cancellation failure.
 
 Do not equate calling `abort()` with completed cleanup. Measure cleanup latency
 and assert no handles remain.
@@ -160,12 +166,19 @@ peak memory = fixed process state
 Define explicit policy:
 
 ```ts
-export interface ExecutionBudget {
+/** Independent limits for admitted work, retained outputs and owned cleanup. */
+export interface Budget {
+  /** Maximum active target operations. */
   readonly concurrency: number;
+  /** Maximum admitted inputs waiting for an execution slot. */
   readonly maxQueued: number;
+  /** Maximum completed batches waiting for the destination. */
   readonly maxBufferedBatches: number;
+  /** Maximum encoded bytes in a batch, including retained payloads. */
   readonly maxBatchBytes: number;
+  /** Maximum live files, pages or other resources counted by this owner. */
   readonly maxOpenResources: number;
+  /** Milliseconds allowed for cooperative cleanup before the host's failure policy applies. */
   readonly cleanupTimeoutMs: number;
 }
 ```
@@ -181,11 +194,17 @@ state, contention, and recovery complexity.
 For a pool define:
 
 ```ts
+/** Limits on pooled resources and how long callers may wait to borrow one. */
 export interface PoolPolicy {
+  /** Maximum live resources, including borrowed and idle entries. */
   readonly maximum: number;
+  /** Maximum idle entries retained for reuse; must not exceed maximum. */
   readonly maximumIdle: number;
+  /** Milliseconds an idle entry may remain before eviction. */
   readonly idleTimeoutMs: number;
+  /** Maximum completed leases before an entry is retired after return. */
   readonly maximumUses: number;
+  /** Milliseconds a caller may wait for an available entry. */
   readonly acquireTimeoutMs: number;
 }
 ```

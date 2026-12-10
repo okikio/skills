@@ -1,13 +1,12 @@
 # SSE and streaming API contracts
 
-## Current utility scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts and read the
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution and read the
 service reference for definitions, compilation, and Fetch runtime ownership.
 The rules below apply to the selected implementation, not a required app layout.
 Hono validation examples apply only to a Hono-owned validation path; compiled
-services supply validated `input` and their own rejection contract. Historical
-sources establish their dated observations, not current exports or defects.
+services supply validated `input` and their own rejection contract. Verify each example against the resolved artifact before implementation.
 
 
 ## Contents
@@ -66,27 +65,46 @@ line; multiline data uses one `data:` line per line. Keep JSON payloads on one
 serialized line when possible:
 
 ```text
-id: eyJydW5faWQiOiJydW5fMTIzIiwic2VxIjo0Mn0
+id: opaque-run-cursor-42
 event: workflow.progress.v1
-data: {"run_id":"run_123","stage":"detect","completed":120,"total":500}
+data: {"type":"workflow.progress.v1","sequence":42,"occurredAt":"2026-07-17T14:22:33Z","data":{"stage":"detect","completed":120,"total":500}}
 
 ```
 
 Define a stable envelope:
 
 ```ts
-export const WorkflowStreamEvent = z.discriminatedUnion("type", [
-  z.object({
+/** Safe public events for one authorized workflow run; the route owns the run identity. */
+export const WorkflowEventSchema = z.discriminatedUnion("type", [
+  z.strictObject({
+    /** Versioned discriminator for progress samples. */
     type: z.literal("workflow.progress.v1"),
+    /** Durable position within this run, used to resume strictly after a cursor. */
     sequence: z.int().nonnegative(),
-    occurred_at: z.iso.datetime(),
-    data: z.object({ stage: z.string(), completed: z.int(), total: z.int().nullable() }),
+    /** UTC time at which the source recorded this progress. */
+    occurredAt: z.iso.datetime(),
+    /** Public progress counts; unknown totals remain null. */
+    data: z.strictObject({
+      /** Stable stage name that the public client can display. */
+      stage: z.string(),
+      /** Work units committed by the stage, never merely attempted units. */
+      completed: z.int().nonnegative(),
+      /** Expected work units, or null while the source total is unknown. */
+      total: z.int().nonnegative().nullable(),
+    }),
   }),
-  z.object({
+  z.strictObject({
+    /** Versioned discriminator for a completed run. */
     type: z.literal("workflow.completed.v1"),
+    /** Terminal event's durable position within this run. */
     sequence: z.int().nonnegative(),
-    occurred_at: z.iso.datetime(),
-    data: z.object({ result_url: z.string().url().optional() }),
+    /** UTC time at which completion became authoritative. */
+    occurredAt: z.iso.datetime(),
+    /** Result location only when the product publishes a downloadable result. */
+    data: z.strictObject({
+      /** Authorized public result URL; absence means there is no download. */
+      resultUrl: z.url().optional(),
+    }),
   }),
 ])
 ```
@@ -110,18 +128,23 @@ Use this ordering to avoid a subscribe/replay race:
 The exact subscribe-before-replay algorithm depends on the event source. The
 invariant is no event lost between the replay query and live subscription.
 
-Pseudo-implementation:
+This fragment performs authorization and cursor validation before creating the
+streaming response. The application event adapter owns bounded replay, a
+disposable subscription, and cancellation through the supplied signal:
 
 ```ts
-return streamSSE(c, async (stream) => {
-  const scope = await authorizeRun(c, c.req.param("run_id"))
-  const cursor = await cursors.parse(c.req.header("Last-Event-ID"), scope)
+const scope = await authorizeRun(c, c.req.param("runId"))
+const cursor = await cursors.parse(c.req.header("Last-Event-ID"), scope)
 
-  await using subscription = await events.subscribe(scope)
+return streamSSE(c, async (stream) => {
+  const signal = c.req.raw.signal
+  // Subscribe before reading the high-water mark so intervening events remain available.
+  await using subscription = await events.subscribe(scope, { signal })
   const highWater = await events.highWater(scope)
 
-  for await (const event of events.replay(scope, cursor, highWater)) {
+  for await (const event of events.replay(scope, cursor, highWater, { signal })) {
     await stream.writeSSE(encode(event))
+    if (event.terminal) return
   }
 
   for await (const event of subscription.after(highWater)) {
@@ -131,8 +154,16 @@ return streamSSE(c, async (stream) => {
 })
 ```
 
-Treat `await using` and helper names as illustrative. Implement cleanup using the
-runtime/framework's real APIs.
+The adapter's internal event record carries the public payload and a `terminal`
+flag derived from authoritative state. `encode` validates that payload with
+`WorkflowEventSchema`, encodes the scoped cursor as the SSE `id`, and omits
+internal metadata. The adapter methods, `encode`, and disposal contract are
+application code; verify the real adapter supports them. Hono's streaming callback has a separate
+error path from normal route handling, so authentication failures must remain
+outside it. See [Hono streaming errors](https://hono.dev/docs/helpers/streaming#errors).
+Connect the deployed host's disconnect notification to this signal and test
+blocked replay and blocked writes. The sketch does not implement heartbeat,
+resynchronization, or an application-specific terminal-error event.
 
 ## Replay and cursors
 
@@ -257,6 +288,4 @@ cursor.
   (primary protocol source, checked 2026-07-17).
 - Hono streaming helper documentation: https://hono.dev/docs/helpers/streaming
   (primary framework source; verify selected runtime adapter behavior).
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/workflows/`
-  and `evidence/web/kaiju-site-scope/` (workflow/status and product authorization
-  context; the full SSE design is inferred and must be executable-tested).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/streams/events.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

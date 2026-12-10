@@ -1,13 +1,13 @@
 # Workflow control plane and reachability
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 ## Contents
@@ -138,17 +138,15 @@ policy disables them.
 
 Trace:
 
-```text
-product HTTP/CLI definition
-  -> auth and organization policy
-  -> control-plane start/signal/cancel
-  -> durable execution/timeline/queue intent
-  -> active queue/scheduler/wait/recovery loop
-  -> reachable runtime adapter/engine
-  -> compatible worker registration
-  -> activity/effect
-  -> projection/result/public stream
-```
+1. product HTTP/CLI definition.
+2. auth and organization policy.
+3. control-plane start/signal/cancel.
+4. durable execution/timeline/queue intent.
+5. active queue/scheduler/wait/recovery loop.
+6. reachable runtime adapter/engine.
+7. compatible worker registration.
+8. activity/effect.
+9. projection/result/public stream.
 
 Exercise the active deployed path. A worker loop that returns zero, an adapter
 that reports unsupported, or a route still wired to a legacy dispatcher breaks
@@ -159,15 +157,24 @@ reachability even if the new types/tests exist.
 Represent runtime capability honestly:
 
 ```ts
-export const WorkflowRuntimeCapability = z.object({
+/** Observed runtime capabilities, refreshed from the configured adapter and host. */
+export const CapabilitySchema = z.strictObject({
+  /** Selected adapter identity; its name alone proves none of the flags below. */
   driver: z.string(),
+  /** True only when the configured persistent path has restart/recovery evidence. */
   durable: z.boolean(),
-  can_start: z.boolean(),
-  can_poll: z.boolean(),
-  can_signal: z.boolean(),
-  can_resume: z.boolean(),
-  registered_workflows: z.array(z.string()),
-  worker_reachable: z.boolean(),
+  /** Whether this adapter implements durable acceptance of a new run. */
+  canStart: z.boolean(),
+  /** Whether an admitted run's current state can be retrieved. */
+  canPoll: z.boolean(),
+  /** Whether the adapter accepts the workflow's supported message contract. */
+  canSignal: z.boolean(),
+  /** Whether persisted suspension can continue through this adapter. */
+  canResume: z.boolean(),
+  /** Names actually registered in this host, not merely described in source. */
+  registeredWorkflows: z.array(z.string()),
+  /** Recent reachability result for a compatible execution process. */
+  workerReachable: z.boolean(),
 })
 ```
 
@@ -201,11 +208,7 @@ Test:
 
 ## Sources and freshness
 
-- Attachments, verified 2026-07-17: `evidence/app/new-finance/utils/workflows/definition.ts`,
-  `control_plane.ts`, `store.ts`, `postgres_store.ts`, `endpoints.ts`, and tests
-  (observed source with known partial runtime reachability).
-- Attachment, verified 2026-07-17: `evidence/app/new-finance/.agents/research/inngest_effect_architecture_handoff.md`
-  (normative comparative design, not implementation proof).
 - Temporal TypeScript documentation: https://docs.temporal.io/develop/typescript
   and Effect workflow source: https://github.com/Effect-TS/effect/tree/main/packages/workflow
   (primary sources; adapter semantics remain engine/version-specific).
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

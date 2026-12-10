@@ -20,21 +20,20 @@ Drizzle is not one generic database wrapper. It is a set of packages and dialect
 
 Use this ownership model:
 
-```text
-application schema
-  -> dialect-specific table and column builders
-  -> Drizzle table/column metadata
-  -> query builder creates Drizzle SQL AST
-  -> dialect compiles AST to SQL + typed parameters
-  -> session prepares and executes through one driver
-  -> result mapper applies column decoders and join nullability
+The query path starts from the application schema:
 
-schema source
-  -> snapshot/serializer
-  -> schema diff
-  -> reviewed migration artifacts
-  -> migrator applies artifacts and records history
-```
+1. Dialect-specific builders create table and column metadata.
+2. The query builder creates a Drizzle SQL syntax tree.
+3. The dialect compiles that tree into SQL and typed parameters.
+4. The session prepares and executes through one driver.
+5. The result mapper applies column decoders and join nullability.
+
+The migration path also starts from the schema source:
+
+1. Serialize the schema snapshot.
+2. Compare it with the previous snapshot.
+3. Review the generated migration artifacts.
+4. Apply the artifacts through the migrator and record their history.
 
 Keep runtime ORM and migration-tool responsibilities distinct even when they share schema objects.
 
@@ -148,7 +147,7 @@ Treat these as independent proof obligations:
 
 ClickHouse cannot wrap a migration file in a cross-statement transaction. Execute statements in deterministic order, record query IDs and success/failure, make each statement retryable, and preserve a repair path when statement three fails after statements one and two committed.
 
-Physical changes—engine, partition key, sorting key, primary key, sampling key—should be `manual`: create replacement, backfill, validate, and swap. A generator that emits plausible invalid `ALTER` syntax is more dangerous than one that stops.
+Physical changes to the engine, partition key, sorting key, primary key or sampling key should be `manual`: create a replacement, backfill, validate, and swap. A generator must stop when it cannot emit valid `ALTER` syntax.
 
 ## Resource lifetime
 
@@ -192,7 +191,11 @@ Avoid deep imports unless there is no public alternative. If unavoidable, isolat
 
 ## Sources and freshness
 
-- Primary: [Drizzle ORM documentation](https://orm.drizzle.team/docs/overview), verified 2026-07-17 for public schema, SQL, dialect, driver/session, query, migration, relation, and transaction concepts.
-- Attachment: `kaiju-site-scope(17).zip/libs/clickhouse`, inspected 2026-07-17 for the custom Drizzle-like implementation and its dependency on Drizzle SQL internals.
+Primary source: [Drizzle documentation](https://orm.drizzle.team/docs/overview)
+for public schema, SQL, query, migration, relation and transaction concepts.
+The module and conformance criteria in this guide describe how to evaluate an
+adapter; they do not assert that a named custom adapter implements them.
 
-Drizzle internals and deep imports are version-sensitive. The uploaded Kaiju adapter is architecture evidence, not a published universal package contract; its package identity and public API are unverified.
+Drizzle internals and deep imports are version-sensitive. Resolve the actual
+package, declarations and source, then verify the adapter's compiler, native
+transport and migration behavior at its supported dependency versions.

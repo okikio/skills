@@ -5,15 +5,17 @@ description: Design, implement, migrate, review, diagnose, benchmark, or verify 
 
 # Build data systems
 
-## Select the complete task
+## Read the applicable contracts
 
-Read [applying standards](guides/applying-standards.md) before domain work.
-Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
-for naming, schemas, tests, documentation, validation, and completion. Apply
-rules by purpose; test-runner imports and trivial private fixtures are not
-public runtime APIs. If a companion is absent, use the bundled compact defaults
-and inspect local instructions rather than inventing unavailable guidance.
+Read this entrypoint, [software quality](../../guides/software-quality.md), and
+[applying standards](../../guides/applying-standards.md) before domain work.
+Comments, documentation, naming, imports, readability, and correctness apply
+without a separate companion selection. Read required references and the detailed
+rules for each decision in scope; recover truncated reads and report material
+unavailable guidance. Select domain and runtime companions by the contracts being
+changed, and keep one discovery pass, plan, and completion verdict. Stop loading
+references once the applicable rules and source behavior are understood. If a
+companion is unavailable, use the bundled defaults and repository instructions.
 
 This skill owns data authority, storage roles, schema/migration contracts, query
 semantics, durable artifacts, and rebuildable projections. Do not choose an
@@ -21,7 +23,7 @@ engine or ORM abstraction before classifying the workload and the data that is
 authoritative.
 
 `build-workflows` owns durable coordination around multi-stage work.
-`build-apis` owns public request contracts. `deliver-software` owns the final
+`build-apis` owns public request contracts. The shared quality contract owns the final
 completion verdict.
 
 ## Outcome
@@ -29,24 +31,11 @@ completion verdict.
 A reader should be able to trace one logical fact/record from authority to every
 projection that matters:
 
-```text
-authoritative input/write
-       |
-       v
-validated normalized record
-       |
-       +--> OLTP store
-       +--> immutable/raw artifact
-       +--> analytics projection
-       +--> search projection
-       +--> graph projection
-       |
-       v
-manifest / checkpoint / reconciliation evidence
-       |
-       v
-queries and reports
-```
+Start with the authoritative input or write and its validated, normalized
+record. Trace that record to each selected destination: the OLTP store,
+immutable raw artifacts, analytical projections, search projections, and graph
+projections. Follow the manifest, checkpoint, and reconciliation evidence before
+checking the queries and reports that consume those destinations.
 
 A process exit code or row count alone is not proof that all required outputs
 committed correctly.
@@ -167,9 +156,9 @@ succeed. Do not print an error and then report the run as complete.
   new-dialect design.
 - [clickhouse.md](references/clickhouse.md): MergeTree choices, analytics,
   ingestion, deduplication, mutations, views, backfills, and operations.
-- [clickhouse-adapter.md](references/clickhouse-adapter.md): local Kaiju
-  Drizzle-like ClickHouse adapter implementation, gaps, verification, and
-  publication commit points.
+- [clickhouse-adapter.md](references/clickhouse-adapter.md): custom
+  ClickHouse adapter design, native client ownership, capability evidence and
+  publication checks.
 - [projections.md](references/projections.md): Typesense, QLever/Blazegraph,
   search/graph versioning, synchronization, rebuild, and reconciliation.
 - [artifacts.md](references/artifacts.md): raw evidence, JSONL, Parquet,
@@ -186,3 +175,12 @@ schema/migration state is known, required projections/artifacts can be validated
 and reconciled, crash or partial-failure behavior is understood, resource
 lifetime is proven, and performance claims use representative volume. A green
 typecheck, migration generation, or process exit is not enough.
+
+## Project procedures
+
+When the project adopts this playbook, use its procedure and evidence gates: [Procedures](../../handbook/procedures/README.md), [Service readiness](../../handbook/services/README.md).
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

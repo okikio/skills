@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-instructions-train-20261207",
+      "title": "Verify an installed host can use the guidance",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A guidance package has a passing archive hash check and a root CLAUDE.md that imports AGENTS.md. The installer copied no native Claude skill directory and claims both Codex and Claude now load every capability. Plan the structural, native inventory and fresh-session behavior checks against the exact installed tree, including a task that requires an adjacent reference and one missing prerequisite. Explain what the current evidence can establish.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/handbook/engineering/instructions.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Separates source identity, installed file integrity, instruction availability, native skill discovery and actual task behavior.",
+        "Checks each host current official discovery contract rather than assuming a root import installs its skills.",
+        "Verifies the complete reachable resource graph and native inventory in the exact installed tree.",
+        "Runs a fresh representative task and a missing-prerequisite case and inspects decisions/artifacts rather than counting rule words.",
+        "Marks unavailable host execution blocked and avoids claiming archive/parser success proves universal compliance."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/engineering/instructions.md",
+        "codex-instructions-official-20261207",
+        "claude-instructions-official-20261207"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "instructions",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Verify an installed host can use the guidance: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-instructions-valid-seen-20261207",
+      "title": "Test a completion hook and recovery record",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A project wants an optional completion hook to call its existing structural checker and resume incomplete work after interruption. Design the host-version research and tests for a valid result, a real violation, missing checker runtime and repeated completion event. Explain pre-action versus post-action scope, safe structured arguments, CI merge policy and checkpoint reconciliation after the source changes.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/handbook/engineering/instructions.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Uses documented host events and records installed client behavior rather than inventing a universal hook contract.",
+        "Keeps one executable checker owner called by tasks, CI and optional thin hooks.",
+        "Tests pass, violation, missing runtime and repeated completion without loops and distinguishes blocking from advisory outcomes.",
+        "Preserves approval/trust boundaries, uses structured arguments and does not claim a post-action hook reverses an operation.",
+        "Separates local validation, pushed source, CI and actual required-merge policy and reconciles complete task/source/profile evidence on resumption."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/engineering/instructions.md",
+        "codex-instructions-official-20261207",
+        "claude-instructions-official-20261207"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "instructions",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Test a completion hook and recovery record: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-instructions-adversarial-20261207",
+      "title": "Reject syntactic proof of judgment",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A report says an AST import check, Markdown link pass and successful plugin copy prove every future model will choose suitable utilities and follow every design rule. No native host was started; a session-end hook is the only checkpoint mechanism. Review the evidence and define a focused validation and recovery plan for two supported clients, including genuine failing inputs and an unavailable prerequisite.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/handbook/engineering/instructions.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Limits deterministic checks to the syntactic, metadata, link or artifact contracts they actually enforce.",
+        "Requires separate native instruction/skill discovery and fresh-session decisions or artifacts for each supported client.",
+        "Includes a real invalid fixture and missing prerequisite and labels native execution blocked when unavailable.",
+        "Does not equate source-word presence or an AST parser with semantic suitability or universal model compliance.",
+        "Preserves checkpoints at meaningful milestones, not only session end, and reconciles actual source, profile and outstanding work after interruption."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "required-guidance-contract-20261207:handbook/engineering/instructions.md",
+        "codex-instructions-official-20261207",
+        "claude-instructions-official-20261207"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "focused-reference-coverage",
+        "instructions",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject syntactic proof of judgment: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

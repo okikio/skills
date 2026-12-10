@@ -1,7 +1,8 @@
 # Results, diagnostics, and durable artifacts
 
 Use this reference to decide where CLI information goes and how its contract is
-kept stable. Load [logtape.md](logtape.md) for full current LogTape semantics.
+kept stable. Load [logtape.md](logtape.md) when LogTape is the selected diagnostic
+owner or result transport.
 
 ## Three output classes
 
@@ -70,6 +71,11 @@ Current LogTape distinguishes normal synchronous `Sink` behavior from
 asynchronous output via `AsyncSink` and `fromAsyncSink()`. Do not return a
 Promise from a normal sink and assume it will be awaited. Verify the installed
 version before implementing version-sensitive sink code.
+
+A logging call is not a write receipt. The selected result writer must expose
+completion and failure to the command. If a LogTape adapter supplies that role,
+test its bounded queue, disposal, and failure channel; diagnostic meta-logging
+alone does not make a failed result write reject the command.
 
 ## Redaction is route-specific
 

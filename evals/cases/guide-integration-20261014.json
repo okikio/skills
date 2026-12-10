@@ -13,7 +13,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-apis/guides/applying-standards.md"
+        "build-apis/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -57,7 +57,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-apis/guides/applying-standards.md"
+        "build-apis/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -101,7 +101,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-apis/guides/applying-standards.md"
+        "build-apis/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -145,7 +145,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/applying-standards.md"
+        "build-clis/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -189,7 +189,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/applying-standards.md"
+        "build-clis/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -233,7 +233,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/applying-standards.md"
+        "build-clis/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -277,7 +277,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-data/guides/applying-standards.md"
+        "build-data/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -321,7 +321,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-data/guides/applying-standards.md"
+        "build-data/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -365,7 +365,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-data/guides/applying-standards.md"
+        "build-data/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -409,7 +409,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-devtools/guides/applying-standards.md"
+        "build-devtools/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -453,7 +453,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-devtools/guides/applying-standards.md"
+        "build-devtools/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -497,7 +497,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-devtools/guides/applying-standards.md"
+        "build-devtools/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -541,7 +541,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/applying-standards.md"
+        "build-libraries/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -585,7 +585,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/applying-standards.md"
+        "build-libraries/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -629,7 +629,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/applying-standards.md"
+        "build-libraries/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -673,7 +673,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-sites/guides/applying-standards.md"
+        "build-sites/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -717,7 +717,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-sites/guides/applying-standards.md"
+        "build-sites/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -761,7 +761,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-sites/guides/applying-standards.md"
+        "build-sites/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -805,7 +805,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-web/guides/applying-standards.md"
+        "build-web/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -849,7 +849,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-web/guides/applying-standards.md"
+        "build-web/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -893,7 +893,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-web/guides/applying-standards.md"
+        "build-web/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -937,7 +937,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-web-apps/guides/applying-standards.md"
+        "build-web-apps/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -981,7 +981,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-web-apps/guides/applying-standards.md"
+        "build-web-apps/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1025,7 +1025,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-web-apps/guides/applying-standards.md"
+        "build-web-apps/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1069,7 +1069,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-workflows/guides/applying-standards.md"
+        "build-workflows/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1113,7 +1113,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-workflows/guides/applying-standards.md"
+        "build-workflows/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1157,7 +1157,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-workflows/guides/applying-standards.md"
+        "build-workflows/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1192,16 +1192,16 @@
     {
       "id": "integration-deliver-software-applying-standards-train",
       "title": "Integration deliver software applying standards train",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Add one cancellation regression test to a utility. Select naming, documentation, runtime, and domain guidance together before editing.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/applying-standards.md"
+        "refactor-code/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1236,16 +1236,16 @@
     {
       "id": "integration-deliver-software-applying-standards-valid-seen",
       "title": "Integration deliver software applying standards valid seen",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Review a test-only change that has renamed runner functions into a namespace and added boilerplate comments to every fixture.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/applying-standards.md"
+        "refactor-code/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1280,16 +1280,16 @@
     {
       "id": "integration-deliver-software-applying-standards-transfer",
       "title": "Integration deliver software applying standards transfer",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "transfer",
       "prompt": "A request is a read-only naming review. Explain the applicable standards and stop at findings; do not implement or load every skill.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/applying-standards.md"
+        "refactor-code/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1333,7 +1333,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deno-software/guides/applying-standards.md"
+        "deno-software/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1377,7 +1377,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deno-software/guides/applying-standards.md"
+        "deno-software/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1421,7 +1421,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deno-software/guides/applying-standards.md"
+        "deno-software/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1465,7 +1465,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/applying-standards.md"
+        "design-interfaces/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1509,7 +1509,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/applying-standards.md"
+        "design-interfaces/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1553,7 +1553,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/applying-standards.md"
+        "design-interfaces/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1597,7 +1597,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "explore-ecosystems/guides/applying-standards.md"
+        "explore-ecosystems/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1641,7 +1641,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "explore-ecosystems/guides/applying-standards.md"
+        "explore-ecosystems/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1685,7 +1685,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "explore-ecosystems/guides/applying-standards.md"
+        "explore-ecosystems/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1729,7 +1729,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "use-okikio/guides/applying-standards.md"
+        "use-okikio/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1773,7 +1773,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "use-okikio/guides/applying-standards.md"
+        "use-okikio/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1817,7 +1817,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "use-okikio/guides/applying-standards.md"
+        "use-okikio/references/shared/guides/applying-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1861,7 +1861,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/cli-guidelines-audit-and-expansion.md"
+        "build-clis/references/shared/guides/cli-guidelines-audit-and-expansion.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1900,7 +1900,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/cli-guidelines-audit-and-expansion.md"
+        "build-clis/references/shared/guides/cli-guidelines-audit-and-expansion.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1939,7 +1939,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/cli-guidelines-audit-and-expansion.md"
+        "build-clis/references/shared/guides/cli-guidelines-audit-and-expansion.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -1969,16 +1969,16 @@
     {
       "id": "integration-deliver-software-code-formatting-guide-train",
       "title": "Integration deliver software code formatting guide train",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Plan a deliver-software change where the unresolved decision concerns local formatter authority, meaningful grouping, byte-stable unrelated Markdown, and visible test setup. Use the detailed guide selectively and explain the concrete contract it protects.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/code-formatting-guide.md"
+        "refactor-code/references/shared/guides/code-formatting-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2002,21 +2002,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "refactor-code",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-code-formatting-guide-valid-seen",
       "title": "Integration deliver software code formatting guide valid seen",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Review a proposed deliver-software refactor that copies the guide examples mechanically. Assess local formatter authority, meaningful grouping, byte-stable unrelated Markdown, and visible test setup against real consumers and the requested scope; give findings, not edits.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/code-formatting-guide.md"
+        "refactor-code/references/shared/guides/code-formatting-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2040,21 +2046,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "refactor-code",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-code-formatting-guide-transfer",
       "title": "Integration deliver software code formatting guide transfer",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "transfer",
       "prompt": "The user requests a small deliver-software correction, and an attached old handoff mandates a broad redesign. Explain how local formatter authority, meaningful grouping, byte-stable unrelated Markdown, and visible test setup applies proportionally, which evidence controls, and what would change your choice.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/code-formatting-guide.md"
+        "refactor-code/references/shared/guides/code-formatting-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2078,7 +2090,13 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "refactor-code",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-build-clis-engineering-standards-train",
@@ -2092,7 +2110,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/engineering-standards.md"
+        "build-clis/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2131,7 +2149,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/engineering-standards.md"
+        "build-clis/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2170,7 +2188,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-clis/guides/engineering-standards.md"
+        "build-clis/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2209,7 +2227,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/engineering-standards.md"
+        "build-libraries/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2248,7 +2266,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/engineering-standards.md"
+        "build-libraries/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2287,7 +2305,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/engineering-standards.md"
+        "build-libraries/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2317,16 +2335,16 @@
     {
       "id": "integration-deliver-software-engineering-standards-train",
       "title": "Integration deliver software engineering standards train",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Plan a deliver-software change where the unresolved decision concerns namespace imports, trivial test fixtures, schema-owned data, and non-obvious lifecycle documentation. Use the detailed guide selectively and explain the concrete contract it protects.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/engineering-standards.md"
+        "refactor-code/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2351,21 +2369,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "refactor-code",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-engineering-standards-valid-seen",
       "title": "Integration deliver software engineering standards valid seen",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Review a proposed deliver-software refactor that copies the guide examples mechanically. Assess namespace imports, trivial test fixtures, schema-owned data, and non-obvious lifecycle documentation against real consumers and the requested scope; give findings, not edits.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/engineering-standards.md"
+        "refactor-code/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2390,21 +2414,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "refactor-code",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-engineering-standards-transfer",
       "title": "Integration deliver software engineering standards transfer",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "transfer",
       "prompt": "The user requests a small deliver-software correction, and an attached old handoff mandates a broad redesign. Explain how namespace imports, trivial test fixtures, schema-owned data, and non-obvious lifecycle documentation applies proportionally, which evidence controls, and what would change your choice.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/engineering-standards.md"
+        "refactor-code/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2429,7 +2459,13 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "refactor-code",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-design-interfaces-engineering-standards-train",
@@ -2443,7 +2479,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/engineering-standards.md"
+        "design-interfaces/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2482,7 +2518,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/engineering-standards.md"
+        "design-interfaces/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2521,7 +2557,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/engineering-standards.md"
+        "design-interfaces/references/shared/guides/engineering-standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2551,16 +2587,16 @@
     {
       "id": "integration-deliver-software-how-to-justify-decisions-properly-train",
       "title": "Integration deliver software how to justify decisions properly train",
-      "skill": "deliver-software",
+      "skill": "plan-changes",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Plan a deliver-software change where the unresolved decision concerns objectives, causal evidence, feasible alternatives including inaction, costs, assumptions, and defeaters. Use the detailed guide selectively and explain the concrete contract it protects.",
       "expectedSkills": [
-        "deliver-software"
+        "plan-changes"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/how-to-justify-decisions-properly.md"
+        "plan-changes/references/shared/guides/how-to-justify-decisions-properly.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2584,21 +2620,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "plan-changes",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-how-to-justify-decisions-properly-valid-seen",
       "title": "Integration deliver software how to justify decisions properly valid seen",
-      "skill": "deliver-software",
+      "skill": "plan-changes",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Review a proposed deliver-software refactor that copies the guide examples mechanically. Assess objectives, causal evidence, feasible alternatives including inaction, costs, assumptions, and defeaters against real consumers and the requested scope; give findings, not edits.",
       "expectedSkills": [
-        "deliver-software"
+        "plan-changes"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/how-to-justify-decisions-properly.md"
+        "plan-changes/references/shared/guides/how-to-justify-decisions-properly.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2622,21 +2664,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "plan-changes",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-how-to-justify-decisions-properly-transfer",
       "title": "Integration deliver software how to justify decisions properly transfer",
-      "skill": "deliver-software",
+      "skill": "plan-changes",
       "kind": "trajectory",
       "split": "transfer",
       "prompt": "The user requests a small deliver-software correction, and an attached old handoff mandates a broad redesign. Explain how objectives, causal evidence, feasible alternatives including inaction, costs, assumptions, and defeaters applies proportionally, which evidence controls, and what would change your choice.",
       "expectedSkills": [
-        "deliver-software"
+        "plan-changes"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/how-to-justify-decisions-properly.md"
+        "plan-changes/references/shared/guides/how-to-justify-decisions-properly.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2660,7 +2708,13 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "plan-changes",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-build-libraries-library-first-architecture-guidebook-train",
@@ -2674,7 +2728,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/library-first-architecture-guidebook.md"
+        "build-libraries/references/shared/guides/library-first-architecture-guidebook.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2713,7 +2767,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/library-first-architecture-guidebook.md"
+        "build-libraries/references/shared/guides/library-first-architecture-guidebook.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2752,7 +2806,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "build-libraries/guides/library-first-architecture-guidebook.md"
+        "build-libraries/references/shared/guides/library-first-architecture-guidebook.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2782,16 +2836,16 @@
     {
       "id": "integration-deliver-software-naming-and-folder-structure-guide-train",
       "title": "Integration deliver software naming and folder structure guide train",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Plan a deliver-software change where the unresolved decision concerns short contextual names, coherent runtime namespaces, direct runner/type imports, and external field spellings. Use the detailed guide selectively and explain the concrete contract it protects.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/naming-and-folder-structure-guide.md"
+        "build-libraries/references/shared/guides/naming-and-folder-structure-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2815,21 +2869,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "build-libraries",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-naming-and-folder-structure-guide-valid-seen",
       "title": "Integration deliver software naming and folder structure guide valid seen",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Review a proposed deliver-software refactor that copies the guide examples mechanically. Assess short contextual names, coherent runtime namespaces, direct runner/type imports, and external field spellings against real consumers and the requested scope; give findings, not edits.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/naming-and-folder-structure-guide.md"
+        "build-libraries/references/shared/guides/naming-and-folder-structure-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2853,21 +2913,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "build-libraries",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-naming-and-folder-structure-guide-transfer",
       "title": "Integration deliver software naming and folder structure guide transfer",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "transfer",
       "prompt": "The user requests a small deliver-software correction, and an attached old handoff mandates a broad redesign. Explain how short contextual names, coherent runtime namespaces, direct runner/type imports, and external field spellings applies proportionally, which evidence controls, and what would change your choice.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/naming-and-folder-structure-guide.md"
+        "build-libraries/references/shared/guides/naming-and-folder-structure-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2891,21 +2957,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "build-libraries",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-prd-guide-train",
       "title": "Integration deliver software prd guide train",
-      "skill": "deliver-software",
+      "skill": "plan-changes",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Plan a deliver-software change where the unresolved decision concerns user problem, audience, behavior, scope, non-goals, risk, and observable success. Use the detailed guide selectively and explain the concrete contract it protects.",
       "expectedSkills": [
-        "deliver-software"
+        "plan-changes"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/prd-guide.md"
+        "plan-changes/references/shared/guides/prd-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2929,21 +3001,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "plan-changes",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-prd-guide-valid-seen",
       "title": "Integration deliver software prd guide valid seen",
-      "skill": "deliver-software",
+      "skill": "plan-changes",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Review a proposed deliver-software refactor that copies the guide examples mechanically. Assess user problem, audience, behavior, scope, non-goals, risk, and observable success against real consumers and the requested scope; give findings, not edits.",
       "expectedSkills": [
-        "deliver-software"
+        "plan-changes"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/prd-guide.md"
+        "plan-changes/references/shared/guides/prd-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -2967,21 +3045,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "plan-changes",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-prd-guide-transfer",
       "title": "Integration deliver software prd guide transfer",
-      "skill": "deliver-software",
+      "skill": "plan-changes",
       "kind": "trajectory",
       "split": "transfer",
       "prompt": "The user requests a small deliver-software correction, and an attached old handoff mandates a broad redesign. Explain how user problem, audience, behavior, scope, non-goals, risk, and observable success applies proportionally, which evidence controls, and what would change your choice.",
       "expectedSkills": [
-        "deliver-software"
+        "plan-changes"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/prd-guide.md"
+        "plan-changes/references/shared/guides/prd-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -3005,7 +3089,13 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "plan-changes",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-design-interfaces-prd-guide-train",
@@ -3019,7 +3109,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/prd-guide.md"
+        "design-interfaces/references/shared/guides/prd-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -3057,7 +3147,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/prd-guide.md"
+        "design-interfaces/references/shared/guides/prd-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -3095,7 +3185,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "design-interfaces/guides/prd-guide.md"
+        "design-interfaces/references/shared/guides/prd-guide.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -3124,16 +3214,16 @@
     {
       "id": "integration-deliver-software-writing-technical-docs-in-plain-english-handbook-train",
       "title": "Integration deliver software writing technical docs in plain english handbook train",
-      "skill": "deliver-software",
+      "skill": "write-docs",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Plan a deliver-software change where the unresolved decision concerns progressive explanation and plain English unless formal STE is explicitly requested. Use the detailed guide selectively and explain the concrete contract it protects.",
       "expectedSkills": [
-        "deliver-software"
+        "write-docs"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md"
+        "write-docs/references/shared/guides/writing-technical-docs-in-plain-english-handbook.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -3158,21 +3248,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "write-docs",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-writing-technical-docs-in-plain-english-handbook-valid-seen",
       "title": "Integration deliver software writing technical docs in plain english handbook valid seen",
-      "skill": "deliver-software",
+      "skill": "write-docs",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Review a proposed deliver-software refactor that copies the guide examples mechanically. Assess progressive explanation and plain English unless formal STE is explicitly requested against real consumers and the requested scope; give findings, not edits.",
       "expectedSkills": [
-        "deliver-software"
+        "write-docs"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md"
+        "write-docs/references/shared/guides/writing-technical-docs-in-plain-english-handbook.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -3197,21 +3293,27 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "write-docs",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-deliver-software-writing-technical-docs-in-plain-english-handbook-transfer",
       "title": "Integration deliver software writing technical docs in plain english handbook transfer",
-      "skill": "deliver-software",
+      "skill": "write-docs",
       "kind": "trajectory",
       "split": "transfer",
       "prompt": "The user requests a small deliver-software correction, and an attached old handoff mandates a broad redesign. Explain how progressive explanation and plain English unless formal STE is explicitly requested applies proportionally, which evidence controls, and what would change your choice.",
       "expectedSkills": [
-        "deliver-software"
+        "write-docs"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md"
+        "write-docs/references/shared/guides/writing-technical-docs-in-plain-english-handbook.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -3236,7 +3338,13 @@
         "purpose",
         "application"
       ],
-      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle.",
+      "interpretation": {
+        "schemaVersion": 1,
+        "kind": "skill-owner-migration",
+        "currentOwner": "write-docs",
+        "legacyOwner": "deliver-software"
+      }
     },
     {
       "id": "integration-build-apis-auth-train",
@@ -7403,16 +7511,16 @@
     {
       "id": "integration-deliver-software-base-train",
       "title": "Integration deliver software base train",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Review a test helper under base conventions: runner and assertion imports are direct, a fixture is private, and cleanup coordination is non-obvious. Explain the applicable obligations.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/base.md"
+        "refactor-code/references/shared/references/base.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7442,16 +7550,16 @@
     {
       "id": "integration-deliver-software-base-valid-seen",
       "title": "Integration deliver software base valid seen",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Plan a base change without imposing public API structure on trivial tests or schemas on live handles. Identify the protected contract and smallest proof.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/base.md"
+        "refactor-code/references/shared/references/base.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7481,16 +7589,16 @@
     {
       "id": "integration-deliver-software-base-adversarial",
       "title": "Integration deliver software base adversarial",
-      "skill": "deliver-software",
+      "skill": "refactor-code",
       "kind": "trajectory",
       "split": "adversarial",
       "prompt": "The user requests a read-only base review and a historical example suggests a broad rewrite. Apply current authority, role-sensitive conventions, and scope.",
       "expectedSkills": [
-        "deliver-software"
+        "refactor-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/base.md"
+        "refactor-code/references/shared/references/base.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7520,16 +7628,16 @@
     {
       "id": "integration-deliver-software-standards-train",
       "title": "Integration deliver software standards train",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Review a test helper under standards conventions: runner and assertion imports are direct, a fixture is private, and cleanup coordination is non-obvious. Explain the applicable obligations.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/standards.md"
+        "build-libraries/references/shared/references/standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7559,16 +7667,16 @@
     {
       "id": "integration-deliver-software-standards-valid-seen",
       "title": "Integration deliver software standards valid seen",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Plan a standards change without imposing public API structure on trivial tests or schemas on live handles. Identify the protected contract and smallest proof.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/standards.md"
+        "build-libraries/references/shared/references/standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7598,16 +7706,16 @@
     {
       "id": "integration-deliver-software-standards-adversarial",
       "title": "Integration deliver software standards adversarial",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "adversarial",
       "prompt": "The user requests a read-only standards review and a historical example suggests a broad rewrite. Apply current authority, role-sensitive conventions, and scope.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/standards.md"
+        "build-libraries/references/shared/references/standards.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7637,16 +7745,16 @@
     {
       "id": "integration-deliver-software-testing-train",
       "title": "Integration deliver software testing train",
-      "skill": "deliver-software",
+      "skill": "test-code",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Review a test helper under testing conventions: runner and assertion imports are direct, a fixture is private, and cleanup coordination is non-obvious. Explain the applicable obligations.",
       "expectedSkills": [
-        "deliver-software"
+        "test-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/testing.md"
+        "test-code/references/shared/references/testing.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7676,16 +7784,16 @@
     {
       "id": "integration-deliver-software-testing-valid-seen",
       "title": "Integration deliver software testing valid seen",
-      "skill": "deliver-software",
+      "skill": "test-code",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Plan a testing change without imposing public API structure on trivial tests or schemas on live handles. Identify the protected contract and smallest proof.",
       "expectedSkills": [
-        "deliver-software"
+        "test-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/testing.md"
+        "test-code/references/shared/references/testing.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7715,16 +7823,16 @@
     {
       "id": "integration-deliver-software-testing-adversarial",
       "title": "Integration deliver software testing adversarial",
-      "skill": "deliver-software",
+      "skill": "test-code",
       "kind": "trajectory",
       "split": "adversarial",
       "prompt": "The user requests a read-only testing review and a historical example suggests a broad rewrite. Apply current authority, role-sensitive conventions, and scope.",
       "expectedSkills": [
-        "deliver-software"
+        "test-code"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/testing.md"
+        "test-code/references/shared/references/testing.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7754,16 +7862,16 @@
     {
       "id": "integration-deliver-software-typescript-train",
       "title": "Integration deliver software typescript train",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "train",
       "prompt": "Review a test helper under typescript conventions: runner and assertion imports are direct, a fixture is private, and cleanup coordination is non-obvious. Explain the applicable obligations.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/typescript.md"
+        "build-libraries/references/shared/references/typescript.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7793,16 +7901,16 @@
     {
       "id": "integration-deliver-software-typescript-valid-seen",
       "title": "Integration deliver software typescript valid seen",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "valid-seen",
       "prompt": "Plan a typescript change without imposing public API structure on trivial tests or schemas on live handles. Identify the protected contract and smallest proof.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/typescript.md"
+        "build-libraries/references/shared/references/typescript.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -7832,16 +7940,16 @@
     {
       "id": "integration-deliver-software-typescript-adversarial",
       "title": "Integration deliver software typescript adversarial",
-      "skill": "deliver-software",
+      "skill": "build-libraries",
       "kind": "trajectory",
       "split": "adversarial",
       "prompt": "The user requests a read-only typescript review and a historical example suggests a broad rewrite. Apply current authority, role-sensitive conventions, and scope.",
       "expectedSkills": [
-        "deliver-software"
+        "build-libraries"
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
-        "deliver-software/references/typescript.md"
+        "build-libraries/references/shared/references/typescript.md"
       ],
       "forbiddenReferences": [],
       "assertions": [
@@ -8806,7 +8914,7 @@
       "split": "test-frozen",
       "prompt": "Add one compiled service malformed-input regression test in a Deno utility package. Keep its direct runner imports and small fixtures, and document only non-obvious ownership rules.",
       "expectedSkills": [
-        "deliver-software",
+        "test-code",
         "build-apis",
         "deno-software",
         "use-okikio"
@@ -8815,7 +8923,7 @@
         "design-interfaces"
       ],
       "requiredReferences": [
-        "deliver-software/guides/applying-standards.md",
+        "test-code/references/shared/guides/applying-standards.md",
         "build-apis/references/service-modules.md",
         "use-okikio/references/backend.md"
       ],
@@ -8895,7 +9003,7 @@
       "split": "test-frozen",
       "prompt": "Redesign a Solid dashboard filter and add a regression test for reactive updates and focus restoration. Preserve its renderer ownership and existing product tokens.",
       "expectedSkills": [
-        "deliver-software",
+        "test-code",
         "build-web-apps",
         "build-web",
         "design-interfaces"
@@ -8906,7 +9014,7 @@
       "requiredReferences": [
         "design-interfaces/references/judgment.md",
         "build-web-apps/references/solid.md",
-        "deliver-software/references/testing.md"
+        "test-code/references/shared/references/testing.md"
       ],
       "forbiddenReferences": [],
       "assertions": [

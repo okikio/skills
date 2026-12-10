@@ -5,22 +5,24 @@ description: Design, implement, migrate, review, diagnose, benchmark, package, o
 
 # Build developer tools
 
-## Select the complete task
+## Read the applicable contracts
 
-Read [applying standards](guides/applying-standards.md) before domain work.
-Select companions by the contracts being changed, with one discovery pass,
-plan, and verdict. For repository work, use `deliver-software` when installed
-for naming, schemas, tests, documentation, validation, and completion. Apply
-rules by purpose; test-runner imports and trivial private fixtures are not
-public runtime APIs. If a companion is absent, use the bundled compact defaults
-and inspect local instructions rather than inventing unavailable guidance.
+Read this entrypoint, [software quality](../../guides/software-quality.md), and
+[applying standards](../../guides/applying-standards.md) before domain work.
+Comments, documentation, naming, imports, readability, and correctness apply
+without a separate companion selection. Read required references and the detailed
+rules for each decision in scope; recover truncated reads and report material
+unavailable guidance. Select domain and runtime companions by the contracts being
+changed, and keep one discovery pass, plan, and completion verdict. Stop loading
+references once the applicable rules and source behavior are understood. If a
+companion is unavailable, use the bundled defaults and repository instructions.
 
 Developer tooling is production infrastructure for the repository. A tool is not
 complete because it runs once on one workstation. It must have an owner,
 reproducible inputs, deterministic or intentionally variable outputs, failure
 behavior, CI parity, and a removal/upgrade path.
 
-`deliver-software` owns overall completion. `deno-software` owns Deno-specific
+The shared quality contract owns overall completion. `deno-software` owns Deno-specific
 manifests/runtime contracts. `build-libraries` owns reusable programming models.
 `build-clis` owns public command-language behavior. This skill owns toolchain,
 generation, packaging, release, and development-workflow mechanics.
@@ -144,3 +146,12 @@ clean state using declared tools, CI exercises the same contract, generated and
 packaged output has been inspected, changed workflows fail clearly, and any
 release or performance claim has the corresponding executable evidence. Report
 unavailable native tools/runtimes as blocked, not passed.
+
+## Project procedures
+
+When the project adopts this playbook, use its procedure and evidence gates: [Procedures](../../handbook/procedures/README.md), [Engineering and CI](../../handbook/engineering/README.md), [Task prompts](../../handbook/tasks/README.md).
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.

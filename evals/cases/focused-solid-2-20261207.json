@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-solid-2-train-20261207",
+      "title": "Track a store field in a Solid 2 effect",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A project resolves Solid 2 with its compatible renderer and compiler. A split effect returns the store proxy in its compute phase, then reads store.points only in the effect callback. A canvas stays stale when points changes. Explain the tracked dependency and correct split, stage/flush expectations, returned cleanup and the tests for data, unrelated fields and disposal. Keep browser-pixel evidence separate from a pure reactive probe.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/solid/README.md",
+        "build-web/references/solid/reactivity.md",
+        "build-web/references/solid/solid-2.md",
+        "build-web/references/solid/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks the complete resolved Solid 2 toolchain and identifies the untracked effect phase as the source of the missed field dependency.",
+        "Reads the needed store field during computation and passes the required values to the external-effect phase.",
+        "Accounts for staged writes and uses supported flush/settlement at assertion boundaries rather than forcing flush after every application write.",
+        "Returns cleanup from the effect-owned operation and verifies recomputation, unrelated-field exclusion and disposal.",
+        "Separates reactive wiring from actual canvas/browser, compiled component and server/hydration claims."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "solid-1-official-20261207",
+        "solid-2-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "solid-2",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Track a store field in a Solid 2 effect: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-solid-2-valid-seen-20261207",
+      "title": "Scope Solid 2 loading and recovery",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A Solid 2 page has independent profile and activity sections, a refresh action and an optimistic edit. A proposed fix wraps the whole page in one loading fallback, treats every refresh as pending and snapshots the error value in the Errored fallback. Design the reactive and user-flow correction with version-compatible async primitives, local loading/error ownership, stale work and cleanup. Specify initial, refresh, rollback and hydration tests.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/solid/README.md",
+        "build-web/references/solid/reactivity.md",
+        "build-web/references/solid/solid-2.md",
+        "build-web/references/solid/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Verifies the selected Solid 2 async and renderer contracts instead of translating Solid 1 resource or boundary syntax mechanically.",
+        "Keeps independent sections and current user-visible content appropriately scoped rather than treating a whole-page fallback as a universal rule.",
+        "Distinguishes initial pending work, background refresh, errors and optimistic rollback and handles the error accessor according to the current contract.",
+        "Owns async cancellation or stale commits and disposal and uses supported action/settlement handling in tests.",
+        "Checks the distinct user states and initial server/client consistency without claiming type checks establish hydration."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "solid-1-official-20261207",
+        "solid-2-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "solid-2",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Scope Solid 2 loading and recovery: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-solid-2-transfer-20261207",
+      "title": "Review an incomplete Solid 2 migration",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A migration changes solid-js from 1 to 2 but keeps an incompatible renderer and compiler, old store path setters and effect bodies. The author suppresses new diagnostics with untrack, translates Index mechanically and says a root test proves SSR. Review the migration using the version selector, reactive model and Solid 2 contract. Plan the compatible cutover, identity choices and evidence for scheduling, async behavior, cleanup and server rendering.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/solid/README.md",
+        "build-web/references/solid/reactivity.md",
+        "build-web/references/solid/solid-2.md",
+        "build-web/references/solid/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Establishes a passing old-major baseline and compatible runtime, renderer, compiler and integration set before declaring migration success.",
+        "Maps split effects and tracked computation, staged writes and root-draft store updates to the actual Solid 2 contract.",
+        "Chooses item versus position identity from state ownership instead of assuming an API rename preserves behavior.",
+        "Fixes diagnostics at their source and verifies cleanup and async settlement rather than suppressing warnings broadly.",
+        "Runs the appropriate client, server and hydration checks and states the limits of root tests and any blocked layer."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "solid-1-official-20261207",
+        "solid-2-official-20261207"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "solid-2",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Review an incomplete Solid 2 migration: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

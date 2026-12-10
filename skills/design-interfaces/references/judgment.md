@@ -20,7 +20,8 @@ copy, primary action, supporting evidence, and the intended content sequence.
 
 Do not design only against evenly sized placeholder cards. A layout that
 depends on short labels is a content contract; either justify that limit or
-make the layout tolerate realistic text.
+make the layout tolerate realistic text. For a systematic stress test or a
+wrap, truncation, or disclosure decision, use the [Break UI catalog](rendered-content.md).
 
 When reviewing an existing surface, compare observed output with the brief and
 local design system. Capture enough states to support the finding. Source code

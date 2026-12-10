@@ -1,99 +1,73 @@
 # Repository instructions
 
-Treat `skills/*/SKILL.md` and their references as production agent behavior.
-Do not optimize wording without measuring behavior.
+Treat skills, shared guides, references, handbook procedures and generated
+installation bundles as production agent behavior. Start with [START.md](START.md)
+and [software quality](guides/software-quality.md). Read decision-specific
+originals before editing. Explicit user requirements and repository facts
+control the task; archived examples do not create authority.
 
-- Preserve the portable Agent Skills contract.
-- Never run a broad formatter over Markdown. Preserve existing prose wrapping,
-  spacing, and code-block layout. Make Markdown changes with narrow patches that
-  keep unrelated lines byte-stable.
-  Formatting tables is fine.
-- Use Zod v4 for first-party executable data contracts and infer project-owned
-  data types from schemas. Use Standard Schema when a reusable integration needs
-  validator interoperability. Standard JSON Schema is a separate JSON Schema
-  representation contract.
-- Keep general delivery policy in `deliver-software`; keep Deno-specific
-  contracts in `deno-software`.
-- Treat `skills/deliver-software/references/base.md` as the current cross-project
-  engineering baseline. Newer repository-specific instructions may narrow it;
-  historical handoffs do not silently override it.
-- Prefer `node:test` with `@std/expect` for Deno-first TypeScript package tests
-  unless the target repository deliberately uses another runner.
-- Do not preserve obsolete compatibility by default. A replacement must update
-  current consumers, tests, exports, docs, config, persisted data, and user flows
-  before the obsolete path is removed.
-- Avoid generic architecture nouns in project-owned guidance. Name the specific
-  concept, such as an API entrypoint, validation stage, transaction commit,
-  ownership handoff, version line, or materialization point.
-- Start with `START.md` for selection and `guides/applying-standards.md` for
-  purpose, applicability, exceptions, composition, and evidence.
-- Edit shared guide prose only in `guides/`; `evals/guides.json` declares routes.
-  Run `deno task guides:sync --write` after a canonical change. Skill-local guide
-  copies are generated portable resources and must remain byte-identical.
-- Add or update eval cases for every behavioral rule or material reference
-  change. Every shipped `references/*.md` or selected `guides/*.md` file must be routed from its `SKILL.md`,
-  mapped in `evals/capabilities.json`, grounded in registered sources, and have
-  train, valid-seen, and held-out evaluation coverage.
-- Use strict Zod objects for repository-owned serialized contracts unless a
-  documented external compatibility requirement must preserve unknown keys.
-- Treat SkillOpt as one explicit pipeline: export immutable workspaces, run target
-  and optional judge adapters, build complete aggregate reports, then gate paired
-  baseline/candidate reports. A report must cover the exact exported case/run
-  matrix and preserve model, judge, skill-revision, optimization-unit, and target
-  reference identity.
-- A no-skill SkillOpt baseline omits only the target skill. It must not fabricate a
-  target revision or target size, and target-size comparisons are not applicable
-  against that baseline.
-- Never train on frozen test cases.
-- Never promote SkillOpt output automatically.
-- Separate reference-only freshness updates from behavioral changes.
-- Record checks actually run; never imply unavailable model runs passed.
+## Ownership and portability
 
-## Readability and ownership
+- Skills own capability execution. Shared guides own reusable methods and
+  obligations. References supply technical detail. The handbook explains
+  adoption; its playbook sequences procedures and evidence gates.
+- Keep one authored owner for each rule. `guides/software-quality.md` is the
+  common contract, with detail in `references/` and focused guides. Do not
+  restore the retired delivery umbrella or maintain generated copies by hand.
+- Preserve the portable Agent Skills metadata contract and valid relative links.
+  Validate installed regular-file bundles, not only the source checkout.
+  Declare local resource dependencies with Markdown links, images or reference
+  definitions. Raw HTML attributes and paths inside code examples are not
+  dependency declarations.
+- Keep generic behavior as the default. Existing projects choose their runtime,
+  schema library, tools, providers, layout and supported hosts. Optional ecosystem
+  guidance cannot impose a private registry or deployment stack.
+- Verify exact package names, exports and behavior against current public source
+  and the resolved consumer artifact. Source versions do not prove publication.
+- Preserve third-party attribution and licenses. Do not import private research,
+  credentials, personal storage links, incident records or restricted catalogues.
 
-Make every result clear enough for the user to understand, maintain, and share
-with someone who has not read the chat. Essential understanding must not depend
-on the author, an AI assistant, or missing conversation history. Apply this to
-explanations, research, plans, progress updates, code, names, comments, tests,
-interfaces, errors, documentation, commits, PRs, releases, and handoffs,
-including delegated work when delegation is authorized.
+## Engineering and writing
 
-Before starting, identify the intended reader, their task, the source of truth,
-and the context needed to follow the work. Include an understandable explanation
-and usable handoff in substantial acceptance criteria.
+- Keep this tooling in strict Deno TypeScript and ESM. Preserve existing
+  dependencies and tests unless a demonstrated contract requires migration.
+- Use strict Zod objects for this repository's serialized executable contracts
+  and infer project types from schemas. This local choice does not mandate Zod
+  in unrelated consumers. Standard Schema and JSON Schema have distinct roles.
+- Trace callers, imports, exports, generated files, fixtures and documentation
+  before replacing code or a guidance owner. Complete the cutover without
+  obsolete aliases unless compatibility is explicitly required.
+- Explain ownership, invariants, defaults, failures and cleanup in useful TSDoc
+  and internal comments. Keep prose concrete and source-grounded.
+- Never run a broad formatter over Markdown. Make focused semantic patches and
+  preserve unrelated wrapping, spacing and code blocks. Format changed code
+  with the repository's tools and inspect the diff.
+- Keep installed `.agents/` guidance separate from disposable investigation.
+  Use the repository-approved ignored workspace for probes and scratch output;
+  keep durable tests with their owner. Follow the
+  [native-tool procedure](handbook/engineering/native-tools.md) before adding
+  package selection code, and the [structure guide](guides/naming-and-folder-structure-guide.md)
+  when moving files or splitting responsibilities.
+- Group commits by capability or behavior. Keep mechanical formatting separate
+  from functional changes. Record the actual source and checks in review prose.
 
-For work spanning a product or several components, explain three connected
-views: the customer outcome and why it matters; the user's steps, visible
-results, and recovery options; and the system's owners, data, state changes, and
-failures. Trace one representative flow across them. Use concrete behavior
-before implementation vocabulary, and connect each technical decision to its
-effect on that flow. Do not substitute a list of components for the explanation.
+## Evaluation and delivery
 
-Before finishing, inspect the actual deliverable as a reader with the expected
-background who has not seen the conversation. Review words and names, sentences,
-explanation order, document navigation, code and system traceability, and
-ownership handoff. Lead with the concrete problem and behavior, then explain
-mechanisms, reasons, constraints, tradeoffs, and failures. Preserve necessary
-technical detail. The reader must be able to follow the steps, recognize the
-outcome, distinguish evidence from assumptions, and maintain the behavior.
-
-Revise essential gaps before claiming completion. Technical verification and
-understandable, maintainable, shareable work are both required. Scale the review
-to the task: a small answer needs a brief internal check, not a ritual checklist.
-Do not claim that technical checks or an AI review prove human comprehension.
-
-Use [the full standard](guides/readability-and-ownership.md) for substantial work.
-
-## Make the start and finish observable
-
-For a coding change or other substantial task, make the two checks observable
-without waiting for a reminder. In the initial work update, name the intended
-reader or user, their task, the factual sources you will inspect, and what they
-must be able to use or maintain when the work is done. One or two concrete
-sentences suffice. Before the final response, review the actual changed code,
-tests, and documentation from that reader's position. Repair essential gaps,
-then report a specific review finding or explain how a concrete part of the
-artifact supports use or maintenance, together with the verification limits.
-A list of changed files, passing tests, or a claim that a review happened does
-not establish this check. Do not invent a defect to report or add a ritual
-checklist; a small coding fix needs only a short orientation and handoff.
+- Add or update task cases for material behavior and reference changes. Each
+  canonical operational document needs an owner in `evals/capabilities.json`,
+  registered source evidence, and train, valid-seen and held-out coverage.
+  Shared documents have one canonical owner; generated bundle copies inherit it.
+- Resource indexes route reading. Licenses, templates and attributed source
+  examples support an operational owner; they do not independently authorize work.
+  Required resources must remain reachable and present in installed bundles.
+- Keep SkillOpt's complete pipeline: immutable export, target and optional judge
+  execution, complete aggregate reports and paired gates. Preserve case/run
+  matrix, model, judge, revision, optimization-unit and reference identity.
+- A no-target baseline omits only the target skill and does not invent its
+  revision or size. Dependency changes must affect installed artifact identity.
+- Never train on frozen cases or promote generated candidates automatically.
+  Migrate retired path/skill bindings without treating held-out results as
+  training evidence. Preserve fixture and evaluator integrity.
+- Run relevant checks, inspect built artifacts and exercise representative
+  installed skills. Report what each check establishes and what did not run.
+  A structural pass, case count or push does not prove model behavior or CI.

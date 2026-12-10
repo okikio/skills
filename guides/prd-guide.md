@@ -1,12 +1,19 @@
-> **Current standards note (2026-08-19):** Use [Okikio Engineering Standards](./engineering-standards.md) for current cross-project naming, schema/type, comments/TSDoc, formatting, testing, logging, dependency, compatibility, validation, and delivery rules. This document remains authoritative for its domain-specific design and dated implementation evidence where it is more specific.
+# Define a product change that can be accepted
 
-A good PRD is a **decision document**, not a requirements landfill.
+A product requirements document (PRD) records the problem, intended users,
+observable behavior, acceptance criteria and unresolved risks for a product
+change. It gives product, design, engineering and support a shared basis for
+deciding what to build and when to accept it. [Atlassian describes this role][1]
+as aligning stakeholders around a product's purpose, features and behavior.
 
-It should make the team confident about **why this product change matters, who it is for, what must be true when it ships, what is intentionally out of scope, and how success will be judged**. Atlassian frames a PRD as defining a product’s purpose, features, and behavior so stakeholders and development teams align around what is being built. Aha similarly describes it as communicating what you are building, who it is for, and how it delivers customer and business value. ([atlassian.com][1])
+Use the [product method](product/README.md) to develop the evidence and the
+[shared quality contract](software-quality.md) for engineering obligations.
+The export scenarios below are fictional. Choose actual targets and constraints
+from customer evidence, business needs and measured system behavior.
 
 ## The real purpose of a PRD
 
-A PRD exists to prevent five expensive failures:
+A PRD makes five avoidable failures visible before implementation:
 
 1. **Building the wrong thing**
 2. **Solving a vague problem**
@@ -24,7 +31,7 @@ A strong PRD usually answers these questions:
 
 ### 1. What problem are we solving?
 
-This is the anchor. Without it, every later requirement becomes arbitrary.
+Start with the problem so readers can judge whether each requirement helps solve it.
 
 Bad:
 
@@ -47,7 +54,7 @@ For example:
 * **Buyer/stakeholder:** finance lead
 * **Internal user:** support team investigating billing disputes
 
-This matters because the “right” product changes depending on who is actually suffering.
+These roles can need different flows, permissions and acceptance criteria.
 
 ### 3. Why now?
 
@@ -71,13 +78,11 @@ This gives engineers something testable.
 
 ### 5. What is out of scope?
 
-This is one of the most underrated parts of a PRD.
-
 A PRD without non-goals invites scope creep. For example:
 
 > Out of scope: scheduled recurring exports, S3 delivery, custom column selection, and exports larger than 90 days of data.
 
-That single section can save days of debate.
+These limits keep later design decisions focused on the agreed outcome.
 
 ### 6. What does success look like?
 
@@ -89,13 +94,13 @@ Product success:
 
 Delivery acceptance:
 
-> Given an admin selects March 2026, when they click Export CSV, then the system generates a downloadable CSV containing all billable usage events for that period within 30 seconds for accounts under 100k events.
+> Given an admin selects March 2026, when they click Export CSV, then the system generates a downloadable CSV containing all billable usage events for that period within 30 seconds for accounts with fewer than 100,000 events.
 
 Acceptance criteria matter because they eliminate ambiguity around what must be true before work is accepted. Atlassian describes acceptance criteria as predefined conditions a task or product must meet to be considered complete. ([atlassian.com][3])
 
-## The risk section is where good PRDs become great
+## Name the risks that could invalidate the plan
 
-A mediocre PRD describes the happy path. A good PRD names the risks.
+Describe failures and uncertainties as well as the successful user flow.
 
 SVPG’s “four risks” are a useful lens:
 
@@ -104,7 +109,7 @@ SVPG’s “four risks” are a useful lens:
 | Value       | Will users actually care?                                              |
 | Usability   | Can users understand and use it?                                       |
 | Feasibility | Can we build it with our current technical constraints?                |
-| Viability   | Does it work for the business, legal, pricing, support, and GTM model? |
+| Viability   | Does it work for the business, legal, pricing, support, and go-to-market model? |
 
 SVPG explicitly calls out these risk categories, including business viability concerns such as go-to-market fit, monetization, partner constraints, compliance, and brand consistency. ([Silicon Valley Product Group][4])
 
@@ -131,11 +136,11 @@ A good PRD focuses judgment:
 
 > Here is the problem, the user, the constraints, the success bar, the known risks, and the decisions already made. Within that frame, design and engineering should still improve the solution.
 
-That distinction matters. A PRD should align the team, not handcuff them.
+Record agreed constraints while leaving room to improve how the product meets them.
 
-## My practical checklist
+## Review the decision from each reader’s role
 
-A PRD is good when a smart engineer, designer, PM, support lead, and founder can each read it and independently answer:
+An engineer, designer, product manager, support lead and business owner should each be able to answer:
 
 * What problem are we solving?
 * Why does this matter now?
@@ -151,17 +156,14 @@ A PRD is good when a smart engineer, designer, PM, support lead, and founder can
 
 If those answers are clear, the PRD is doing its job.
 
-## The simplest mental model
+## Keep the record useful during delivery
 
-Think of a PRD like a bridge.
+Revisit the PRD when evidence changes the problem, user flow, acceptance criteria
+or rollout. Record the changed assumption and its effect on the decision. Keep
+implementation detail in the linked design so the PRD remains a clear account of
+what users need and how the team will judge the result.
 
-On one side: **messy reality**: user pain, business goals, constraints, politics, edge cases, risks.
-
-On the other side: **buildable work**: flows, requirements, acceptance criteria, implementation planning, QA, launch.
-
-A good PRD is the bridge between them. It does not need to be long. It needs to make the right things impossible to misunderstand.
-
-[1]: https://www.atlassian.com/agile/product-management/requirements?utm_source=chatgpt.com "What is a Product Requirements Document (PRD)?"
-[2]: https://www.svpg.com/discovery-vs-documentation/?utm_source=chatgpt.com "Discovery vs. Documentation"
-[3]: https://www.atlassian.com/work-management/project-management/acceptance-criteria?utm_source=chatgpt.com "What is Acceptance Criteria? Definition, Examples, & Tips"
-[4]: https://www.svpg.com/four-big-risks/?utm_source=chatgpt.com "The Four Big Risks - Silicon Valley Product Group ..."
+[1]: https://www.atlassian.com/agile/product-management/requirements "What is a Product Requirements Document (PRD)?"
+[2]: https://www.svpg.com/discovery-vs-documentation/ "Discovery vs. Documentation"
+[3]: https://www.atlassian.com/work-management/project-management/acceptance-criteria "What is Acceptance Criteria? Definition, Examples, & Tips"
+[4]: https://www.svpg.com/four-big-risks/ "The Four Big Risks - Silicon Valley Product Group ..."

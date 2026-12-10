@@ -1,13 +1,13 @@
 # Resumable, bounded, multi-sink data pipelines
 
-## Snapshot scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution. Query parsing,
 local Task control, recorded workflow instructions, and durable external
 execution have distinct owners and guarantees. Inspect the selected package and
 adapter; apply transaction, authorization, and recovery criteria to the actual
-claim. Dated application observations do not establish current package defects,
-public exports, required folder layouts, or a need for a workflow engine.
+claim. Verify public exports in the resolved artifact and keep the consumer's existing
+architecture when it already meets the task.
 
 
 Use this reference when work discovers, fetches, parses, normalizes, enriches, loads, aggregates, indexes, or projects data over time. A durable pipeline is not a `for` loop with retries. It has stage contracts, stable identities, committed checkpoints, bounded resources, explicit required/optional sinks, and recovery from every crash window.
@@ -50,32 +50,79 @@ Do not add Effect, Temporal, or another workflow engine automatically. A short b
 Each stage needs a contract:
 
 ```ts
-interface StageContract<Input, Output> {
+/** One stage's behavior and admission limits; persistence belongs to its execution owner. */
+interface Stage<Input, Output> {
+  /** Stable identifier used by checkpoints and operator controls. */
   name: string
+  /** Transformation version required to interpret a resumed checkpoint. */
   version: string
+  /** True means stage failure prevents overall completion. */
   required: boolean
+  /** Identifier of the registered input validator, not a second copied data shape. */
   inputSchema: string
+  /** Identifier of the registered output validator checked before publication. */
   outputSchema: string
+  /** Deterministic record identity retained across retries of this stage. */
   identityOf: (input: Input) => string
-  run: (batch: readonly Input[], context: StageContext) => Promise<StageBatch<Output>>
+  /** Transforms one admitted batch using the context's cancellation and borrowed resources. */
+  transform: (batch: readonly Input[], context: StageContext) => Promise<BatchType<Output>>
+  /** Bounded retry policy for failures whose effects are safe to repeat. */
   retry: RetryPolicy
-  resourceLimits: { batchSize: number; concurrency: number; timeoutMs: number }
+  /** Admission limits enforced by the execution owner before calling transform. */
+  limits: {
+    /** Maximum records admitted together; byte limits must also be enforced by the source. */
+    batchSize: number
+    /** Maximum active batches for this stage instance. */
+    concurrency: number
+    /** Milliseconds allowed for one batch, including owned cleanup. */
+    timeoutMs: number
+  }
 }
 
-interface StageBatch<T> {
-  accepted: Array<{ identity: string; value: T }>
-  rejected: Array<{ identity: string; code: string; retryable: boolean }>
-  receipt: { batchId: string; checksum: string }
+/** In-memory stage result; the publication owner validates and persists its receipt. */
+type BatchType<T> = {
+  /** Accepted records kept with their source identity for sink reconciliation. */
+  accepted: Array<{
+    /** Stable record identity reused on replay. */
+    identity: string
+    /** Output checked by the stage's registered validator. */
+    value: T
+  }>
+  /** Records excluded with a machine-readable recovery decision. */
+  rejected: Array<{
+    /** Source identity used to retrieve raw evidence without logging the payload. */
+    identity: string
+    /** Stable rejection code whose details are stored in controlled diagnostics. */
+    code: string
+    /** Whether replay is permitted after the cause is resolved. */
+    retryable: boolean
+  }>
+  /** Evidence describing this batch's accepted output, not proof of every sink commit. */
+  receipt: {
+    /** Logical batch identity shared across attempts. */
+    batchId: string
+    /** Digest of the canonical accepted output. */
+    checksum: string
+  }
 }
 ```
 
 Common stages are hypotheses, not mandatory folders:
 
-```text
-discover -> fetch -> capture raw -> decode -> observe/profile -> normalize
-  -> detect/change -> derive/enrich -> validate -> load authority
-  -> aggregate -> search/graph/analytics projections -> reconcile -> publish
-```
+1. discover.
+2. fetch.
+3. capture raw.
+4. decode.
+5. observe/profile.
+6. normalize.
+7. detect/change.
+8. derive/enrich.
+9. validate.
+10. load authority.
+11. aggregate.
+12. search/graph/analytics projections.
+13. reconcile.
+14. publish.
 
 For every transition define input/output schema, stable identity, provenance, version compatibility, error policy, resource bounds, and checkpoint commit point. A mapper mutating an in-memory graph may be useful implementation detail but is not itself a stage commit.
 
@@ -114,46 +161,66 @@ Bound every resource:
 
 Use a bounded producer/consumer pipeline:
 
-```text
-source iterator
-  -> bounded channel(batch capacity N)
-  -> worker pool(concurrency C)
-  -> ordered/unordered result policy
-  -> sink batcher(size B, timeout T)
-  -> committed receipt
-  -> source checkpoint
-```
+1. source iterator.
+2. bounded channel(batch capacity N).
+3. worker pool(concurrency C).
+4. ordered/unordered result policy.
+5. sink batcher(size B, timeout T).
+6. committed receipt.
+7. source checkpoint.
 
-Backpressure means the source pauses when downstream capacity is full. “Streaming” code that appends every record to `records_for_profiling` is still unbounded. The retained PopModern MediaWiki ETL does this before profiling and Parquet writing; its Parquet helper also materializes the iterable. Replace global materialization with bounded sketches/samples and chunked writer batches.
+Backpressure means the source pauses when downstream capacity is full. A streaming loop that appends every record to a profiling array is still unbounded. Inspect profiling and output stages as well as the source. Use bounded sketches, samples and writer batches when the full input need not remain in memory.
 
-For RDF, the retained importer flushes an RDFLib graph every configured batch, which bounds that graph. However, it writes each sink serially and has no per-record manifest/checkpoint. Keep the bounded idea, add durable receipts and recovery.
+For RDF, flushing a graph at a configured batch limit bounds that graph. The sink still needs durable receipts and a recovery contract when committed output must survive interruption. Batching and durable publication solve different problems.
 
 ## Checkpoints and resume
 
 A checkpoint means outputs through a stage are committed:
 
 ```ts
-interface PipelineCheckpoint {
-  runId: string
-  stage: string
-  stageVersion: string
-  configDigest: string
-  input: { sourceId: string; sourceVersion: string; position: string }
-  outputReceipts: Array<{ sink: string; target: string; receipt: string; checksum?: string }>
-  committedAt: string
-}
+/** Persistent progress published only after every required output is reconciled. */
+const CheckpointSchema = z.strictObject({
+  /** Logical run shared by resumed attempts. */
+  runId: z.string(),
+  /** Stage whose progress this record advances. */
+  stage: z.string(),
+  /** Transformation version that must match or explicitly migrate on resume. */
+  stageVersion: z.string(),
+  /** Digest of the canonical redacted configuration used for the committed output. */
+  configDigest: z.string(),
+  /** Source snapshot and position that the next attempt must verify. */
+  input: z.strictObject({
+    /** Authoritative input identity. */
+    sourceId: z.string(),
+    /** Immutable source revision or content digest. */
+    sourceVersion: z.string(),
+    /** Adapter-owned position immediately after the committed batch. */
+    position: z.string(),
+  }),
+  /** Confirmed per-sink results, retained to avoid replaying completed writes. */
+  outputReceipts: z.array(z.strictObject({
+    /** Destination adapter whose receipt contract applies. */
+    sink: z.string(),
+    /** Versioned destination identity. */
+    target: z.string(),
+    /** Durable acknowledgement or reference to its validated record. */
+    receipt: z.string(),
+    /** Output digest when the sink supports content reconciliation. */
+    checksum: z.string().optional(),
+  })),
+  /** UTC time after all required output receipts were verified. */
+  committedAt: z.iso.datetime(),
+})
 ```
 
 Commit order:
 
-```text
-read batch
-  -> transform
-  -> write required output(s)
-  -> inspect receipts and reconcile batch identities
-  -> atomically commit checkpoint
-  -> release source/batch
-```
+1. read batch.
+2. transform.
+3. write required output(s).
+4. inspect receipts and reconcile batch identities.
+5. atomically commit checkpoint.
+6. release source/batch.
 
 If the process dies after sink write but before checkpoint, replay occurs. Sinks need deterministic/version-aware idempotency. If checkpoint commits first, output can be permanently skipped; that ordering is invalid unless a stronger transaction spans both.
 
@@ -172,16 +239,25 @@ Resume preflight:
 PostgreSQL, ClickHouse, Typesense, RDF/N-Triples/QLever, JSONL, and Parquet are separate commits unless proven otherwise. Track each sink:
 
 ```ts
-type SinkState = {
-  name: string
-  required: boolean
-  state: 'pending' | 'writing' | 'complete' | 'failed'
-  targetVersion: string
-  receipt?: string
-  accepted: number
-  rejected: number
-  retryable?: boolean
-}
+/** Independent destination progress used by the run's completion predicate. */
+const SinkSchema = z.strictObject({
+  /** Destination identifier within this pipeline. */
+  name: z.string(),
+  /** True prevents run completion until this sink reconciles. */
+  required: z.boolean(),
+  /** Observed write state; complete requires a verified receipt. */
+  state: z.enum(['pending', 'writing', 'complete', 'failed']),
+  /** Schema/build version of the destination being written. */
+  targetVersion: z.string(),
+  /** Durable sink acknowledgement, absent before a confirmed commit. */
+  receipt: z.string().optional(),
+  /** Records accepted by this destination. */
+  accepted: z.int().nonnegative(),
+  /** Records whose per-item results require repair or an explicit policy. */
+  rejected: z.int().nonnegative(),
+  /** Failure classification; absent while no retry decision applies. */
+  retryable: z.boolean().optional(),
+})
 ```
 
 Choose a policy:
@@ -273,20 +349,22 @@ Cancellation is cooperative. Define whether current batch commits, rolls back, o
 
 ## Integration example
 
-```text
-schedule/operator/API trigger
-  -> create durable run and freeze source ownership handoff
-  -> worker leases discover stage
-  -> fetch page and commit raw artifact
-  -> decode/normalize bounded batch
-  -> write authority transaction plus change identities
-  -> write versioned projection batches
-  -> inspect per-item receipts
-  -> commit checkpoint
-  -> continue until source ownership handoff exhausted
-  -> reconcile all required sinks
-  -> publish complete manifest and run status
-```
+The complete path below freezes one source snapshot, commits each required
+output, and only then publishes success. A retry starts from the last receipt
+whose identity and version still match the source.
+
+1. schedule/operator/API trigger.
+2. create durable run and freeze source snapshot.
+3. worker leases discover stage.
+4. fetch page and commit raw artifact.
+5. decode/normalize bounded batch.
+6. write authority transaction plus change identities.
+7. write versioned projection batches.
+8. inspect per-item receipts.
+9. commit checkpoint.
+10. continue until the frozen source range is exhausted.
+11. reconcile all required sinks.
+12. publish complete manifest and run status.
 
 ## Failure and recovery
 
@@ -351,4 +429,4 @@ Run native queries against PostgreSQL/ClickHouse/Typesense/QLever and validate J
 
 ## Sources and freshness
 
-Grounded in the retained PopModern `DATA_PIPELINE.md`, recipe-driven importer, MediaWiki ETL, raw/JSONL/Parquet/profile/PostgreSQL utilities, RDF/Typesense/QLever sinks, and the retained finance workflow definitions, PostgreSQL store, queue workers, waits/signals, and runtime adapters, reviewed 2026-07-17. PopModern and finance include both useful patterns and explicit prototypes/incomplete durability paths; examples are classified accordingly. Verify selected engine/runtime capabilities and deployed versions before implementation claims.
+Public utility source: [`workflow`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts), [`streams`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/streams/mod.ts) and [`storage`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/mod.ts). These provide focused contracts, not a universal pipeline commit protocol. Treat the stage, receipt and recovery examples as application design requirements. Test bounded memory and crash windows in the selected engine and runtime.

@@ -30,8 +30,11 @@ random access, sorting, grouping, global aggregation, atomic validation, or a
 known small bound.
 
 ```ts
-export interface DetectionRuleSet {
+/** Bounded immutable rule snapshot reused across detections. */
+export interface RuleSet {
+  /** Revision that identifies the exact rule semantics used for a result. */
   readonly version: string;
+  /** Complete rule set; callers can traverse it repeatedly without consuming it. */
   readonly rules: readonly DetectionRule[];
 }
 ```
@@ -43,13 +46,20 @@ records, prevents pipeline overlap, and increases loss when cancellation occurs.
 Provide explicit collectors when callers need an array:
 
 ```ts
-export async function collectToArray<T>(
+/** Materializes at most limit records and closes the source if the next record exceeds it. */
+export async function collect<T>(
   source: AsyncIterable<T>,
-  options: { readonly limit?: number } = {},
+  options: {
+    /** Maximum retained records; zero accepts only an empty source. */
+    readonly limit: number;
+  },
 ): Promise<readonly T[]> {
+  if (!Number.isSafeInteger(options.limit) || options.limit < 0) {
+    throw new RangeError("Collection limit must be a nonnegative safe integer");
+  }
   const values: T[] = [];
   for await (const value of source) {
-    if (options.limit !== undefined && values.length >= options.limit) {
+    if (values.length >= options.limit) {
       throw new RangeError("Collection limit exceeded");
     }
     values.push(value);
@@ -58,14 +68,18 @@ export async function collectToArray<T>(
 }
 ```
 
-The call site now makes buffering visible.
+The call site makes buffering visible and requires a finite bound. Detecting
+overflow reads one extra record but does not retain it. The `for await` exit
+calls the iterator's cleanup hook; the source still owns the implementation of
+that hook. Record size needs its own bound when records can contain large bytes.
 
 ## Iterables and generators
 
 Use `Iterable<T>` for lazy synchronous transforms:
 
 ```ts
-export function* normalizeObservations(
+/** Lazily normalizes valid observations; each returned generator is single-pass. */
+export function* normalize(
   source: Iterable<RawObservation>,
 ): Iterable<Observation> {
   for (const value of source) {
@@ -78,7 +92,8 @@ export function* normalizeObservations(
 Expose the protocol, not the implementation:
 
 ```ts
-export function normalizeObservations(
+/** Public signature for the same lazy, single-pass normalization operation. */
+export function normalize(
   source: Iterable<RawObservation>,
 ): Iterable<Observation>;
 ```
@@ -94,10 +109,14 @@ single-pass. A container that creates a new iterator may be replayable.
 Use `AsyncIterable<T>` for domain values produced over time:
 
 ```ts
-export async function* verifyObservations(
+/** Verifies records in source order and forwards cancellation to the borrowed verifier. */
+export async function* verify(
   source: AsyncIterable<Observation>,
   verifier: ObservationVerifier,
-  options: { readonly signal?: AbortSignal } = {},
+  options: {
+    /** Stops this traversal; the source must also observe it during pending reads. */
+    readonly signal?: AbortSignal;
+  } = {},
 ): AsyncIterable<VerifiedObservation> {
   for await (const observation of source) {
     options.signal?.throwIfAborted();
@@ -147,11 +166,13 @@ Use web streams when queueing strategy, backpressure, locking, piping,
 cancellation, byte transport, or platform integration is part of the contract.
 
 ```ts
-export function encodeObservations(
+/** Encodes batches incrementally; cancelling the stream must close its source iterator. */
+export function encode(
   source: AsyncIterable<ObservationBatch>,
 ): ReadableStream<Uint8Array>;
 
-export function decodeObservations(
+/** Decodes batches while owning the reader lock; early return cancels the source. */
+export function decode(
   source: ReadableStream<Uint8Array>,
 ): AsyncIterable<ObservationBatch>;
 ```
@@ -164,13 +185,11 @@ for terminology when `AsyncIterable<T>` is simpler and sufficient.
 
 A pipeline is bounded only when every producer/consumer handoff has a limit:
 
-```text
-source admission
-  -> queue capacity Q
-  -> workers C
-  -> output batches B
-  -> destination in-flight limit W
-```
+1. source admission.
+2. queue capacity Q.
+3. workers C.
+4. output batches B.
+5. destination in-flight limit W.
 
 Separate:
 
@@ -189,12 +208,16 @@ log record, database write, or network frame per item. Use explicit batches to
 amortize overhead:
 
 ```ts
+/** Bounded in-memory group passed between collection and detection. */
 export interface ObservationBatch {
+  /** Records retained until the batch consumer finishes or transfers ownership. */
   readonly values: readonly Observation[];
+  /** Encoded byte count used by the configured batch-size admission policy. */
   readonly encodedBytes: number;
 }
 
-export function collectObservationBatches(
+/** Collects targets incrementally and releases target resources after each bounded batch. */
+export function batches(
   targets: Iterable<Target>,
   options: CollectionOptions,
 ): AsyncIterable<ObservationBatch>;
@@ -218,7 +241,8 @@ optimal bounds.
 State ordering explicitly:
 
 ```ts
-export type ResultOrdering = "input" | "completion";
+/** Input order may retain slow gaps; completion order emits each result as it settles. */
+export type OrderingType = "input" | "completion";
 ```
 
 Input ordering may require buffering slow gaps. Completion ordering reduces
@@ -228,10 +252,15 @@ when order is not guaranteed.
 Bound concurrent mapping rather than creating all promises:
 
 ```ts
-export interface ConcurrentMapOptions {
+/** Independent concurrency and buffering limits for one mapping traversal. */
+export interface MapOptions {
+  /** Maximum operations executing at once. */
   readonly concurrency: number;
+  /** Maximum completed values retained while waiting for the consumer or an earlier input. */
   readonly maxBuffered: number;
-  readonly ordering: ResultOrdering;
+  /** Determines whether a slow early input delays later results. */
+  readonly ordering: OrderingType;
+  /** Cancels admitted work and waits for owned cleanup before traversal ends. */
   readonly signal?: AbortSignal;
 }
 ```
@@ -240,15 +269,13 @@ export interface ConcurrentMapOptions {
 
 Trace each interface:
 
-```text
-source
-  -> decode
-  -> normalize
-  -> verify
-  -> detect
-  -> resolve
-  -> persist
-```
+1. source.
+2. decode.
+3. normalize.
+4. verify.
+5. detect.
+6. resolve.
+7. persist.
 
 For each arrow record:
 

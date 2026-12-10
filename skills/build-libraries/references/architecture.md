@@ -15,7 +15,7 @@ smaller than the knowledge and implementation it hides.
 Write concrete call sites before designing generic machinery:
 
 ```ts
-import { analyzeDomains } from "@kaiju/analysis";
+import { analyzeDomains } from "@example/analysis";
 
 const result = await analyzeDomains(
   { domains: ["example.com"] },
@@ -38,9 +38,13 @@ ownership.
 
 A CLI or application often performs:
 
-```text
-parse -> configure -> acquire -> collect -> verify -> detect -> persist
-```
+1. parse.
+2. configure.
+3. acquire.
+4. collect.
+5. verify.
+6. detect.
+7. persist.
 
 Those are execution phases. They are not automatically module seams. A
 chronology-first extraction tends to preserve shared context, hidden sequencing,
@@ -118,23 +122,31 @@ For an analysis operation that really supports all four concerns, the contracts
 might be:
 
 ```ts
-export interface AnalyzeDomainsRequest {
+/** In-memory request for a bounded analysis operation. */
+export interface AnalysisRequestType {
+  /** Domain names selected by the caller; normalization belongs to the use case. */
   readonly domains: readonly string[];
 }
 
-export interface AnalysisResult {
+/** Completed result whose required artifacts have been persisted and reconciled. */
+export interface AnalysisResultType {
+  /** Logical operation identity shared by diagnostics, events and output receipts. */
   readonly runId: string;
+  /** One outcome per accepted target, including defined partial failures. */
   readonly targets: readonly TargetResult[];
+  /** Durable output references; temporary files are not published here. */
   readonly artifacts: readonly ArtifactReference[];
 }
 
-export type AnalysisFailure =
+/** Expected failure categories that callers can recover from or present safely. */
+export type AnalysisFailureType =
   | InvalidTargetFailure
   | CollectionFailure
   | PersistenceFailure
   | CancellationFailure;
 
-export type AnalysisEvent =
+/** Stable progress facts exposed to consumers independently of diagnostic logging. */
+export type AnalysisEventType =
   | AnalysisStarted
   | TargetCompleted
   | CheckpointCommitted
@@ -180,7 +192,7 @@ knowledge.
 
 This contract hides a state machine:
 
-```ts
+```ts example=counterexample
 await runtime.initialize();
 await runtime.collect();
 await runtime.verify();

@@ -59,7 +59,7 @@ Gate: >=5% target median improvement; no critical timing regression >3%
 Rollback: retain baseline implementation; reject candidate snapshot.
 ```
 
-Choose thresholds from product value, measurement resolution, and risk—not
+Choose thresholds from product value, measurement resolution, and risk, not
 after seeing results. Define a smallest effect worth acting on. A statistically
 detectable 0.5% change may be operationally irrelevant; a 2% tail-latency
 regression may be critical in a service even when average throughput improves.

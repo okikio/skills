@@ -1,13 +1,12 @@
 # API failure diagnosis, recovery, and reachability
 
-## Current utility scope (2026-10-14)
+## Select the utility owner
 
-Use the current `okikio/utils` workspace for utility contracts and read the
+Use `use-utils` when the consumer selects the public `okikio/utils` contracts. Verify source or release resolution and read the
 service reference for definitions, compilation, and Fetch runtime ownership.
 The rules below apply to the selected implementation, not a required app layout.
 Hono validation examples apply only to a Hono-owned validation path; compiled
-services supply validated `input` and their own rejection contract. Historical
-sources establish their dated observations, not current exports or defects.
+services supply validated `input` and their own rejection contract. Verify each example against the resolved artifact before implementation.
 
 
 Use this reference to diagnose API behavior that is wrong, unreachable, unsafe, duplicated, leaking internals, or operationally incomplete. Start from the executable request path. Definitions, generated OpenAPI, types, and handler files can all exist while the capability remains unreachable.
@@ -32,10 +31,15 @@ Use this reference to diagnose API behavior that is wrong, unreachable, unsafe, 
 
 Classify a capability honestly:
 
-```text
-described -> defined -> registered -> bootable -> reachable
-  -> behaviorally correct -> authorized -> observable -> recoverable
-```
+1. described.
+2. defined.
+3. registered.
+4. bootable.
+5. reachable.
+6. behaviorally correct.
+7. authorized.
+8. observable.
+9. recoverable.
 
 Evidence needed:
 
@@ -63,7 +67,7 @@ Never upgrade a lower rung into a higher claim.
 | Service imports but cannot boot alone | hidden root dependency/env/global side effect | import graph, config/resource creation | standalone composition-root boot |
 | Correct route under wrong prefix | base path/function/mount drift | host routing and generated URLs | deployed-path request |
 
-The retained service guides make `mod.ts` the contract registry and `index.ts` the runtime composition/handler registry. Those names are local design evidence, not a universal framework requirement. Preserve the separation and add conformance at the consumer's actual registration seam.
+Separate the declared service contract from runtime composition and handler registration. The consumer owns file names and layout. Test conformance where its actual host binds handlers to the contract.
 
 ## Validation and contract failures
 
@@ -204,16 +208,14 @@ Inject:
 
 Verification sequence:
 
-```text
-import contract module without env/network
-  -> boot service from explicit config and disposable dependencies
-  -> compare definitions, handlers, middleware, OpenAPI, and route inventory
-  -> issue real positive/negative requests
-  -> inspect authoritative side effects
-  -> inject dependency/process failures
-  -> restart and reconcile by request/execution ID
-  -> stop intake and prove clean shutdown
-```
+1. import contract module without env/network.
+2. boot service from explicit config and disposable dependencies.
+3. compare definitions, handlers, middleware, OpenAPI, and route inventory.
+4. issue real positive/negative requests.
+5. inspect authoritative side effects.
+6. inject dependency/process failures.
+7. restart and reconcile by request/execution ID.
+8. stop intake and prove clean shutdown.
 
 Use repository-native tasks and a real HTTP client. Assert exact middleware invocation counts, response status/headers/body, current authorization, side effects, stable problem shape, and one diagnostic owner. A handler unit test alone does not prove routing, middleware, serialization, or host configuration.
 
@@ -230,4 +232,4 @@ Use repository-native tasks and a real HTTP client. Assert exact middleware invo
 
 ## Sources and freshness
 
-Grounded in the retained finance service-module authoring/structure guides; endpoint, validation, query, response, server, auth, middleware, and workflow utilities; and observed counterexamples including wildcard CORS defaults, import-time LogTape configuration, registry reachability risks, private schema inference mistakes, and incomplete workflow adapters, reviewed 2026-07-17. Framework, validation, auth, observability, and runtime APIs are version-sensitive; inspect the consuming repository and run actual requests before asserting capability.
+Primary utility source: [`server/service`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/mod.ts), [`http`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/http/mod.ts) and [`capability/resource`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/capability/resource/mod.ts). The tables describe conditions to investigate; they do not assert that a current library or consumer contains those defects. Reproduce a failure against the resolved framework, validation, authentication and runtime versions before assigning a cause.

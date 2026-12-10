@@ -26,8 +26,8 @@ Keep these invariants across every sequence:
 3. preserve sparse values until precedence resolution finishes;
 4. validate the complete request before harmful work;
 5. inject capabilities and one abort signal into portable handlers;
-6. transport stable results and diagnostics through separate LogTape routes when
-   LogTape is the selected owner;
+6. keep stable results and diagnostics on separate routes, with observed write
+   success when output publication determines the exit status;
 7. persist durable artifacts through typed writers/stores, not log sinks;
 8. render one public failure at one error mapper;
 9. flush/close owned resources before returning an exit status;
@@ -37,30 +37,15 @@ Keep these invariants across every sequence:
 
 When Optique, c12, defu, LogTape, and Zod are all present, the intended graph is:
 
-```text
-Optique
-  owns token grammar, help, suggestions, completion, man pages, and sparse CLI values
-      |
-      v
-c12 loader with c12-aware defu merger
-  owns config discovery, formats, extends, environment branches, and factories
-      |
-      v
-application resolver with strict merge policy
-  owns precedence, arrays, operations, atomic unions, and sparse patch validation
-      |
-      v
-Zod runtime schema
-  applies defaults and transformations once
-      |
-      v
-Optique runProgram hook resource
-  threads the single resolved config snapshot and logger into the handler
-      |
-      v
-LogTape
-  routes redacted results, diagnostics, bootstrap failures, and lifecycle flush
-```
+| Owner | Responsibility |
+| --- | --- |
+| Optique | Token grammar, help, suggestions, completion, manuals, and sparse CLI values |
+| c12 with a loader-aware merger | Config discovery, formats, inheritance, environment branches, and factories |
+| Application resolver | Precedence, arrays, operations, atomic unions, and sparse patch validation |
+| Zod runtime schema | Defaults and transformations after source resolution |
+| Invocation hook resource | One resolved config snapshot and logger passed to the handler |
+| Result writer | Redacted result bytes, awaited completion, and observable failures |
+| Selected LogTape configuration | Diagnostic routes, bootstrap failures, redaction, and sink disposal |
 
 Do not collapse c12's merger and the application merger. Do not let Optique
 materialize defaults into sparse source patches. Do not let the handler reload
@@ -68,24 +53,22 @@ configuration or configure LogTape.
 
 ## Normal command execution
 
-```text
-raw argv and process environment
-  -> parse help/version/completion and logging controls
-  -> configure bootstrap diagnostics
-  -> first-pass parse selects command and config path
-  -> c12 loads/evaluates file layers once with a loader-aware merger
-  -> Optique source contexts bind environment, config, and derived values
-  -> sparse CLI/environment/config patches resolve by explicit app precedence
-  -> runtime schema applies defaults and semantic checks
-  -> runProgram beforeEach creates `{ config, logger }` from that snapshot
-  -> composition root creates capabilities and AbortController
-  -> portable handler executes validated request
-  -> result schema validates outcome
-  -> renderer produces human/plain/JSON/JSONL representation
-  -> LogTape result category writes exact stdout bytes
-  -> diagnostics/resources flush and close
-  -> exit 0
-```
+1. raw argv and process environment.
+2. parse help/version/completion and logging controls.
+3. configure bootstrap diagnostics.
+4. first-pass parse selects command and config path.
+5. c12 loads/evaluates file layers once with a loader-aware merger.
+6. Optique source contexts bind environment, config, and derived values.
+7. sparse CLI/environment/config patches resolve by explicit app precedence.
+8. runtime schema applies defaults and semantic checks.
+9. runProgram beforeEach creates `{ config, logger }` from that snapshot.
+10. composition root creates capabilities and AbortController.
+11. portable handler executes validated request.
+12. result schema validates outcome.
+13. renderer produces human/plain/JSON/JSONL representation.
+14. awaited result adapter writes exact stdout bytes and reports failure.
+15. diagnostics/resources flush and close.
+16. exit 0.
 
 Reject a design in which the handler reloads config, reads globals, configures
 logging, chooses output encoding, or exits the process.
@@ -98,17 +81,15 @@ human output.
 
 Configuration and parser setup can fail before the main logger exists:
 
-```text
-raw argv
-  -> recover only --log-level/--log-format/--log-output/--silent
-  -> configure minimal redacted LogTape graph
-  -> attempt c12 loading
-  -> validate retained config layer
-  -> one public configuration failure
-  -> flush selected diagnostic sink
-  -> leave stdout empty
-  -> exit configuration class
-```
+1. raw argv.
+2. recover only --log-level/--log-format/--log-output/--silent.
+3. configure minimal redacted LogTape graph.
+4. attempt c12 loading.
+5. validate retained config layer.
+6. one public configuration failure.
+7. flush selected diagnostic sink.
+8. leave stdout empty.
+9. exit configuration class.
 
 The bootstrap parser must not duplicate domain options. If an early control is
 malformed, use a safe stderr fallback owned by the executable layer.
@@ -128,15 +109,13 @@ Required cases:
 
 `config explain` is a query over the resolver's recorded decision data:
 
-```text
-same source load and merge used by execution
-  -> retain ordered layers and per-field contributions
-  -> retain append/prepend/replace operations
-  -> apply secret redaction to structured records
-  -> select one field or complete safe view
-  -> render winner, shadowed values, defaults, and source details
-  -> emit stable result through result category
-```
+1. same source load and merge used by execution.
+2. retain ordered layers and per-field contributions.
+3. retain append/prepend/replace operations.
+4. apply secret redaction to structured records.
+5. select one field or complete safe view.
+6. render winner, shadowed values, defaults, and source details.
+7. Publish the stable result through the selected writer.
 
 Do not reconstruct provenance by reloading configuration or comparing only the
 final object. Do not show a hardcoded precedence list as though it explains a
@@ -145,13 +124,35 @@ field.
 Machine output should use a versioned schema:
 
 ```ts
+/** Public-safe machine view of one recorded configuration decision. */
 const ExplainResultSchema = z.object({
-	schema_version: z.literal("1"),
+	/** Evidence format version, independent of the CLI release. */
+	schemaVersion: z.literal("1"),
+	/** Canonical config field selected by the explain command. */
 	path: z.string(),
+	/** Resolved value after this output route's disclosure policy runs. */
 	value: z.unknown(),
-	winner: z.object({ source: z.string(), detail: z.string().optional() }),
-	shadowed: z.array(z.object({ source: z.string(), detail: z.string().optional() })),
-	operations: z.array(z.object({ source: z.string(), operation: z.string() })),
+	/** Contributor that supplied the final replacement at this field. */
+	winner: z.object({
+		/** Stable ID from the resolver's source inventory. */
+		source: z.string(),
+		/** Optional public-safe explanation, with secrets and private paths removed. */
+		detail: z.string().optional(),
+	}),
+	/** Lower-priority contributors replaced at this path. */
+	shadowed: z.array(z.object({
+		/** Stable ID of the superseded contributor. */
+		source: z.string(),
+		/** Optional public-safe reason this value did not win. */
+		detail: z.string().optional(),
+	})),
+	/** Ordered array contributions retained by the merge algorithm. */
+	operations: z.array(z.object({
+		/** Source whose operation was applied. */
+		source: z.string(),
+		/** Validated operation name from the application's merge policy. */
+		operation: z.enum(["set", "append", "prepend", "replace", "default"]),
+	})),
 });
 ```
 
@@ -159,19 +160,21 @@ const ExplainResultSchema = z.object({
 
 For a command that streams records:
 
-```text
-handler emits typed result records
-  -> validate/encode one record at a time
-  -> structured redaction sees the record before serialization
-  -> JSONL renderer emits exactly one value and newline
-  -> LogTape result sink writes raw bytes to stdout
-  -> operational progress goes only to stderr/file categories
-  -> backpressure is awaited at the result writer backpressure point
-```
+1. handler emits typed result records.
+2. validate/encode one record at a time.
+3. structured redaction sees the record before serialization.
+4. JSONL renderer emits exactly one value and newline.
+5. awaited result writer publishes raw bytes to stdout.
+6. operational progress goes only to stderr/file categories.
+7. the producer waits for the writer before producing another chunk.
 
 Do not accumulate an unbounded array for final `JSON.stringify()`. Do not log the
 whole record as an opaque string before redaction. Do not let progress spinners
 or warnings enter stdout.
+
+If LogTape transports result records, its adapter must supply bounded buffering
+and report sink failure to the executable. A synchronous logger call alone
+does not await stream backpressure. See [result isolation](logtape.md#stable-result-isolation).
 
 Define partial-failure policy:
 
@@ -185,21 +188,14 @@ undo records already consumed from stdout.
 
 ## Interactive configuration initialization
 
-```text
-parse explicit flags and --no-input
-  -> identify missing values
-  -> if non-interactive, fail with exact required flags
-  -> if interactive, Optique prompt adapter calls Clack/Inquirer renderer
-  -> build authored config patch
-  -> resolve owned target path through c12/path policy
-  -> magicast/confbox prepares source-preserving change
-  -> show plan/diff
-  -> require authorization appropriate to risk
-  -> atomic write
-  -> reload through public c12 resolver
-  -> validate authored, patch, and runtime schemas
-  -> stable result identifies changed file and next command
-```
+1. Parse explicit flags and `--no-input`, then identify missing values.
+2. In non-interactive mode, report the exact required flags. In interactive mode, obtain missing values through the selected Optique prompt adapter and Clack or Inquirer renderer.
+3. Build the authored patch and resolve its owned target path.
+4. Prepare a format-aware change and show its exact diff and preservation limits.
+5. Apply the authorization already provided, or request the remaining authorization required for that change.
+6. Write atomically, then reload through the public c12 resolver.
+7. Validate the authored, sparse, and runtime schemas.
+8. Return the changed file and next command through the stable result contract.
 
 Never prompt merely because a value is absent. Honor TTY, CI, output mode,
 redirection, cancellation, and no-input policy. Never print secret answers.
@@ -208,29 +204,25 @@ redirection, cancellation, and no-input policy. Never print secret answers.
 
 A local long-running command needs more than retries:
 
-```text
-validated request
-  -> canonical request/input fingerprint
-  -> acquire run identity and checkpoint owner
-  -> reconcile prior checkpoint and external artifacts
-  -> process idempotent unit
-  -> commit durable output
-  -> atomically record committed checkpoint
-  -> emit structured progress
-  -> repeat until complete or cancelled
-```
+1. validated request.
+2. canonical request/input fingerprint.
+3. acquire run identity and checkpoint owner.
+4. reconcile prior checkpoint and external artifacts.
+5. process idempotent unit.
+6. commit durable output.
+7. atomically record committed checkpoint.
+8. emit structured progress.
+9. repeat until complete or cancelled.
 
 On first SIGINT:
 
-```text
-acknowledge immediately
-  -> root AbortController aborts new/active work
-  -> current unit resolves according to atomicity policy
-  -> committed checkpoint is persisted
-  -> subprocesses/workers/browser resources close within deadline
-  -> LogTape flushes
-  -> exit 130 where the host supports SIGINT status
-```
+1. acknowledge immediately.
+2. root AbortController aborts new/active work.
+3. current unit resolves according to atomicity policy.
+4. committed checkpoint is persisted.
+5. subprocesses/workers/browser resources close within deadline.
+6. LogTape flushes.
+7. exit 130 where the host supports SIGINT status.
 
 On second SIGINT, follow the declared force policy. Do not claim recovery if a
 crash between output commit and checkpoint write can duplicate or lose effects
@@ -244,15 +236,13 @@ signals, or multi-worker recovery are material.
 Keep the CLI as a client over Temporal, `@effect/workflow`, or another durable
 engine:
 
-```text
-Optique parses start/status/signal/cancel/result command
-  -> c12 resolves endpoint/namespace/task-queue policy
-  -> credentials come from a safe SecretSource
-  -> client adapter sends a request with workflow/run ID
-  -> durable engine owns history, retries, timers, signals, and workers
-  -> CLI optionally follows status or returns immediately
-  -> stable result returns workflow/run identity and next commands
-```
+1. Optique parses start/status/signal/cancel/result command.
+2. c12 resolves endpoint/namespace/task-queue policy.
+3. credentials come from a safe SecretSource.
+4. client adapter sends a request with workflow/run ID.
+5. durable engine owns history, retries, timers, signals, and workers.
+6. CLI optionally follows status or returns immediately.
+7. stable result returns workflow/run identity and next commands.
 
 Parser packages such as `@optique/temporal` parse Temporal values. They do not
 make an in-process operation durable.
@@ -276,34 +266,30 @@ because the client terminal disconnected.
 
 For dependency/config/code generation:
 
-```text
-discover project and workspace ownership
-  -> classify package manager/runtime/framework
-  -> build typed operation plan and preconditions
-  -> render dry run
-  -> authorize apply
-  -> stage writes in owned temporary paths
-  -> apply files atomically where possible
-  -> invoke package manager/build generator with root signal
-  -> verify manifests, lockfiles, generated output, and clean consumer
-  -> emit changed-file result and rollback/recovery guidance
-```
+1. discover project and workspace ownership.
+2. classify package manager/runtime/framework.
+3. build typed operation plan and preconditions.
+4. render dry run.
+5. authorize apply.
+6. stage writes in owned temporary paths.
+7. apply files atomically where possible.
+8. invoke package manager/build generator with root signal.
+9. verify manifests, lockfiles, generated output, and clean consumer.
+10. emit changed-file result and rollback/recovery guidance.
 
 Use pkg-types/nypm/pathe or runtime-native equivalents behind adapters. Preserve
 dirty user changes. Do not rewrite unrelated Markdown or configuration.
 
 ## Completion and manual generation
 
-```text
-statically registered command model
-  -> Optique program parser
-  -> help document
-  -> shell-specific completion generator
-  -> @optique/man roff generator
-  -> deterministic artifacts
-  -> shell/roff syntax checks
-  -> drift comparison in release gate
-```
+1. statically registered command model.
+2. Optique program parser.
+3. help document.
+4. shell-specific completion generator.
+5. @optique/man roff generator.
+6. deterministic artifacts.
+7. shell/roff syntax checks.
+8. drift comparison in release gate.
 
 Do not require project config, network, credentials, or a repository to generate
 basic completion/manual output. Dynamic completion providers must be bounded,
@@ -315,17 +301,15 @@ it matches the active parser.
 
 ## Release sequence
 
-```text
-typecheck/lint/test source
-  -> generate static registry/completion/man/docs regions
-  -> fail on drift
-  -> build package or standalone executable
-  -> inspect package contents and embedded assets
-  -> install in clean environment
-  -> run version/help/config/representative success/failure/cancel cases
-  -> verify checksums/signing/provenance where claimed
-  -> verify install, upgrade, and uninstall instructions
-```
+1. typecheck/lint/test source.
+2. generate static registry/completion/man/docs regions.
+3. fail on drift.
+4. build package or standalone executable.
+5. inspect package contents and embedded assets.
+6. install in clean environment.
+7. run version/help/config/representative success/failure/cancel cases.
+8. verify checksums/signing/provenance where claimed.
+9. verify install, upgrade, and uninstall instructions.
 
 Keep Deno compile, Node SEA, registry packages, and OS packages as different
 artifact contracts. Test every target architecture claimed or narrow the claim.
@@ -352,13 +336,13 @@ Keep blocked checks distinct from failed checks.
 
 ## Sources and freshness
 
-- Normative architecture: `productionized-cli-pattern-guidebook-v1.1(1).md`, reviewed 2026-07-17.
-- Normative CLI audit: `cli-guidelines-audit-and-expansion(1).md`, reviewed 2026-07-17.
-- Normative config merge contract: `kaiju-config-resolution-handoff(2).md`, reviewed 2026-07-17.
-- Observed implementation and counterexamples: `live-browser-cli(41).zip`, reviewed 2026-07-17.
+- Portable guidance: [architecture](architecture.md), [configuration](config.md),
+  and the [CLI policy audit](../../../guides/cli-guidelines-audit-and-expansion.md).
+- Historical source scope: CLI and configuration reviews from 2026-07-17,
+  adapted into anonymized integration examples and counterexamples.
 - Official project pointers: <https://optique.dev/>, <https://logtape.org/>, and <https://unjs.io/>.
 
 Freshness status: sequences describe ownership and verification invariants, not
-proof that the attached CLI implements every stage. Re-run the source trace and
+proof that an example or the active CLI implements every stage. Re-run the source trace and
 installed-artifact checks for the current repository revision and dependency
 versions before making a completion claim.

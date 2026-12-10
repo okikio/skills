@@ -1,14 +1,17 @@
 import { z } from "zod";
 import { SkillIdSchema } from "./corpus.ts";
 
+/** Case ids also name result directories. Only one portable component is valid. */
+const caseId = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/);
+
 /** Exact focused case/run matrix; every exported case is included in its report. */
 export const BehavioralSuiteSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   targetSkill: SkillIdSchema,
   companions: z.array(SkillIdSchema),
-  evaluateCases: z.array(z.string().min(1)).min(1),
-  releaseCases: z.array(z.string().min(1)),
+  evaluateCases: z.array(caseId).min(1),
+  releaseCases: z.array(caseId),
   seeds: z.array(z.number().int()).min(3),
 }).superRefine((value, context) => {
   for (
@@ -42,4 +45,5 @@ export const BehavioralSuiteSchema = z.strictObject({
     });
   }
 });
+/** Validated target, companion, case and repetition selections for a paired run. */
 export type BehavioralSuiteType = z.infer<typeof BehavioralSuiteSchema>;

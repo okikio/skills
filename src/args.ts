@@ -42,3 +42,33 @@ export function collectedArguments(name: string): string[] {
 export function booleanArgument(name: string): boolean {
   return Deno.args.includes(`--${name}`);
 }
+
+/**
+ * Parse flat named values and reject unknown, repeated, missing or empty options.
+ * Both `--name value` and `--name=value` are accepted. Callers select allowed
+ * names and own required values, defaults and domain validation. Existing
+ * permissive helpers remain available for their historical script contracts.
+ */
+export function strictOptions(
+  allowed: readonly string[],
+  args: readonly string[] = Deno.args,
+): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (let index = 0; index < args.length; index++) {
+    const token = args[index];
+    const match = /^--([^=]+)(?:=(.*))?$/.exec(token);
+    if (!match || !allowed.includes(match[1])) {
+      throw new Error(`Unknown option: ${token}`);
+    }
+    const name = match[1];
+    const value = match[2] ?? args[++index];
+    if (!value || value.startsWith("--")) {
+      throw new Error(`Missing value for --${name}`);
+    }
+    if (Object.hasOwn(values, name)) {
+      throw new Error(`Repeated option: --${name}`);
+    }
+    values[name] = value;
+  }
+  return values;
+}

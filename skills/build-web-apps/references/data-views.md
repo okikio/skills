@@ -1,5 +1,12 @@
 # Data views, URL state, tables, virtualization, and selection
 
+These are anonymized illustrative examples adapted from historical project
+reviews. Local paths, identifiers, and commands describe example ownership;
+they do not establish maintained APIs or executed evidence for this project.
+Trace the active consumer, verify public package sources for the installed
+version, and run the relevant checks before adoption.
+
+
 Use this reference for search, filters, sorting, faceting, pagination, tables, cards, charts, infinite lists, virtualized views, bulk selection, and mutations. Separate domain/query semantics from presentation state.
 
 ## Contents
@@ -49,7 +56,7 @@ Large datasets normally execute sort/filter/page on the server. A headless table
 
 ## Validated URL and canonical query identity
 
-The Kaiju product search route demonstrates the intended chain:
+The illustrative product search route follows this ownership chain:
 
 ```text
 URL search
@@ -62,13 +69,22 @@ URL search
 ```
 
 ```ts
-const searchSchema = z.object({
+/** Normalizes the router-decoded search input used by the query identity. */
+const SearchSchema = z.object({
+  /** Free-text query; invalid or absent input selects the unfiltered search. */
   q: z.string().catch(""),
+  /** Selected technology IDs; normalize order if the backend treats them as a set. */
   technologies: z.array(z.string().min(1)).catch([]),
+  /** One-based page; filter changes reset this to one. */
   page: z.number().int().positive().catch(1),
-  page_size: z.number().int().min(10).max(50).catch(20),
-  sort: z.enum(["relevance", "recent", "company_asc"]).catch("relevance"),
+  /** Requested rows per page, bounded from ten to fifty. @default 20 */
+  pageSize: z.number().int().min(10).max(50).catch(20),
+  /** Stable public sort mode understood by the server. */
+  sort: z.enum(["relevance", "recent", "companyAsc"]).catch("relevance"),
 });
+
+/** Validated search shape; the schema remains the single structural owner. */
+type SearchType = z.output<typeof SearchSchema>;
 ```
 
 Use the installed router's adapter/API when required; direct Zod v4 support and middleware APIs are version-sensitive.
@@ -85,7 +101,13 @@ Define dependent reset rules:
 Canonical query identity must include every input that changes results, including organization/tenant:
 
 ```ts
-function resultsQuery(input: { organizationId: string; search: Search }) {
+/** Shares tenant-scoped query identity across loaders, views and invalidation. */
+function resultsQuery(input: {
+  /** Current authorized organization; the server independently verifies it. */
+  organizationId: string;
+  /** Canonical output from SearchSchema. */
+  search: SearchType;
+}) {
   return queryOptions({
     queryKey: ["lead-search", input.organizationId, input.search],
     queryFn: () => searchLeads({ data: input.search }),
@@ -149,14 +171,27 @@ Define selection scope explicitly:
 Never infer all-matching selection from a header checkbox alone.
 
 ```ts
+/** Local selection policy; serialize and validate the request before bulk actions. */
 type Selection =
-  | { kind: "ids"; ids: ReadonlySet<string> }
-  | { kind: "all-matching"; query: SearchIdentity; excluded: ReadonlySet<string> };
+  | {
+    /** Selects only explicitly checked records. */
+    kind: "ids";
+    /** Stable record identities, retained across page changes by policy. */
+    ids: ReadonlySet<string>;
+  }
+  | {
+    /** Selects the server's full matching set rather than only loaded rows. */
+    kind: "all-matching";
+    /** Tenant and canonical filters that define the selected result set. */
+    query: SearchIdentity;
+    /** Explicitly unchecked records within that set. */
+    excluded: ReadonlySet<string>;
+  };
 ```
 
 Bulk request sends an explicit versioned policy. The server revalidates tenant, current query, record eligibility, limits, and actor authorization. Counts shown to the user must correspond to the same scope.
 
-The Kaiju search UI keeps selected company ids local and labels its checkbox “Select page,” which honestly describes current-page behavior. Selection persists across page changes because ids are stored; product policy should decide whether that is intended and show scope/count clearly.
+The illustrative search UI keeps selected company ids local and labels its checkbox “Select page,” which honestly describes current-page behavior. Selection persists across page changes because ids are stored; product policy should decide whether that is intended and show scope/count clearly.
 
 ## Pagination, infinite loading, and virtualization
 
@@ -179,7 +214,7 @@ Infinite loading adds concurrency and completion:
 - announce load result without noisy per-scroll updates;
 - provide a reachable non-infinite/paginated alternative where required.
 
-TanStack Table does not include virtualization itself; pair it with TanStack Virtual or another virtualizer. The finance upload's table:
+TanStack Table does not include virtualization itself; pair it with TanStack Virtual or another virtualizer. One reviewed application's table:
 
 - separates top-pinned, center, and bottom-pinned rows;
 - virtualizes center rows;
@@ -252,8 +287,8 @@ Loading skeletons should preserve expected geometry and not claim data. Empty st
 
 ## Sources and freshness
 
-- Uploaded `kaiju-site-scope(17).zip` TanStack Solid Router/Query search route and UI, reviewed 2026-07-17.
-- Uploaded `new-finance-app(1).zip` React table/virtualizer and finance view code, reviewed 2026-07-17.
+- Historical source scope: TanStack Solid Router/Query search and React
+  table/virtualizer reviews from 2026-07-17, adapted into anonymized examples.
 - TanStack Router search params: https://tanstack.com/router/latest/docs/guide/search-params (reviewed 2026-07-17).
 - TanStack Router Query integration: https://tanstack.com/router/latest/docs/integrations/query (reviewed 2026-07-17).
 - TanStack Table virtualization: https://tanstack.com/table/latest/docs/guide/virtualization (reviewed 2026-07-17).

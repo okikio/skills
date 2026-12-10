@@ -1,49 +1,64 @@
 # Run the focused behavioral benchmark
 
-Use a signed-in Codex CLI with native permission profiles and JSON events:
+The runner compares a skill with a baseline that omits that skill. It retains
+the same companions, cases and repetition labels for both variants. This
+measures the contribution of one target within the installed collection.
+A baseline cannot activate an absent target, so read the rubric decisions and
+fixture outcomes alongside routing scores.
+
+## Prepare the cases locally
+
+From the checkout root, select a new lowercase session name. The runner saves
+the suite, exports the selected cases and checks the workspace digests.
+`--prepare-only` stops before calling any model. It does not check account
+access, model availability or the native CLI.
 
 ```sh
-codex login status
-deno task skillopt:behavior --session mental-models-20261014-next --concurrency 2
+deno task skillopt:behavior --session trial-01 --prepare-only
 ```
 
-If the executable is not on PATH, set `SKILLOPT_CODEX_BIN` to its absolute path
-for the command. The verified desktop bundle on this machine is
-`/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex`.
-The adapter uses the existing account authentication. It does not copy tokens,
-change user configuration, or install global skills. The checked runtime was
-Codex CLI `0.162.0-alpha.17.2` on macOS; other host/version combinations need
-their own native permission-profile checks.
+The [default suite](../evals/behavioral-suite.json) covers three held-out tasks
+and two frozen tasks. Each of the five cases has three repetitions in each
+variant, for 30 target calls and 30 planned judge calls. The baseline omits
+`test-code` and keeps six companions. For an evaluation without frozen cases,
+use a separate session and add
+`--suite evals/behavioral-executable-suite.json` to both commands. That suite
+plans 12 target calls and 12 judge calls. The other suites in `evals/` cover
+routing, reference reads, pull request context, readability and utility reviews.
+Their target skills and companions are defined by each suite file.
 
-`evals/models.json` enables `codex-target` (`gpt-6.1-sol`) for target requests and
-`codex-judge` (`gpt-6-astra`) for judging. Other provider placeholders remain
-disabled. `{repository}` resolves to this checkout inside the harness, so the
-commands work from disposable fixtures without a machine-specific source path.
+## Run the comparison
 
-The default five-case, three-repetition matrix lives in
-[`../evals/behavioral-suite.json`](../evals/behavioral-suite.json). The runner
-exports separate immutable evaluate/release workspaces, runs both variants,
-builds complete aggregate reports, then invokes the paired gate. A baseline
-omits only `deliver-software`; all six companions keep the same revisions.
-It measures that target's contribution within the current integrated system,
-not the entire refactor against the old repository. Baseline routing cannot
-satisfy a requirement to activate the deliberately omitted target; inspect
-rubric decisions and executed behavior separately from that expected penalty.
+Use a signed-in Codex CLI with native permission profiles and JSON events. Set
+`SKILLOPT_CODEX_BIN` to its absolute path if `codex` is unavailable on PATH.
+Check that the configured models are available to your account. The registry
+in [models.json](../evals/models.json) enables `codex-target` and
+`codex-judge`. The runner uses your existing account and can consume your
+provider quota.
 
-Use `--suite evals/behavioral-executable-suite.json` for the separate twelve-trial
-API-review/Solid comparison. It exports only an evaluate workspace and makes no
-frozen release claim. New sessions snapshot their suite before dispatch; `--resume`
-requires the unchanged case/run matrix.
+```sh
+deno task skillopt:behavior --session trial-01 --resume --concurrency 2
+```
 
-Each session gets fresh workspace and result directories. Existing sessions are
-never overwritten by a fresh run. Use `--resume` with the same session to
-retain completed evidence. Infrastructure-invalid runs stop dispatch, preserve
-evidence, and prevent a partial aggregate report. A failed judge process can be
-retried against its exact saved target evidence; original result/trace files and
-a hash audit are retained. Valid unfavorable judgments are never retried.
-Behavioral failures remain in the full matrix. Raw normalized traces are under
-`reports/runs/<session>/`; aggregate
-reports and gate output are under `reports/behavioral/<session>/`.
+The concurrency range is 1 to 3, with 2 workers by default. Each worker
+dispatches a target and requests a judge only for `mixed` and
+`trajectory-rubric` cases. A valid failure contributes to the report.
+An infrastructure failure invalidates the comparison. The runner can retry
+a failed judge twice using the same target evidence. It retains the prior
+trace, result and digest audit on a successful retry. It never retries an
+unfavorable valid judgment. If the target itself failed, diagnose the cause
+and use a new session after correcting it.
+
+`--resume` requires the same suite and verified exports. It reuses matching
+results. A new session refuses to replace an existing session directory.
+Keep the checkout and adapter settings unchanged while collecting evidence.
+
+Inspect the per-run results and redacted traces under
+`reports/runs/<session>/`. The runner writes `baseline.json`, `candidate.json`,
+`suite.json` and `gate.txt` under `reports/behavioral/<session>/`. Read
+`benchmarkValid`, `accepted`, the score deltas and the regressions in
+`gate.txt`. A failed gate exits nonzero. A passing gate leaves the source
+guides and skills unchanged.
 
 ## What the adapter observes
 
@@ -59,8 +74,8 @@ Offline subprocess checks cover quiet startup, quoted paths, UTF-8 fidelity,
 traversal, escaped symlinks and rejection of partial multi-file batches.
 The adapter credits only completed, successful reader commands whose marker,
 digest and full returned text match a real installed file. A marker on truncated
-output earns no read credit. A `SKILL.md` read records activation; `references/` and `guides/`
-reads record resources. Names in the final answer earn no routing credit.
+output earns no read credit. A `SKILL.md` read records activation. Other Markdown
+reads record resources, including shared guides under `references/shared/guides/`. Names in the final answer earn no routing credit.
 Uninstrumented reads earn no credit. The current adapter also accepts native
 `.agents/skills/` reader arguments and returns canonical resource paths. The
 transcript retains commands, output, completed file-change/MCP/web-search event
@@ -71,8 +86,8 @@ Native filesystem permissions deny reads outside the fixture, exact skills,
 minimal platform runtimes, the executing Deno version directory and isolated
 temporary cache. Skills are read-only;
 target command network access is disabled. No approval bypass is used.
-The initial live isolation probe successfully read its installed skill and was
-denied a read of this repository's evaluation registry.
+Confirm the permission profile on the actual host before relying on it.
+Offline tests of the harness cannot establish native CLI isolation.
 
 The judge runs in a fresh context and an empty read-only directory, with no
 fixture or skill access. It receives the task, indexed criteria, deterministic
@@ -104,14 +119,11 @@ Responses record `modelVersion: "unreported"`; model names are configured aliase
 repetitions, not guaranteed deterministic replay. Both models use OpenAI, so the
 judge is a separate model/context rather than an independent provider or human.
 
-Adapter version 2's first complete matrix omitted the local Deno binary from
-sandbox reads. Its agents reported checks as blocked; independent harness
-commands still verified their artifacts. Version 3 adds only the executing
-Deno version directory. A sandbox health check ran fixture tests/type checks and
-confirmed evaluator registry reads remained denied. Results from different adapter versions
-must remain separate comparisons. A transfer-only diagnostic matrix was also
-preserved after aggregate construction rejected its missing valid-unseen cases;
-new runner preflight rejects that topology before spending model calls.
+Compare runs only when the adapter versions, case digests and skill revisions
+are compatible. Earlier reports that evaluated the former umbrella skill
+cannot establish performance for the new owners. The offline adapter test
+uses predetermined answers to check the full report and gate flow. It supplies
+no evidence about a live model's performance.
 
 The Solid fixture executes a pinned client-reactivity runtime and published
 declarations offline. Its supplied verifier protects every vendor file and

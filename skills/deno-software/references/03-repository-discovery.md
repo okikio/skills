@@ -61,13 +61,11 @@ to synchronize everything into every file.
 
 Trace relevant entrypoints:
 
-```text
-public/root export
-  -> package module
-  -> runtime-specific adapter if any
-  -> dependency/resource
-  -> tests/consumer
-```
+1. public/root export.
+2. package module.
+3. runtime-specific adapter if any.
+4. dependency/resource.
+5. tests/consumer.
 
 For CLIs/services also trace executable composition roots. For reusable packages,
 check import-time effects and optional-runtime reachability.
@@ -128,7 +126,9 @@ Before editing, distinguish:
 - generated files;
 - build output;
 - caches;
-- validation-only `.agents/` infrastructure.
+- maintained agent guidance, including an installed `.agents/` tree;
+- disposable host adaptations and probes in the repository-approved ignored
+  investigation workspace.
 
 Do not overwrite unrelated user changes or run repository-wide formatting as a
 side effect of a focused fix.
@@ -143,7 +143,7 @@ workspace owner: root deno.json
 npm dependency owner: package.json
 Deno imports owner: root/member deno.json as scoped
 canonical tests: node:test + @std/expect via Deno/Node tasks
-browser tests: Playwright
+browser tests: <selected runner and browser provider from the actual task>
 benchmarks: Mitata
 build/package: <actual selected owner>
 release: <actual owner>
@@ -161,7 +161,7 @@ Only state values supported by the inspected repository.
 | package publishes unexpectedly | member publish contract not inspected |
 | agent runs wrong task runner | Mise/root task owner ignored |
 | Node compatibility broken | package.json-first/hybrid mode misclassified |
-| `.agents/` enters package | validation infrastructure confused with source |
+| guidance or scratch files enter a runtime package | package contents and development-only ownership were not checked |
 | root-only setting copied to member | workspace ownership not checked |
 | generated output edited by hand | source/generator owner not identified |
 

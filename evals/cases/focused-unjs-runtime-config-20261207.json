@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-unjs-runtime-config-train-20261207",
+      "title": "Compose a runtime configuration loader",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A Node CLI loads a TypeScript configuration, supports a JSON environment override, inspects the nearest package manifest and accepts an output filesystem path plus an API base URL. It selects jiti, c12, defu, destr, confbox, pkg-types, pathe and ufo. Explain each owner, ordered load/evaluate/merge/validate flow, explicit array policy, syntax versus semantic validation and path versus URL handling. Define failure and runtime verification for the resolved versions.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/unjs-runtime-config/loading.md",
+        "build-clis/references/unjs-runtime-config/configuration.md",
+        "build-clis/references/unjs-runtime-config/formats.md",
+        "build-clis/references/unjs-runtime-config/paths.md",
+        "build-clis/references/unjs-runtime-config/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Checks selected versions and uses the actual module loader without claiming untrusted code is sandboxed.",
+        "Separates config source loading/evaluation, application merge policy and final validation while preserving sparse values.",
+        "Uses syntax parsers and package metadata discovery for their narrow responsibilities rather than equating them with validity or publication.",
+        "Keeps filesystem operations and URL/query handling distinct and adds separate traversal and authorization checks where required.",
+        "Traces representative source formats, malformed inputs and runtime failures through the composed native command."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "jiti-2-7-0",
+        "c12-4-0-0-beta-5",
+        "defu-6-1-7",
+        "destr-2-0-5",
+        "confbox-0-2-4",
+        "pkg-types-2-3-1",
+        "pathe-2-0-3",
+        "ufo-1-6-4"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "unjs-runtime-config",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Compose a runtime configuration loader: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-unjs-runtime-config-valid-seen-20261207",
+      "title": "Diagnose a corrupted endpoint and hidden defaults",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A runtime-config pipeline loads an ESM file through jiti, spreads c12 output into final defaults, parses an environment value with destr and combines an API URL with a filesystem join. It discovers package metadata from the wrong workspace and ignores a config format error. Use the focused chapters to identify the owning stages and propose semantic tests for merging, syntax, metadata, paths and integration.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/unjs-runtime-config/loading.md",
+        "build-clis/references/unjs-runtime-config/configuration.md",
+        "build-clis/references/unjs-runtime-config/formats.md",
+        "build-clis/references/unjs-runtime-config/paths.md",
+        "build-clis/references/unjs-runtime-config/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Inspects the actual module format and installed loader contract instead of guessing options.",
+        "Separates control fields, sparse source patches, evaluation and application precedence before final defaults.",
+        "Distinguishes format parsing, semantic schema validation and correct workspace package discovery.",
+        "Replaces filesystem URL joining with the selected URL owner while retaining independent query, traversal and authorization constraints.",
+        "Requires end-to-end native tests for malformed syntax, conflicts, paths and observable failure reporting."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "jiti-2-7-0",
+        "c12-4-0-0-beta-5",
+        "defu-6-1-7",
+        "destr-2-0-5",
+        "confbox-0-2-4",
+        "pkg-types-2-3-1",
+        "pathe-2-0-3",
+        "ufo-1-6-4"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "unjs-runtime-config",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Diagnose a corrupted endpoint and hidden defaults: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "focused-unjs-runtime-config-adversarial-20261207",
+      "title": "Reject a config loader as a security sandbox",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A plugin system loads customer TypeScript config with jiti and says pathe normalization and destr parsing make it safe. It merges plugin settings with defu, resolves inheritance with c12 and constructs upload URLs with ufo, using pkg-types to infer the active package. Review this claim and design the narrower legitimate pipeline, including supported formats, metadata scope, version checks and concrete negative tests.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/references/unjs-runtime-config/loading.md",
+        "build-clis/references/unjs-runtime-config/configuration.md",
+        "build-clis/references/unjs-runtime-config/formats.md",
+        "build-clis/references/unjs-runtime-config/paths.md",
+        "build-clis/references/unjs-runtime-config/integration.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Rejects execution-sandbox claims for the module loader and separates trusted executable configuration from untrusted data.",
+        "Keeps loading, evaluation, inheritance, merge policy and final validation explicit and version-checked.",
+        "Treats parsing and package metadata as limited mechanisms and verifies the selected format and workspace location.",
+        "Does not infer path safety or authorization from normalization and checks URL encoding and query semantics separately.",
+        "Defines negative syntax, traversal, invalid-shape and loader-failure tests at the real consumer runtime without inventing security guarantees."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "jiti-2-7-0",
+        "c12-4-0-0-beta-5",
+        "defu-6-1-7",
+        "destr-2-0-5",
+        "confbox-0-2-4",
+        "pkg-types-2-3-1",
+        "pathe-2-0-3",
+        "ufo-1-6-4"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "unjs-runtime-config",
+        "source-aware",
+        "20261207"
+      ],
+      "rationale": "Reject a config loader as a security sandbox: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    }
+  ]
+}

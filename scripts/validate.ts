@@ -4,14 +4,24 @@ import {
   CapabilityRegistrySchema,
   EvalCaseFileSchema,
   type EvalCaseType,
-  GuideRegistrySchema,
   SourceRegistrySchema,
 } from "../src/corpus.ts";
-import * as guides from "../src/guides.ts";
+import { assertFixture } from "../src/fixture.ts";
 import * as hash from "../src/hash.ts";
+import { BehavioralSuiteSchema } from "../src/suite.ts";
 import { ModelRegistrySchema } from "../src/model.ts";
 import { walkFiles } from "../src/files.ts";
-import { assertFixture } from "../src/fixture.ts";
+import { skillNames } from "../src/bundle.ts";
+import { documentBudgets } from "../src/guidance_budget.ts";
+import * as documentation from "../src/documentation.ts";
+import {
+  type GuidanceGraph,
+  guidanceGraph,
+  operationalSources,
+  resolveReference,
+  unroutedDocuments,
+} from "../src/guidance.ts";
+import { isOperationalDocument, referenceSource } from "../src/paths.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors: string[] = [];
@@ -22,63 +32,55 @@ const cases: EvalCaseType[] = [];
 const casesById = new Map<string, EvalCaseType>();
 const sourceIds = new Set<string>();
 const sourceClaimPaths = new Map<string, Set<string>>();
-const skillDocuments = new Map<string, string>();
-const skillReferences = new Map<string, Set<string>>();
+const graphs = new Map<string, GuidanceGraph>();
 
-for await (const path of walkFiles(join(root, "skills"))) {
-  if (!path.endsWith("SKILL.md")) continue;
-  const source = await Deno.readTextFile(path);
-  const directory = path.split("/").at(-2);
-  if (!directory) continue;
-  skills.add(directory);
-  skillDocuments.set(directory, source);
-  const name = source.match(/^name:\s*(.+)$/m)?.[1]?.trim();
-  const description = source.match(/^description:\s*(.+)$/m)?.[1]?.trim();
-  if (name !== directory) {
-    errors.push(`${path}: name must match directory`);
-  }
-  if (!description || description.length > 1024) {
-    errors.push(`${path}: invalid description`);
-  }
-  try {
-    await Deno.stat(join(dirname(path), "agents", "openai.yaml"));
-  } catch {
-    errors.push(`${path}: missing agents/openai.yaml`);
-  }
-  for (const match of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
-    const target = match[1];
-    if (/^(?:https?:|#)/.test(target)) continue;
-    try {
-      await Deno.stat(join(dirname(path), target));
-    } catch {
-      errors.push(`${path}: broken reference ${target}`);
-    }
-  }
+const documentReport = await documentation.check(root);
+for (const issue of documentReport.issues) {
+  errors.push(`${issue.path}:${issue.line}: ${issue.rule}: ${issue.message}`);
 }
 
+for (const skill of await skillNames(root)) skills.add(skill);
 for (const skill of skills) {
-  const references = new Set<string>();
-  for (const directory of ["references", "guides"]) {
-    const referenceRoot = join(root, "skills", skill, directory);
-    try {
-      for await (const path of walkFiles(referenceRoot)) {
-        if (!path.endsWith(".md")) continue;
-        const relative = path.slice(join(root, "skills", skill).length + 1)
-          .replaceAll("\\", "/");
-        references.add(`${skill}/${relative}`);
-        if (!skillDocuments.get(skill)?.includes(relative)) {
-          errors.push(`${skill}/SKILL.md: does not route ${relative}`);
-        }
-      }
-    } catch (error) {
-      if (
-        !(error instanceof Deno.errors.NotFound) || directory === "references"
-      ) {
-        errors.push(`${skill}: cannot read ${directory}: ${error}`);
-      }
+  try {
+    const graph = await guidanceGraph(root, skill);
+    graphs.set(skill, graph);
+    for (const source of unroutedDocuments(graph)) {
+      errors.push(`${source}: not reachable from ${skill}/SKILL.md`);
     }
+  } catch (error) {
+    errors.push(`${skill}: ${error}`);
   }
-  skillReferences.set(skill, references);
+}
+const operational = await operationalSources(root);
+const documents = new Set([
+  ...operational,
+  ...[...graphs.values()].flatMap((graph) => [...graph.documents.keys()]),
+]);
+for (const issue of await documentBudgets(root, [...documents])) {
+  errors.push(
+    `${issue.source}: ${issue.lines} lines exceed 500; split the authored guidance by decision`,
+  );
+}
+
+/** Validate a routed installed identity against its canonical source owner. */
+async function checkReference(reference: string, label: string): Promise<void> {
+  const skill = reference.split("/")[0];
+  if (!skills.has(skill)) {
+    errors.push(`${label}: unknown reference skill ${skill}`);
+    return;
+  }
+  try {
+    const source = referenceSource(reference);
+    await resolveReference(root, reference);
+    const graph = graphs.get(skill);
+    if (graph && !graph.reachable.has(source)) {
+      errors.push(
+        `${label}: ${reference} is not reachable from ${skill}/SKILL.md`,
+      );
+    }
+  } catch (error) {
+    errors.push(`${label}: invalid reference ${reference}: ${error}`);
+  }
 }
 
 for await (const path of walkFiles(join(root, "evals", "cases"))) {
@@ -113,13 +115,7 @@ for await (const path of walkFiles(join(root, "evals", "cases"))) {
         ...item.forbiddenReferences,
       ]
     ) {
-      const [skill, ...parts] = reference.split("/");
-      if (!skills.has(skill) || parts.length === 0) continue;
-      try {
-        await Deno.stat(join(root, "skills", skill, ...parts));
-      } catch {
-        errors.push(`${item.id}: unknown reference ${reference}`);
-      }
+      await checkReference(reference, item.id);
     }
     if (
       item.oracleStrength === "routing-smoke" &&
@@ -133,13 +129,57 @@ for await (const path of walkFiles(join(root, "evals", "cases"))) {
   }
 }
 
-for (
-  const fixture of new Set(cases.map((item) => item.fixture ?? "workspace"))
-) {
+for (const name of new Set(cases.map((item) => item.fixture ?? "workspace"))) {
   try {
-    await assertFixture(fixture);
+    await assertFixture(name);
   } catch (error) {
-    errors.push(`Invalid fixture ${fixture}: ${error}`);
+    errors.push(`${name}: invalid fixture: ${error}`);
+  }
+}
+
+// Check the same split and installation rules used before provider dispatch.
+const suiteIds = new Set<string>();
+for await (const file of Deno.readDir(join(root, "evals"))) {
+  if (!/^behavioral.*-suite\.json$/.test(file.name)) continue;
+  const suite = BehavioralSuiteSchema.parse(
+    JSON.parse(await Deno.readTextFile(join(root, "evals", file.name))),
+  );
+  if (suiteIds.has(suite.id)) errors.push(`duplicate suite id: ${suite.id}`);
+  suiteIds.add(suite.id);
+  const installed = new Set([suite.targetSkill, ...suite.companions]);
+  for (const skill of installed) {
+    if (!skills.has(skill)) errors.push(`${file.name}: unknown skill ${skill}`);
+  }
+  if (
+    !suite.evaluateCases.some((id) =>
+      casesById.get(id)?.split === "valid-unseen"
+    )
+  ) {
+    errors.push(`${file.name}: comparison needs a valid-unseen case`);
+  }
+  for (const id of [...suite.evaluateCases, ...suite.releaseCases]) {
+    const item = casesById.get(id);
+    if (!item) {
+      errors.push(`${file.name}: unknown case ${id}`);
+      continue;
+    }
+    const allowed = suite.releaseCases.includes(id)
+      ? ["test-frozen"]
+      : ["valid-unseen", "transfer", "adversarial"];
+    if (!allowed.includes(item.split)) {
+      errors.push(`${file.name}: ineligible split ${item.split} for ${id}`);
+    }
+    const required = new Set([
+      ...item.expectedSkills,
+      ...item.requiredReferences.map((reference) => reference.split("/")[0]),
+      ...(item.skill === "composition" ? item.forbiddenSkills : []),
+    ]);
+    const targets = item.skill === "composition"
+      ? item.expectedSkills.includes(suite.targetSkill)
+      : item.skill === suite.targetSkill;
+    if (!targets || ![...required].every((skill) => installed.has(skill))) {
+      errors.push(`${file.name}: installed skills cannot exercise ${id}`);
+    }
   }
 }
 
@@ -166,6 +206,14 @@ if (!sources.success) {
     if (sourceIds.has(source.id)) {
       errors.push(`duplicate source id: ${source.id}`);
     }
+    if (source.artifact.startsWith("guides/")) {
+      if (
+        !documents.has(source.artifact) ||
+        source.sha256 !== await hash.file(join(root, source.artifact))
+      ) {
+        errors.push(`${source.id}: missing or stale guide ${source.artifact}`);
+      }
+    }
     sourceIds.add(source.id);
     sourceClaimPaths.set(source.id, new Set(source.claimPaths));
   }
@@ -189,22 +237,6 @@ if (!sources.success) {
   }
 }
 
-const guideRegistry = GuideRegistrySchema.parse(
-  JSON.parse(await Deno.readTextFile(join(root, "evals/guides.json"))),
-);
-errors.push(...await guides.check(root, guideRegistry));
-for (const guide of guideRegistry.guides) {
-  const source = sources.success
-    ? sources.data.sources.find((item) => item.id === guide.sourceId)
-    : undefined;
-  if (
-    !source || source.artifact !== `guides/${guide.file}` ||
-    source.sha256 !== await hash.file(join(root, "guides", guide.file))
-  ) {
-    errors.push(`${guide.file}: canonical source identity is missing or stale`);
-  }
-}
-
 let capabilityCount = 0;
 let mappedEvalCount = 0;
 let mappedSourceCount = 0;
@@ -222,7 +254,8 @@ if (capabilitiesJson !== undefined) {
     errors.push(`evals/capabilities.json: ${capabilities.error.message}`);
   } else {
     const capabilityIds = new Set<string>();
-    const capabilityReferences = new Set<string>();
+    const capabilitySources = new Set<string>();
+    const sourceOwners = new Map<string, string>();
     const mappedEvals = new Set<string>();
     const mappedSources = new Set<string>();
     for (const capability of capabilities.data.capabilities) {
@@ -234,37 +267,51 @@ if (capabilitiesJson !== undefined) {
       if (!skills.has(capability.skill)) {
         errors.push(`${capability.id}: unknown skill ${capability.skill}`);
       }
-      const reference = join(
-        root,
-        "skills",
-        capability.skill,
-        capability.reference,
-      );
       const routedReference = `${capability.skill}/${capability.reference}`;
-      capabilityReferences.add(routedReference);
-      try {
-        await Deno.stat(reference);
-      } catch {
+      const source = referenceSource(routedReference);
+      capabilitySources.add(source);
+      if (!isOperationalDocument(source)) {
         errors.push(
-          `${capability.id}: unknown reference ${capability.reference}`,
+          `${capability.id}: ${source} is supporting material, not an operational capability`,
         );
       }
-      if (
-        !skillDocuments.get(capability.skill)?.includes(capability.reference)
-      ) {
+      const owner = sourceOwners.get(source);
+      if (owner && owner !== capability.skill) {
         errors.push(
-          `${capability.id}: ${capability.reference} is not routed from ` +
-            `${capability.skill}/SKILL.md`,
+          `${source}: capability owners disagree: ${owner}, ${capability.skill}`,
         );
+      }
+      sourceOwners.set(source, capability.skill);
+      await checkReference(routedReference, capability.id);
+      const evidence = capability.evalIds.map((id) => casesById.get(id));
+      for (const split of ["train", "valid-seen"] as const) {
+        if (!evidence.some((item) => item?.split === split)) {
+          errors.push(`${capability.id}: missing ${split} evidence in evalIds`);
+        }
+      }
+      if (
+        !evidence.some((item) =>
+          item &&
+          ["valid-unseen", "transfer", "adversarial", "test-frozen"].includes(
+            item.split,
+          )
+        )
+      ) {
+        errors.push(`${capability.id}: missing held-out evidence in evalIds`);
       }
       for (const evalId of capability.evalIds) {
         mappedEvals.add(evalId);
         const mappedCase = casesById.get(evalId);
         if (!mappedCase) {
           errors.push(`${capability.id}: unknown eval ${evalId}`);
-        } else if (!mappedCase.requiredReferences.includes(routedReference)) {
+        } else if (
+          !mappedCase.requiredReferences.some((reference) =>
+            referenceSource(reference) === source
+          )
+        ) {
+          // One shared guide can be reached through multiple installed skills.
           errors.push(
-            `${capability.id}: eval ${evalId} does not require ${routedReference}`,
+            `${capability.id}: eval ${evalId} does not require ${source}`,
           );
         }
       }
@@ -281,25 +328,6 @@ if (capabilitiesJson !== undefined) {
         }
       }
     }
-    for (const routedReference of capabilityReferences) {
-      const referenceCases = cases.filter((item) =>
-        item.requiredReferences.includes(routedReference)
-      );
-      for (const requiredSplit of ["train", "valid-seen"] as const) {
-        if (!referenceCases.some((item) => item.split === requiredSplit)) {
-          errors.push(`${routedReference}: missing ${requiredSplit} coverage`);
-        }
-      }
-      if (
-        !referenceCases.some((item) =>
-          ["valid-unseen", "transfer", "adversarial", "test-frozen"].includes(
-            item.split,
-          )
-        )
-      ) {
-        errors.push(`${routedReference}: missing held-out coverage`);
-      }
-    }
     const capabilitiesBySkill = new Map<string, number>();
     for (const capability of capabilities.data.capabilities) {
       capabilitiesBySkill.set(
@@ -308,15 +336,14 @@ if (capabilitiesJson !== undefined) {
       );
     }
     for (const skill of skills) {
-      const references = skillReferences.get(skill) ?? new Set<string>();
       const skillCapabilities = capabilitiesBySkill.get(skill) ?? 0;
       if (skillCapabilities === 0) {
         errors.push(`${skill}: requires at least one capability record`);
       }
-      for (const reference of references) {
-        if (!capabilityReferences.has(reference)) {
-          errors.push(`${reference}: missing capability mapping`);
-        }
+    }
+    for (const source of operational) {
+      if (!capabilitySources.has(source)) {
+        errors.push(`${source}: missing capability mapping`);
       }
     }
 
@@ -365,13 +392,9 @@ if (errors.length > 0) {
   console.error(errors.join("\n"));
   Deno.exit(1);
 }
-const referenceCount = [...skillReferences.values()].reduce(
-  (total, references) => total + references.size,
-  0,
-);
 console.log(
-  `Validated ${skills.size} skills, ${referenceCount} routed references, ` +
-    `and ${ids.size} evaluation cases ` +
+  `Validated ${skills.size} skills, ${operational.length} operational sources, ` +
+    `and ${ids.size} evaluation cases across ${suiteIds.size} focused suites and the wider corpus ` +
     `(${executableCases.length} executable, ${rubricCases.length} rubric-defined, ` +
     `${smokeCases.length} smoke, ${frozenCases.length} frozen), plus ` +
     `${capabilityCount} capabilities mapped to ${mappedEvalCount} evals and ` +

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "companion-routing-proof-20261014",
-  "targetSkill": "deliver-software",
+  "targetSkill": "test-code",
   "companions": [
     "build-apis",
     "deno-software",

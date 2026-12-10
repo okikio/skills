@@ -1,4 +1,9 @@
-# `@okikio/sparql` 0.0.2
+# SPARQL construction and explicit execution
+
+Read [package evidence](packages.md) before choosing a source or release, and
+[RDF composition](rdf.md) when terms, query engines or persistent stores also
+change. The examples below target the inspected source revision, not an assumed
+registry release.
 
 ## Contents
 
@@ -16,26 +21,33 @@
 
 ## Status and layers
 
-JSR reports `@okikio/sparql` 0.0.2 as the latest release on 2026-07-17. It is a type-safe SPARQL 1.1 builder for Deno, Node, Bun, browsers, and workers. Version `0.0.2` is early: pin it and inspect exports before upgrades.
+On 2026-12-08, source revision
+[`76cfd1c37088c948daaa5651a879d42b9c2daf04`](https://github.com/okikio/sparql-client/tree/76cfd1c37088c948daaa5651a879d42b9c2daf04)
+(repository tag `v0.2.1`) declares `@okikio/sparql` 0.2.0. Repository and package
+versions differ because the repository contains several packages. The source
+manifest and tag do not prove registry publication.
+The earlier 0.0.2 reference used a different executor shape. Inspect the
+consumer's actual artifact before migrating between them.
 
 The public documentation describes three layers:
 
 1. values/terms and expressions;
 2. composable graph patterns;
-3. complete fluent query/update builders and execution.
+3. complete query/update builders, with execution through a separate client.
 
-The uploaded Kaiju/finance utilities additionally import executor symbols from `@okikio/sparql/executor`, establishing that subpath for 0.0.2 consumers:
+The inspected manifest exports the root, `/http`, `/syntax` and `/graph-store`. Use the root for
+query construction and `/http` for endpoint transport:
 
 ```ts
 import { raw, select, triple, v } from "@okikio/sparql";
-import {
-  executeSparql,
-  QueryError,
-  transformResults,
-} from "@okikio/sparql/executor";
+import * as http from "@okikio/sparql/http";
+import * as rdf from "@okikio/rdf";
 ```
 
-Do not assume the executor subpath or these exports exist unchanged in another release.
+This revision does not export `/executor`, `executeSparql` or `transformResults`.
+Consumer code importing an old path is migration evidence, not proof of a current
+public export. Keep the source checkout's workspace resolver or verify a published
+artifact before running these imports.
 
 ## Values and expressions
 
@@ -43,13 +55,18 @@ Use `v("name")` for variables and fluent value expressions. Confirmed fluent/sta
 
 - comparisons: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`;
 - boolean composition: `and`, `or`;
-- arithmetic: `add`, `sub`, `mul`, `div`, `mod`;
+- arithmetic: `add`, `sub`, `mul`, `div`;
 - math: `abs`, `round`, `ceil`, `floor`;
 - strings: `concat`, `strlen`, `ucase`, `lcase`, `contains`, `startsWith`, `endsWith`, `regex`, and standalone `substr`;
 - conditionals: `ifElse`, `coalesce`;
 - checks: `isNull`, `isNotNull`, `isIri`, `isBlank`, `isLiteral`, `bound`;
 - aliasing: `.as("name")`;
 - aggregates demonstrated through `count()` and `avg(...)`.
+
+The source also exports `mod`, but it serializes `%`. That operator is absent
+from the [SPARQL 1.2 draft's multiplication grammar](https://www.w3.org/TR/2026/WD-sparql12-query-20261201/#rMultiplicativeExpression).
+Do not treat it as portable SPARQL. Use an engine-supported, tested expression
+when the application requires remainder semantics.
 
 ```ts
 const finalPrice = ifElse(
@@ -61,11 +78,14 @@ const finalPrice = ifElse(
 
 Core conversion escapes string literals and formats numbers/dates according to the package. Verify exact RDF datatype/language behavior for application values; JavaScript string conversion does not prove the desired RDF term.
 
-Treat `raw(...)` as unsafe trusted SPARQL. The uploaded `QuerySpec` adapter builds `IN`, `NOT IN`, `BETWEEN`, and cursor predicates by concatenating `.value` fragments into `raw(...)`. This is a counterexample requiring review: prefer package-native composition/term serialization and allowlisted fields. Never put untrusted values into raw query text.
+Treat `raw(...)` as trusted SPARQL text. Building `IN`, `NOT IN`, range or cursor predicates by concatenating term `.value` strings can bypass escaping and datatype serialization. Use verified term/expression helpers and allowlisted fields. Never put untrusted values into raw query text.
 
 ## Graph patterns
 
-Confirmed pattern styles compose:
+The following fragments illustrate pattern construction. A complete query must
+also declare the prefixes it uses. Use RDF variables in triple-object positions;
+the fluent `v()` expression object is for expression composition and does not
+satisfy this revision's node-property type.
 
 ```ts
 triple("?person", "foaf:name", "?name");
@@ -73,18 +93,18 @@ triple("?person", "foaf:name", "?name");
 
 ```ts
 node("product", "schema:Product", {
-  "schema:name": v("name"),
+  "schema:name": rdf.variable("name"),
   "schema:publisher": node("publisher", "schema:Organization", {
-    "schema:name": v("publisherName"),
+    "schema:name": rdf.variable("publisherName"),
   }),
 });
 ```
 
 ```ts
 match(
-  node("person", "foaf:Person", { "foaf:name": v("name") }),
+  node("person", "foaf:Person", { "foaf:name": rdf.variable("name") }),
   rel("person", "foaf:knows", "friend"),
-  node("friend", "foaf:Person", { "foaf:name": v("friendName") }),
+  node("friend", "foaf:Person", { "foaf:name": rdf.variable("friendName") }),
 );
 ```
 
@@ -100,18 +120,20 @@ Also confirmed: named graph `graph(...)`, federated `service(...)`, and nested `
 
 ## Query construction
 
-Basic select:
+Build a bounded query with an explicit prefix declaration. `build()` returns a
+query document; its `value` contains the serialized SPARQL text.
 
 ```ts
 const adults = select(["?name", "?age"])
+  .prefix("foaf", "http://xmlns.com/foaf/0.1/")
   .where(triple("?person", "foaf:name", "?name"))
   .where(triple("?person", "foaf:age", "?age"))
   .filter(v("age").gte(18))
   .orderBy("?name")
   .limit(100);
 
-const text = adults.build();
-const result = await adults.execute({ endpoint });
+const text = adults.build().value;
+console.log(text);
 ```
 
 Confirmed fluent clauses/examples include:
@@ -124,52 +146,77 @@ Confirmed fluent clauses/examples include:
 - `.limit(...)` and consumer evidence for `.offset(...)`;
 - `.fromNamed(...)`;
 - subqueries, named graphs, and services;
-- `.build()` and `.execute({ endpoint })`.
+- `.build()` and result-specific methods on a selected `Queryable` client.
 
-The package page claims full SPARQL 1.1 support and exposes hundreds of symbols. Do not infer an exact factory name for ASK, CONSTRUCT, DESCRIBE, dataset clauses, or every update form from that claim alone; inspect 0.0.2 symbols/tests before use.
+A broad README support claim is not a conformance result. Inspect exact factory
+names and tests for ASK, CONSTRUCT, DESCRIBE, dataset clauses or update forms
+before using them. A builder's types do not prove the target engine accepts its
+serialized output.
 
 ## Updates
 
-Primary docs demonstrate `modify()` with delete/insert/where and `.done()`:
+Bind the calculated value in `WHERE`, then use that variable in the insert
+template. An arithmetic expression directly in a triple's object position does
+not make a valid SPARQL update. This example only constructs the update.
 
 ```ts
-const incrementAge = modify()
-  .delete(triple("?person", "foaf:age", "?oldAge"))
-  .insert(triple("?person", "foaf:age", v("oldAge").add(1)))
-  .where(triple("?person", "foaf:age", "?oldAge"))
-  .where(filter(v("oldAge").gte(0)))
-  .done();
+import * as rdf from "@okikio/rdf";
+import { bind, filter, modify, triple, v } from "@okikio/sparql";
 
-await incrementAge.execute({ endpoint: updateEndpoint });
+const age = rdf.namedNode("http://xmlns.com/foaf/0.1/age");
+const increment = modify()
+  .delete(triple("?person", age, "?oldAge"))
+  .insert(triple("?person", age, "?newAge"))
+  .where(triple("?person", age, "?oldAge"))
+  .where(filter(v("oldAge").gte(0)))
+  .where(bind(v("oldAge").add(1), "newAge"))
+  .done()
+  .build();
+console.log(increment.value);
 ```
 
 Updates require separate authorization, endpoint capability, graph ownership, idempotency, timeout, audit, and partial-failure semantics. A builder prevents some syntax defects; it does not make arbitrary graph mutation safe.
 
 ## Executor interface
 
-The uploaded consumer uses:
+The current source exposes `Queryable` with `queryBindings`, `queryQuads`,
+`queryBoolean` and `update`. `BindingType` preserves RDF terms in a read-only
+map; `mapBindings()` projects those rows into application values. The HTTP
+entry exports `create()` and `QueryError`.
 
-- `BindingMap` and `QueryResult<T>` types;
-- `executeSparql(...)`;
-- `transformResults(...)`;
-- `QueryError` with `kind`, message, query, and optional status.
+Use the client only with an approved endpoint and an explicit response budget.
+The application supplies `endpoint` and `signal`; constructing the client makes
+no request. Calling a query method does.
 
-Separate:
+```ts
+/** Approved endpoint selected by the application's configuration. */
+declare const endpoint: URL;
+/** Request lifetime borrowed from the caller; this example does not abort it. */
+declare const signal: AbortSignal;
 
-```text
-domain QuerySpec
-  -> approved fields/predicates/operators
-  -> SPARQL builder
-  -> safe query text + bounded preview
-  -> executor (endpoint, timeout, cancellation, credentials)
-  -> media type/status parsing
-  -> binding transform
-  -> domain result
+const client = http.create({
+  /** This URL is application configuration, never a caller-provided target. */
+  endpoint,
+  /** Maximum buffered JSON response size in bytes for this application. */
+  maxResponseBytes: 1_048_576,
+});
+const bindings = await client.queryBindings(adults, { signal });
+for await (const row of bindings) console.log(row.get("name"));
 ```
 
-Map errors by stable kind/status. The uploaded tests map timeout to gateway timeout, upstream authorization to bad gateway/configuration, and rate limiting to a retryable response. Do not expose the full query when it can contain sensitive literals; keep a redacted, length-bounded preview.
+The application validates a domain query specification and maps its fields to
+approved predicates and operators. The builder serializes that specification.
+The client owns endpoint transport, credentials, deadlines and response parsing.
+The final mapping converts RDF bindings into the domain result without losing
+datatype, language or graph identity.
 
-Verify whether `.execute(...)` and standalone `executeSparql(...)` share configuration and result behavior. Pick one owner per application layer.
+Map errors by stable kind/status. Define separate policy for a timeout, rejected upstream credentials and rate limiting; the HTTP response depends on which system owns the failure. Do not expose the full query when it can contain sensitive literals; keep a redacted, length-bounded preview.
+
+This source's query builder has no `.execute()` method. Select the result mode
+explicitly through the client. Its bindings response is parsed under a byte
+budget before iteration; an `AsyncIterable` return does not prove incremental
+network parsing. Verify cancellation, timeouts and response-body cleanup for the
+exact result mode used by the application.
 
 ## Safe public query mapping
 
@@ -187,7 +234,7 @@ For API filters/sorts:
 
 Never accept a predicate, service endpoint, graph IRI, variable name, raw filter, or update fragment directly from an untrusted request.
 
-The uploaded cursor builder converts dates to a manually typed `xsd:date` string and interpolates fragments. Replace this with verified typed-literal/package helpers when available; otherwise isolate and rigorously escape/test the serializer.
+Preserve the cursor value's RDF datatype and precision. For example, a timestamp cannot be reduced to `xsd:date` without changing comparisons. Use verified typed-literal helpers; otherwise isolate the serializer and test escaping, timezones and comparison behavior against the target engine.
 
 ## Federation and engine differences
 
@@ -222,11 +269,20 @@ Define namespace/prefix ownership and collision behavior. Preserve RDF term iden
 - test cursor stability under concurrent changes;
 - test tenant/graph isolation and federation endpoint allowlists;
 - test update authorization, idempotency, and audit;
-- pin 0.0.2 and rerun export/SQL goldens before upgrade.
+- pin the selected source or artifact and rerun export and SPARQL fixtures before upgrade.
 
 ## Sources and freshness
 
-- Primary: [JSR `@okikio/sparql@0.0.2`](https://jsr.io/@okikio/sparql/0.0.2), inspected 2026-07-17 for documented value, expression, pattern, query, update, and executor surfaces.
-- Attachments: `new-finance-app(1).zip` and `kaiju-site-scope(17).zip`, inspected 2026-07-17 for concrete consumer imports, query mapping, executor use, and raw-interpolation counterexamples.
-
-Version 0.0.2 is experimental and version-sensitive. Symbols not present in the verified docs or consumers remain unverified; endpoint-specific SPARQL support must be tested against the actual engine.
+Checked on 2026-12-08 at the source revision above:
+[manifest](https://github.com/okikio/sparql-client/blob/76cfd1c37088c948daaa5651a879d42b9c2daf04/packages/sparql/deno.json),
+[root exports](https://github.com/okikio/sparql-client/blob/76cfd1c37088c948daaa5651a879d42b9c2daf04/packages/sparql/mod.ts),
+[query contract](https://github.com/okikio/sparql-client/blob/76cfd1c37088c948daaa5651a879d42b9c2daf04/packages/sparql/client.ts),
+[HTTP client](https://github.com/okikio/sparql-client/blob/76cfd1c37088c948daaa5651a879d42b9c2daf04/packages/sparql/http/mod.ts),
+and [update construction](https://github.com/okikio/sparql-client/blob/76cfd1c37088c948daaa5651a879d42b9c2daf04/packages/sparql/update.ts).
+The earlier [JSR 0.0.2 reference](https://jsr.io/@okikio/sparql/0.0.2) is a
+different API line. This review does not establish publication of source 0.2.0
+or compatibility with a live engine. The documented builder fragments were
+type-checked and executed against this exact checkout. That probe covers query
+construction, including the explicit prefix and bound update value; it does not
+exercise endpoint requests or establish SPARQL engine conformance. Verify the actual registry artifact and
+endpoint before making those claims.
