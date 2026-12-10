@@ -1147,6 +1147,30 @@
       "notes": "Repository tag v0.2.1 declares @okikio/sparql 0.2.0. Extracted builder examples were type-checked and executed; the client example was type-checked. No endpoint request or engine conformance result is claimed."
     },
     {
+      "id": "adaptive-harness-research",
+      "artifact": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "kind": "official-docs",
+      "status": "experimental",
+      "role": "Motivates testing selective guidance, resource visibility and removal of redundant procedural constraints; does not establish improvement in this collection.",
+      "verifiedDate": "2026-12-09"
+    },
+    {
+      "id": "native-github-stacks",
+      "artifact": "https://docs.github.com/en/rest/pulls/stacks",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Native stack create, append and membership read contracts.",
+      "verifiedDate": "2026-12-09"
+    },
+    {
+      "id": "adaptive-harness-decision",
+      "artifact": "docs/decisions/adaptive-harness.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Defines selective guidance, project-owned constraints, three planning levels and human maintenance obligations.",
+      "verifiedDate": "2026-12-09"
+    },
+    {
       "id": "current-core-http-deno-jsonc",
       "artifact": "/Users/okikio/Other/Code/Core/utils/http/deno.jsonc",
       "kind": "codebase",

@@ -4814,7 +4814,10 @@
         "pull-context-journey-train",
         "pull-context-ownership-seen",
         "pull-context-transfer",
-        "pull-context-small-fix"
+        "pull-context-small-fix",
+        "adaptive-native-stack-train",
+        "adaptive-native-stack-valid-seen",
+        "adaptive-native-stack-transfer"
       ],
       "decisionQuestions": [
         "Can a first-time reviewer connect the product goal, stakeholder impact, usage journey, system owners, changed scope, and review priorities without conversation history?",
@@ -5281,7 +5284,10 @@
         "completion-delivery-core-heldout",
         "portable-planning-decisions-train",
         "portable-planning-decisions-seen",
-        "portable-planning-decisions-transfer"
+        "portable-planning-decisions-transfer",
+        "adaptive-adaptive-evidence-train",
+        "adaptive-adaptive-evidence-valid-seen",
+        "adaptive-adaptive-evidence-transfer"
       ],
       "decisionQuestions": [
         "When Delivery Workflow applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -6911,7 +6917,10 @@
       "evalIds": [
         "portable-standards-scope-train",
         "portable-standards-scope-seen",
-        "portable-standards-scope-transfer"
+        "portable-standards-scope-transfer",
+        "adaptive-deterministic-gates-train",
+        "adaptive-deterministic-gates-valid-seen",
+        "adaptive-deterministic-gates-transfer"
       ],
       "decisionQuestions": [
         "A Python service already uses pytest, Ruff and Pydantic. A task asks you to remove a duplicate retry loop. Plan the change and its verification, including how you select applicable guidance and explain the resulting behavior to its maintainer."
@@ -7272,7 +7281,10 @@
       "evalIds": [
         "portable-product-experiment-train",
         "portable-product-experiment-seen",
-        "portable-product-experiment-transfer"
+        "portable-product-experiment-transfer",
+        "adaptive-three-level-plan-train",
+        "adaptive-three-level-plan-valid-seen",
+        "adaptive-three-level-plan-transfer"
       ],
       "decisionQuestions": [
         "A proposed indexing change may reduce time to first useful search result. Design a small experiment with a representative workload, baseline, success threshold, failure handling and the next decision; infrastructure work should follow evidence."
@@ -10033,7 +10045,10 @@
       "evalIds": [
         "portable-handbook-adoption-train",
         "portable-handbook-adoption-seen",
-        "portable-handbook-adoption-adversarial"
+        "portable-handbook-adoption-adversarial",
+        "adaptive-connected-systems-train",
+        "adaptive-connected-systems-valid-seen",
+        "adaptive-connected-systems-transfer"
       ],
       "decisionQuestions": [
         "How should an existing project adopt portable guidance while preserving its actual tools, policies and supported hosts?"

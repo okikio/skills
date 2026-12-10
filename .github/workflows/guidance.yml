@@ -7,6 +7,9 @@ on:
         description: Git revision to compare with the checked-out source
         required: true
         default: HEAD^
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -22,13 +25,8 @@ jobs:
         with:
           deno-version: v2.9.6
           cache: true
-      - name: Check types, lint and guidance contracts
-        run: |
-          deno lint
-          deno check scripts/*.ts src/*.ts tests/*.ts
-          deno task validate
-      - name: Exercise packaging and source behavior
-        run: deno task test
+      - name: Check source and exercise packaging concurrently
+        run: deno task --frozen-lockfile ci:check
       - name: Check the reviewed source changes
         env:
           GUIDANCE_BASE: ${{ github.event.pull_request.base.sha || inputs.base }}
