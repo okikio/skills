@@ -38,6 +38,9 @@ on:
         description: Git revision to compare with the current checkout
         required: true
         default: HEAD^
+concurrency:
+  group: \${{ github.workflow }}-\${{ github.event_name }}-\${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -81,6 +84,12 @@ depends = ["integrity", "docs"]
 
 [tasks.project]
 run = "deno task --frozen-lockfile project:check --root .."
+
+[tasks.discover]
+run = "deno task --frozen-lockfile project:discover --root .."
+
+[tasks.stack]
+run = "deno task --frozen-lockfile stack"
 `;
 }
 
@@ -188,7 +197,15 @@ export async function materializeInstallation(
     const configuration = JSON.parse(configurationText);
     sourceDigests.set("deno.json", await hash.text(configurationText));
     const tasks: Record<string, string> = {};
-    for (const name of ["project:check", "install:verify", "docs:check"]) {
+    for (
+      const name of [
+        "project:check",
+        "project:discover",
+        "stack",
+        "install:verify",
+        "docs:check",
+      ]
+    ) {
       const task = configuration.tasks?.[name];
       if (typeof task !== "string" || !task.trim()) {
         throw new Error(`Source configuration needs a ${name} task`);

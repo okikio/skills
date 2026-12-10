@@ -70,6 +70,8 @@ describe("native guidance installation", () => {
         );
         expect(installedConfig.tasks).toEqual({
           "project:check": sourceConfig.tasks["project:check"],
+          "project:discover": sourceConfig.tasks["project:discover"],
+          stack: sourceConfig.tasks.stack,
           "install:verify": sourceConfig.tasks["install:verify"],
           "docs:check": `${
             sourceConfig.tasks["docs:check"]
@@ -356,6 +358,16 @@ describe("native guidance installation", () => {
         join(output, "bad.ts"),
         "export const undocumented = 1;\n",
       );
+      const discovered = await command("project:discover");
+      expect(discovered.code, new TextDecoder().decode(discovered.stderr)).toBe(
+        0,
+      );
+      expect(JSON.parse(new TextDecoder().decode(discovered.stdout)))
+        .toMatchObject({
+          profile: "personal",
+          dirty: true,
+          github: null,
+        });
       const checked = await command("project:check");
       expect(checked.code, new TextDecoder().decode(checked.stderr)).toBe(1);
       const report = JSON.parse(new TextDecoder().decode(checked.stdout));

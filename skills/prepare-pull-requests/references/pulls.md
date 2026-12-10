@@ -156,28 +156,85 @@ an explanation look complete.
 
 ## Native GitHub PR stacks
 
-When the project selects stacks, use GitHub's native stack workflow, not merely
-PRs with chained bases. Follow the current [GitHub stack CLI reference](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests)
-and [REST stack endpoints](https://docs.github.com/en/rest/pulls/stacks).
-Use the verified `github/gh-stack` extension when available. For a new stack,
-`gh stack init`, `gh stack add` and `gh stack submit` create and link review
-layers. For existing work, inspect `gh stack view` and the current native stack
-before extending or reordering it. Use the supported API or GitHub UI if the CLI
-is unavailable. The REST API creates a native stack with bottom-to-top PR
-numbers at `POST /repos/{owner}/{repo}/stacks`; append to an existing stack with
-the documented add endpoint. Confirm stack membership with a fresh read of the
-actual stack, including its ordered PRs. Never call ordinary dependent PRs a
-native stack; if the host has no stack mutation surface, preserve the work and
-report native registration as blocked.
+A native stack gives reviewers a GitHub record of the order in which PRs build
+on each other. A chain of base branches alone provides no such record. For
+substantial work, split at changes a reviewer can evaluate and test together.
+Keep a migration with the consumers that need it. Separate unrelated formatting.
+Explain the problem, decision, alternatives, consumer impact and remaining risk
+in each PR. Link its parent and successor and give a short route through the
+whole change. A file count should never split one coherent change.
 
-Aim for 15–20 changed files per coherent layer, with smaller or larger units
-when the real migration demands it. Separate mechanical changes from behavior.
-Every layer should have a concrete result, a reviewable diff and applicable
-checks. State how the layer depends on the preceding work and what the next
-layer adds. Write its title and opening like an ADR: the problem, decision,
-observable impact and why this is worthwhile. Link durable ADRs instead of
-repeating them. Keep the root branch's required merge policy intact. Confirm
-review comments, unresolved threads, exact head and required checks before
-claiming readiness. Push coherent batches rather than triggering paid CI on
-every edit. Rebase merge is preferred where supported; reconcile downstream
-branches and recheck native membership and CI after the parent changes.
+### Choose the supported workflow
+
+Check the repository's host, rules, available integration, and authenticated
+access. Follow [GitHub's creation guide](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests)
+and the [stack CLI reference](https://docs.github.com/en/pull-requests/reference/stacked-prs-cli-commands).
+With the official `github/gh-stack` extension, inspect `gh stack view --json`
+before extending existing work. For new branches use `gh stack init <branch>`,
+`gh stack add <branch>` and, when publication is authorized, `gh stack submit`.
+For existing PRs, inspect the bases first. `gh stack link 10 20 30` can change
+them. Prefer the REST workflow below when the chain must already match.
+
+For an existing GitHub.com chain, run this collection's task from its Deno
+project directory. Substitute the repository and all PR numbers in order from
+bottom to top. The bottom PR targets the integration branch.
+
+```sh
+deno task stack --repo octocat/example --pulls 10,20,30
+```
+
+The task uses `gh api` and the [REST stack endpoints](https://docs.github.com/en/rest/pulls/stacks).
+It reads the repository's stack pages and open PRs, then checks any matching
+stack by number. Review the PR links, draft status, base and head names and
+full SHAs, stack number, operation and additions. It accepts a single chain
+within one repository. For forks, closed layers, differing order or overlapping
+stacks, inspect the native state and reconcile it with the contributors.
+
+Only with authorization to register those PRs, repeat the command with
+`--apply` and the exact `planDigest` from the reviewed output. The task repeats
+discovery and rejects a changed plan. It sends the ordered PRs to
+`POST /repos/{owner}/{repo}/stacks` or only the missing top layers to
+`POST /repos/{owner}/{repo}/stacks/{stack_number}/add`. An exact match needs
+no write. Registration requires pull request write permission. The digest
+detects changes between reads. It cannot prevent concurrent edits.
+
+Record the stack URL and number, ordered PR URLs, bases, heads and SHAs in
+the delivery record. After a write the task rereads the stack and every PR.
+After a timeout, conflict, interrupt or failed read, inspect without `--apply`
+before deciding whether any write remains. Check the exact endpoint, account
+and repository access on failure. A missing CLI extension alone says little
+about host support. Try an authorized API, integration or GitHub's stack UI.
+If registration remains unavailable, name the observed limitation and label
+any published fallback as dependent PRs with native registration unverified.
+
+### Keep review evidence current
+
+1. Fetch the remote refs. Check each recorded parent with
+   `git merge-base --is-ancestor <parent-sha> <child-sha>`. Inspect
+   `git diff <base-sha>...<head-sha>` for each layer and
+   `git diff <integration-sha>...<top-sha>` for cumulative behavior. Investigate
+   divergence before treating either view as complete. Run relevant tests on
+   the individual revisions and the integrated outcome.
+2. Agree who owns updates before rewriting shared branches. Preserve old tips
+   and local edits. When a parent moves, inspect the new commits and rebase
+   affected descendants in order. With the extension, use `gh stack rebase`,
+   resolve and stage conflicts, then continue with `gh stack rebase --continue`
+   or restore with `gh stack rebase --abort`. Inspect `gh stack sync --help`
+   first because synchronization may rewrite or publish branches. Stop on
+   unexpected remote movement. For authorized branch updates, the extension's
+   `gh stack push` normally pushes active changes atomically with explicit
+   leases. Check the effective options and the resulting remote SHAs.
+3. For each PR, read reviews and `gh pr view <number> --comments`, then check
+   unresolved inline threads in GitHub. Record decisions, fixes and remaining
+   questions. Monitor `gh pr checks <number> --required --watch` and inspect
+   failures, skipped jobs and pending approvals. Verify the checks belong to
+   the current head and required integration revision. A registered stack
+   alone establishes neither approval nor CI success.
+4. Confirm merge authorization, branch protections, merge queue rules,
+   approvals, resolved discussions and the current head immediately before
+   merging. Prefer rebase merge where supported. Review the entire selected
+   range. `gh stack merge` can include every layer through a selected PR and
+   proceed without a prompt in noninteractive sessions. A merge queue controls
+   the method and may land layers separately. Confirm actual merges before
+   advancing. Fetch again and verify the new base, surviving stack, diffs,
+   approvals and CI. Record new revisions alongside the IDs they replaced.

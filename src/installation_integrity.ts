@@ -48,6 +48,7 @@ async function inventory(
       "LICENSE",
       "handbook/start/required.md",
       "handbook/profiles/generic.md",
+      "handbook/profiles/systems.json",
       "handbook/profiles/kaiju.md",
       "handbook/adoption.md",
     ]

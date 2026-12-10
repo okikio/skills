@@ -1,4 +1,3 @@
-import { expect } from "@std/expect";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { materializeInstallation } from "../src/installation.ts";
@@ -24,6 +23,11 @@ description: Apply alpha guidance when implementing a fixture feature.
     "# Required\n\n[Alpha](../../skills/alpha/SKILL.md) and [quality](../../guides/quality.md#checks).\n",
   "handbook/profiles/generic.md": "# Personal\n\nUse okikio/utils.\n",
   "handbook/profiles/kaiju.md": "# Kaiju\n\nUse Kaiju-Ind/Utils.\n",
+  "handbook/profiles/systems.json": JSON.stringify({
+    schemaVersion: 1,
+    personal: [],
+    kaiju: [],
+  }),
   "handbook/adoption.md": "# Adoption\n\n[Start](../START.md).\n",
 };
 
@@ -63,23 +67,4 @@ export function build(
   });
 }
 
-/** Keep subprocess assertions independent of the shell and the user's Git settings. */
-export async function git(root: string, ...args: string[]): Promise<void> {
-  const output = await new Deno.Command("git", {
-    cwd: root,
-    args: [
-      "-c",
-      "user.name=Installation tests",
-      "-c",
-      "user.email=fixture@example.invalid",
-      "-c",
-      "commit.gpgsign=false",
-      "-c",
-      "core.hooksPath=/dev/null",
-      ...args,
-    ],
-    stdout: "piped",
-    stderr: "piped",
-  }).output();
-  expect(output.code, new TextDecoder().decode(output.stderr)).toBe(0);
-}
+export { git } from "./git_fixture.ts";
