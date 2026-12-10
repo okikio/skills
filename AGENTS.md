@@ -1,7 +1,8 @@
 # Repository instructions
 
 Treat skills, shared guides, references, handbook procedures and generated
-installation bundles as production agent behavior. Start with [START.md](START.md)
+installation bundles as production agent behavior. Read the
+[required startup contract](handbook/start/required.md), then [START.md](START.md)
 and [software quality](guides/software-quality.md). Read decision-specific
 originals before editing. Explicit user requirements and repository facts
 control the task; archived examples do not create authority.
@@ -39,6 +40,11 @@ control the task; archived examples do not create authority.
   obsolete aliases unless compatibility is explicitly required.
 - Explain ownership, invariants, defaults, failures and cleanup in useful TSDoc
   and internal comments. Keep prose concrete and source-grounded.
+- Apply those rules to maintained examples and contract fields too. Run
+  `deno task docs:check`, then review meaning and behavior beyond the structural
+  checks. Follow the [example classification rules](guides/writing/markdown.md#check-maintained-examples)
+  for deliberate counterexamples or partial syntax; never use markers to hide
+  defects in recommended code.
 - Never run a broad formatter over Markdown. Make focused semantic patches and
   preserve unrelated wrapping, spacing and code blocks. Format changed code
   with the repository's tools and inspect the diff.
@@ -71,3 +77,8 @@ control the task; archived examples do not create authority.
 - Run relevant checks, inspect built artifacts and exercise representative
   installed skills. Report what each check establishes and what did not run.
   A structural pass, case count or push does not prove model behavior or CI.
+- Keep full native installations under `.agents/`, including the handbook.
+  Generate the complete Claude adapter and root instruction files with
+  `deno task install:build`; verify extracted output with `deno task install:verify`.
+  Project bindings live in `.config/guidance/`, outside a reusable submodule.
+  Run `deno task project:check --base <review-base>` for changed-source rules.

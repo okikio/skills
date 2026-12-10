@@ -5,6 +5,10 @@ project handbook. Start with the user's outcome, identify the consequential
 unknowns, run the smallest useful probe, and carry the change through its real
 consumers and acceptance checks.
 
+These are personal engineering standards. Kaiju is one project profile;
+personal projects and Kaiju projects select their own utility source and
+verified package contracts.
+
 The collection works with an existing project's language, architecture,
 packages and tools. A Python service can remain a Python service; a native Rust
 tool can remain native-only. Select a runtime or provider guide when its
@@ -17,6 +21,7 @@ contract is part of the task.
 | Which capability fits the request | [Skill router](START.md) |
 | How skills, guides, references, playbook and handbook relate | [Guidance ownership](GUIDANCE.md) |
 | What every code change must account for | [Software quality](guides/software-quality.md) |
+| What an agent must load when engineering work starts | [Required startup contract](handbook/start/required.md) |
 | How to turn unknowns into experiments and decisions | [Product method](guides/product/README.md) |
 | Which procedure and evidence gates fit a project task | [Playbook](handbook/playbook.md) |
 | How a team adopts and operates the method | [Handbook](handbook/README.md) |
@@ -31,6 +36,70 @@ plan and one completion verdict.
 `deliver-software` has been split into focused capabilities and shared quality
 sources. See [START.md](START.md) for the current routes. Historical revisions
 remain in Git; do not install the retired umbrella alongside its replacements.
+
+## Install the complete project guidance
+
+Use the whole-project layout when the handbook and shared standards should be
+part of every engineering task. The builder creates a new directory for review;
+it never overwrites an existing repository or its host configuration.
+
+```sh
+git clone https://github.com/okikio/skills.git
+cd skills
+git checkout <reviewed-commit>
+deno task install:build --out .dist/personal --ref <reviewed-commit> --profile personal
+deno task install:verify --root .dist/personal
+```
+
+Use `--profile kaiju` for Kaiju projects. The personal profile selects
+`okikio/utils`; the Kaiju profile selects `Kaiju-Ind/Utils`. Similar package
+names do not make these suites interchangeable.
+
+The generated layout includes:
+
+- `.agents/skills`, `.agents/guides`, `.agents/references` and `.agents/handbook`;
+- root `AGENTS.md` with the compact startup contract embedded from its single
+  authored source, plus `CLAUDE.md` importing that file;
+- a complete regular-file `.claude/` skill and resource adapter, with provenance
+  that detects edits to generated copies;
+- `.config/guidance/project.json` for the consumer's package owners, profile and
+  specific reviewed exceptions;
+- `.agents/deno.json` with copied installation, documentation and changed-source tasks;
+- `.github/workflows/guidance.yml` running `install:verify`, `docs:check` and
+  `project:check`, in that order, for either project profile.
+
+The installed documentation gate checks the reusable guidance under `.agents`:
+
+```sh
+deno task --frozen-lockfile --config .agents/deno.json docs:check
+```
+
+The copied script resolves that guidance root from its own location, so this
+command does not accept `--root`. It does not lint arbitrary product Markdown
+or require a copy of the source-only `docs/` directory. Correct the authored
+source and regenerate installed guidance when the gate finds a defect.
+
+Merge the generated startup blocks and CI binding into an existing project;
+retain its own instructions outside the managed markers. Keep project records
+outside a reusable `.agents` submodule. Follow [adoption](handbook/adoption.md)
+for installation, submodule updates and fresh-session checks.
+
+The `project:check` task uses the TypeScript 6 compiler API to inspect real import
+syntax, named package owners, public export keys, public-documentation presence,
+and conventional renamed test/benchmark families. Its size check covers changed
+Markdown, JavaScript/TypeScript, Python, Rust, Go, CSS/SCSS, HTML and supported
+component files. It does not count JSON/YAML/TOML, shell or SQL files; native
+tools and review still own those formats. It does not judge prose quality,
+utility suitability, export condition resolution or all possible test
+relationships. Native type, test, build and consumer checks remain required for
+their actual contracts.
+
+File presence does not prove native host loading. A passing CI job prevents a
+merge only when the repository requires that check. The
+[instruction procedure](handbook/engineering/instructions.md) distinguishes
+those claims and explains recovery after an interrupted session. The
+[architecture decision](docs/decisions/automatic-guidance.md) records the design
+and its limits.
 
 ## Install a self-contained skill bundle
 
@@ -55,7 +124,8 @@ capabilities. Pin the checkout to a reviewed commit for reproducibility. Pass
 `--ref` with that same commit or review branch when generating source links to
 optional companion skills. Bundles include the required shared documents,
 rewritten local links and attribution. They do not activate absent companions
-or copy private operational records.
+or copy private operational records. Per-skill bundles do not install the
+whole-project CI workflow or checker tooling.
 
 Use your host's documented skill directory or local installer to install the
 built folders. Verify one real task after installation; a copied directory or a
@@ -65,14 +135,20 @@ and merge project instructions against current source instead of overwriting the
 
 ## Use public package guidance deliberately
 
-`use-utils` covers packages and entry points verified in
-[`okikio/utils`](https://github.com/okikio/utils). `use-okikio` covers the distinct
-public library ecosystem, including observables. Package names, source exports,
-registry releases and installed behavior are separate facts. Inspect the
-resolved artifact before adopting an example; source version fields do not
-prove a usable release exists in a registry.
+`use-utils` starts with the explicit project profile: personal work uses
+[`okikio/utils`](https://github.com/okikio/utils), and Kaiju work uses
+[`Kaiju-Ind/Utils`](https://github.com/Kaiju-Ind/Utils). Its
+[project selector](skills/use-utils/references/projects.md) distinguishes
+verified source contracts from package names that merely look similar.
+`use-okikio` covers the distinct public library ecosystem, including observables.
+Package names, source exports, registry releases and installed behavior are
+separate facts. Inspect the resolved artifact before adopting an example;
+source version fields do not prove a usable release exists in a registry.
 
 ## Develop and validate the collection
+
+Run the source checks, behavior tests and packaging checks before inspecting an
+isolated installation:
 
 ```sh
 deno task validate
@@ -82,8 +158,18 @@ deno task bundle --out .dist/skills
 deno task skillopt:matrix
 ```
 
-Validation checks portable metadata, Markdown resource links, authored document ownership, source
-records and evaluation coverage. Packaging tests inspect isolated installed
+Validation checks portable metadata, Markdown resource links, authored document
+ownership, source records and evaluation coverage. It also runs the checker
+behind `deno task docs:check` for example syntax, declaration and field
+documentation, fence languages and block separation. In the source checkout,
+its collection layout scans root Markdown, the required `skills/`, `guides/`,
+`references/`, `handbook/` and `docs/` directories, and four required active
+tooling documents. The generated task selects the installed layout with the
+same checker and permissions. Read the
+[documentation scope, example metadata and review limits](guides/writing/markdown.md#check-maintained-examples)
+before maintaining an intentionally wrong or partial example.
+
+Packaging tests inspect isolated installed
 files and dependency identity. The coverage ledger requires train, valid-seen
 and held-out scenarios for each operational capability. Navigation indexes,
 licenses, templates and attributed upstream examples support their owning
