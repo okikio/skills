@@ -196,8 +196,9 @@ collection.
 ## Reproducible guidance checks
 
 Install the pinned runtime with `mise install`, then run `mise run check`.
-Independent checks run concurrently under Mise's task graph. The same Deno tasks
-and frozen lockfile remain available directly. Generated installations have an
+Mise delegates to the same frozen Deno task graph as CI. To cap concurrent
+tasks on a small host, use `deno task --jobs 2 --frozen-lockfile ci:check`.
+Generated installations have an
 isolated `.agents/mise.toml` so they do not overwrite a product's tooling.
 See [adoption](handbook/adoption.md) for exact installed commands and limits.
 

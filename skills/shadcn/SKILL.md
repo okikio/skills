@@ -5,16 +5,8 @@ description: Manages shadcn components and projects, including adding, searching
 
 # shadcn/ui
 
-## Read the relevant standards first
+Apply [software quality](../../guides/software-quality.md) to the affected work.
 
-Read this entrypoint and [software quality](../../guides/software-quality.md),
-then the detailed owners for the decisions in scope. Comments, documentation,
-naming, imports, readability and correctness apply even without a separate
-companion skill. Read every resource marked required for the operation and
-recover truncated required reads. Select domain and runtime companions into
-one shared plan and verdict; stop expanding references once the applicable
-contracts and source behavior are understood. Report material guidance that
-is unavailable.
 
 Use shadcn/ui to build components and design systems. Components are added as source code to the user's project via the CLI.
 

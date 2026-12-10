@@ -5,17 +5,9 @@ description: Configure or review authentication, sessions, magic links, passkeys
 
 # Build authentication contracts
 
-## Read the applicable contracts
-
-Read this entrypoint, [software quality](../../guides/software-quality.md), and
-[applying standards](../../guides/applying-standards.md) before domain work.
-Comments, documentation, naming, imports, readability, and correctness apply
-without a separate companion selection. Read required references and the detailed
-rules for each decision in scope; recover truncated reads and report material
-unavailable guidance. Select domain and runtime companions by the contracts being
-changed, and keep one discovery pass, plan, and completion verdict. Stop loading
-references once the applicable rules and source behavior are understood. If a
-companion is unavailable, use the bundled defaults and repository instructions.
+Use [software quality](../../guides/software-quality.md) for shared obligations
+and [applying standards](../../guides/applying-standards.md) to find the owners
+of decisions that cross domains.
 
 Read [Better Auth integration review](references/better-auth.md) for version lookup, adapter/schema reconciliation, session storage and revocation, providers, hooks and verification. Resolve exact APIs against the installed package and matching primary documentation. The reference contains no automatic installation or migration workflow.
 

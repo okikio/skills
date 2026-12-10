@@ -66,3 +66,26 @@ A source-derived microbenchmark can select the next product prototype. It
 cannot establish that the connected customer operation is fixed. Preserve the
 next integration check and stop adding machinery once the current question
 has an adequate answer. Keep a simpler design when the evidence favors it.
+
+## Trace one batch across TypeScript and Rust
+
+Suppose a TypeScript queue sends download measurements to a Rust aggregator.
+The consumer needs the total bytes per customer. Start with versioned JSON
+rows containing a customer ID and byte count. Keep the ID as text. Agree on
+an unsigned integer range both sides can represent exactly, or use a decimal
+string with a validated range for larger values. Reject unknown versions,
+negative counts, overflow and duplicate delivery IDs under the same rules.
+Define whether a retry replaces a batch or adds a new one.
+
+Use the same input fixtures on both sides. Include zero, the largest allowed
+count, an empty batch and a redelivery after a timeout. Compare decoded values,
+totals and rejected records. If the consumer signs or hashes the payload,
+specify encoding and field order independently of the in-memory layout.
+
+If profiling shows most work scans counts without touching the other fields,
+try contiguous counts with a separate customer index. Give one owner the right
+to mutate each buffer. Document when a sender may reuse it and what cancellation
+releases. Measure conversion, allocation, peak retained memory and end-to-end
+latency with the same batch sizes and concurrency. Keep simple rows if packing
+and copying cost more than the scan saves. The wire format can stay stable
+while each runtime chooses its own representation.

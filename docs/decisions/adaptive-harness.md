@@ -35,3 +35,34 @@ remain reviewable. Toolchain and CI execution must be verified before publishing
 a release. The comparative trajectory cases are hypotheses, not measured model
 improvement. Evaluate cost per successful task and correctness before removing
 any further instructions.
+
+## Alternatives, evidence and review triggers
+
+The consumer, the guidance installer and CI share the same project schema.
+A consumer may choose a script naming policy or an artifact directory.
+Maintainers decide whether names communicate intent. A regex cannot answer that
+question. A skill describes a reusable approach. A task sequence remains a
+strategy. Keep workarounds for model mistakes only while repeatable cases
+demonstrate a need. No classification form is required.
+
+A lint plugin can catch local syntax. Cross-package access also needs both
+manifests, staged changes, deleted files and the policy revision. Reusing the
+TypeScript parser and Git selection in the project checker keeps that evidence
+together. An import rewrite could change condition selection, so the checker
+suggests a unique export and defers the actual replacement to consumer tests.
+Reconsider automatic edits if resolver and package tests can prove equivalence.
+
+The discovery command reports candidates separately from dependencies.
+A repository name does not establish a deployed version. Stack registration
+uses the native REST contract through an authenticated CLI. The plan digest
+detects changes to the observed PRs. A concurrent push is still possible, so
+the command checks the result and requires fresh inspection after uncertainty.
+Both commands reuse the internal argument parser. A public CLI with subcommands,
+help and configuration precedence would justify evaluating Optique and LogTape.
+
+Use the existing GitHub-hosted job here. Prefer Ubicloud where an organization
+has enabled an appropriate runner and can measure cost and queue time for the
+same workload. A runner change needs evidence of access, compatible platforms,
+cache behavior and total cost. Keep organization-specific publishing workflows
+with the participating repository. The source graph owns its concurrency.
+Revisit scheduling when measurements show contention or repeated setup.

@@ -12,52 +12,28 @@ metadata:
 
 # Deno Software
 
-## Read the applicable contracts
+Use [software quality](../../guides/software-quality.md) for shared obligations
+and [applying standards](../../guides/applying-standards.md) to find the owners
+of decisions that cross domains.
 
-Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
-and [applying standards](../../guides/applying-standards.md) for affected decisions.
-Comments, documentation, naming, imports, readability, and correctness apply
-without a separate companion selection. Read required references and the detailed
-rules for each decision in scope; recover truncated reads and report material
-unavailable guidance. Select domain and runtime companions by the contracts being
-changed, and keep one discovery pass, plan, and completion verdict. Stop loading
-references once the applicable rules and source behavior are understood. If a
-companion is unavailable, use the bundled defaults and repository instructions.
-
-## Relationship to general delivery skills
-
-This skill owns Deno-specific contracts; the shared quality contract applies
-directly. Compose with the requested capability and real domain owner without
-repeating discovery, planning, cleanup, validation, verification or reporting.
-For a standalone implementation task, retain the complete workflow by loading
+Use this skill for Deno runtime, permission, resolution, packaging and toolchain
+decisions. A read-only review of a worker's permission set belongs here. A
+wording fix in its README usually needs only the writing guidance. For a
+standalone implementation without the shared delivery guidance, use
 [the standalone fallback](references/16-standalone.md).
 
-Deliver working software, not Deno-flavoured snippets.
-
-This skill combines current Deno knowledge with a complete software-delivery
-workflow. It must reason from the repository in front of it, preserve the
-project's valid constraints, choose between Deno-native and Node-compatible
-approaches deliberately, complete the requested change, remove superseded code,
-and prove the result.
-
-## Required references
+## Choose a reference by decision
 
 For ambiguous or high-risk decisions, read
 [decision cases](references/15-decision-cases.md).
 
-Read only the references needed for the task. Always read
-`references/01-foundations.md` and `references/03-repository-discovery.md`
-for substantive repository work. Read release history only when version
-availability, stability, migration timing, or a recently changed contract could
-affect the decision.
-
-When the shared quality contract owns the lifecycle, use repository discovery as the Deno
-evidence checklist inside the shared discovery pass. Do not perform or report a
-second discovery, plan, or completion workflow.
+Use the foundations and discovery references for runtime or repository questions
+that the existing evidence leaves open. Consult release history for changed
+behavior, availability or migration timing. Reuse the current investigation.
 
 | Task                                    | Required references                                                 |
 | --------------------------------------- | ------------------------------------------------------------------- |
-| Any substantive repository task         | `01-foundations.md`, `03-repository-discovery.md`                   |
+| Deno runtime and repository decisions           | `01-foundations.md`, `03-repository-discovery.md`                   |
 | Versions, stability, recent features    | `02-releases.md`                                                      |
 | Dependencies, manifests, imports, TS    | `04-packages.md`                                                    |
 | Workspaces or monorepos                 | `05-workspaces.md`                                                  |
