@@ -56,6 +56,7 @@ jobs:
         with:
           deno-version: v2.9.6
           cache: true
+          cache-hash: \${{ hashFiles('.agents/deno.lock', '.agents/deno.json', '.agents/mise.toml') }}
       - name: Verify installed instruction and skill resources
         run: deno task --frozen-lockfile --config .agents/deno.json install:verify --root "$GITHUB_WORKSPACE"
       - name: Check installed guidance examples

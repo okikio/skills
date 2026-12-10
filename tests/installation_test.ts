@@ -1,9 +1,10 @@
 import { expect } from "@std/expect";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import * as hash from "../src/hash.ts";
 import { verifyInstallation } from "../src/installation_integrity.ts";
 import {
+  END_MARKER,
   INSTALLATION_MANIFEST,
   type InstallationType,
   startupBlock,
@@ -149,13 +150,17 @@ describe("native guidance installation", () => {
         manifest.files.find((record) => record.path === "CLAUDE.md")!.digest =
           await hash.text(startupBlock(original));
       });
-      await Deno.writeTextFile(
-        join(output, "AGENTS.md"),
-        `${await Deno.readTextFile(
-          join(output, "AGENTS.md"),
-        )}\n[Missing](absent.md)\n`,
+      const agents = join(output, "AGENTS.md");
+      const broken = (await Deno.readTextFile(agents)).replace(
+        END_MARKER,
+        `[Missing](absent.md)\n${END_MARKER}`,
       );
-      await expect(verifyInstallation(output)).rejects.toThrow();
+      await Deno.writeTextFile(agents, broken);
+      await editManifest(output, async (manifest) => {
+        manifest.files.find((record) => record.path === "AGENTS.md")!.digest =
+          await hash.text(startupBlock(broken));
+      });
+      await expect(verifyInstallation(output)).rejects.toThrow("absent.md");
     });
   });
 
@@ -379,9 +384,14 @@ describe("native guidance installation", () => {
 
   it("retains new work in the output reservation when publication fails", async () => {
     await fixture(async (root, output) => {
+      // The reservation uses a physical parent even when TMPDIR starts with /var.
+      const reserved = join(
+        await Deno.realPath(dirname(output)),
+        basename(output),
+      );
       const rename = Deno.rename;
       Deno.rename = async (before, after) => {
-        if (String(after) !== output) return await rename(before, after);
+        if (String(after) !== reserved) return await rename(before, after);
         await Deno.writeTextFile(
           join(output, "keep.txt"),
           "Concurrent work.\n",

@@ -37,18 +37,59 @@ plan and one completion verdict.
 sources. See [START.md](START.md) for the current routes. Historical revisions
 remain in Git; do not install the retired umbrella alongside its replacements.
 
-## Install the complete project guidance
+## Install or update an existing project
 
-Use the whole-project layout when the handbook and shared standards should be
-part of every engineering task. The builder creates a new directory for review;
-it never overwrites an existing repository or its host configuration.
+Start in the parent directory of your project. Clone the source once. Review
+the checkout and its Mise tasks before trusting it. Replace `../my-project`
+with the path to the existing repository.
 
 ```sh
 git clone https://github.com/okikio/skills.git
 cd skills
-git checkout <reviewed-commit>
-deno task install:build --out .dist/personal --ref <reviewed-commit> --profile personal
-deno task install:verify --root .dist/personal
+mise trust
+mise install
+mise run adopt --root ../my-project --profile personal
+```
+
+Read the proposed changes and the full source commit in the JSON report.
+Run the same command with `--apply` to publish them. Verify the installation,
+review the consumer diff and commit it with that project's normal workflow.
+
+```sh
+mise run adopt --root ../my-project --profile personal --apply
+mise run verify --root ../my-project
+git -C ../my-project status --short
+```
+
+For updates, fetch and inspect the new revision in the skills checkout.
+Check out the reviewed commit, then run the same preview, apply and verify
+commands. Existing project settings and CI appear under `review` when they
+differ. Local changes to managed resources stop the update. See the
+[adoption procedure](handbook/adoption.md) for recovery and rollback.
+
+```sh
+git fetch origin main
+git log --oneline HEAD..origin/main
+git diff --stat HEAD origin/main
+git switch --detach origin/main
+mise install
+```
+
+The source checkout has no generated `.agents` directory. From its root,
+run `mise run discover --profile kaiju` to see the Kaiju candidates and
+`mise run discover --profile kaiju --github Kaiju-Ind/Utils` to check read
+access with your signed-in GitHub CLI. An installed project instead uses
+its own policy when you run `mise run discover` from its `.agents` directory.
+
+## Inspect a complete installation before adoption
+
+Build a fresh directory when you want the generated layout on its own.
+Choose a new output path for each build. These Deno tasks also work without
+Mise when you already have the runtimes in `mise.toml`.
+
+```sh
+deno task --frozen-lockfile install:build --out .dist/personal --ref "$(git rev-parse HEAD)" --profile personal
+deno task --frozen-lockfile install:verify --root .dist/personal
 ```
 
 Use `--profile kaiju` for Kaiju projects. The personal profile selects
@@ -147,8 +188,22 @@ source version fields do not prove a usable release exists in a registry.
 
 ## Develop and validate the collection
 
-Run the source checks, behavior tests and packaging checks before inspecting an
-isolated installation:
+Run `mise run check` for the same checks that CI runs on Linux and macOS.
+Use `mise run evals` for just the offline fixture tests. They check that
+known defects fail for the intended reason and that prohibited edits are
+detected. They cannot establish how often a model succeeds.
+
+Prepare a comparison without calling a provider. Choose a fresh session ID.
+Inspect [suite selection](evals/README.md) and the
+[adapter requirements](skillopt/native-codex-adapter.md) before starting a
+live run. The earlier [utility comparison](reports/behavioral/utility-authority-20261014-v3/README.md)
+failed its paired gate. The recorded result belongs to that revision.
+
+```sh
+mise run behavior --session local-inspection --prepare-only
+```
+
+For individual checks and a complete export matrix, use the underlying tasks.
 
 ```sh
 deno task validate

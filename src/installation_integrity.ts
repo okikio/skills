@@ -128,10 +128,12 @@ async function inventory(
 }
 
 /** Verify real local navigation without treating example code as dependencies. */
-async function localLinks(root: string, path: string): Promise<void> {
-  for (
-    const { url } of markdownLinks(await Deno.readTextFile(join(root, path)))
-  ) {
+async function localLinks(
+  root: string,
+  path: string,
+  text: string,
+): Promise<void> {
+  for (const { url } of markdownLinks(text)) {
     if (/^(file:|[a-z]:)/i.test(url)) {
       throw new Error(`${path}: local link must be relative: ${url}`);
     }
@@ -165,13 +167,22 @@ export async function verifyInstallation(
   const records = await inventory(manifest);
   for (const record of records.values()) {
     const path = await sourceFile(root, record.path);
-    const digest = record.ownership === "startup"
-      ? await hash.text(startupBlock(await Deno.readTextFile(path)))
-      : await hash.file(path);
+    // Consumer prose can link to local directories or other project resources.
+    // Only the generated region belongs to the guidance navigation contract.
+    const block = record.ownership === "startup"
+      ? startupBlock(await Deno.readTextFile(path))
+      : undefined;
+    const digest = block ? await hash.text(block) : await hash.file(path);
     if (record.ownership !== "project" && digest !== record.digest) {
       throw new Error(`Installed guidance changed: ${record.path}`);
     }
-    if (record.path.endsWith(".md")) await localLinks(root, record.path);
+    if (record.path.endsWith(".md")) {
+      await localLinks(
+        root,
+        record.path,
+        block ?? await Deno.readTextFile(path),
+      );
+    }
     if (record.path.endsWith("/SKILL.md")) {
       skillMetadata(
         await Deno.readTextFile(path),
