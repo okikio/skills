@@ -5,12 +5,8 @@ description: Design, implement or assess reproducible code benchmarks with indep
 
 # Benchmark behavior that is already correct
 
-Read [software quality](../../guides/software-quality.md) before starting.
-Comments, documentation, names, imports and verification apply to this work even
-when no companion skill is selected. Follow the linked decision owners when
-their contracts are in scope, and recover any truncated required read. Keep one
-plan and verdict with the domain and runtime owners; stop expanding references
-when the applicable rules and source behavior are understood.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+for relevant decisions. Keep one plan and completion verdict across skills.
 
 A benchmark includes correctness, understandable source/fixtures, comments,
 documentation, names, imports, formatting and meaningful evidence. These remain

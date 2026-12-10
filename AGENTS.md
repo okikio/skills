@@ -1,11 +1,11 @@
 # Repository instructions
 
 Treat skills, shared guides, references, handbook procedures and generated
-installation bundles as production agent behavior. Read the
-[required startup contract](handbook/start/required.md), then [START.md](START.md)
-and [software quality](guides/software-quality.md). Read decision-specific
-originals before editing. Explicit user requirements and repository facts
-control the task; archived examples do not create authority.
+installation bundles as production agent behavior. Apply the
+[engineering contract](handbook/start/required.md) and use [START.md](START.md)
+and [software quality](guides/software-quality.md) to find decision-specific
+rules. Do not reread an already loaded contract. Explicit user requirements
+and repository facts control the task; archived examples do not create authority.
 
 ## Ownership and portability
 

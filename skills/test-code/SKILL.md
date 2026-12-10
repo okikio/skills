@@ -5,12 +5,8 @@ description: Design, implement or diagnose meaningful tests and regression fixtu
 
 # Test code
 
-Read [software quality](../../guides/software-quality.md) before starting.
-Comments, documentation, names, imports and verification apply to this work even
-when no companion skill is selected. Follow the linked decision owners when
-their contracts are in scope, and recover any truncated required read. Keep one
-plan and verdict with the domain and runtime owners; stop expanding references
-when the applicable rules and source behavior are understood.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+for relevant decisions. Keep one plan and completion verdict across skills.
 
 Read [testing](../../references/testing.md) and use [validation](../../references/validator.md) for a distinct read-only validation pass. Resolve the actual selected runner, aliases and assertion helpers. Name the failed behavior and independently expected result before writing a test; do not mirror the candidate's implementation or settle for length/checksum/positive-only assertions.
 

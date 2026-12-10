@@ -26,6 +26,33 @@ controls a replay change; write-docs controls the explanation and examples. Do
 not list every installed skill. The [shared quality contract](../software-quality.md)
 still applies to all selected capabilities.
 
+## Plan at three levels
+
+A substantial workstream has three views of the same intent. Each has a different
+reason to change. Keep them in one evolving plan and use the existing task record.
+For a small correction, a few sentences can express the relevant levels.
+
+| Level | What it controls | When to revise |
+| --- | --- | --- |
+| System plan | Outcome, human owner, connected repositories, public contracts, dependencies, failure and integration requirements | A changed system relationship or outcome; rarely for local implementation discoveries |
+| Workstream plan | Reviewable changes, intended contracts, consumers, dependency order, PR stack layers and acceptance criteria | New evidence changes a planned capability, its dependencies or the review order |
+| Task plan | Exact target files, names, inputs/outputs, pseudocode, imports, tests, comments, commands and expected evidence | Replace freely when an assumption fails; retain evidence and update dependent tasks |
+
+Before designing a change, identify potentially affected external repositories
+from the [project contract](../../handbook/profiles/project.md). Inspect the
+relevant source revision and its consumers; do not clone unrelated systems.
+For example, a package-release change may depend on shared CI workflows and a
+consumer's resolved exports. The system plan names those contracts; the workstream
+plan assigns separate coherent review layers; the task plan names the exact
+workflow input and executable artifact check. Changing the workflow input name
+need not rewrite the system plan unless its contract with another system changes.
+
+At task level, prefer a reproducible acceptance check to a prescribed reasoning
+sequence. Pseudocode clarifies control flow where useful; tests, types, schemas
+and native tools provide executable checks. Preserve a small durable decision
+record when a consequential tradeoff changes; do not log private reasoning or
+create an ADR for every line of code.
+
 ## Specify each meaningful change
 
 Each work item should identify the following when relevant:

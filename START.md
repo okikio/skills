@@ -1,24 +1,13 @@
 # Select the capability and the decisions it affects
 
-Read the [required startup contract](handbook/start/required.md) at the start of
-engineering work. It keeps the handbook, selected profile, import ownership,
-file and PR scope, test versions and completion evidence in the task route.
-
-Identify the requested mode, reader, task, sources and scope before acting.
-Start with the customer outcome and the question that controls the next
-decision. Use [anchor-based product development](guides/product/README.md) for
-early direct experiments, the research/experiment cadence, evidence checkpoints,
-and progress anchors. Discovery and narrow probes establish the questions;
-substantial implementation follows an explicit question and evidence plan.
-Read the selected skill's software-quality guide once per task. Comments, docs,
-naming, imports, formatting, readability and correctness apply inside every
-capability; they do not depend on loading an umbrella or a separate docs skill.
-
-Treat this first selection as provisional. After tracing the owning code, and
-before the first edit or a new kind of work, [recheck the decisions and load
-any missing guidance](guides/software-quality.md#recheck-after-discovery).
-Before proposing code, [find the reusable owner](guides/software-quality.md#check-for-reuse-before-designing),
-including local components and blocks when the change renders UI.
+The [engineering contract](handbook/start/required.md) is rendered into the
+installed root instructions. Read the authored copy only if that contract is
+not already available. Identify the requested outcome and the decision that
+controls the next useful action. Consult the [shared quality guide](guides/software-quality.md)
+and [product method](guides/product/README.md) when their details affect that
+decision. Investigate connected systems and reusable capabilities before design.
+Keep one evolving plan and reuse existing evidence. A task that introduces a new
+contract can add a companion skill at that point.
 
 The project keeps its own instructions, supported hosts, tools and delivery
 requirements. Use the [generic profile](handbook/profiles/generic.md) unless its
@@ -68,18 +57,17 @@ Choose companions by changed decisions, not every technology mentioned.
 | Detailed accessibility audit | `accessibility` |
 | Exact installed shadcn primitives/registry | `shadcn` |
 
-A review of Deno auth code needs review-code, build-auth and deno-software.
+A review of Deno auth code needs review-code and build-auth; add deno-software when runtime-specific behavior matters.
 A small Astro React island fix needs build-web for renderer/lifetime and the
 state or publishing owner for the changed contract; it does not imply Next.js.
 A benchmark still needs correct output, readable fixtures and accurate comments.
 Keep one discovery, plan and verdict; do not recursively load every companion.
 If one is unavailable, inspect the contract and state the consequential limit.
 
-Read required resources in bounded outputs and recover truncated portions.
-Read the [shared quality contract](guides/software-quality.md) once, then only
-applicable detail before making that decision. Each skill states its reading
-boundary. Resource indexes are lookup maps, not reading checklists. Historical
-entrypoints are available through Git rather than the active skill tree.
+Read the portions of a resource that control the decision. Recover truncated
+material when it matters. Resource indexes are lookup maps, not reading
+checklists. Historical entrypoints are available through Git rather than the
+active skill tree.
 
 For upkeep, run this collection's `deno task validate` and inspect an isolated
 bundle from `deno task bundle`. Structural checks establish metadata, routing

@@ -5,12 +5,8 @@ description: Prepare or execute an authorized package, application or workspace 
 
 # Release software
 
-Read [software quality](../../guides/software-quality.md) before starting.
-Comments, documentation, names, imports and verification apply to this work even
-when no companion skill is selected. Follow the linked decision owners when
-their contracts are in scope, and recover any truncated required read. Keep one
-plan and verdict with the domain and runtime owners; stop expanding references
-when the applicable rules and source behavior are understood.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+for relevant decisions. Keep one plan and completion verdict across skills.
 
 Read [release execution](references/releases.md) and [changelogs](references/changes.md) for their respective decisions. Identify exact source/version authority, internal dependency ranges, release set, targets, candidate bytes and upgrade path. Run the repository's selected generators and release gates rather than introducing another stack.
 

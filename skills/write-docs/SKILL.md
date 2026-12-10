@@ -5,12 +5,8 @@ description: Write, restructure or review technical documentation, API comments 
 
 # Write docs
 
-Read [software quality](../../guides/software-quality.md) before starting.
-Comments, documentation, names, imports and verification apply to this work even
-when no companion skill is selected. Follow the linked decision owners when
-their contracts are in scope, and recover any truncated required read. Keep one
-plan and verdict with the domain and runtime owners; stop expanding references
-when the applicable rules and source behavior are understood.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+for relevant decisions. Keep one plan and completion verdict across skills.
 
 Read [documentation](../../references/docs.md), [comments](../../references/comments.md) for source/API prose, and [diagram fidelity](../../references/diagrams.md) for diagrams. Use the relevant [plain-English sections](../../guides/writing-technical-docs-in-plain-english-handbook.md) for substantial text. Read [documentation types](references/documentation-types.md) to choose the reader's primary task, shape tutorials/how-to/reference/explanation, connect their navigation and check the result. Infer supplied audience and goals before asking for missing context.
 

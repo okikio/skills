@@ -119,3 +119,28 @@ The current [Codex instruction](https://developers.openai.com/codex/guides/agent
 [Claude hook](https://code.claude.com/docs/en/hooks) documentation owns provider
 behavior. Recheck the installed versions before adopting a provider-specific
 option. This method does not promise universal model compliance.
+
+## Choose deterministic checks and evaluate the harness
+
+Separate human-owned requirements, project defaults and optional strategies.
+Enforce precise facts with existing native linters, AST checks, schemas, tests,
+artifact inspection and required CI. A model should choose the approach, not
+choose whether a required gate is satisfied. Prefer Deno lint and its native
+plugin contract for local syntactic rules; use the project checker when package
+ownership requires manifests and Git selection. Rust uses its declared rustfmt,
+Clippy and Cargo targets. Never use regex to judge a name's meaning, comment
+quality, abstraction suitability or architecture. Those remain human review
+and behavior evaluation questions.
+
+Use a baseline with native repository rules, the current harness and a candidate
+harness on identical task inputs, starting commits, model versions, effort and
+tool availability. Keep protected evaluation fixtures unchanged. Measure task
+success, regression, false completion, rule compliance, cost per successful
+result, time to first useful action, p50/p95 duration, repeated reads and tool
+calls. Record actual model, budget, observed resource signals and limits. Do not
+invent remaining context or time. Reuse sufficient evidence and do not mandate
+sub-agents, repeated tool reviews or fixed reasoning formats. Retire a procedural
+rule when comparative evidence shows it adds overhead without value. Keep the
+human-maintained outcome and exact acceptance checks constant. See
+[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
+for the motivation; its measurements do not establish gains for this collection.
