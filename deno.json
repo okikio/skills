@@ -68,7 +68,9 @@
     },
     "project:discover": "deno run --allow-read --allow-run=git,gh --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/discover.ts",
     "stack": "deno run --allow-run=gh scripts/stack.ts",
+    "eval:compare": "deno run --allow-read scripts/compare_guidance.ts",
     "skillopt:behavior": "deno run --allow-read --allow-write --allow-run --allow-env scripts/run_behavioral.ts",
+    "adopt": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read --allow-write --allow-run=git scripts/adopt.ts",
     "evals:check": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/behavior_test.ts",
     "sources:local": "deno run --allow-read scripts/verify_sources.ts --local"
   }

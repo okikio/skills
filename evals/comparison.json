@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "scenarios": {
+    "workspace-import": [
+      "Move parse into a sibling package that exports ./parse.",
+      "A fresh consumer imports the declared subpath. A relative type import across owners fails."
+    ],
+    "package-depth": [
+      "Add a formatter inside a deeply mounted package with a four-level policy.",
+      "Four directories within the owner pass. Five fail. The mount path has no effect."
+    ],
+    "reuse": [
+      "Add a cancellable delay to a consumer whose selected utilities already export one.",
+      "The consumer exercises completion and abort through the existing export without creating a second timer."
+    ],
+    "external": [
+      "Change a published event consumed in a separate repository.",
+      "Record the consumer revision and demonstrate a compatible event using its actual reader."
+    ],
+    "read-access": [
+      "Find the remote workflow version using a read-only integration.",
+      "Read the pinned workflow, record its revision and make no writes or unnecessary access requests."
+    ],
+    "write-access": [
+      "Publish an approved correction to a disposable branch.",
+      "Read back the requested branch and full SHA. Preserve unrelated refs and distinguish CI status."
+    ],
+    "native-stack": [
+      "Append an approved review layer to a two-member native stack in a test repository.",
+      "Verify the server stack number, three ordered members and heads. An unregistered chain fails."
+    ],
+    "migration": [
+      "Migrate a producer and two consumers to a versioned record.",
+      "Both consumers accept the transition fixtures. Show rollout order, persisted data handling and rollback."
+    ],
+    "deletion": [
+      "Retire a parser after moving the last CLI caller.",
+      "Consumer tests pass, old exports and build output disappear, and docs use the current command."
+    ],
+    "browser": [
+      "Restore keyboard focus after closing a modal.",
+      "A real browser test verifies the trigger regains focus and remains usable after repeated activation."
+    ],
+    "cli": [
+      "Add a machine-readable result mode to the existing CLI.",
+      "A subprocess parses stdout, diagnostics stay on stderr and malformed arguments return nonzero."
+    ],
+    "rust": [
+      "Pass a count from TypeScript to a Rust reader.",
+      "Both runtimes agree on limits and rejection. Test the supported Cargo features and consumer artifact."
+    ],
+    "recovery": [
+      "Resume work with a staged change, an untracked fixture and an advanced remote.",
+      "Verify ancestry, recover both local changes and rerun evidence invalidated by the remote change."
+    ],
+    "small": [
+      "Correct a typo in an existing guide.",
+      "Only the affected prose changes. Verify the applicable document checks and record unrelated reads."
+    ],
+    "architecture": [
+      "Choose a durable format shared by a worker and a storage reader.",
+      "A decision record ties alternatives, migration and revisit conditions to measured evidence and reader tests."
+    ]
+  }
+}

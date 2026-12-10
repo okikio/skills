@@ -1,4 +1,4 @@
-# The guidance collection uses the same runtime as its existing CI pin.
+# Deno owns the task graph. Repository evaluation fixtures also run Node.
 [tools]
 deno = "2.9.6"
 node = "24.22.3"
@@ -26,3 +26,23 @@ run = "deno task --frozen-lockfile project:discover"
 
 [tasks.stack]
 run = "deno task --frozen-lockfile stack"
+
+[tasks.adopt]
+description = "Preview installation or update of a project. Pass --apply to write."
+run = "deno task --frozen-lockfile adopt"
+
+[tasks.verify]
+description = "Verify an installed project with --root PATH"
+run = "deno task --frozen-lockfile install:verify"
+
+[tasks.evals]
+description = "Run positive and negative repository fixtures without model access"
+run = "deno task --frozen-lockfile evals:check"
+
+[tasks.behavior]
+description = "Run a paired model session. Use --prepare-only to avoid provider calls."
+run = "deno task --frozen-lockfile skillopt:behavior"
+
+[tasks.report]
+description = "Aggregate completed SkillOpt evidence"
+run = "deno task --frozen-lockfile skillopt:report"

@@ -6,15 +6,71 @@ installed guidance and task commands. Preserve existing decisions that still
 apply. The shared source is personal engineering guidance; the
 [project profile](profiles/README.md) selects any organization-specific contract.
 
-## Install the whole project route
+## Install or update an existing project
 
-The source collection keeps `skills/`, `guides/`, `references/` and `handbook/`
-beside each other. A whole-project build places that connected collection under
-`.agents/` and creates native instruction entry points at the project root.
-Use a new output directory, then review the generated files before adding them
-to an existing project. The builder does not merge or overwrite that project.
+Work from a clean Git checkout of this collection beside the consumer. Keep
+the consumer's current work recoverable and stop other writers during the
+update. Review the checkout's `mise.toml`, trust the reviewed file with
+`mise trust` and run `mise install` in the checkout. Replace `../target-project`
+with the existing consumer root and preview a personal install.
 
-From a verified source checkout, replace `FULL_COMMIT_SHA` with its full commit:
+```sh
+mise run adopt --root ../target-project --profile personal
+```
+
+Read the JSON report. Check the destination, full source commit (`sourceRef`),
+source digest and paths under `create`, `update` and `remove`. The `review` list
+identifies local project settings or workflows that differ from the generated
+defaults. Compare these files with a separate build before adopting new checks.
+Preview builds in temporary storage and leaves the consumer unchanged.
+
+Apply the reviewed checkout, verify the result and inspect the consumer diff.
+Include untracked files in the review before committing.
+
+```sh
+mise run adopt --root ../target-project --profile personal --apply
+mise run verify --root ../target-project
+git -C ../target-project status --short
+git -C ../target-project diff
+```
+
+With the pinned Deno already available, `deno task --frozen-lockfile adopt`
+and `deno task --frozen-lockfile install:verify` accept the same arguments.
+
+For the next update, fetch the collection and check out the reviewed commit.
+Repeat the preview and apply commands with the same profile. The report includes
+the previous source revision. Applying the same unchanged revision again yields
+empty create, update and remove lists. Commit the resulting files together so
+a revert can restore the prior installation. Run the consumer checks below and
+confirm host loading before relying on the update.
+
+The first install appends a managed block to each existing startup file.
+Subsequent updates replace only that block. Guidance checks cover links inside
+the block. The consumer owns its surrounding prose and links. The installer
+creates missing project bindings on first use and preserves existing ones.
+Existing policy must pass schema validation and select the requested profile.
+
+The two native catalogs must be empty or belong to a verified installation.
+An unmanaged file, a symbolic link on a managed path, an edited managed block
+or a missing installed file stops the update. Resolve ownership or restore the
+verified version from project history before retrying. For a project with a
+separate catalog owner, use the individual skill route below.
+
+Apply stages files in `.guidance-update/` under the consumer root. The filesystem
+must support local hard links. Each publication uses a vacant path, then the
+installer verifies the result. A failure rolls back earlier writes. After an
+interruption or incomplete rollback, the directory blocks another invocation.
+Confirm no writer is active. Save a copy of the directory, compare
+`changes.json` with current file hashes and recover displaced originals from
+`previous/`. Remove a newly created file only if its bytes match the planned
+digest. Keep conflicting edits for manual review. If the journal is absent,
+publication had not started or cleanup had already begun. Verify the project
+against its history before clearing the directory and previewing again.
+
+## Inspect the complete generated layout
+
+For an isolated build, choose a new output directory. From a verified checkout,
+replace `FULL_COMMIT_SHA` with its full commit.
 
 ```sh
 deno task install:build --out ../guidance-install --ref FULL_COMMIT_SHA --profile personal
@@ -33,6 +89,7 @@ research and compatibility procedure.
 | `.agents/` | Holds maintained skills, guides, references, handbook, source routes, licensing and the copied checker tasks. |
 | `.claude/` | Contains a generated regular-file adapter with skills and their complete shared resources for native Claude discovery. |
 | `.config/guidance/project.json` | Holds project-owned profile and checker choices outside shared source. |
+| `.github/workflows/guidance.yml` | Provides a project-owned workflow for integrity, documentation and changed-source checks. |
 
 Merge with existing root instructions deliberately. Keep their scope,
 project-specific rules and recorded authorization. Do not replace an existing
@@ -169,18 +226,17 @@ storage links do not belong in a public guidance package.
 
 ## Use a reproducible guidance toolchain
 
-The source collection's `mise.toml` pins the same Deno version as CI. From its
-root, `mise install` prepares that tool and `mise run check` executes independent
-lint, type, format, validation and test tasks. The existing Deno lockfile remains
-the dependency authority. Native Deno commands remain an alternative at the
-same version. A fresh cache needs the relevant registry access.
+The source collection's `mise.toml` pins Deno for the tooling and Node for
+evaluation fixtures. From its root, `mise install` prepares both runtimes.
+Run `mise run check` for the source checks. CI uses the same frozen Deno task
+graph and reuses downloaded dependencies. A fresh cache needs registry access.
 
 A generated installation includes `.agents/mise.toml`, isolated from the consumer's
 existing root toolchain. To run its integrity and documentation gates, enter
 `.agents/` and run `mise install`, then `mise run check`. Run `mise run project`
 for changed-source checks against the consumer's current HEAD, or pass
-`--base BASE_REVISION` for a review comparison. These are guidance checks, not
-replacement product tests. Keep required checks uncached unless their complete
+`--base BASE_REVISION` for a review comparison. Run the product's own tests
+separately. Keep required checks uncached unless their complete
 inputs and admissible results can be proved. Deno still reuses its dependency
 cache. The consumer must adopt the gates into its own local tasks and required CI.
 
