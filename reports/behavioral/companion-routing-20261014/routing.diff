@@ -1,0 +1,282 @@
+--- before/deliver-software/SKILL.md
++++ after/deliver-software/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: deliver-software
+-description: Apply software engineering standards while planning, changing, testing, documenting, reviewing, refactoring, or verifying a repository. Use for ordinary code and test changes, naming and folder decisions, schema/type contracts, TSDoc, technical prose, migrations, and completion evidence. Compose with the affected domain skills and deno-software when Deno contracts matter. Owns one integrated plan and verdict; it is not limited to release or publication work.
++description: Apply software engineering standards while planning, changing, testing, documenting, reviewing, refactoring, or verifying a repository. Use for ordinary code and test changes, naming and folder decisions, schema/type contracts, TSDoc, technical prose, migrations, and completion evidence. Compose with the affected domain skills and deno-software for work run or tested with Deno, or Deno/JSR package and export decisions. Owns one integrated plan and verdict; it is not limited to release or publication work.
+ ---
+ 
+ # Deliver Software
+@@ -19,7 +19,11 @@
+ Own the general delivery lifecycle when a domain skill is also active. Let the
+ domain skill own changing APIs, configuration grammar, compatibility contracts,
+ and domain-specific verification. Discover once, produce one integrated plan,
+-and report one completion verdict. For ambiguous migrations and refactors, read
++and report one completion verdict. Select `deno-software` when manifests, tasks,
++tests, or the requested consumer establish Deno as a runtime/toolchain, including
++ordinary logic changes that will use those tasks. Deno/JSR dependency, export,
++and publication reviews also need its package contract; TypeScript alone does
++not establish Deno. For ambiguous migrations and refactors, read
+ [delivery cases](references/cases.md).
+ 
+ Apply a compact routing layer over the bundled engineering instructions. Load the
+--- before/deliver-software/guides/applying-standards.md
++++ after/deliver-software/guides/applying-standards.md
+@@ -23,12 +23,20 @@
+ | Persisted execution, replay, claims, recovery | `build-workflows` |
+ | Site content, feeds, rendering, publishing | `build-sites` |
+ | URL/cache/session/local state and product flows | `build-web-apps` |
+-| Shared browser semantics, renderer, assets, motion execution | `build-web` |
++| Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
+ | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
+ | Generator, CI/task, build or release tooling | `build-devtools` |
+-| Deno runtime, permissions, manifests or package artifacts | `deno-software` |
++| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+ | Exact Okikio/Core package API or utility programming model | `use-okikio` |
+ | Material dependency choice or integration | `explore-ecosystems` |
++
++Domain, renderer, and runtime are independent choices. A Solid application
++regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
++`deliver-software`: state placement does not settle tracked reads or the test
++execution contract. Add `design-interfaces` only if visual judgment is requested.
++Read the selected companion SKILL files before making their decisions; knowing
++a framework or command already does not replace the installed guidance. A
++byte-identical copy of this application guide needs only one read per task.
+ 
+ Do not activate a skill for incidental mentions. Calling a known query helper
+ does not necessarily change data architecture. Touching `.tsx` does not identify
+--- before/build-apis/guides/applying-standards.md
++++ after/build-apis/guides/applying-standards.md
+@@ -23,12 +23,20 @@
+ | Persisted execution, replay, claims, recovery | `build-workflows` |
+ | Site content, feeds, rendering, publishing | `build-sites` |
+ | URL/cache/session/local state and product flows | `build-web-apps` |
+-| Shared browser semantics, renderer, assets, motion execution | `build-web` |
++| Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
+ | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
+ | Generator, CI/task, build or release tooling | `build-devtools` |
+-| Deno runtime, permissions, manifests or package artifacts | `deno-software` |
++| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+ | Exact Okikio/Core package API or utility programming model | `use-okikio` |
+ | Material dependency choice or integration | `explore-ecosystems` |
++
++Domain, renderer, and runtime are independent choices. A Solid application
++regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
++`deliver-software`: state placement does not settle tracked reads or the test
++execution contract. Add `design-interfaces` only if visual judgment is requested.
++Read the selected companion SKILL files before making their decisions; knowing
++a framework or command already does not replace the installed guidance. A
++byte-identical copy of this application guide needs only one read per task.
+ 
+ Do not activate a skill for incidental mentions. Calling a known query helper
+ does not necessarily change data architecture. Touching `.tsx` does not identify
+--- before/build-web/SKILL.md
++++ after/build-web/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: build-web
+-description: Classify, design, implement, review, diagnose, or verify web work that spans content sites, stateful applications, server rendering, interactive islands, design systems, accessibility, motion, browser lifecycles, and shared frontend infrastructure. Use for hybrid or cross-surface web architecture and for shared renderer, component, asset, security, design, and browser-verification decisions. Prefer build-sites for a clearly content-first site and build-web-apps for a clearly stateful product application. Compose with design-interfaces when visual hierarchy, layout, or polish changes.
++description: Classify, design, implement, review, diagnose, or verify web work that spans content sites, stateful applications, server rendering, interactive islands, design systems, accessibility, motion, browser lifecycles, and shared frontend infrastructure. Use for hybrid or cross-surface web architecture and for shared renderer, component, asset, security, design, and browser-verification decisions. Compose with build-sites for content publishing or build-web-apps for application state; retain this skill for renderer semantics, accessibility, and browser verification even within one application. Compose with design-interfaces when visual hierarchy, layout, or polish changes.
+ ---
+ 
+ # Build web systems
+@@ -15,8 +15,8 @@
+ public runtime APIs. If a companion is absent, use the bundled compact defaults
+ and inspect local instructions rather than inventing unavailable guidance.
+ 
+-Use this skill when the important decision crosses a single site or application
+-surface. It is the shared web owner for renderer choice, browser behavior,
++Use this skill for renderer or browser contracts within one surface as well as
++across surfaces. It is the shared web owner for renderer choice, browser behavior,
+ component-system integration, design and motion quality, asset delivery,
+ security, accessibility, and cross-surface verification.
+ 
+--- before/build-web/guides/applying-standards.md
++++ after/build-web/guides/applying-standards.md
+@@ -23,12 +23,20 @@
+ | Persisted execution, replay, claims, recovery | `build-workflows` |
+ | Site content, feeds, rendering, publishing | `build-sites` |
+ | URL/cache/session/local state and product flows | `build-web-apps` |
+-| Shared browser semantics, renderer, assets, motion execution | `build-web` |
++| Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
+ | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
+ | Generator, CI/task, build or release tooling | `build-devtools` |
+-| Deno runtime, permissions, manifests or package artifacts | `deno-software` |
++| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+ | Exact Okikio/Core package API or utility programming model | `use-okikio` |
+ | Material dependency choice or integration | `explore-ecosystems` |
++
++Domain, renderer, and runtime are independent choices. A Solid application
++regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
++`deliver-software`: state placement does not settle tracked reads or the test
++execution contract. Add `design-interfaces` only if visual judgment is requested.
++Read the selected companion SKILL files before making their decisions; knowing
++a framework or command already does not replace the installed guidance. A
++byte-identical copy of this application guide needs only one read per task.
+ 
+ Do not activate a skill for incidental mentions. Calling a known query helper
+ does not necessarily change data architecture. Touching `.tsx` does not identify
+--- before/build-web-apps/SKILL.md
++++ after/build-web-apps/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: build-web-apps
+-description: Design, implement, refactor, review, diagnose, or verify stateful web applications with routing, URL state, server functions, remote query caches, sessions, authorization, local interaction state, complex forms, tables, virtualization, product UI, accessibility, and browser lifecycles. Use especially when SolidJS, TanStack Start/Router/Query/Form/Table/Virtual, Better Auth, Zod, Zaidan, Kobalte, Corvu, shadcn-style generation, or Solid Primitives are installed or under review. Do not use as the primary skill for a content-only marketing or documentation site. Compose with design-interfaces when visual hierarchy, layout, or polish changes.
++description: Design, implement, refactor, review, diagnose, or verify stateful web applications with routing, URL state, server functions, remote query caches, sessions, authorization, local interaction state, complex forms, tables, virtualization, product UI, accessibility, and browser lifecycles. Use especially when SolidJS, TanStack Start/Router/Query/Form/Table/Virtual, Better Auth, Zod, Zaidan, Kobalte, Corvu, shadcn-style generation, or Solid Primitives are installed or under review. Do not use as the primary skill for a content-only marketing or documentation site. Compose with build-web for renderer reactivity, browser semantics, accessibility, and their verification, including a single-app logic fix. Add deno-software when Deno runs the repository or its tests, and design-interfaces when visual hierarchy, layout, or polish changes.
+ ---
+ 
+ # Build stateful web applications
+@@ -17,8 +17,13 @@
+ 
+ This skill owns state placement and product interaction across routes, server
+ calls, remote caches, sessions, forms, tables, local UI, and browser lifetimes.
+-When `build-web` is active, consume its shared renderer, component, motion,
+-security, and browser map. `deliver-software` owns repository completion.
++Select `build-web` when the task changes or verifies renderer reactivity,
++component lifetimes, browser semantics, keyboard/focus behavior, or browser
++security, even in one application. Application state and renderer behavior are
++separate decisions; load both owners before editing a reactive computation.
++A server-only cache-key review need not load browser guidance. Select
++`deno-software` when Deno runs the repository or tests, even when no manifest
++changes. `deliver-software` owns repository completion.
+ 
+ For visual creation, redesign, or polish, select `design-interfaces` when
+ installed. It owns visual judgment; this skill retains its implementation
+--- before/build-web-apps/guides/applying-standards.md
++++ after/build-web-apps/guides/applying-standards.md
+@@ -23,12 +23,20 @@
+ | Persisted execution, replay, claims, recovery | `build-workflows` |
+ | Site content, feeds, rendering, publishing | `build-sites` |
+ | URL/cache/session/local state and product flows | `build-web-apps` |
+-| Shared browser semantics, renderer, assets, motion execution | `build-web` |
++| Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
+ | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
+ | Generator, CI/task, build or release tooling | `build-devtools` |
+-| Deno runtime, permissions, manifests or package artifacts | `deno-software` |
++| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+ | Exact Okikio/Core package API or utility programming model | `use-okikio` |
+ | Material dependency choice or integration | `explore-ecosystems` |
++
++Domain, renderer, and runtime are independent choices. A Solid application
++regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
++`deliver-software`: state placement does not settle tracked reads or the test
++execution contract. Add `design-interfaces` only if visual judgment is requested.
++Read the selected companion SKILL files before making their decisions; knowing
++a framework or command already does not replace the installed guidance. A
++byte-identical copy of this application guide needs only one read per task.
+ 
+ Do not activate a skill for incidental mentions. Calling a known query helper
+ does not necessarily change data architecture. Touching `.tsx` does not identify
+--- before/deno-software/SKILL.md
++++ after/deno-software/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: deno-software
+-description: Deliver complete Deno 2 software. Use for Deno repositories, deno.json or deno.jsonc, Deno workspaces, JSR packages, Node projects adopting Deno, CLIs, servers, libraries, scripts, compiled binaries, desktop apps, migrations, refactors, reviews, debugging, testing, benchmarking, publishing, CI, security, permissions, dependency management, and architecture decisions. Inspects the repository first, chooses the correct Deno/package mode, implements the whole change, removes obsolete paths, and validates behavior with current Deno tooling.
++description: Apply Deno 2 runtime, toolchain, test, package, and permission contracts alongside the affected domain skill, including ordinary code changes run or tested with Deno without manifest edits. Use for Deno repositories, deno.json or deno.jsonc, Deno workspaces, JSR packages, Node projects adopting Deno, CLIs, servers, libraries, scripts, compiled binaries, desktop apps, migrations, refactors, reviews, debugging, testing, benchmarking, publishing, CI, security, permissions, dependency management, and architecture decisions. Inspects the repository first, chooses the correct Deno/package mode, implements the whole change, removes obsolete paths, and validates behavior with current Deno tooling.
+ license: MIT
+ metadata:
+   author: Okiki Ojo
+--- before/deno-software/guides/applying-standards.md
++++ after/deno-software/guides/applying-standards.md
+@@ -23,12 +23,20 @@
+ | Persisted execution, replay, claims, recovery | `build-workflows` |
+ | Site content, feeds, rendering, publishing | `build-sites` |
+ | URL/cache/session/local state and product flows | `build-web-apps` |
+-| Shared browser semantics, renderer, assets, motion execution | `build-web` |
++| Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
+ | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
+ | Generator, CI/task, build or release tooling | `build-devtools` |
+-| Deno runtime, permissions, manifests or package artifacts | `deno-software` |
++| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+ | Exact Okikio/Core package API or utility programming model | `use-okikio` |
+ | Material dependency choice or integration | `explore-ecosystems` |
++
++Domain, renderer, and runtime are independent choices. A Solid application
++regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
++`deliver-software`: state placement does not settle tracked reads or the test
++execution contract. Add `design-interfaces` only if visual judgment is requested.
++Read the selected companion SKILL files before making their decisions; knowing
++a framework or command already does not replace the installed guidance. A
++byte-identical copy of this application guide needs only one read per task.
+ 
+ Do not activate a skill for incidental mentions. Calling a known query helper
+ does not necessarily change data architecture. Touching `.tsx` does not identify
+--- before/design-interfaces/SKILL.md
++++ after/design-interfaces/SKILL.md
+@@ -15,8 +15,9 @@
+ apply conventions by purpose. If installed, `deliver-software` owns code,
+ tests, naming, documentation, and delivery. This skill owns visual judgment;
+ `build-sites` owns publishing and `build-web-apps` owns application state.
+-Use `build-web` when semantics, renderer, motion execution, or browser resources
+-also change. A visual review does not authorize implementation.
++Use `build-web` when the task changes or verifies semantics, renderer, motion
++execution, keyboard/focus behavior, or browser resources. Verification planning
++also needs that owner even when the visible design is only a proposal. A visual review does not authorize implementation.
+ 
+ ## Establish the brief
+ 
+--- before/design-interfaces/guides/applying-standards.md
++++ after/design-interfaces/guides/applying-standards.md
+@@ -23,12 +23,20 @@
+ | Persisted execution, replay, claims, recovery | `build-workflows` |
+ | Site content, feeds, rendering, publishing | `build-sites` |
+ | URL/cache/session/local state and product flows | `build-web-apps` |
+-| Shared browser semantics, renderer, assets, motion execution | `build-web` |
++| Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
+ | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
+ | Generator, CI/task, build or release tooling | `build-devtools` |
+-| Deno runtime, permissions, manifests or package artifacts | `deno-software` |
++| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+ | Exact Okikio/Core package API or utility programming model | `use-okikio` |
+ | Material dependency choice or integration | `explore-ecosystems` |
++
++Domain, renderer, and runtime are independent choices. A Solid application
++regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
++`deliver-software`: state placement does not settle tracked reads or the test
++execution contract. Add `design-interfaces` only if visual judgment is requested.
++Read the selected companion SKILL files before making their decisions; knowing
++a framework or command already does not replace the installed guidance. A
++byte-identical copy of this application guide needs only one read per task.
+ 
+ Do not activate a skill for incidental mentions. Calling a known query helper
+ does not necessarily change data architecture. Touching `.tsx` does not identify
+--- before/use-okikio/SKILL.md
++++ after/use-okikio/SKILL.md
+@@ -21,7 +21,9 @@
+ 
+ This skill owns exact personal-library knowledge and recurring project patterns.
+ It does not replace the API, library, data, workflow, CLI, web, or delivery skill
+-that owns the implementation domain.
++that owns the implementation domain. Select `deno-software` for Deno/JSR
++consumer exports or publication decisions and for work run/tested with Deno;
++knowing the utility API does not resolve those package/runtime contracts.
+ 
+ ## Package status gate
+ 
+--- before/use-okikio/guides/applying-standards.md
++++ after/use-okikio/guides/applying-standards.md
+@@ -23,12 +23,20 @@
+ | Persisted execution, replay, claims, recovery | `build-workflows` |
+ | Site content, feeds, rendering, publishing | `build-sites` |
+ | URL/cache/session/local state and product flows | `build-web-apps` |
+-| Shared browser semantics, renderer, assets, motion execution | `build-web` |
++| Renderer reactivity/lifetimes, browser semantics, keyboard/focus verification, assets or motion execution, even in one app | `build-web` |
+ | Layout, hierarchy, visual direction, interface polish | `design-interfaces` |
+ | Generator, CI/task, build or release tooling | `build-devtools` |
+-| Deno runtime, permissions, manifests or package artifacts | `deno-software` |
++| Code run/tested by Deno, Deno/JSR imports/exports/publication, permissions or package artifacts; no manifest edit required | `deno-software` |
+ | Exact Okikio/Core package API or utility programming model | `use-okikio` |
+ | Material dependency choice or integration | `explore-ecosystems` |
++
++Domain, renderer, and runtime are independent choices. A Solid application
++regression run by Deno needs `build-web-apps`, `build-web`, `deno-software`, and
++`deliver-software`: state placement does not settle tracked reads or the test
++execution contract. Add `design-interfaces` only if visual judgment is requested.
++Read the selected companion SKILL files before making their decisions; knowing
++a framework or command already does not replace the installed guidance. A
++byte-identical copy of this application guide needs only one read per task.
+ 
+ Do not activate a skill for incidental mentions. Calling a known query helper
+ does not necessarily change data architecture. Touching `.tsx` does not identify

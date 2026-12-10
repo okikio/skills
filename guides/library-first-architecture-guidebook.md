@@ -16,6 +16,18 @@
 
 # Executive handoff
 
+## Apply the model to current capabilities
+
+The corrective examples address a CLI-shaped extraction; they do not prohibit
+verified Context, Task, resource, endpoint, or workflow programming models.
+Name what each concept owns and inspect its actual public contract. Current
+The current `okikio/utils` workspace separates definitions, bindings,
+compilation, runtime lifetime, and host transport. Its generic mechanisms live
+in `packages/*`; ownership does not require a literal `utils/` directory. A coherent local
+Task does not become a durable engine, and a compiled service does not need an
+application-wide stage registry. Preserve the consumer's actual recovery claim
+and use the smallest independently useful level.
+
 ## The problem this guide addresses
 
 A CLI was built first. Later, parts of the CLI were extracted into packages and reusable functions. The result became rigid and difficult to reason about.

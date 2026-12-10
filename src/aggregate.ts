@@ -30,6 +30,12 @@ export const SelectionMetricSchema = z.strictObject({
 });
 export type SelectionMetricType = z.infer<typeof SelectionMetricSchema>;
 
+/** Required-read coverage with optional supporting reads counted separately. */
+export const ReferenceMetricSchema = SelectionMetricSchema.extend({
+  supportingRead: z.number().int().nonnegative(),
+});
+export type ReferenceMetricType = z.infer<typeof ReferenceMetricSchema>;
+
 /** Score families derived from exact case metadata and normalized rollout data. */
 export const ReportMetricsSchema = z.strictObject({
   /** Fraction of all rollouts whose complete deterministic/qualitative contract passed. */
@@ -54,8 +60,8 @@ export const ReportMetricsSchema = z.strictObject({
   fixture: MetricSchema.optional(),
   /** Micro-averaged expected-versus-observed skill activation. */
   activation: SelectionMetricSchema,
-  /** Micro-averaged required-versus-observed reference loading. */
-  references: SelectionMetricSchema,
+  /** Required reads earn recall; declared support is neutral; other reads are false positives. */
+  references: ReferenceMetricSchema,
   /** Rate of explicit forbidden-skill/reference or negative-assertion violations. */
   prohibitedOutcome: MetricSchema.optional(),
   /** Failure rate over cases explicitly tagged `anti-hallucination`. */
@@ -102,7 +108,7 @@ export type RunKeyType = z.infer<typeof RunKeySchema>;
  * frozen evidence in one paired artifact.
  */
 export const AggregateReportSchema = z.strictObject({
-  schemaVersion: z.literal(4),
+  schemaVersion: z.literal(5),
   phase: z.enum(["evaluate", "release"]),
   reportId: z.string().min(1),
   createdAt: z.iso.datetime(),
@@ -162,8 +168,10 @@ export const AggregateReportSchema = z.strictObject({
   }
   const installed = [...value.installedSkills].sort();
   const revisions = Object.keys(value.installedSkillRevisions).sort();
-  if (installed.length !== revisions.length ||
-    installed.some((skill, index) => skill !== revisions[index])) {
+  if (
+    installed.length !== revisions.length ||
+    installed.some((skill, index) => skill !== revisions[index])
+  ) {
     context.addIssue({
       code: "custom",
       message: "installedSkillRevisions must match installedSkills exactly",
@@ -177,7 +185,9 @@ export const AggregateReportSchema = z.strictObject({
       path: ["caseIds"],
     });
   }
-  const runIdentities = value.runKeys.map((key) => `${key.seed}:${key.repetition}`);
+  const runIdentities = value.runKeys.map((key) =>
+    `${key.seed}:${key.repetition}`
+  );
   if (new Set(runIdentities).size !== runIdentities.length) {
     context.addIssue({
       code: "custom",
@@ -237,16 +247,19 @@ export const AggregateReportSchema = z.strictObject({
   ) {
     context.addIssue({
       code: "custom",
-      message: "configured judge reports require judgeHost and judgeAdapterVersion",
+      message:
+        "configured judge reports require judgeHost and judgeAdapterVersion",
       path: ["judgeModelId"],
     });
   }
-  if (!judgeConfigured && [
-    value.judgeHost,
-    value.judgeModel,
-    value.judgeModelVersion,
-    value.judgeAdapterVersion,
-  ].some((item) => item !== undefined)) {
+  if (
+    !judgeConfigured && [
+      value.judgeHost,
+      value.judgeModel,
+      value.judgeModelVersion,
+      value.judgeAdapterVersion,
+    ].some((item) => item !== undefined)
+  ) {
     context.addIssue({
       code: "custom",
       message: "judge identity requires judgeModelId",
@@ -267,26 +280,36 @@ export const AggregateReportSchema = z.strictObject({
       path: ["metrics", "frozen"],
     });
   }
-  if (value.judgeModelId !== undefined && value.metrics.invalidRun.value === 0 &&
+  if (
+    value.judgeModelId !== undefined && value.metrics.invalidRun.value === 0 &&
     (value.judgeHost === undefined || value.judgeModel === undefined ||
-      value.judgeModelVersion === undefined || value.judgeAdapterVersion === undefined)) {
+      value.judgeModelVersion === undefined ||
+      value.judgeAdapterVersion === undefined)
+  ) {
     context.addIssue({
       code: "custom",
       message: "valid judged reports require complete judge identity",
       path: ["judgeModelId"],
     });
   }
-  if (value.targetSkillRevision === null && value.installedSkills.includes(value.targetSkill)) {
+  if (
+    value.targetSkillRevision === null &&
+    value.installedSkills.includes(value.targetSkill)
+  ) {
     context.addIssue({
       code: "custom",
       message: "an installed target skill requires targetSkillRevision",
       path: ["targetSkillRevision"],
     });
   }
-  if (value.targetSkillRevision !== null && !value.installedSkills.includes(value.targetSkill)) {
+  if (
+    value.targetSkillRevision !== null &&
+    !value.installedSkills.includes(value.targetSkill)
+  ) {
     context.addIssue({
       code: "custom",
-      message: "targetSkillRevision must be null when the target skill is omitted",
+      message:
+        "targetSkillRevision must be null when the target skill is omitted",
       path: ["targetSkillRevision"],
     });
   }

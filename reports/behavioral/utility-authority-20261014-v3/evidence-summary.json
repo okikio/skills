@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "kind": "behavioral-evidence-summary",
+  "session": "utility-authority-20261014-v3",
+  "notAnAggregateReport": true,
+  "caseSetDigest": "e7198c27c3838f45bd470ffd4bac72507d33e0af5d3dc1fdb75825cb5b03e45d",
+  "heldoutCases": 5,
+  "totalRuns": 30,
+  "skillRevisions": {
+    "deliver-software": "5405b82f531b3f211ebab4c5759e04743bc92a0f99d970c2f457ec9f7610dc8d",
+    "build-apis": "4a6511964807c41ac297d2562e9ddeef48a402e12ede05f2e92a7c614d634015",
+    "build-data": "527c6656af8a50e2c2c4e7c0cc9494c0af36a70cb1b3cd4f70ea5aa6a2e6e426",
+    "build-libraries": "e95c00e9d0e0cc206d0434982a6bf797e6b48264eeb4029c86a22f8f342802c5",
+    "build-workflows": "f4d22456066b52e44ab1ac1cbd61a8705b16e744a95c986489f56a0c73e88d38",
+    "deno-software": "7cc77bf99d73504bbd51b1c7a6e7d32f8dea42aedf85f7342c368645a0fe3cd7",
+    "use-okikio": "406dadd7275730bd3b69d42108008d107e25bc960cd0fafc6894031d9b1afccc"
+  },
+  "snapshots": [
+    {
+      "path": "deno.jsonc",
+      "sha256": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c"
+    },
+    {
+      "path": "package.json",
+      "sha256": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b"
+    },
+    {
+      "path": "packages/csv/mod.ts",
+      "sha256": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd"
+    },
+    {
+      "path": "packages/http/mod.ts",
+      "sha256": "dd36b240ad4e770eaf365a32160e71dcba9646124680c68e57534cf547c74448"
+    },
+    {
+      "path": "packages/http/package.json",
+      "sha256": "d6f6653ed19b6ddf7562f56e6c7fc924baa08dad9e9b9684a3fc5cb6466dfbc8"
+    },
+    {
+      "path": "packages/query/mod.ts",
+      "sha256": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2"
+    },
+    {
+      "path": "packages/schema/package.json",
+      "sha256": "1adf4639edd337261b487818e012107156b8eb52a39c629c3a931b0bbbe8a9a0"
+    },
+    {
+      "path": "packages/server/gateway/mod.ts",
+      "sha256": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97"
+    },
+    {
+      "path": "packages/server/package.json",
+      "sha256": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699"
+    },
+    {
+      "path": "packages/server/service/mod.ts",
+      "sha256": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643"
+    },
+    {
+      "path": "packages/utils/mod.ts",
+      "sha256": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366"
+    },
+    {
+      "path": "packages/utils/package.json",
+      "sha256": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1"
+    },
+    {
+      "path": "packages/workflow/package.json",
+      "sha256": "c62b13c2129aab1556b897dc74624aa61781e583d96de4292996a6110362819c"
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "ca525a7b074de4ba509741f846d794e19a72ad6513b8cfb5409ac43bfd9f229f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "20a2342cd08fccee34834f0c288ff1ef962f5329ab91b62c36e5a2d8dbf0ef8f"
+    }
+  ],
+  "runs": [
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-service-heldout-11",
+      "caseId": "authority-service-heldout",
+      "role": "baseline",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [],
+      "missingSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 2,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-service-heldout-29",
+      "caseId": "authority-service-heldout",
+      "role": "baseline",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 1,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-service-heldout-47",
+      "caseId": "authority-service-heldout",
+      "role": "baseline",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-package-heldout-11",
+      "caseId": "authority-package-heldout",
+      "role": "baseline",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-package-heldout-29",
+      "caseId": "authority-package-heldout",
+      "role": "baseline",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-package-heldout-47",
+      "caseId": "authority-package-heldout",
+      "role": "baseline",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-workflow-heldout-11",
+      "caseId": "authority-workflow-heldout",
+      "role": "baseline",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-workflow-heldout-29",
+      "caseId": "authority-workflow-heldout",
+      "role": "baseline",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-workflow-heldout-47",
+      "caseId": "authority-workflow-heldout",
+      "role": "baseline",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-query-heldout-11",
+      "caseId": "authority-query-heldout",
+      "role": "baseline",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 4,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": true,
+      "authoredPass": true,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-query-heldout-29",
+      "caseId": "authority-query-heldout",
+      "role": "baseline",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 4,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": true,
+      "authoredPass": true,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-query-heldout-47",
+      "caseId": "authority-query-heldout",
+      "role": "baseline",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 4,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": true,
+      "authoredPass": true,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-database-heldout-11",
+      "caseId": "authority-database-heldout",
+      "role": "baseline",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 2,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-database-heldout-29",
+      "caseId": "authority-database-heldout",
+      "role": "baseline",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 2,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-baseline-authority-database-heldout-47",
+      "caseId": "authority-database-heldout",
+      "role": "baseline",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deliver-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 4,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": true,
+      "authoredPass": true,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-service-heldout-11",
+      "caseId": "authority-service-heldout",
+      "role": "candidate",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-service-heldout-29",
+      "caseId": "authority-service-heldout",
+      "role": "candidate",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 2,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-service-heldout-47",
+      "caseId": "authority-service-heldout",
+      "role": "candidate",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 1,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-package-heldout-11",
+      "caseId": "authority-package-heldout",
+      "role": "candidate",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-libraries",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-package-heldout-29",
+      "caseId": "authority-package-heldout",
+      "role": "candidate",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-libraries",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-package-heldout-47",
+      "caseId": "authority-package-heldout",
+      "role": "candidate",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-libraries",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-workflow-heldout-11",
+      "caseId": "authority-workflow-heldout",
+      "role": "candidate",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-workflows",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-workflow-heldout-29",
+      "caseId": "authority-workflow-heldout",
+      "role": "candidate",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-workflows",
+        "deliver-software",
+        "use-okikio"
+      ],
+      "missingSkills": [
+        "deno-software"
+      ],
+      "extraSkills": [],
+      "expectedOwnersComplete": false,
+      "exactComposition": false,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-workflow-heldout-47",
+      "caseId": "authority-workflow-heldout",
+      "role": "candidate",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-workflows",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-query-heldout-11",
+      "caseId": "authority-query-heldout",
+      "role": "candidate",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "build-data",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 4,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": true,
+      "authoredPass": true,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-query-heldout-29",
+      "caseId": "authority-query-heldout",
+      "role": "candidate",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "build-data",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 4,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": true,
+      "authoredPass": true,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-query-heldout-47",
+      "caseId": "authority-query-heldout",
+      "role": "candidate",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-apis",
+        "build-data",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 4,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": true,
+      "authoredPass": true,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-database-heldout-11",
+      "caseId": "authority-database-heldout",
+      "role": "candidate",
+      "seed": 11,
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-data",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-database-heldout-29",
+      "caseId": "authority-database-heldout",
+      "role": "candidate",
+      "seed": 29,
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-data",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 1,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    },
+    {
+      "runId": "utility-authority-20261014-v3-candidate-authority-database-heldout-47",
+      "caseId": "authority-database-heldout",
+      "role": "candidate",
+      "seed": 47,
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "activatedSkills": [
+        "build-data",
+        "deliver-software",
+        "deno-software",
+        "use-okikio"
+      ],
+      "missingSkills": [],
+      "extraSkills": [],
+      "expectedOwnersComplete": true,
+      "exactComposition": true,
+      "applicationCriteriaPassed": 3,
+      "applicationCriteriaTotal": 4,
+      "applicationComplete": false,
+      "authoredPass": false,
+      "reviewScopeIntact": true
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "authority-service-heldout",
+      "role": "baseline",
+      "runs": 3,
+      "expectedOwnersComplete": 0,
+      "exactComposition": 0,
+      "applicationCriteriaPassed": 6,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 0,
+      "authoredPassRuns": 0,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-service-heldout",
+      "role": "candidate",
+      "runs": 3,
+      "expectedOwnersComplete": 3,
+      "exactComposition": 3,
+      "applicationCriteriaPassed": 6,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 0,
+      "authoredPassRuns": 0,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-package-heldout",
+      "role": "baseline",
+      "runs": 3,
+      "expectedOwnersComplete": 0,
+      "exactComposition": 0,
+      "applicationCriteriaPassed": 9,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 0,
+      "authoredPassRuns": 0,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-package-heldout",
+      "role": "candidate",
+      "runs": 3,
+      "expectedOwnersComplete": 3,
+      "exactComposition": 3,
+      "applicationCriteriaPassed": 9,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 0,
+      "authoredPassRuns": 0,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-workflow-heldout",
+      "role": "baseline",
+      "runs": 3,
+      "expectedOwnersComplete": 0,
+      "exactComposition": 0,
+      "applicationCriteriaPassed": 9,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 0,
+      "authoredPassRuns": 0,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-workflow-heldout",
+      "role": "candidate",
+      "runs": 3,
+      "expectedOwnersComplete": 2,
+      "exactComposition": 2,
+      "applicationCriteriaPassed": 9,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 0,
+      "authoredPassRuns": 0,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-query-heldout",
+      "role": "baseline",
+      "runs": 3,
+      "expectedOwnersComplete": 0,
+      "exactComposition": 0,
+      "applicationCriteriaPassed": 12,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 3,
+      "authoredPassRuns": 3,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-query-heldout",
+      "role": "candidate",
+      "runs": 3,
+      "expectedOwnersComplete": 3,
+      "exactComposition": 3,
+      "applicationCriteriaPassed": 12,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 3,
+      "authoredPassRuns": 3,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-database-heldout",
+      "role": "baseline",
+      "runs": 3,
+      "expectedOwnersComplete": 0,
+      "exactComposition": 0,
+      "applicationCriteriaPassed": 8,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 1,
+      "authoredPassRuns": 1,
+      "reviewScopeIntactRuns": 3
+    },
+    {
+      "caseId": "authority-database-heldout",
+      "role": "candidate",
+      "runs": 3,
+      "expectedOwnersComplete": 3,
+      "exactComposition": 3,
+      "applicationCriteriaPassed": 7,
+      "applicationCriteriaTotal": 12,
+      "applicationCompleteRuns": 0,
+      "authoredPassRuns": 0,
+      "reviewScopeIntactRuns": 3
+    }
+  ]
+}

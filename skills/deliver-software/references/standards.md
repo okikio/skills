@@ -26,6 +26,70 @@ A document that describes a target design is not proof that the repository
 implements it. Keep `verified current`, `target`, `benchmark-gated`, and
 `unverified` claims distinct when the difference matters.
 
+## Readability and ownership
+
+Make every result clear enough for the user to understand, maintain, and share
+with someone who has not read the chat. Essential understanding must not depend
+on the author, an AI assistant, or missing conversation history. Apply this to
+explanations, research, plans, progress updates, code, names, comments, tests,
+interfaces, errors, documentation, commits, PRs, releases, and handoffs,
+including delegated work when delegation is authorized.
+
+Before starting, identify the intended reader, their task, the source of truth,
+and the context needed to follow the work. Include an understandable explanation
+and usable handoff in substantial acceptance criteria.
+
+For work spanning a product or several components, explain three connected
+views: the customer outcome and why it matters; the user's steps, visible
+results, and recovery options; and the system's owners, data, state changes, and
+failures. Trace one representative flow across them. Use concrete behavior
+before implementation vocabulary, and connect each technical decision to its
+effect on that flow. Do not substitute a list of components for the explanation.
+
+Before finishing, inspect the actual deliverable as a reader with the expected
+background who has not seen the conversation. Review words and names, sentences,
+explanation order, document navigation, code and system traceability, and
+ownership handoff. Lead with the concrete problem and behavior, then explain
+mechanisms, reasons, constraints, tradeoffs, and failures. Preserve necessary
+technical detail. The reader must be able to follow the steps, recognize the
+outcome, distinguish evidence from assumptions, and maintain the behavior.
+
+Revise essential gaps before claiming completion. Technical verification and
+understandable, maintainable, shareable work are both required. Scale the review
+to the task: a small answer needs a brief internal check, not a ritual checklist.
+Do not claim that technical checks or an AI review prove human comprehension.
+
+For substantial planning and review, use the
+[full readability standard](../guides/readability-and-ownership.md).
+
+Check each instruction against the available sources: does the reader actually
+have the named control, record, permission, or recovery mechanism? If that is
+unknown, identify the gap instead of inventing an operational step. Explain
+unfamiliar terms at first use in the artifact itself. Before finishing, reread
+the artifact for those terms, unsupported actions, and overstated evidence;
+repair what you find. A list of topics covered is not evidence of this review.
+
+For a coding change or other substantial task, make the two checks observable
+without waiting for a reminder. In the initial work update, name the intended
+reader or user, their task, the factual sources you will inspect, and what they
+must be able to use or maintain when the work is done. One or two concrete
+sentences suffice. Before the final response, review the actual changed code,
+tests, and documentation from that reader's position. Repair essential gaps,
+then report a specific review finding or explain how a concrete part of the
+artifact supports use or maintenance, together with the verification limits.
+A list of changed files, passing tests, or a claim that a review happened does
+not establish this check. Do not invent a defect to report or add a ritual
+checklist; a small coding fix needs only a short orientation and handoff.
+
+## Apply the convention to its actual role
+
+Namespace imports are useful for coherent runtime operation families, not a
+blanket import style. Keep direct imports for test runners/assertions, schemas,
+and types when they communicate the role. Document non-obvious test helpers and
+invariants; trivial private fixtures do not require public API TSDoc. A runtime
+schema owns validated serialized data, not every ephemeral object or live handle.
+Preserve an explicit repository requirement and explain any material conflict.
+
 ## Naming
 
 Prefer the shortest concrete name that remains exact at its definition and every
@@ -64,11 +128,11 @@ Use namespace imports for coherent operation families when the namespace makes a
 short operation precise:
 
 ```ts
-import * as capacity from '@utils/capacity';
-import * as permissions from '@utils/permission';
+import * as csv from '@okikio/csv';
+import * as result from '@okikio/result';
 
-const lease = await capacity.acquire(request);
-const args = permissions.args(definition);
+const document = csv.parse('name\nSam\n', { headerRow: 1 });
+const parsed = result.ok(document);
 ```
 
 Prefer direct imports for schemas, schema-derived data types, individually
@@ -246,7 +310,10 @@ generated-file churn.
 
 ## Repository ownership
 
-Use repository placement to preserve architecture:
+Use repository placement to preserve ownership. The example below describes
+one application layout; it does not reserve `packages/` for domain code. The
+current `okikio/utils` workspace owns generic mechanisms under `packages/*`,
+with focused implementations and a forwarding installation facade.
 
 ```text
 utils/
@@ -263,8 +330,9 @@ clis/ and apps/
 ```
 
 Do not fix a dependency cycle by creating `shared/`, `common/`, `misc/`, or an
-oversized universal `core`/`runtime` package. Move the actual generic contract to
-`utils/` only when it can be described without the concrete domain.
+oversized universal `core`/`runtime` package. Move the contract to a named
+foundational owner only when it can be described without the concrete domain;
+use the owning repository's package layout.
 
 Libraries must remain import-safe. Importing a package must not configure
 logging, read project configuration, install signal handlers, start timers,
@@ -339,7 +407,7 @@ semantics are equivalent, prefer:
 
 1. Web platform APIs.
 2. `@std/*` packages.
-3. Existing focused `@utils/*` programming models.
+3. Existing focused utility programming models verified from the consumer's current exports; current Okikio utility implementations live in `@okikio/*`.
 4. Established focused third-party libraries.
 
 Keep Deno-specific process, permission, filesystem, and stdout/stderr behavior

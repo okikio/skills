@@ -1,5 +1,15 @@
 # Storage ownership and authority
 
+## Snapshot scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+local Task control, recorded workflow instructions, and durable external
+execution have distinct owners and guarantees. Inspect the selected package and
+adapter; apply transaction, authorization, and recovery criteria to the actual
+claim. Dated application observations do not establish current package defects,
+public exports, required folder layouts, or a need for a workflow engine.
+
+
 Use this reference before introducing, removing, or integrating a database, search engine, graph store, cache, artifact format, or queue. The goal is not to assign one fashionable product per workload. The goal is to name the authority, guarantees, failure path, recovery path, and operational owner for every fact.
 
 ## Contents
@@ -149,7 +159,7 @@ Tenant authority belongs in server-controlled policy and the authoritative schem
 - propagate tenant moves and membership revocations explicitly;
 - inventory every projection and artifact affected by deletion/export requests.
 
-The retained finance schema uses organization identifiers and composite keys across `auth`, `finance`, and `workflows`. That is useful observed design evidence, but it does not prove every query enforces organization policy. Inspect query call sites and request authorization separately.
+A schema can enforce organization-scoped relationships with composite keys. It cannot prove every query enforces the caller's organization policy. Inspect query call sites and request authorization separately; use the consuming application's domain names.
 
 ## Lifecycle and resource ownership
 
@@ -163,7 +173,7 @@ For every runtime client, identify:
 - cancellation of in-flight requests;
 - test replacement/fake interface.
 
-The retained finance `createDatabase()` creates a `postgres.js` client and returns only the Drizzle wrapper. That shape can obscure `client.end()` from the composition root. A production design can return `{ db, client, close }`, accept an externally owned client, or otherwise make shutdown reachable. Do not claim graceful shutdown from a wrapper type alone.
+A database factory that returns only a query wrapper can hide the driver's close operation. Expose a disposable owner, an explicit close handle, or an injected borrowed client. Test shutdown at the composition root; a wrapper type alone does not establish graceful cleanup.
 
 Global logging or environment reads are separate owners. Database construction must not silently configure the application's logger or require environment access at import time. Preserve the consumer's selected owners.
 

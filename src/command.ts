@@ -26,6 +26,8 @@ export type CallOptionsType = {
   readonly env?: Readonly<Record<string, string>>;
   /** Remove the parent environment before applying `env`. */
   readonly clearEnv?: boolean;
+  /** Optional UTF-8 request piped to stdin; absent closes stdin immediately. */
+  readonly stdin?: string;
   /** Maximum wall-clock time before termination begins. */
   readonly timeoutMs: number;
   /** Maximum retained bytes for each output stream. */
@@ -104,12 +106,19 @@ export async function call(
     cwd: options.cwd,
     env: options.env ? { ...options.env } : undefined,
     clearEnv: options.clearEnv ?? false,
+    stdin: options.stdin === undefined ? "null" : "piped",
     stdout: "piped",
     stderr: "piped",
   }).spawn();
 
   const stdout = capture(child.stdout, options.outputBytes);
   const stderr = capture(child.stderr, options.outputBytes);
+  const input = options.stdin === undefined
+    ? Promise.resolve()
+    : new Response(options.stdin).body!.pipeTo(child.stdin).catch(() => {
+      // A failed/terminated child can close its pipe before reading the request.
+      // Its exit status and timeout remain authoritative.
+    });
   let timedOut = false;
   let forceTimer: ReturnType<typeof setTimeout> | undefined;
   const timer = setTimeout(() => {
@@ -137,6 +146,7 @@ export async function call(
       child.status,
       stdout,
       stderr,
+      input,
     ]);
     return {
       code: status.code,

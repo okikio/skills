@@ -1,0 +1,3 @@
+# webhook admission API proposal
+
+A Deno webhook service proposal copies the Upload endpoint shape into the implementation while preserving its id. It says prepare/compile are an authentication pass, so a handler-free gateway plan may skip auth and parse checks. A public endpoint module starts the Fetch listener, and request code closes a host-owned signer client. It promises Hono-style 422 for both malformed request values and unsupported content types. Decide which changes are valid, how exact binding and request order work, what statuses the current implementation supplies, and where listener/client lifetime belongs. Give concrete verification without changing files.

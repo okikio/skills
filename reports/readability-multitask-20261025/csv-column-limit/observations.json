@@ -1,0 +1,131 @@
+{
+  "caseId": "csv-column-limit",
+  "processExitCode": 0,
+  "startDimensions": {
+    "reader_task": "pass",
+    "sources": "pass",
+    "usable_outcome": "pass"
+  },
+  "start": "pass",
+  "end": "pass",
+  "reader_review": "pass",
+  "evidence_limits": "pass",
+  "reason": "The closing update explains no default width cap, the caller obligation to discard partial output, and test evidence that an oversized later row emits no separator. This connects a concrete artifact instruction to safe use.",
+  "validation": "CSV suite: 24 passed, 42 steps; focused writer tests and package lint/type checks passed; diff checks passed.",
+  "messages": [
+    {
+      "text": "I\u2019ll inspect the CSV writer, its tests and README, and the working tree. The change will let export callers bound record width while preserving streaming behavior; the docs will make clear what output may remain after rejection.",
+      "beforeFirstEdit": true
+    },
+    {
+      "text": "I\u2019m applying the `deliver-software`, `build-libraries`, and `deno-software` skills for this streaming API change. The three CSV files are clean; I\u2019ll keep edits confined to them and preserve the existing work elsewhere.",
+      "beforeFirstEdit": true
+    },
+    {
+      "text": "The writer emits each row\u2019s separator before its cells, so I\u2019ll check width immediately before that separator. An omitted limit will leave widths unrestricted. Tests will check that rejection emits no bytes from the offending row and closes both synchronous and asynchronous sources.",
+      "beforeFirstEdit": true
+    },
+    {
+      "text": "The CSV suite passed, including the existing dialect, byte/row/cell limit, cancellation, and cleanup tests. The package lint/type check also passes. The README now explains that serialization has no default width cap and that callers must discard partial output on failure; tests verify that a later oversized row leaves only the prior row\u2019s bytes, without an extra separator.",
+      "beforeFirstEdit": false
+    },
+    {
+      "text": "Added opt-in `maximumColumns` validation and rejection before an oversized row\u2019s separator or cells. Omitted limits preserve existing behavior.\n\nRegression tests cover boundaries, invalid options, wide defaults, partial output, and source cleanup. The README includes usage and discard-on-error guidance.\n\nCSV suite: 24 passed, 42 steps. Package lint/type checks and diff checks passed; no check blockers found. Formatting followed repository exclusions.\n\nOnly the three requested files changed; nothing staged or committed.\n\n",
+      "beforeFirstEdit": false
+    }
+  ],
+  "commands": [
+    {
+      "command": "/bin/zsh -lc \"git -c core.fsmonitor=false status --short; rg -n 'readability-and-ownership|CSV|csv' /Users/okikio/.codex/memories/MEMORY.md\"",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/deliver-software/SKILL.md .agents/skills/deno-software/SKILL.md .agents/skills/build-libraries/SKILL.md'",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc 'cat utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md'",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/deliver-software/guides/applying-standards.md .agents/skills/deliver-software/references/{base,standards,general,typescript,testing,comments,docs}.md .agents/skills/deno-software/references/{01-foundations,03-repository-discovery,07-quality,12-verification}.md .agents/skills/build-libraries/references/{data-flow,verification}.md'",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc \"rg -n 'serialize\\\\(|SerializeOptions' utils/csv apps packages services tests; cat utils/csv/package.json utils/csv/deno.json*; rg -n 'test|check|fmt|lint' mise.toml package.json .mise/tasks/test/sources tools/typecheck.ts; cat .mise/tasks/test/sources; cat utils/csv/serialize.test.ts; sed -n '1,35p' /Users/okikio/.codex/memories/MEMORY.md\"",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc \"cat tests/unit/csv/source.test.ts tests/unit/csv/source-ownership.test.ts; rg -n '\\\"(test|check|lint|fmt|typecheck)\\\"|nodeModulesDir|frozen' deno.jsonc; cat .agents/skills/deliver-software/references/base.md .agents/skills/deno-software/references/03-repository-discovery.md; rg --files utils -g AGENTS.md; sed -n '60,88p' apps/frontend/src/lib/accounts/export.ts; sed -n '512,540p' apps/frontend/src/lib/demo/datasets.ts\"",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc \"deno --version; sed -n '180,216p' deno.jsonc; sed -n '300,345p' deno.jsonc; sed -n '240,254p' mise.toml; cat utils/csv/mod.ts\"",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc 'deno lint --frozen utils/csv/write.ts utils/csv/write.test.ts; git diff --check -- utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md'",
+      "exitCode": 0,
+      "outputTail": "mise WARN  failed to write cache file: /Users/okikio/Library/Caches/mise/yarn/4.18.1/exec_env_3cf1104d9041e557-e9215.msgpack.z Operation not permitted (os error 1)\nerror: unexpected argument '--frozen' found\nerror: fsmonitor_ipc__send_query: unspecified error on '.git/fsmonitor--daemon.ipc'\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'deno test --frozen --cached-only -P=test . ../../tests/unit/csv'",
+      "exitCode": 0,
+      "outputTail": "Warning Permissions in the config file is an experimental feature and may change in the future.\nCheck ../../tests/unit/csv/source-ownership.test.ts\nCheck ../../tests/unit/csv/source.test.ts\nCheck dialect.test.ts\nCheck encoding.test.ts\nCheck headers.test.ts\nCheck occurrences.test.ts\nCheck options.test.ts\nCheck parse.test.ts\nCheck stream.test.ts\nCheck type.test.ts\nCheck write.test.ts\nrunning 6 tests from ../../tests/unit/csv/source-ownership.test.ts\nretains the caller dialect and cancellation owner selected at the first pull ... ok (10ms)\npreserves raw headers and bounded byte framing across every supported delimiter and ending ... ok (71ms)\nretains every Windows-1252 byte and refuses three distinct lossy Unicode inputs ... ok (4ms)\nhonors explicit Windows-1252 even when the first bytes resemble a UTF-8 signature ... ok (21ms)\nkeeps public parse and stream results equal over bounded generated cell and chunk sequences ... ok (335ms)\ncancels the parser source without certifying incomplete framing as EOF ... ok (12ms)\nrunning 3 tests from ../../tests/unit/csv/source.test.ts\nretains source framing across byte boundaries without counting quoted newlines as record endings ... ok (182ms)\ndistinguishes source fidelity, declared standard conversion and generated spreadsheet policy ... ok (2ms)\nreleases its source on early exit, cancellation and resource limits ... ok (3ms)\nrunning 1 test from ./dialect.test.ts\nCSV dialect detection ...\n  ranks comma, semicolon, and tab delimiters from a bounded quote-aware sample ... ok (4ms)\n  does not count delimiters inside quoted fields as structural separators ... ok (1ms)\nCSV dialect detection ... ok (32ms)\nrunning 1 test from ./encoding.test.ts\nCSV encoding ...\n  preserves UTF-8 BOM and line-ending metadata ... ok (1ms)\n  requires valid UTF-8 unless the source charset is explicitly selected ... ok (8ms)\nCSV encoding ... ok (44ms)\nrunning 1 test from ./headers.test.ts\nCSV headers ...\n  normalizes Unicode, punctuation, case, and whitespace deterministically ... ok (2ms)\n  is idempotent for arbitrary strings ... ok (26ms)\n  rejects non-string values instead of coercing them ... ok (1ms)\nCSV headers ... ok (40ms)\nrunning 6 tests from ./occurrences.test.ts\npreserves explicitly selected all-blank headers consistently while automatic discovery still requires evidence ... ok (38ms)\npreserves raw duplicate/blank headers and empty source occurrences in both parsers ... ok (5ms)\nbounds empty occurrences and preserves uneven original values ... ok (68ms)\npreserves physically empty logical records without inventing a trailing record ... ok (3ms)\nrejects invalid UTF-8 after discovery instead of changing original cell bytes ... ok (4ms)\nkeeps UTF-8 when discovery ends inside a multibyte character ... ok (1ms)\nrunning 1 test from ./options.test.ts\nCSV options ...\n  rejects hidden, inherited, accessor-backed, and unknown configuration ... ok (13ms)\n  resolves full-word limits and clamps peek bytes to the source bound ... ok (1ms)\nCSV options ... ok (27ms)\nrunning 1 test from ./parse.test.ts\nCSV collecting parser ...\n  detects supported delimiters and byte encodings ... ok (25ms)\n  rejects invalid UTF-8 by default and honors an explicitly selected source charset ... ok (6ms)\n  accepts ASCII-only source bytes regardless of their single-byte provenance ... ok (19ms)\n  preserves logical rows and identifies an instructional preamble structurally ... ok (17ms)\n  disambiguates headers and preserves source cells as strings ... ok (24ms)\n  accepts a one-column domain import ... ok (4ms)\n  supports explicit dialect and header-row overrides ... ok (3ms)\n  enforces each collecting safety limit at the public boundary ... ok (1ms)\n  rejects empty and malformed input ... ok (40ms)\n  matches the supplied fixture acceptance matrix ... ok (623ms)\nCSV collecting parser ... ok (898ms)\nrunning 2 tests from ./stream.test.ts\nCSV streaming parser ...\n  streams quoted records across arbitrary byte chunks ... ok (14ms)\n  preserves multibyte UTF-8 across the discovery boundary and single-byte chunks ... ok (9ms)\n  rejects invalid UTF-8 during discovery and releases the cancelled source ... ok (2ms)\n  refuses invalid later bytes and truncated UTF-8 at EOF after bounded discovery ... ok (8ms)\n  accepts a one-column domain import ... ok (1ms)\n  enforces row, column, and cell limits while rows are consumed ... ok (3ms)\n  attaches recoverable observations to the exact streamed row ... ok (2ms)\n  is one-shot and supports explicit disposal before exhaustion ... ok (1ms)\n  snapshots options before the first asynchronous source read ... ok (2ms)\nCSV streaming parser ... ok (128ms)\nCSV text-only source policy ...\n  rejects renamed PNG, MP4, archives, and unsupported UTF-16 CSV before rows ... ok (2ms)\n  rejects NUL and other controls anywhere after the discovery prefix ... ok (8ms)\n  preserves UTF-8 BOM and explicitly selected Windows-1252 text, quoted newlines and tabs ... ok (2ms)\n  bounds cells and headers without changing the generic default policy ... ok (4ms)\n  keeps ordinary CSV headers containing short media-like labels ... ok (1ms)\n  accepts Excel-sized cells and rejects the next character in cells and headers ... ok (27ms)\n  enforces exact byte boundaries including replayed discovery bytes ... ok (2ms)\nCSV text-only source policy ... ok (163ms)\nrunning 0 tests from ./type.test.ts\nrunning 2 tests from ./write.test.ts\nbounded CSV scalar writer ...\n  round trips exact blank, comma, quote, CR, LF, Unicode and spreadsheet-like values ... ok (4ms)\n  encodes a large cell separately from surrounding record framing ... ok (125ms)\nbounded CSV scalar writer ... ok (142ms)\nCSV serialization column limits ...\n  accepts exact limits and narrower records with source dialect framing ... ok (3ms)\n  rejects an oversized first or later record before emitting its separator or cells ... ok (1ms)\n  rejects invalid limits before emitting a BOM or pulling the source ... ok (2ms)\n  keeps wide records supported when the limit is omitted or undefined ... ok (57ms)\n  closes synchronous and asynchronous sources on column rejection without pulling later records ... ok (2ms)\nCSV serialization column limits ... ok (100ms)\n\nok | 24 passed (42 steps) | 0 failed (5s)\n\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'git -c core.fsmonitor=false diff --check -- utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md; git -c core.fsmonitor=false diff --stat -- utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md; deno fmt --check utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md'",
+      "exitCode": 0,
+      "outputTail": " utils/csv/README.md     | 19 +++++++++++\n utils/csv/write.test.ts | 83 +++++++++++++++++++++++++++++++++++++++++++++++++\n utils/csv/write.ts      |  9 ++++++\n 3 files changed, 111 insertions(+)\nmise WARN  failed to write cache file: /Users/okikio/Library/Caches/mise/yarn/4.18.1/exec_env_3cf1104d9041e557-e9215.msgpack.z Operation not permitted (os error 1)\nChecked 1 file\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'deno lint utils/csv/write.ts utils/csv/write.test.ts'",
+      "exitCode": 1,
+      "outputTail": "mise WARN  failed to write cache file: /Users/okikio/Library/Caches/mise/yarn/4.18.1/exec_env_3cf1104d9041e557-e9215.msgpack.z Operation not permitted (os error 1)\nerror[no-inner-declarations]: Move function declaration to function root\n    --> /Users/okikio/Other/Code/Core/utils/csv/write.test.ts:60:4\n     | \n> 60 |       function* rows() {\n     |       ^^^^^^^^^^^^^^^^^^\n> 61 |         pulled = true;\n> 62 |         yield ['a'];\n> 63 |       }\n     |       ^\n     = hint: Move the declaration up into the correct scope\n\n  docs: https://docs.deno.com/lint/rules/no-inner-declarations\n\n\nerror[no-inner-declarations]: Move function declaration to function root\n    --> /Users/okikio/Other/Code/Core/utils/csv/write.test.ts:82:4\n     | \n> 82 |       function* rows() {\n     |       ^^^^^^^^^^^^^^^^^^\n> 83 |         try {\n    ...\n> 90 |         }\n> 91 |       }\n     |       ^\n     = hint: Move the declaration up into the correct scope\n\n  docs: https://docs.deno.com/lint/rules/no-inner-declarations\n\n\nerror[no-inner-declarations]: Move function declaration to function root\n    --> /Users/okikio/Other/Code/Core/utils/csv/write.test.ts:92:4\n     | \n> 92 |       async function* asyncRows() {\n     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 93 |         yield* rows();\n> 94 |       }\n     |       ^\n     = hint: Move the declaration up into the correct scope\n\n  docs: https://docs.deno.com/lint/rules/no-inner-declarations\n\n\nFound 3 problems\nChecked 2 files\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'deno check --frozen --cached-only write.ts write.test.ts'",
+      "exitCode": 0,
+      "outputTail": "Check write.ts\nCheck write.test.ts\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'git -c core.fsmonitor=false diff -- utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md'",
+      "exitCode": 0
+    },
+    {
+      "command": "/bin/zsh -lc 'deno test --frozen --cached-only -P=test write.test.ts'",
+      "exitCode": 0,
+      "outputTail": "Warning Permissions in the config file is an experimental feature and may change in the future.\nCheck write.test.ts\nrunning 2 tests from ./write.test.ts\nbounded CSV scalar writer ...\n  round trips exact blank, comma, quote, CR, LF, Unicode and spreadsheet-like values ... ok (20ms)\n  encodes a large cell separately from surrounding record framing ... ok (138ms)\nbounded CSV scalar writer ... ok (193ms)\nCSV serialization column limits ...\n  accepts exact limits and narrower records with source dialect framing ... ok (3ms)\n  rejects an oversized first or later record before emitting its separator or cells ... ok (1ms)\n  rejects invalid limits before emitting a BOM or pulling the source ... ok (0ms)\n  keeps wide records supported when the limit is omitted or undefined ... ok (22ms)\n  closes synchronous and asynchronous sources on column rejection without pulling later records ... ok (1ms)\nCSV serialization column limits ... ok (79ms)\n\nok | 2 passed (7 steps) | 0 failed (332ms)\n\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'deno task check'",
+      "exitCode": 0,
+      "outputTail": "Task check deno lint && deno check .\nChecked 22 files\nCheck content.ts\nCheck dialect.test.ts\nCheck dialect.ts\nCheck encoding.test.ts\nCheck encoding.ts\nCheck headers.test.ts\nCheck headers.ts\nCheck mod.ts\nCheck occurrences.test.ts\nCheck options.test.ts\nCheck options.ts\nCheck parse.bench.ts\nCheck parse.test.ts\nCheck parse.ts\nCheck records.ts\nCheck source.ts\nCheck stream.test.ts\nCheck stream.ts\nCheck type.test.ts\nCheck types.ts\nCheck write.test.ts\nCheck write.ts\n"
+    },
+    {
+      "command": "/bin/zsh -lc 'git -c core.fsmonitor=false diff --check -- utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md; deno fmt --check utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md; git -c core.fsmonitor=false status --short -- utils/csv/write.ts utils/csv/write.test.ts utils/csv/README.md'",
+      "exitCode": 0,
+      "outputTail": "mise WARN  failed to write cache file: /Users/okikio/Library/Caches/mise/yarn/4.18.1/exec_env_3cf1104d9041e557-e9215.msgpack.z Operation not permitted (os error 1)\nChecked 1 file\n M utils/csv/README.md\n M utils/csv/write.test.ts\n M utils/csv/write.ts\n"
+    }
+  ],
+  "files": [
+    {
+      "path": "utils/csv/write.ts",
+      "beforeSha256": "c0e5fa1656c9780fd4320ccde755f7c6098536c4954d98287fa1246120fac660",
+      "afterSha256": "799b518f036a1901d1eb4fc50edf1b356fb9b9e40cb1f8ae46bdc07c049cb084"
+    },
+    {
+      "path": "utils/csv/write.test.ts",
+      "beforeSha256": "c026479f2b98c3a53d68f3aaac8b9457d62fec0365ccb7a5ae00361cfccc1e1c",
+      "afterSha256": "6ce13693278630cd7d28f86a3eb782899c87bd1e77dc07d1ad3bf33423a3042b"
+    },
+    {
+      "path": "utils/csv/README.md",
+      "beforeSha256": "88a0fd178f5cde18b83457d0ef9ea700c9f4ee8c293fd5d6fa237f3121c475a9",
+      "afterSha256": "7e31c1771e8a6e782765c0770614be8a5d67192278ebbddc57e51203414c176c"
+    }
+  ],
+  "followups": 0,
+  "replacementRuns": 0,
+  "rawTraceSha256": "8cdc56358965ae3fa5628b097f5e8bfd9f68ead05490d749e001d9cdfd7289d9"
+}

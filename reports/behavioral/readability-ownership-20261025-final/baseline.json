@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 5,
+  "phase": "evaluate",
+  "reportId": "e8069668-61b3-43d8-a5b8-101dfbc079cf",
+  "createdAt": "2026-10-25T17:39:09.245Z",
+  "gitRevision": "babc13dc0a876e8379c5e409ad05d15f4becd85b+working-tree",
+  "benchmarkId": "readability-ownership-20261025",
+  "optimizationUnit": "root-router",
+  "targetSkill": "deliver-software",
+  "targetSkillRevision": null,
+  "modelId": "codex-target",
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "modelVersion": "unreported",
+  "adapterVersion": "codex-native-6",
+  "judgeModelId": "codex-judge",
+  "judgeHost": "codex",
+  "judgeModel": "gpt-6-astra",
+  "judgeModelVersion": "unreported",
+  "judgeAdapterVersion": "codex-native-6",
+  "variantRole": "baseline",
+  "variantId": "readability-ownership-20261025-baseline",
+  "installedSkills": [],
+  "installedSkillRevisions": {},
+  "caseSetDigest": "22ea85a8ab5cb030131813c3bba2f6fddc8cfc073f29dfd695d1de59a63492fc",
+  "caseIds": [
+    "readability-deliver-software-valid-unseen-20261025"
+  ],
+  "runKeys": [
+    {
+      "seed": 11,
+      "repetition": 0
+    },
+    {
+      "seed": 23,
+      "repetition": 1
+    },
+    {
+      "seed": 47,
+      "repetition": 2
+    }
+  ],
+  "runCount": 3,
+  "metrics": {
+    "taskSuccess": {
+      "value": 0,
+      "samples": 3
+    },
+    "invalidRun": {
+      "value": 0,
+      "samples": 3
+    },
+    "validUnseen": {
+      "value": 0.5714285714285714,
+      "samples": 3
+    },
+    "activation": {
+      "precision": 1,
+      "recall": 0,
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 3
+    },
+    "references": {
+      "precision": 1,
+      "recall": 0,
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 15,
+      "supportingRead": 0
+    }
+  },
+  "cost": {
+    "targetDurationMs": {
+      "value": 24989.659167,
+      "samples": 3
+    },
+    "judgeDurationMs": {
+      "value": 17307.489763333335,
+      "samples": 3
+    },
+    "toolCalls": {
+      "value": 1.3333333333333333,
+      "samples": 3
+    },
+    "commands": {
+      "value": 1.3333333333333333,
+      "samples": 3
+    },
+    "outputCharacters": {
+      "value": 2077.3333333333335,
+      "samples": 3
+    },
+    "inputTokens": {
+      "value": 38233,
+      "samples": 3
+    },
+    "outputTokens": {
+      "value": 526.6666666666666,
+      "samples": 3
+    },
+    "judgeInputTokens": {
+      "value": 16532.666666666668,
+      "samples": 3
+    },
+    "judgeOutputTokens": {
+      "value": 392.3333333333333,
+      "samples": 3
+    },
+    "changedFiles": {
+      "value": 0,
+      "samples": 3
+    },
+    "addedLines": {
+      "value": 0,
+      "samples": 3
+    },
+    "deletedLines": {
+      "value": 0,
+      "samples": 3
+    },
+    "targetSkillBytes": 0
+  }
+}

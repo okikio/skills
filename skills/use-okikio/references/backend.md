@@ -1,319 +1,153 @@
-# Okikio backend utilities and service-module architecture
+# Current Okikio utility workspace contracts
 
-Use this reference when working inside a retained Okikio finance-style repository or evaluating whether its private/workspace backend utilities should be reused. These are observed codebase capabilities, not presumed public packages. Verify manifests, exports, versions, and consumer imports before using any symbol.
+## One forward source, verified at the consumer
 
-## Contents
+The `okikio/utils` repository is the forward source of utility contracts. Its
+`packages/*` workspace contains generic mechanisms, not product-specific code.
+Core utilities and archived applications are context for an explicitly scoped
+migration or historical repair. Do not load their APIs as competing defaults.
 
-- Status and package identity
-- Complete service-module model
-- Endpoint contracts
-- Validation and Standard Schema seam
-- Response and Problem Details
-- Query utilities
-- Database and execution utilities
-- Auth and middleware utilities
-- Server composition
-- Integration sequence
-- Known counterexamples and repair
-- Test matrix
-- Executable verification
-- Deliberate exclusions
-- Sources and freshness
+| Consumer need | Public source | Contract |
+| --- | --- | --- |
+| Focused dependency | `packages/<name>/{deno.jsonc,package.json}` and public module | `@okikio/<name>` owns the implementation |
+| One application installation | `packages/utils/` | `@okikio/utils/<name>` forwards the focused entry |
+| Suite inventory | `@okikio/utils` root | Lightweight package-name data, not a barrel of operations |
+| Deliberately broad composition | `@okikio/utils/all` | Eager namespace graph |
 
-## Status and package identity
+The inspected packages are experimental `0.0.0`. Local manifests do not prove
+registry publication. Match the consumer's actual revision, runtime, and public
+entrypoint; a current default does not silently migrate an existing consumer.
 
-Observed private/workspace packages under the retained finance codebase include:
+Read the root README for a complete first operation, `docs/packaging.md` for
+public entry/side-effect contracts, and the focused package README and tests
+for the decision at hand. Generated API docs help discovery; confirm exports
+and implementation before adapting a signature.
 
-```text
-@utils/endpoint
-@utils/response
-@utils/query
-@utils/execution
-@utils/middleware
-@utils/server
-@utils/db
-@utils/auth
-@utils/workflows
-@utils/env
-```
-
-Do not install these names from a registry based on this guide. Before reuse:
-
-1. Inspect the consumer's workspace manifests and lockfile.
-2. Resolve the actual package path/version.
-3. Read its `deno.jsonc`/`package.json` export map and `mod.ts`.
-4. Confirm whether the code is source-imported, built, or published.
-5. Run import/type/runtime tests at the exact consumer revision.
-
-The current reference describes the uploaded new/old finance source as of 2026-07-17. Some files contain active repairs, experimental workflow work, and counterexamples.
-
-## Complete service-module model
-
-The retained guides define this target architecture:
+## Load the programming model
 
 ```text
-services/<service>/
-  endpoints/
-    <group>/
-      <action>/
-        definition.ts
-        handler.ts
-      mod.ts
-      index.ts            optional, plain route module only
-  workflows/              durable business orchestration only when real
-  activities/             side-effecting workflow units
-  runtime/                engine/layer/worker/registration wiring
-  domain/                 service domain schemas/rules/errors
-  data/                   repositories/storage-specific operations
-  mod.ts                  contract registry
-  index.ts                runtime registry and one service composition root
+import-safe definition -> exact implementation binding -> compilation
+  -> live owner -> ordinary request/operation -> terminal result + cleanup
 ```
 
-Ownership:
+This graph describes declared services, not a mandatory path for every utility.
+`csv.parse()` can return an ordinary document; a bounded mapper can return an
+async iterable; a Task handle controls work whose `done` carries the result.
+Choose by the value and lifetime needed, without loading unrelated machinery.
+This is a set of selectable capabilities, not one universal runtime object.
+A plain Fetch route can remain plain. Declared services add prepared checks.
+Compilation does not transpile code, open resources, bind a port, or prove
+that a deployed endpoint is reachable.
 
-| File/folder | Owns | Must not own |
-|---|---|---|
-| endpoint `definition.ts` | name, route, methods, request-source schemas, response contract | DB clients, auth sessions, workflow runtime |
-| endpoint `handler.ts` | route middleware, validated input, domain/workflow call, response mapping | root framework setup, import-time resources |
-| group/service `mod.ts` | aggregated `EndpointDefinitions` contract objects | server construction/side effects |
-| service `index.ts` | `EndpointHandlers`, one server, dependency middleware, route registration | reusable pure contract exports only |
-| `workflows/` | durable step ordering/retry/wait/compensation | HTTP details or worker bootstrap |
-| `activities/` | side effects with idempotency/retry contract | orchestration state machine |
-| `runtime/` | engine Layers/adapters, registration, worker host | product route copy |
+## HTTP and server ownership
 
-Do not create `workflows/activities/runtime` as empty architecture theatre. Add them only when durable behavior and deployment exist. `orchestrator/` is intentionally avoided because it can confuse business orchestration with runtime/client ownership.
+| Concept | Current focused owner | Role |
+| --- | --- | --- |
+| Input parsing, cookies, headers, success representations, RFC 9457 problems | `http/{request,cookie,response,problem}` | Protocol values and body completion |
+| Method/path/input/result definitions | `server/endpoint` | Import-safe API facts |
+| Context producers/consumers and lanes | `server/middleware` | Declared ordering and live callbacks |
+| Exact binding, graph checks, resource/request lifetime | `server/service` | `define -> implement -> compile -> create` |
+| Routing and optional host middleware | `server/http` | Native Request/Response composition |
+| Network forwarding | `server/gateway` | Imported route ownership and explicit forwarding policy |
+| Hono host | `hono` | Optional adapter; not the service compiler |
 
-## Endpoint contracts
+Use lower-case authoring fields (`id`, `path`, `query`, `responses`) and the
+actual method helper or operation API. `endpoint.handler()` binds exact imported
+definitions. The compiled runtime supplies validated `input`; adding a Hono
+validator to that path creates a second validation owner.
 
-The observed `defineEndpoint(...)` pattern preserves literal name, method, route, schema, and response types. Conceptual shape:
+Standard Schema controls runtime validation. Standard JSON Schema controls
+representations for documentation. Coerced input and output can differ. OpenAPI
+must use the selected service's resolved graph and version-supported projector,
+not a remembered generator signature.
 
-```ts
-export default defineEndpoint({
-  Name: 'list-accounts',
-  Route: '/organizations/:organization_id/accounts',
-  Methods: ['GET'] as const,
-  Schemas: {
-    Param: ParamSchema,
-    Query: QuerySchema,
-    Header: HeaderSchema,
-  },
-  Response: ResponseSchema,
-})
-```
+Responses are declared HTTP representations. Problems are public HTTP failures.
+Generic `result`, expected `failure`, unexpected diagnostic `fault`, and an HTTP
+problem have different roles. Do not rename or merge these concepts because
+their payloads look similar.
 
-Observed source kinds include JSON, Query, Param, Header, Form, and Cookie through endpoint/validation utilities. Verify the exact generic names and schema keys in current source.
+## Reuse the environment owner
 
-Handler shape:
+Inspect a consumer's existing `utils/env/` or forwarding module before adding
+runtime access. Current `@okikio/env` supplies record/merge sources and lazy
+`env.get(key)` reads; its Zod entry integrates typed configuration. Importing
+the source reads no environment value. The inspected `packages/env/source.ts`
+uses guarded `globalThis` Deno/process lookup, not a static Node module import;
+no matching host yields an empty source. Pass browser/edge bindings explicitly,
+parse once at composition, and inject typed values into shared code. Permission
+errors remain errors; do not hide them as missing configuration. A README that
+still names `getBuiltinModule` is not proof that this implementation uses it.
 
-```ts
-export const Middleware = [
-  createAuthOptionalContextMiddleware(auth),
-  createAuthRequiredContextMiddleware(auth),
-  createOrganizationRequiredContextMiddleware(),
-  createValidator('param', Definition.Schemas.Param),
-  createValidator('query', Definition.Schemas.Query),
-]
+## Verify focused exports and facade parity
 
-export const Handler = async (c) => {
-  const params = c.req.valid('param')
-  const query = c.req.valid('query')
-  // call domain/data/workflow capability
-}
-```
+Inspect the focused manifest and public module, then the matching facade export.
+Do not infer a public subpath from a source file or from another repository.
+At inspection, service authoring uses `define -> implement -> compile -> create`;
+`compileDefinition` is not a public service export. Server client and gateway
+OpenAPI subpaths are not declared. Generate service OpenAPI through the current
+service/endpoint public API. Telemetry adapters live under `@okikio/telemetry`,
+including `/server`, `/logtape`, and `/otel`; applications configure backends.
+HTTP exports `/webhook` and `/webhook/standard`; workflow exports `/dispatch`
+and `/history`; schema exports its root and `/types`, not `/zod`.
 
-Middleware must match every `c.req.valid(source)` call. A definition alone does not install validators. Route definition/handler/middleware mapping must be checked at startup and by a real request.
+Facade modules forward the same implementation. Verify export parity and
+representative bundles when changing packaging. A `sideEffects: false` flag
+alone proves neither import safety nor tree-shaking. Explicit Temporal/disposal
+polyfills belong at executable setup; pure ponyfill entries do not install
+globals or automatically initialize lifecycle consumers.
 
-## Validation and Standard Schema seam
+## Resource, policy, and consequence model
 
-The retained endpoint utilities include a `matchSchema(...)` pattern over Standard Schema's `~standard.validate`. This can keep endpoint definitions validator-neutral while an application uses Zod v4 or another Standard Schema implementation.
+Context owns/scopes lifetime, cancellation, deadline, clock, and identity. A
+resource collection owns created values; callers borrow them. Endpoint handler
+arguments separate `ctx`, `input`, `host`, and declared `resources`. Use actual
+typed resource resolution rather than an arbitrary dependency bag.
 
-Operational requirements:
+Requirements declare host policy; the host interprets active requirements.
+Permission, entitlement, quota, or placement are distinct families. Static
+reachability is metadata, not automatic admission to all reachable capabilities.
+Shared resource caching must not cache one actor's authorization for others.
 
-- confirm the object implements the installed Standard Schema contract;
-- handle sync and async validation results;
-- normalize issue paths/messages without losing source location;
-- keep transport decoding separate from domain validation;
-- map expected validation to a stable 400/422 contract;
-- treat validator exceptions/invalid implementations as internal defects;
-- infer types through the selected schema library's supported helper, not guessed properties.
+`effect` announces a declared side effect to an accepting emitter. It is not
+the Effect TypeScript runtime and is not optional telemetry. Acceptance means
+the chosen emitter accepted responsibility, not that every consequence finished.
+Atomic domain mutation plus effect acceptance needs the application's
+transaction/outbox contract. An in-memory emitter cannot prove crash durability.
 
-Do not force Zod when a consumer selected another Standard Schema implementation. Conversely, do not claim any object with a `parse` method is Standard Schema compatible.
+## Queries are checked data, not execution
 
-## Response and Problem Details
+Current query authoring starts with `query.define()`, field/operator policy,
+sort order, and pagination. A definition's `parse()` checks the request language;
+`encode()` returns its supported wire representation. An application adapter
+executes the checked data and must reject unsupported semantics. Do not infer
+SQL, SPARQL, tenant authorization, cursor consistency, or transactional behavior
+from successful query parsing.
 
-Observed `@utils/response` areas include:
+## Integration and proof
 
-- success helpers and schemas;
-- status codes;
-- error/problem helpers;
-- RFC 9457-style Problem Details;
-- problem type registries/docs/localization/trace extensions in current server integration.
+1. Resolve the current utility workspace/export and the consumer revision; label local/experimental/public status.
+2. Read the package's complete common-path example, then its public types.
+3. Trace the desired export into implementation, tests, and the real consumer.
+4. Compose only the required level; keep definitions inert and hosts explicit.
+5. Verify import/type inference and the actual request/operation, including the
+   changed rejection, identity, cancellation, and cleanup path.
+6. Verify the built/published artifact and runtime only when those are claimed.
 
-Model full response behavior:
-
-```text
-status + headers + payload/envelope
-```
-
-not payload alone. Stable problems should separate machine fields (`type`, `status`, stable extension codes) from localized display text (`title`, `detail`). Resolve request-specific `instance` and trace at the HTTP adapter. Do not return raw database/provider/stack messages.
-
-Verify actual exports before naming helpers such as `ok`, `accepted`, `badRequest`, `gone`, or `internalServerError`; these names are observed in uploaded source but may change or remain private.
-
-## Query utilities
-
-Observed `@utils/query` capabilities:
-
-- bracket/JSON/form filter adapters;
-- per-field operator/type/enum registries;
-- operators including equality/range/set/string/null;
-- filter count caps;
-- sort adapters/defaults/allowlists/tiebreakers;
-- simple and JSON:API-style field selection;
-- offset and signed HMAC cursor pagination;
-- query component disable flags;
-- exact/planned/estimated/no-count metadata;
-- composite endpoint query schemas;
-- extensive tests and benchmarks.
-
-Important caveats:
-
-- exact exports are workspace-private until confirmed;
-- empty allowlist semantics must be checked and should not expose arbitrary storage fields;
-- cursor schema inspected does not bind filter/resource context visibly;
-- query compilation remains storage-specific;
-- server-owned organization/resource filters must precede user filters;
-- type/schema success does not prove query plans or stable pagination.
-
-Compose with `build-apis/references/queries.md` and `build-data/references/queries.md` rather than copying these utilities blindly.
-
-## Database and execution utilities
-
-Observed `@utils/db` provides:
-
-- lazy `DATABASE_URL` validation;
-- `postgres.js` client construction;
-- Drizzle `postgres-js` wrapper with shared schema;
-- auth, finance, and workflow schema exports;
-- optional Drizzle query logger integration;
-- a central Drizzle re-export surface to avoid duplicate class identity;
-- Drizzle Kit config/migrations.
-
-Observed default choices include pool `max: 10` and `prepare: false`; derive consumer settings from actual topology. The current `createDatabase()` hides the underlying client inside the returned Drizzle wrapper, so close/drain ownership needs repair or an alternate factory before claiming graceful shutdown.
-
-Observed `@utils/execution` contains storage-specific execution helpers for Drizzle/database and SPARQL. The SPARQL implementation maps query filters/sorts/cursors into an `@okikio/sparql` builder and transport. Inspect it carefully: some special operators combine raw expression strings, date cursors may reduce precision, and term comparison semantics depend on the engine.
-
-## Auth and middleware utilities
-
-Observed auth utilities include server/client factories, framework-specific clients (React/Solid/Svelte/Vue/Lynx paths in source), environment parsing, routes, and Better Auth integration. Confirm exact plugins/options at installed Better Auth version.
-
-Observed middleware areas include:
-
-- authentication and optional/required context;
-- organization optional/required context;
-- correlation/trace/logger access;
-- DB context;
-- validation.
-
-Policy order:
-
-```text
-session identification
-  -> current user requirement
-  -> current organization membership/permission
-  -> resource belongs to authorized organization
-  -> validated public query/body
-  -> server-scoped data operation
-```
-
-Do not treat active organization stored in a session as timeless authorization. Revalidate according to sensitivity/long-lived stream policy.
-
-## Server composition
-
-The intended pattern is one `createServer(...)` call per service root. Root middleware can own request ID, correlation, diagnostics, CORS, security headers, timing, trailing slash policy, health, and final error handling. Service middleware adapts long-lived dependencies. Route middleware owns auth/policy/validation.
-
-Hono does not deduplicate middleware. Calling the root factory in nested groups can execute logging/correlation/CORS/timing twice.
-
-Current retained server counterexamples to repair before reuse:
-
-- default `cors: true` described as all origins;
-- module-scope `await configure(...)` for LogTape;
-- global logger configuration from a reusable package;
-- pretty JSON enabled by default in a production-optimized object;
-- literal `+` patch markers in a comment block;
-- import-time boot log.
-
-These violate import safety/configuration ownership and should not be normalized as “Okikio style.” If LogTape is selected, the application entrypoint configures it once and injects/uses categories; otherwise preserve the selected logger.
-
-## Integration sequence
-
-```text
-definition.ts declares public contract
-  -> mod.ts aggregates definitions without side effects
-  -> composition root parses config and constructs DB/auth/providers/runtime
-  -> index.ts maps definition names to handler modules
-  -> startup fails or marks unavailable for mismatches
-  -> root middleware installed once
-  -> route middleware establishes auth/policy/validation
-  -> handler calls domain/data/workflow capability
-  -> response helper emits declared status/headers/body
-  -> error mapper maps one stable problem and correlated diagnostic
-  -> shutdown drains and closes owned resources
-```
-
-## Known counterexamples and repair
-
-| Observed/candidate pattern | Why unsafe/incomplete | Repair |
-|---|---|---|
-| definition/handler exists | not necessarily registered/reachable | conformance plus real request |
-| nested `createServer()` | root middleware duplicates | one composition root |
-| `c.req.valid()` without validator | no runtime guarantee | matching middleware |
-| import-time LogTape configure | reusable module mutates global state | app entrypoint owns config |
-| wildcard CORS default | unsafe with credentials/private APIs | explicit origin/method/header policy |
-| DB wrapper hides client | shutdown handle missing | return/accept owned resource |
-| raw DB message in Problem | internal/security leak | stable mapping, redacted cause |
-| empty 200 stub | false capability | unregister/501/implement |
-| workflow folder without worker/runtime | architecture scaffold | prove durable path or remove |
-
-## Test matrix
-
-Test:
-
-- import `mod.ts`, definitions, schemas without env/network/global logger mutation;
-- all definition names/methods/routes unique;
-- every definition has one matching handler and declared middleware;
-- OpenAPI and runtime route inventories agree;
-- each request source validator and normalized output;
-- positive/negative auth and organization/resource policy;
-- middleware exact invocation count/order;
-- stable success and every problem response variant;
-- query filters/sorts/fields/cursors/counts and semantic compatibility;
-- DB/schema migration and pool close/drain;
-- SPARQL generated query/term behavior against the selected engine;
-- dependency timeout/cancellation/restart;
-- standalone boot, readiness, actual HTTP requests, and shutdown;
-- workflow trigger/status/cancel only when runtime capability is real.
-
-## Executable verification
-
-Use workspace-native tasks. At minimum:
-
-```bash
-deno check services/<service>/mod.ts services/<service>/index.ts
-deno test -P utils/endpoint utils/query utils/response utils/middleware utils/db
-```
-
-Adapt to actual task ownership and permissions. Boot the service with disposable dependencies, issue real requests for every route and negative policy, inspect route/OpenAPI registries, run migration and query integration, and confirm process exit after shutdown. Package-level type tests alone do not prove a service module.
-
-## Deliberate exclusions
-
-- Do not claim `@utils/*` packages are public/installable without registry/repository evidence.
-- Do not invent exports from remembered names; inspect `mod.ts` and export maps.
-- Do not force Zod, LogTape, Drizzle, Hono, Better Auth, Effect, or SPARQL into a consumer that selected another owner.
-- Do not copy known counterexamples as architecture.
-- Do not add workflow folders when work is synchronous/bounded and no durable runtime is selected.
-- Do not treat generated OpenAPI, definitions, or types as reachability proof.
-- Do not hide client lifetimes or configure process globals at import.
+Compose `build-apis` for service/gateway behavior, `build-libraries` for reusable
+API changes, `build-data` for query execution, and `build-workflows` for durable
+execution. This reference owns exact local identity, not all domain policy.
 
 ## Sources and freshness
 
-Grounded in the retained new/old finance service-module structure and authoring guides and the complete observed `utils/{endpoint,response,query,execution,middleware,server,db,auth,workflows,env}` sources, tests, benchmarks, schemas, manifests, and migrations, reviewed 2026-07-17. These are private/workspace observations unless a specific public package is independently verified. Several files contain experimental or incomplete paths; the status and counterexamples above are source-level findings, not accusations about a deployed service.
+Inspected 2026-10-14: `okikio/utils` root README, workspace manifests,
+`docs/{composition,packaging,server,testing}.md`, focused HTTP/server/schema/
+query/telemetry/Context/resource/Task/activity/workflow/effect public modules,
+and the relevant tests. Exact artifacts and digests live in the source ledger.
+No registry release, complete utility suite, or deployed service is certified.
+
+Before changing a contract, compare the current checkout/consumer revision with
+the recorded evidence, read changed exports and their implementation/tests, and
+refresh only affected claims. Run `deno task sources:verify --local` in this skills
+repository to detect registered local drift; matching hashes prove snapshot
+identity, not semantic correctness. Keep reference-only hash/date refreshes
+separate from changed behavioral rules and evaluate the latter.

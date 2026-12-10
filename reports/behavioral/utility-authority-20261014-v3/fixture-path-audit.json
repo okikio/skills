@@ -1,0 +1,15 @@
+{
+  "kind": "fixture-path-metadata-correction",
+  "notAnAggregateReport": true,
+  "reason": "Fixture identifiers resolve relative to evals/fixtures, not repository root. Startup failed before any adapter/model invocation.",
+  "oldFixture": "evals/fixtures/utils-authority",
+  "newFixture": "utils-authority",
+  "allNonFixtureCaseFieldsUnchanged": true,
+  "skillRevisionsUnchanged": true,
+  "sourceSnapshotBytesUnchanged": true,
+  "oldCaseSetDigest": "357fe2f73064c8fb2671b19b9f4db2e9d823e48ff8e3a72bdc1d73e528fa8dc4",
+  "newCaseSetDigest": "e7198c27c3838f45bd470ffd4bac72507d33e0af5d3dc1fdb75825cb5b03e45d",
+  "heldoutLockDigest": "f808cc250df9fe15f91239d0bf28ebd9977de89ce54ad3253f1453c354c8890f",
+  "modelRunsBeforeCorrection": 0,
+  "approval": "User explicitly approved this payload and both destinations on 2026-10-14; corrected path points to the identical approved 15-file snapshot."
+}

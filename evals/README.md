@@ -4,6 +4,11 @@ The suite measures marginal skill utility, not whether an answer sounds good.
 Every release compares identical tasks across no-skill, individual-skill, and
 composed-skill variants.
 
+`guides.json` declares canonical shared-guide ownership, skill-local copies, and
+read conditions. Canonical byte identity and dependency closure are checked
+before coverage. Selected guides are resources in the same evaluation pipeline
+as focused references; each copy participates in the owning skill revision.
+
 `capabilities.json` is the coverage ledger. Each record binds one material
 capability to its owning skill, routed reference, evidence sources, behavioral
 evaluations, decision questions, failure signatures, deliberate exclusions,
@@ -78,3 +83,43 @@ single configuration evaluation, result redaction, native site semantics,
 web-state ownership, API validation, workflow idempotency, generator drift, and
 missing personal-library exports. Full attached repositories are never used as
 mutable fixtures; minimal copies keep failures attributable and repeatable.
+
+## Real behavioral evaluations
+
+`deno task skillopt:behavior --session <fresh-id>` runs the explicit matrix in
+`behavioral-suite.json` through enabled native target and judge adapters. It
+pairs three independent repetitions per case, keeps companions fixed, omits
+only the target for the baseline, and preserves observed reads and trajectories.
+See [adapter setup and proof limits](../skillopt/native-codex-adapter.md).
+The executable Solid fixture checks live reactive updates and protected vendor
+bytes; judgments separately assess import roles, ownership reasoning, scope,
+design decisions, and honest verification claims. Frozen cases remain isolated
+from optimizer inputs.
+
+For non-frozen companion-routing measurement, use an explicit suite:
+
+```sh
+deno task skillopt:behavior --suite evals/behavioral-routing-suite.json --session <fresh-id>
+```
+
+That suite has no release cases. Its three known regressions remain distinct
+from two new held-out questions; inspect per-case results instead of treating
+repeated regressions as fresh generalization evidence. Calibrate only with
+`--mode optimize` exports of train/valid-seen cases. Keep locked held-out and
+frozen cases out of tuning, and retain unfavorable judgments. Reference scoring
+uses declared required and optional-support sets, not a minimum-reference list
+as an exhaustive relevance oracle; see the SkillOpt README.
+
+The current utility authority/portability matrix is
+`behavioral-utility-authority-suite.json`: five locked fresh held-out cases,
+three repetition labels, two variants, and no release cases. Fifteen authored
+cases also cover train/valid-seen for later isolated calibration. The fixture
+contains unchanged public-contract snapshots with exact source digests, so
+judges can assess source-based review decisions rather than vocabulary alone.
+File-unchanged assertions protect review scope; they are not application proof.
+See the [correction and proof status](../reports/utility-authority-correction-20261014.md).
+The [approved 30-trial run](../reports/behavioral/utility-authority-20261014-v3/README.md)
+completed with 14/15 exact candidate skill sets and 3/15 complete application
+passes, versus 4/15 control passes. The paired gate rejected the candidate.
+Reader warnings and a SPARQL allowlist gap are documented without changing the
+locked inputs or replacing the recorded scores.

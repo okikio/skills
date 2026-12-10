@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "utility-remediation-proof-20261014",
+  "targetSkill": "deliver-software",
+  "companions": [
+    "build-apis",
+    "build-data",
+    "build-libraries",
+    "build-workflows",
+    "deno-software",
+    "use-okikio"
+  ],
+  "evaluateCases": [
+    "remediation-service-heldout",
+    "remediation-package-heldout",
+    "remediation-workflow-heldout",
+    "remediation-query-heldout",
+    "remediation-database-heldout",
+    "remediation-runtime-heldout"
+  ],
+  "releaseCases": [],
+  "seeds": [
+    11,
+    29,
+    47
+  ]
+}

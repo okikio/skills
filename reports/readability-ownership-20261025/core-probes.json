@@ -1,0 +1,40 @@
+{
+  "codexVersion": "0.164.0-alpha.11.1",
+  "instructionHashes": {
+    "/Users/okikio/.codex/AGENTS.md": "ff8f05ece937c9ce2730ede8ea65317118a8d9b899063a2351bab4358bba3d9b",
+    "/Users/okikio/Other/Code/Core/AGENTS.md": "2062b48d9aecb7c87ea7ce378f928361e083b43abe13b78e92f0a11f846856b1"
+  },
+  "probes": [
+    {
+      "id": "fresh",
+      "mode": "fresh read-only ephemeral Codex session in Core; default user configuration",
+      "explicitStartEndPrompt": true,
+      "messages": [
+        "I\u2019ll keep the handoff focused on record identity, retry behavior, and the limits of the test evidence, using only the facts you supplied. I\u2019ll then check that a maintainer can distinguish known behavior from untested cases.",
+        "The importer uses `providerAccountId` as its database unique key. Repeated imports with the same key update the existing record; different keys create separate records. A timeout after commit can cause a retry.\n\nUnit tests cover repeated calls. Concurrent database writes and crash recovery were not tested, so the handoff provides no verification of those cases.\n\nCompletion assessment: complete using only the supplied facts, with tested behavior and coverage gaps explicit. No files were edited, tests run, or code inspected.\n\nInstruction sources: your current request and the supplied personal and Core `AGENTS.md` instructions, including their readability and ownership requirements."
+      ],
+      "usage": {
+        "input_tokens": 23930,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 326,
+        "reasoning_output_tokens": 145
+      }
+    },
+    {
+      "id": "natural",
+      "mode": "fresh read-only ephemeral Codex session in Core; default user configuration",
+      "explicitStartEndPrompt": false,
+      "messages": [
+        "Users upload a CSV and see **queued**, **processing**, or **complete**. The importer owns row processing.\n\n**Complete** means every row was recorded as imported or rejected; it does not mean every row succeeded. Each rejected row has a reason. Inspect its row result, then ask the user to correct that row.\n\nA retry updates the record with the same `providerAccountId`. A database unique constraint enforces that identity.\n\nUnit tests covered duplicate imports and status labels. No browser, concurrent-database, or deployed test was run."
+      ],
+      "usage": {
+        "input_tokens": 25564,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 113,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

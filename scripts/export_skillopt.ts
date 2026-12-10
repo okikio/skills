@@ -1,13 +1,14 @@
-import { dirname, join, relative } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  type EvalCaseType,
   EvalCaseFileSchema,
+  type EvalCaseType,
   SkillIdSchema,
 } from "../src/corpus.ts";
 import { SkillOptWorkspaceSchema } from "../src/workspace.ts";
 import { collectedArguments, stringArgument } from "../src/args.ts";
 import { copyDirectory, walkFiles } from "../src/files.ts";
+import { assertFixture } from "../src/fixture.ts";
 import * as hash from "../src/hash.ts";
 import * as tree from "../src/tree.ts";
 
@@ -27,7 +28,7 @@ if (references.length > 1) {
 }
 for (const reference of references) {
   if (
-    !/^references\/[a-z0-9][a-z0-9._/-]*\.md$/.test(reference) ||
+    !/^(?:references|guides)\/[a-z0-9][a-z0-9._/-]*\.md$/.test(reference) ||
     reference.split("/").includes("..")
   ) {
     throw new Error(`Invalid reference path: ${reference}`);
@@ -60,21 +61,16 @@ for (const reference of references) {
   }
 }
 
-const destination = join(root, ".skillopt", targetSkill, exportMode);
-await Deno.remove(destination, { recursive: true }).catch((error) => {
-  if (!(error instanceof Deno.errors.NotFound)) throw error;
-});
-await Deno.mkdir(join(destination, "data"), { recursive: true });
-
-await copyDirectory(
-  join(skillRoot, targetSkill),
-  join(destination, "candidate", "skills", targetSkill),
+const destination = resolve(
+  root,
+  stringArgument("out", join(".skillopt", targetSkill, exportMode))!,
 );
-for (const skill of companions) {
-  await copyDirectory(
-    join(skillRoot, skill),
-    join(destination, "companions", "skills", skill),
-  );
+const destinationRelation = relative(root, destination);
+if (
+  !destinationRelation.startsWith(".skillopt/") ||
+  isAbsolute(destinationRelation)
+) {
+  throw new Error("--out must name a workspace below repository .skillopt/");
 }
 
 const casePaths: string[] = [];
@@ -116,9 +112,22 @@ const allowedSplits = exportMode === "optimize"
   : exportMode === "evaluate"
   ? new Set(["valid-unseen", "transfer", "adversarial"])
   : new Set(["test-frozen"]);
-const cases = allCases.filter((item) =>
+const eligibleCases = allCases.filter((item) =>
   allowedSplits.has(item.split) && targetsSkill(item)
 );
+
+const selectedIds = new Set(collectedArguments("case"));
+for (const id of selectedIds) {
+  if (!eligibleCases.some((item) => item.id === id)) {
+    throw new Error(
+      `Case ${id} is not eligible for ${targetSkill}/${exportMode} and its installed topology`,
+    );
+  }
+}
+const cases = eligibleCases.filter((item) =>
+  selectedIds.size === 0 || selectedIds.has(item.id)
+);
+if (cases.length === 0) throw new Error("Cannot export an empty case matrix");
 
 if (exportMode === "release" && cases.length === 0) {
   throw new Error(
@@ -133,6 +142,28 @@ if (exportMode === "optimize" && references.length > 0) {
       );
     }
   }
+}
+
+for (
+  const fixture of new Set(cases.map((item) => item.fixture ?? "workspace"))
+) {
+  await assertFixture(fixture);
+}
+
+await Deno.remove(destination, { recursive: true }).catch((error) => {
+  if (!(error instanceof Deno.errors.NotFound)) throw error;
+});
+await Deno.mkdir(join(destination, "data"), { recursive: true });
+
+await copyDirectory(
+  join(skillRoot, targetSkill),
+  join(destination, "candidate", "skills", targetSkill),
+);
+for (const skill of companions) {
+  await copyDirectory(
+    join(skillRoot, skill),
+    join(destination, "companions", "skills", skill),
+  );
 }
 
 for (const split of [...allowedSplits]) {

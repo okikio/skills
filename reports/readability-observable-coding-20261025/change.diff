@@ -1,0 +1,659 @@
+--- before/utils/email/README.md
++++ after/utils/email/README.md
+@@ -32,6 +32,61 @@
+ `example.com?tracking=1`, `example.com#contact`, and `example.com\path` all return
+ `undefined`, as do forward-slash paths, schemes, and ports. Use
+ `normalizeHostname()` for website URLs.
++
++Inspect every CSV row
++---------------------
++
++Use `inspectDomains()` when an import preview needs an outcome for every parsed
++row, including rows without a usable company domain. This example runs in the
++workspace with `deno run example.ts` when saved as `example.ts` at the repository
++root:
++
++```ts
++import { inspectDomains } from '@utils/email';
++import type { DomainColumnType } from '@utils/email';
++import type { CsvRow } from '@utils/csv/types';
++
++const columns: readonly DomainColumnType[] = [
++  { index: 0, name: 'Email', key: 'email', normalizedName: 'email', role: 'email' },
++  { index: 1, name: 'Website', key: 'website', normalizedName: 'website', role: 'website' },
++];
++
++async function* rows(): AsyncGenerator<CsvRow> {
++  yield { row: 2, values: ['sales@acme.example', ''], diagnostics: [] };
++  yield { row: 3, values: ['owner@gmail.com', ''], diagnostics: [] };
++  yield { row: 4, values: ['invalid', ''], diagnostics: [] };
++  yield { row: 5, values: ['owner@gmail.com', 'https://www.acme.example'], diagnostics: [] };
++}
++
++for await (const result of inspectDomains(rows(), columns)) {
++  if (result.kind === 'matched') {
++    console.log(result.value.row, result.value.primary.domain);
++  } else {
++    console.log(result.row, result.reason);
++  }
++}
++// 2 acme.example
++// 3 excluded-email-domain
++// 4 no-valid-domain
++// 5 acme.example
++```
++
++The exported `EmailRowDomainInspection` type is a discriminated union:
++`{ kind: 'matched', value: EmailRowDomain }` or
++`{ kind: 'unmatched', row, reason }`. Row numbers retain the CSV source numbering.
++`excluded-email-domain` means at least one valid email-domain candidate was
++excluded as a public mailbox, privacy relay, or disposable domain and no usable
++candidate remained. Otherwise an unmatched row has `no-valid-domain`. A usable
++website, explicit domain, or another email still produces a match; only email
++candidates are classified. Pass a classifier as the optional third argument to
++use caller-owned classification data.
++
++Matched values retain ranked candidates and their source provenance. Explicit
++domains rank above websites, then email domains; ties sort by domain name.
++Results and their nested values are frozen. Both APIs consume rows lazily and
++close the upstream row iterator when iteration stops early. `extractDomains()`
++remains the matched-only API, yielding `EmailRowDomain` values and skipping
++unmatched rows through the same extraction logic.
+ 
+ Inject a caller-owned classification set
+ ----------------------------------------
+@@ -58,9 +113,11 @@
+ How it fits
+ -----------
+ 
+-Import or lead logic can use this evidence when it decides whether an email
+-address can identify a company domain. The package does not make that product
+-decision itself.
++Import or lead logic can use classification evidence when deciding whether to
++accept an address. For company-domain extraction, `inspectDomains()` and
++`extractDomains()` exclude public mailbox, privacy relay, and disposable email
++candidates. The caller decides how to handle an unmatched row or whether to
++accept the original address.
+ 
+ Runtime-neutral email-domain utilities. The package performs no network, DNS,
+ filesystem, database, or framework I/O.
+@@ -119,6 +176,7 @@
+ | `email.normalizeDomain()` | trim whitespace, remove one leading `@` and a trailing dot, reject URL syntax, convert IDNA, fold case, and validate hostname labels | one canonical domain form before classification |
+ | `email.createDomainClassifier()` | combine reviewed provider/disposable/privacy rule sets and apply precedence manually | repeatable provider classification with caller overrides |
+ | `email.extractDomains()` | parse candidate email-like text, normalize each domain, and de-duplicate the results | focused extraction without owning a broader NLP pipeline |
++| `email.inspectDomains()` | extract and rank candidates while recording why a row has no usable domain | one immutable outcome for every input row |
+ 
+ The table is intentionally mechanical: each row names the convenience, the lower-level work it replaces, and the invariant the utility actually owns. Use the manual column when debugging, extending the utility, or deciding whether the abstraction is buying enough to justify using it.
+ 
+--- before/utils/email/extract.ts
++++ after/utils/email/extract.ts
+@@ -1,34 +1,37 @@
+-import type { CsvRow } from '@utils/csv/types'
++import type { CsvRow } from '@utils/csv/types';
+ 
+-import { DEFAULT_DOMAIN_CLASSIFIER } from './classify.ts'
+-import { normalizeDomain, normalizeHostname } from './normalize.ts'
++import { DEFAULT_DOMAIN_CLASSIFIER } from './classify.ts';
++import { normalizeDomain, normalizeHostname } from './normalize.ts';
+ import type {
+ 	DomainColumnType,
+ 	DomainSource,
+ 	DomainSourceKind,
+ 	EmailDomainClassifier,
+ 	EmailRowDomain,
++	EmailRowDomainInspection,
+ 	RowDomainCandidate,
+-} from './types.ts'
++} from './types.ts';
+ 
+ /** Ranking used only to choose among candidates within one source row. */
+-const SOURCE_CONFIDENCE = Object.freeze({
+-	domain: 100,
+-	website: 80,
+-	email: 60,
+-} satisfies Readonly<Record<DomainSourceKind, number>>)
++const SOURCE_CONFIDENCE = Object.freeze(
++	{
++		domain: 100,
++		website: 80,
++		email: 60,
++	} satisfies Readonly<Record<DomainSourceKind, number>>,
++);
+ 
+ /** Splits cells using rules appropriate to their semantic source. */
+ function splitCell(value: string, kind: DomainSourceKind): readonly string[] {
+ 	if (kind === 'email') {
+-		return Object.freeze(Array.from(value.matchAll(/@([^\s>,;]+)/gu), (match) => match[1] ?? ''))
++		return Object.freeze(Array.from(value.matchAll(/@([^\s>,;]+)/gu), (match) => match[1] ?? ''));
+ 	}
+-	return Object.freeze(value.split(/[,;\n|]+/u).map((part) => part.trim()).filter(Boolean))
++	return Object.freeze(value.split(/[,;\n|]+/u).map((part) => part.trim()).filter(Boolean));
+ }
+ 
+ /** Creates a stable key for deduplicating repeated source evidence within a row. */
+ function sourceKey(source: DomainSource): string {
+-	return `${source.row}:${source.column}:${source.kind}:${source.candidate}:${source.value}`
++	return `${source.row}:${source.column}:${source.kind}:${source.candidate}:${source.value}`;
+ }
+ 
+ /** Product-neutral policy used by company-domain extraction. */
+@@ -38,7 +41,7 @@
+ ): boolean {
+ 	return classifier.classify(domain).evidence.some(({ trait }) =>
+ 		trait === 'public-mailbox' || trait === 'privacy-relay' || trait === 'disposable'
+-	)
++	);
+ }
+ 
+ /**
+@@ -54,35 +57,41 @@
+ 		domain,
+ 		confidence: value.confidence,
+ 		sources: Object.freeze([...value.sources]),
+-	})
++	});
+ }
+ 
+ /**
+- * Streams row-level company-domain candidates from already parsed CSV rows.
++ * Inspects every parsed CSV row for company-domain candidates, in input order.
+  *
+  * CSV parsing and email-domain policy remain independent utilities. This
+  * function is the explicit composition point where column roles, hostname
+  * normalization, and mailbox classification are used together.
++ * Only valid email-domain candidates are classified. An excluded email does
++ * not prevent a website, explicit domain, or another email from matching.
++ * Results are immutable; stopping iteration closes the upstream row iterator.
+  */
+-export async function* extractDomains(
++export async function* inspectDomains(
+ 	rows: AsyncIterable<CsvRow>,
+ 	columns: readonly DomainColumnType[],
+ 	classifier: EmailDomainClassifier = DEFAULT_DOMAIN_CLASSIFIER,
+-): AsyncGenerator<EmailRowDomain> {
+-	const companyColumn = columns.find((column) => column.role === 'company')
++): AsyncGenerator<EmailRowDomainInspection> {
++	const companyColumn = columns.find((column) => column.role === 'company');
+ 
+ 	for await (const row of rows) {
+-		const candidates = new Map<string, { confidence: number; sources: DomainSource[] }>()
++		let excludedEmailDomain = false;
++		const candidates = new Map<string, { confidence: number; sources: DomainSource[] }>();
+ 		for (const column of columns) {
+-			if (column.role !== 'domain' && column.role !== 'website' && column.role !== 'email') continue
+-			const value = row.values[column.index]?.trim()
+-			if (!value) continue
++			if (column.role !== 'domain' && column.role !== 'website' && column.role !== 'email') continue;
++			const value = row.values[column.index]?.trim();
++			if (!value) continue;
+ 
+ 			for (const part of splitCell(value, column.role)) {
+-				const domain = column.role === 'email'
+-					? normalizeDomain(part)
+-					: normalizeHostname(part)
+-				if (!domain || (column.role === 'email' && excludesCompanyCandidate(classifier, domain))) continue
++				const domain = column.role === 'email' ? normalizeDomain(part) : normalizeHostname(part);
++				if (!domain) continue;
++				if (column.role === 'email' && excludesCompanyCandidate(classifier, domain)) {
++					excludedEmailDomain = true;
++					continue;
++				}
+ 
+ 				const source = Object.freeze({
+ 					row: row.row,
+@@ -91,32 +100,58 @@
+ 					value,
+ 					candidate: part,
+ 					kind: column.role,
+-				}) satisfies DomainSource
++				}) satisfies DomainSource;
+ 				const current = candidates.get(domain) ?? {
+ 					confidence: SOURCE_CONFIDENCE[column.role],
+ 					sources: [],
++				};
++				current.confidence = Math.max(current.confidence, SOURCE_CONFIDENCE[column.role]);
++				if (!current.sources.some((item) => sourceKey(item) === sourceKey(source))) {
++					current.sources.push(source);
+ 				}
+-				current.confidence = Math.max(current.confidence, SOURCE_CONFIDENCE[column.role])
+-				if (!current.sources.some((item) => sourceKey(item) === sourceKey(source))) {
+-					current.sources.push(source)
+-				}
+-				candidates.set(domain, current)
++				candidates.set(domain, current);
+ 			}
+ 		}
+ 
+-		const ranked = Object.freeze([...candidates.entries()]
+-			.map(([domain, value]) => freezeCandidate(domain, value))
+-			.sort((left, right) =>
+-				right.confidence - left.confidence || left.domain.localeCompare(right.domain)
+-			))
+-		const primary = ranked[0]
+-		if (!primary) continue
+-		const company = companyColumn ? row.values[companyColumn.index]?.trim() || undefined : undefined
++		const ranked = Object.freeze(
++			[...candidates.entries()]
++				.map(([domain, value]) => freezeCandidate(domain, value))
++				.sort((left, right) => right.confidence - left.confidence || left.domain.localeCompare(right.domain)),
++		);
++		const primary = ranked[0];
++		if (!primary) {
++			yield Object.freeze({
++				kind: 'unmatched',
++				row: row.row,
++				reason: excludedEmailDomain ? 'excluded-email-domain' : 'no-valid-domain',
++			});
++			continue;
++		}
++		const company = companyColumn ? row.values[companyColumn.index]?.trim() || undefined : undefined;
+ 		yield Object.freeze({
+-			row: row.row,
+-			...(company ? { company } : {}),
+-			primary,
+-			candidates: ranked,
+-		})
++			kind: 'matched',
++			value: Object.freeze({
++				row: row.row,
++				...(company ? { company } : {}),
++				primary,
++				candidates: ranked,
++			}),
++		});
+ 	}
+ }
++
++/**
++ * Streams only matched company-domain values, skipping unmatched rows.
++ *
++ * Use inspectDomains() when every input row needs an outcome. Both APIs share
++ * ranking, provenance, classification, and upstream iterator cleanup.
++ */
++export async function* extractDomains(
++	rows: AsyncIterable<CsvRow>,
++	columns: readonly DomainColumnType[],
++	classifier: EmailDomainClassifier = DEFAULT_DOMAIN_CLASSIFIER,
++): AsyncGenerator<EmailRowDomain> {
++	for await (const result of inspectDomains(rows, columns, classifier)) {
++		if (result.kind === 'matched') yield result.value;
++	}
++}
+--- before/utils/email/inspection.test.ts
++++ after/utils/email/inspection.test.ts
+@@ -0,0 +1,224 @@
++import { describe, it } from 'node:test';
++import { expect } from '@std/expect';
++
++import type { CsvRow } from '@utils/csv/types';
++
++import type { DomainColumnType, EmailDomainClassifier, EmailRowDomainInspection } from './mod.ts';
++import { createDomainClassifier, extractDomains, inspectDomains } from './mod.ts';
++
++const columns: readonly DomainColumnType[] = [
++	{ index: 0, name: 'Company', key: 'company', normalizedName: 'company', role: 'company' },
++	{ index: 1, name: 'Email', key: 'email', normalizedName: 'email', role: 'email' },
++	{ index: 2, name: 'Website', key: 'website', normalizedName: 'website', role: 'website' },
++	{ index: 3, name: 'Domain', key: 'domain', normalizedName: 'domain', role: 'domain' },
++];
++
++function row(number: number, ...values: string[]): CsvRow {
++	return Object.freeze({ row: number, values: Object.freeze(values), diagnostics: Object.freeze([]) });
++}
++
++async function* rows(...values: CsvRow[]): AsyncGenerator<CsvRow> {
++	yield* values;
++}
++
++describe('company-domain inspection', () => {
++	it('returns one ordered outcome per row and retains default email exclusions', async () => {
++		const input = [
++			row(2, 'Empty'),
++			row(4, 'Invalid', 'person@localhost; person@example.com?tracking=1', 'https://'),
++			row(5, 'Mailbox', 'owner@gmail.com; invalid@localhost'),
++			row(6, 'Relay', 'owner@person.aleeas.com'),
++			row(8, 'Website', 'owner@gmail.com', 'https://www.company.example/about'),
++			row(9, 'Explicit', 'owner@gmail.com', '', 'gmail.com'),
++			row(10, 'Email', 'owner@gmail.com; sales@company.example'),
++		];
++		const results: EmailRowDomainInspection[] = await Array.fromAsync(inspectDomains(rows(...input), columns));
++		expect(results.map((result) =>
++			result.kind === 'unmatched' ? result : {
++				kind: result.kind,
++				row: result.value.row,
++				domain: result.value.primary.domain,
++			}
++		)).toEqual([
++			{ kind: 'unmatched', row: 2, reason: 'no-valid-domain' },
++			{ kind: 'unmatched', row: 4, reason: 'no-valid-domain' },
++			{ kind: 'unmatched', row: 5, reason: 'excluded-email-domain' },
++			{ kind: 'unmatched', row: 6, reason: 'excluded-email-domain' },
++			{ kind: 'matched', row: 8, domain: 'company.example' },
++			{ kind: 'matched', row: 9, domain: 'gmail.com' },
++			{ kind: 'matched', row: 10, domain: 'company.example' },
++		]);
++		for (const result of results) expect(Object.isFrozen(result)).toBe(true);
++		expect(await Array.fromAsync(extractDomains(rows(...input), columns))).toEqual(
++			results.flatMap((result) => result.kind === 'matched' ? [result.value] : []),
++		);
++		expect(await Array.fromAsync(inspectDomains(rows(), columns))).toEqual([]);
++	});
++
++	it('preserves ranking, deduplicated provenance, and immutable values', async () => {
++		const source = row(
++			12,
++			'  Acme  ',
++			'sales@z.example; sales@z.example',
++			'https://www.z.example/about',
++			'b.example; a.example',
++		);
++		const results = await Array.fromAsync(inspectDomains(rows(source), columns));
++		const result = results[0];
++		if (result?.kind !== 'matched') throw new Error('Expected a matched row');
++		expect(result.value).toEqual({
++			row: 12,
++			company: 'Acme',
++			primary: {
++				domain: 'a.example',
++				confidence: 100,
++				sources: [{
++					row: 12,
++					column: 4,
++					header: 'Domain',
++					value: 'b.example; a.example',
++					candidate: 'a.example',
++					kind: 'domain',
++				}],
++			},
++			candidates: [
++				{
++					domain: 'a.example',
++					confidence: 100,
++					sources: [{
++						row: 12,
++						column: 4,
++						header: 'Domain',
++						value: 'b.example; a.example',
++						candidate: 'a.example',
++						kind: 'domain',
++					}],
++				},
++				{
++					domain: 'b.example',
++					confidence: 100,
++					sources: [{
++						row: 12,
++						column: 4,
++						header: 'Domain',
++						value: 'b.example; a.example',
++						candidate: 'b.example',
++						kind: 'domain',
++					}],
++				},
++				{
++					domain: 'z.example',
++					confidence: 80,
++					sources: [
++						{
++							row: 12,
++							column: 2,
++							header: 'Email',
++							value: 'sales@z.example; sales@z.example',
++							candidate: 'z.example',
++							kind: 'email',
++						},
++						{
++							row: 12,
++							column: 3,
++							header: 'Website',
++							value: 'https://www.z.example/about',
++							candidate: 'https://www.z.example/about',
++							kind: 'website',
++						},
++					],
++				},
++			],
++		});
++		expect(result.value.primary).toBe(result.value.candidates[0]);
++		expect(Object.isFrozen(result.value)).toBe(true);
++		expect(Object.isFrozen(result.value.candidates)).toBe(true);
++		for (const candidate of result.value.candidates) {
++			expect(Object.isFrozen(candidate)).toBe(true);
++			expect(Object.isFrozen(candidate.sources)).toBe(true);
++			for (const source of candidate.sources) expect(Object.isFrozen(source)).toBe(true);
++		}
++		expect(source.values).toEqual([
++			'  Acme  ',
++			'sales@z.example; sales@z.example',
++			'https://www.z.example/about',
++			'b.example; a.example',
++		]);
++	});
++
++	it('uses the injected classifier only for valid email candidates in both APIs', async () => {
++		const calls: string[] = [];
++		const policy = createDomainClassifier({ disposableDomains: ['temporary.example'] });
++		const classifier: EmailDomainClassifier = {
++			classify(domain) {
++				calls.push(domain);
++				return policy.classify(domain);
++			},
++		};
++		const input = [
++			row(2, '', 'person@temporary.example; person@localhost'),
++			row(3, '', 'person@temporary.example', 'https://temporary.example'),
++			row(4, '', '', '', 'temporary.example'),
++		];
++		const inspected = await Array.fromAsync(inspectDomains(rows(...input), columns, classifier));
++		expect(inspected[0]).toEqual({ kind: 'unmatched', row: 2, reason: 'excluded-email-domain' });
++		expect(calls).toEqual(['temporary.example', 'temporary.example']);
++		calls.length = 0;
++		expect(await Array.fromAsync(extractDomains(rows(...input), columns, classifier))).toEqual(
++			inspected.flatMap((result) => result.kind === 'matched' ? [result.value] : []),
++		);
++		expect(calls).toEqual(['temporary.example', 'temporary.example']);
++		const permissive: EmailDomainClassifier = { classify: (domain) => ({ domain, evidence: [] }) };
++		const accepted = await Array.fromAsync(inspectDomains(rows(row(5, '', 'owner@gmail.com')), columns, permissive));
++		expect(accepted[0]?.kind).toBe('matched');
++	});
++
++	it('advances inspection by exactly one row per requested outcome', async () => {
++		let pulled = 0;
++		async function* source(): AsyncGenerator<CsvRow> {
++			for (const value of [row(2, ''), row(3, '', 'sales@acme.example'), row(4, '')]) {
++				pulled++;
++				yield value;
++			}
++		}
++		const iterator = inspectDomains(source(), columns);
++		expect(pulled).toBe(0);
++		for (const kind of ['unmatched', 'matched', 'unmatched']) {
++			const before = pulled;
++			expect((await iterator.next()).value?.kind).toBe(kind);
++			expect(pulled).toBe(before + 1);
++		}
++		expect((await iterator.next()).done).toBe(true);
++		expect(pulled).toBe(3);
++	});
++
++	for (const operation of [inspectDomains, extractDomains]) {
++		it(`${operation.name} consumes lazily and awaits upstream cleanup on early exit`, async () => {
++			let pulled = 0;
++			let closed = false;
++			async function* source(): AsyncGenerator<CsvRow> {
++				try {
++					pulled++;
++					yield row(2, 'Empty');
++					pulled++;
++					yield row(3, 'Acme', 'sales@acme.example');
++					pulled++;
++					throw new Error('Read beyond the requested outcome');
++				} finally {
++					await Promise.resolve();
++					closed = true;
++				}
++			}
++			const iterator = operation(source(), columns);
++			expect(pulled).toBe(0);
++			for await (const result of iterator) {
++				expect(result).toBeDefined();
++				expect(pulled).toBe(operation === inspectDomains ? 1 : 2);
++				expect(closed).toBe(false);
++				break;
++			}
++			expect(closed).toBe(true);
++			expect(pulled).toBe(operation === inspectDomains ? 1 : 2);
++		});
++	}
++});
+--- before/utils/email/mod.ts
++++ after/utils/email/mod.ts
+@@ -6,9 +6,22 @@
+  *
+  * @module
+  */
+-export { DEFAULT_DOMAIN_CLASSIFIER, createDomainClassifier } from './classify.ts'
+-export { DISPOSABLE_DOMAINS } from './data/disposable.ts'
+-export { PRIVACY_DOMAIN_RULES, PUBLIC_DOMAIN_RULES } from './data/providers.ts'
+-export { extractDomains } from './extract.ts'
+-export { normalizeDomain, normalizeHostname } from './normalize.ts'
+-export type { DomainColumnType, DomainSource, DomainSourceKind, EmailDomainClassification, EmailDomainClassifier, EmailDomainEvidence, EmailDomainRule, EmailDomainRuleMatch, EmailDomainTrait, EmailRowDomain, RowDomainCandidate } from './types.ts'
++export { createDomainClassifier, DEFAULT_DOMAIN_CLASSIFIER } from './classify.ts';
++export { DISPOSABLE_DOMAINS } from './data/disposable.ts';
++export { PRIVACY_DOMAIN_RULES, PUBLIC_DOMAIN_RULES } from './data/providers.ts';
++export { extractDomains, inspectDomains } from './extract.ts';
++export { normalizeDomain, normalizeHostname } from './normalize.ts';
++export type {
++	DomainColumnType,
++	DomainSource,
++	DomainSourceKind,
++	EmailDomainClassification,
++	EmailDomainClassifier,
++	EmailDomainEvidence,
++	EmailDomainRule,
++	EmailDomainRuleMatch,
++	EmailDomainTrait,
++	EmailRowDomain,
++	EmailRowDomainInspection,
++	RowDomainCandidate,
++} from './types.ts';
+--- before/utils/email/types.ts
++++ after/utils/email/types.ts
+@@ -1,73 +1,84 @@
+-import type { CsvColumn } from '@utils/csv/types'
++import type { CsvColumn } from '@utils/csv/types';
+ 
+ /** Independent facts supported by evidence about an email domain. */
+-export type EmailDomainTrait = 'public-mailbox' | 'privacy-relay' | 'disposable'
++export type EmailDomainTrait = 'public-mailbox' | 'privacy-relay' | 'disposable';
+ 
+ /** Matching strategy used by a provider-owned domain rule. */
+-export type EmailDomainRuleMatch = 'exact' | 'suffix'
++export type EmailDomainRuleMatch = 'exact' | 'suffix';
+ 
+ /** One static rule contributed by a known email provider. */
+ export interface EmailDomainRule {
+ 	/** Fact supported when the rule matches. */
+-	readonly trait: EmailDomainTrait
++	readonly trait: EmailDomainTrait;
+ 	/** Human-readable provider name. */
+-	readonly provider: string
++	readonly provider: string;
+ 	/** Lowercase ASCII hostname without a leading `@`. */
+-	readonly domain: string
++	readonly domain: string;
+ 	/** Exact hostname or whole-label suffix matching. */
+-	readonly match: EmailDomainRuleMatch
++	readonly match: EmailDomainRuleMatch;
+ }
+ 
+ /** Auditable evidence returned by the classifier. */
+ export interface EmailDomainEvidence {
+-	readonly trait: EmailDomainTrait
+-	readonly provider?: string
+-	readonly matchedDomain: string
+-	readonly match: 'exact' | 'suffix' | 'parent'
+-	readonly source: string
++	readonly trait: EmailDomainTrait;
++	readonly provider?: string;
++	readonly matchedDomain: string;
++	readonly match: 'exact' | 'suffix' | 'parent';
++	readonly source: string;
+ }
+ 
+ /** Multi-trait classification that preserves conflicts instead of hiding them. */
+ export interface EmailDomainClassification {
+-	readonly domain: string
+-	readonly evidence: readonly EmailDomainEvidence[]
++	readonly domain: string;
++	readonly evidence: readonly EmailDomainEvidence[];
+ }
+ 
+ /** Immutable classifier used by extraction and product-specific policy. */
+ export interface EmailDomainClassifier {
+-	readonly classify: (domain: string) => EmailDomainClassification
++	readonly classify: (domain: string) => EmailDomainClassification;
+ }
+ 
+ /** How a hostname was extracted from a source value. */
+-export type DomainSourceKind = 'domain' | 'email' | 'website'
+-
++export type DomainSourceKind = 'domain' | 'email' | 'website';
+ 
+ /** CSV column after a caller assigns the semantic role used by domain extraction. */
+-export type DomainColumnType = CsvColumn & Readonly<{
+-	role: DomainSourceKind | 'company' | 'unknown'
+-}>
++export type DomainColumnType =
++	& CsvColumn
++	& Readonly<{
++		role: DomainSourceKind | 'company' | 'unknown';
++	}>;
+ 
+ /** Exact provenance for one normalized hostname candidate. */
+ export interface DomainSource {
+-	readonly row: number
+-	readonly column: number
+-	readonly header: string
+-	readonly value: string
+-	readonly candidate: string
+-	readonly kind: DomainSourceKind
++	readonly row: number;
++	readonly column: number;
++	readonly header: string;
++	readonly value: string;
++	readonly candidate: string;
++	readonly kind: DomainSourceKind;
+ }
+ 
+ /** One normalized candidate found in a source row. */
+ export interface RowDomainCandidate {
+-	readonly domain: string
+-	readonly confidence: number
+-	readonly sources: readonly DomainSource[]
++	readonly domain: string;
++	readonly confidence: number;
++	readonly sources: readonly DomainSource[];
+ }
+ 
+ /** Domain extraction result for one streamed source row. */
+ export interface EmailRowDomain {
+-	readonly row: number
+-	readonly company?: string
+-	readonly primary: RowDomainCandidate
+-	readonly candidates: readonly RowDomainCandidate[]
++	readonly row: number;
++	readonly company?: string;
++	readonly primary: RowDomainCandidate;
++	readonly candidates: readonly RowDomainCandidate[];
+ }
++
++/** One outcome per input row; row numbers retain the CSV source numbering. */
++export type EmailRowDomainInspection =
++	| Readonly<{ kind: 'matched'; value: EmailRowDomain }>
++	| Readonly<{
++		kind: 'unmatched';
++		row: number;
++		/** Exclusion wins over invalid/empty cells only when no usable candidate remains. */
++		reason: 'no-valid-domain' | 'excluded-email-domain';
++	}>;

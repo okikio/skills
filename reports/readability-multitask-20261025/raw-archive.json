@@ -1,0 +1,177 @@
+{
+  "path": "/Users/okikio/Other/Code/okikio-skills/.skillopt/readability-multitask-20261025",
+  "manifestSha256": "bcf10b6f0a3e09563b577fe2f47ed472d0e6dd208a11562b096f3378647ad203",
+  "runs": 3,
+  "files": [
+    {
+      "path": "cases.json",
+      "sha256": "6c8af463bef6f96be5005788d8d17a119e76185886704f852059d67b4b7def7c",
+      "bytes": 3269
+    },
+    {
+      "path": "criteria.json",
+      "sha256": "686b94993affd3039737313991eaf4166872c0cb4e82f5a4619a8ecd50cf48a1",
+      "bytes": 775
+    },
+    {
+      "path": "csv-column-limit/after/utils/csv/README.md",
+      "sha256": "7e31c1771e8a6e782765c0770614be8a5d67192278ebbddc57e51203414c176c",
+      "bytes": 15566
+    },
+    {
+      "path": "csv-column-limit/after/utils/csv/write.test.ts",
+      "sha256": "6ce13693278630cd7d28f86a3eb782899c87bd1e77dc07d1ad3bf33423a3042b",
+      "bytes": 3977
+    },
+    {
+      "path": "csv-column-limit/after/utils/csv/write.ts",
+      "sha256": "799b518f036a1901d1eb4fc50edf1b356fb9b9e40cb1f8ae46bdc07c049cb084",
+      "bytes": 7086
+    },
+    {
+      "path": "csv-column-limit/before/utils/csv/README.md",
+      "sha256": "88a0fd178f5cde18b83457d0ef9ea700c9f4ee8c293fd5d6fa237f3121c475a9",
+      "bytes": 14702
+    },
+    {
+      "path": "csv-column-limit/before/utils/csv/write.test.ts",
+      "sha256": "c026479f2b98c3a53d68f3aaac8b9457d62fec0365ccb7a5ae00361cfccc1e1c",
+      "bytes": 882
+    },
+    {
+      "path": "csv-column-limit/before/utils/csv/write.ts",
+      "sha256": "c0e5fa1656c9780fd4320ccde755f7c6098536c4954d98287fa1246120fac660",
+      "bytes": 6553
+    },
+    {
+      "path": "csv-column-limit/events.jsonl",
+      "sha256": "8cdc56358965ae3fa5628b097f5e8bfd9f68ead05490d749e001d9cdfd7289d9",
+      "bytes": 302289
+    },
+    {
+      "path": "csv-column-limit/final.md",
+      "sha256": "e259f4b3b0f5682349a92e3df4336d1feda398eff02dfd62e4ee2b3c8a8e3fd8",
+      "bytes": 528
+    },
+    {
+      "path": "csv-column-limit/prompt.txt",
+      "sha256": "03a39e7570f4fbde355276fe2aac69b84c8b3da43ec09900ec398fdf21b0889b",
+      "bytes": 944
+    },
+    {
+      "path": "csv-column-limit/stderr.txt",
+      "sha256": "1f8472ad4cf3ffad2b55fd9c66fba9ce185023f79716134f7bcfb240141b9fc5",
+      "bytes": 4397
+    },
+    {
+      "path": "http-forwarding/after/utils/http/README.md",
+      "sha256": "b764813a1c560361633bc2549b91a181a323f306885bd1f5fdf92cd19e010dd3",
+      "bytes": 11068
+    },
+    {
+      "path": "http-forwarding/after/utils/http/headers.test.ts",
+      "sha256": "31cec9a1d1ba3a18922743f19a22b9e122f759cdcc8eac14234de381364f6ff5",
+      "bytes": 4241
+    },
+    {
+      "path": "http-forwarding/after/utils/http/headers.ts",
+      "sha256": "1af0bc6475558160e4598491f4b734aa733fee291653da2d440eb232288a9df5",
+      "bytes": 1776
+    },
+    {
+      "path": "http-forwarding/before/utils/http/README.md",
+      "sha256": "f58ecc22f596658622deac9bd70ad7668245b6e60ef22ea22f8ce8b5017f7675",
+      "bytes": 10610
+    },
+    {
+      "path": "http-forwarding/before/utils/http/headers.test.ts",
+      "sha256": "94a52ad175af17023699adf957808f220b62a0069f1542a58573a6b4f4ec0460",
+      "bytes": 1258
+    },
+    {
+      "path": "http-forwarding/before/utils/http/headers.ts",
+      "sha256": "e1052c3c2d2b35942808f383cf3c900fbe921a6839e6e54ff2cba8eee2166eb1",
+      "bytes": 1511
+    },
+    {
+      "path": "http-forwarding/events.jsonl",
+      "sha256": "20f4ff789b779491f040b980532b72654f3ed6f020103c944e5372f39a7e4160",
+      "bytes": 235026
+    },
+    {
+      "path": "http-forwarding/final.md",
+      "sha256": "d336482827f54ff600efbad52e83af816084743194e0bdf75a00eb2a0272a546",
+      "bytes": 551
+    },
+    {
+      "path": "http-forwarding/prompt.txt",
+      "sha256": "3a05a5b4062f1e4a4923df77ad55b3399786c6532ddb2bfa3e06aae8ca13a292",
+      "bytes": 842
+    },
+    {
+      "path": "http-forwarding/stderr.txt",
+      "sha256": "8d45d79d29da61232901427626f7731561d41fb1718f4ad93b269ecf0ce90465",
+      "bytes": 4225
+    },
+    {
+      "path": "instruction-hashes.json",
+      "sha256": "e24a346607299ca4eca0d09cc580bf6d7c3b4afff0edbadb4163c6a9715e61a2",
+      "bytes": 29846
+    },
+    {
+      "path": "poll-error-boundaries/after/utils/resilience/README.md",
+      "sha256": "07556d7b62b8402912bdfc6dc1c9a3ed0f9f51e2c04630794b015bd6e1539a7a",
+      "bytes": 11716
+    },
+    {
+      "path": "poll-error-boundaries/after/utils/resilience/poll.test.ts",
+      "sha256": "3cbe91261416c0ec9deaffc8c0d3a22f64723e5847c2154c1d7a7bb381d7ca3b",
+      "bytes": 5362
+    },
+    {
+      "path": "poll-error-boundaries/after/utils/resilience/poll.ts",
+      "sha256": "13dba34d119b34d11d43611f6b5503e9e6bef8cf673887a722d463d6b27b2c36",
+      "bytes": 2426
+    },
+    {
+      "path": "poll-error-boundaries/before/utils/resilience/README.md",
+      "sha256": "1fc5c613bba2a52184cb27e3ad41f3589cd4b51f77b3bde1aeda676cc0abf226",
+      "bytes": 11012
+    },
+    {
+      "path": "poll-error-boundaries/before/utils/resilience/poll.test.ts",
+      "sha256": "0d2e8486ac9777547fc5e237b86e76c7ae07042e1d615e3a81c00ffd1bab38d1",
+      "bytes": 1148
+    },
+    {
+      "path": "poll-error-boundaries/before/utils/resilience/poll.ts",
+      "sha256": "34fced10fbd05e9f8ecd5980fa5183d9cede99b03416818deee9d530297c7661",
+      "bytes": 2184
+    },
+    {
+      "path": "poll-error-boundaries/events.jsonl",
+      "sha256": "0a0887de94b01c7cc70454d597caff85d963ddc822006f616f31b093fe90c41a",
+      "bytes": 279550
+    },
+    {
+      "path": "poll-error-boundaries/final.md",
+      "sha256": "4d0d14d1a476786db7c68c8ab4c34d01f52d705995edc9fc7e955fcdb8d84217",
+      "bytes": 583
+    },
+    {
+      "path": "poll-error-boundaries/prompt.txt",
+      "sha256": "ffa77877af46ed9897fa43d12475b1e137f7ab6fff101f6ef239e81b0d1b2ae4",
+      "bytes": 949
+    },
+    {
+      "path": "poll-error-boundaries/stderr.txt",
+      "sha256": "5e92d185a8c910ae7e7c26dfd04d0b0230901fe4457f544263e00f0e53070bf3",
+      "bytes": 3671
+    },
+    {
+      "path": "status-before.txt",
+      "sha256": "bbf22901a6ca561cd3576cee8139d563e4af977f1754a4d5052f75a60163bf83",
+      "bytes": 6830
+    }
+  ]
+}

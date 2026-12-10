@@ -5,6 +5,16 @@ description: Design, implement, refactor, review, benchmark, package, or verify 
 
 # Build libraries
 
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
+
 A library is a programming model, not code moved into a package directory. Design
 from concrete consumer call sites, domain values, workload shape, resource
 ownership, and selective adoption. Keep common use cases deep and convenient
@@ -154,3 +164,8 @@ and buffering remain bounded; public results and failures retain their machine
 contracts; package exports and declarations match; clean consumers pass; and
 performance or recovery claims have executable evidence. Report blocked checks
 separately from failures and never infer artifact behavior from source alone.
+
+## Detailed guides
+
+- [library-first-architecture-guidebook.md](guides/library-first-architecture-guidebook.md): For deep consumer-first composition, data shape, ownership, selective adoption, or recovery design.
+- [engineering-standards.md](guides/engineering-standards.md): For detailed engineering conventions when the delivery skill is absent.

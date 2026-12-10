@@ -1,0 +1,3 @@
+# audio publication proposal
+
+A Deno audio publisher needs one bounded duration read, cooperative cancellation of a local transcode with cleanup, and named publication steps whose completed results can be reused. The proposed design makes every read a workflow, treats Task completion status as the returned value, and claims a memory history/dispatch example proves restart durability and exactly-once remote publication. Review by choosing the minimum mechanism for each caller, explaining Task.done settlement including cleanup failure, and identifying the separate durable owner and remote-write crash proof required.

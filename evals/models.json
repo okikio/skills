@@ -147,6 +147,80 @@
         "rollout",
         "judge"
       ]
+    },
+    {
+      "id": "codex-target",
+      "host": "codex",
+      "adapterVersion": "codex-native-6",
+      "command": [
+        "deno",
+        "run",
+        "--config",
+        "{repository}/deno.json",
+        "--node-modules-dir=manual",
+        "--allow-read",
+        "--allow-write",
+        "--allow-run",
+        "--allow-env",
+        "{repository}/scripts/codex_adapter.ts",
+        "--model",
+        "gpt-6.1-sol",
+        "--request",
+        "{request}",
+        "--response",
+        "{response}"
+      ],
+      "requests": [
+        "rollout"
+      ],
+      "enabled": true,
+      "env": [
+        "PATH",
+        "HOME",
+        "TMPDIR",
+        "DENO_DIR",
+        "SKILLOPT_CODEX_BIN"
+      ],
+      "secretEnv": [],
+      "timeoutMs": 600000,
+      "notes": "Native Codex exec with existing account authentication, isolated filesystem and native skill discovery. Set SKILLOPT_CODEX_BIN if codex is not on PATH. Provider model snapshot and sampling seed are not exposed; repetitions are independent calls, not seeded replay."
+    },
+    {
+      "id": "codex-judge",
+      "host": "codex",
+      "adapterVersion": "codex-native-6",
+      "command": [
+        "deno",
+        "run",
+        "--config",
+        "{repository}/deno.json",
+        "--node-modules-dir=manual",
+        "--allow-read",
+        "--allow-write",
+        "--allow-run",
+        "--allow-env",
+        "{repository}/scripts/codex_adapter.ts",
+        "--model",
+        "gpt-6-astra",
+        "--request",
+        "{request}",
+        "--response",
+        "{response}"
+      ],
+      "requests": [
+        "judge"
+      ],
+      "enabled": true,
+      "env": [
+        "PATH",
+        "HOME",
+        "TMPDIR",
+        "DENO_DIR",
+        "SKILLOPT_CODEX_BIN"
+      ],
+      "secretEnv": [],
+      "timeoutMs": 600000,
+      "notes": "Native Codex exec with existing account authentication, isolated filesystem and native skill discovery. Set SKILLOPT_CODEX_BIN if codex is not on PATH. Provider model snapshot and sampling seed are not exposed; repetitions are independent calls, not seeded replay."
     }
   ]
 }

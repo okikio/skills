@@ -1,4 +1,5 @@
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import * as command from "./command.ts";
 import type { ModelAdapterType } from "./model.ts";
 import {
@@ -42,7 +43,7 @@ function addError(current: string | undefined, detail: string): string {
   return current ? `${current}; ${detail}` : detail;
 }
 
-/** Substitute only the request and response file placeholders owned by SkillOpt. */
+/** Substitute request, response and repository paths without a shell. */
 function getCommand(
   parts: readonly string[],
   request: string,
@@ -50,6 +51,10 @@ function getCommand(
 ): string[] {
   return parts.map((part) =>
     part.replaceAll("{request}", request).replaceAll("{response}", response)
+      .replaceAll(
+        "{repository}",
+        join(dirname(fileURLToPath(import.meta.url)), ".."),
+      )
   );
 }
 
@@ -202,11 +207,16 @@ export async function call(
   if (response?.error) error = addError(error, response.error);
 
   try {
-    if (await hash.text(await Deno.readTextFile(requestPath)) !== requestDigest) {
+    if (
+      await hash.text(await Deno.readTextFile(requestPath)) !== requestDigest
+    ) {
       error = addError(error, "Adapter modified its immutable request");
     }
   } catch (cause) {
-    error = addError(error, `Cannot verify immutable adapter request: ${cause}`);
+    error = addError(
+      error,
+      `Cannot verify immutable adapter request: ${cause}`,
+    );
   }
 
   return {

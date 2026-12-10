@@ -1,9 +1,19 @@
 ---
 name: build-sites
-description: Design, implement, migrate, review, diagnose, or verify content-first websites, marketing sites, documentation, blogs, feeds, and CMS-backed publishing. Use for Astro routes, layouts, content collections, live CMS adapters, content migrations, islands, SEO, structured data, feeds, redirects, fonts, icons, deployment adapters, and static or server rendering. Do not use as the primary skill for a stateful product application with substantial URL, query-cache, session, and local interaction state.
+description: Design, implement, migrate, review, diagnose, or verify content-first websites, marketing sites, documentation, blogs, feeds, and CMS-backed publishing. Use for Astro routes, layouts, content collections, live CMS adapters, content migrations, islands, SEO, structured data, feeds, redirects, fonts, icons, deployment adapters, and static or server rendering. Do not use as the primary skill for a stateful product application with substantial URL, query-cache, session, and local interaction state. Compose with design-interfaces when visual hierarchy, layout, or polish changes.
 ---
 
 # Build content-first sites
+
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
 
 This skill owns the publishing contract of a content-first web surface: content
 authority, page composition, render mode, discovery metadata, feeds, redirects,
@@ -12,6 +22,11 @@ assets, previews, and deployment behavior.
 When `build-web` is active, consume its renderer, component, motion, security,
 and browser map instead of repeating discovery. `deliver-software` owns the
 final completion verdict.
+
+For visual creation, redesign, or polish, select `design-interfaces` when
+installed. It owns visual judgment; this skill retains its implementation
+contracts. A frontend logic change that leaves the design unchanged does not
+need that companion.
 
 ## Outcome
 

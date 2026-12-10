@@ -6,6 +6,8 @@ coverage/
 dist/
 reports/runs/
 vendor/
+!evals/fixtures/solid-mental-model/vendor/
+!evals/fixtures/solid-mental-model/vendor/**
 node_modules/
 
 # Created by https://www.toptal.com/developers/gitignore/api/windows,linux,macos,deno,node

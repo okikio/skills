@@ -2,12 +2,16 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   CapabilityRegistrySchema,
-  type EvalCaseType,
   EvalCaseFileSchema,
+  type EvalCaseType,
+  GuideRegistrySchema,
   SourceRegistrySchema,
 } from "../src/corpus.ts";
+import * as guides from "../src/guides.ts";
+import * as hash from "../src/hash.ts";
 import { ModelRegistrySchema } from "../src/model.ts";
 import { walkFiles } from "../src/files.ts";
+import { assertFixture } from "../src/fixture.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors: string[] = [];
@@ -54,19 +58,25 @@ for await (const path of walkFiles(join(root, "skills"))) {
 
 for (const skill of skills) {
   const references = new Set<string>();
-  const referenceRoot = join(root, "skills", skill, "references");
-  try {
-    for await (const path of walkFiles(referenceRoot)) {
-      if (!path.endsWith(".md")) continue;
-      const relative = path.slice(join(root, "skills", skill).length + 1)
-        .replaceAll("\\", "/");
-      references.add(`${skill}/${relative}`);
-      if (!skillDocuments.get(skill)?.includes(relative)) {
-        errors.push(`${skill}/SKILL.md: does not route ${relative}`);
+  for (const directory of ["references", "guides"]) {
+    const referenceRoot = join(root, "skills", skill, directory);
+    try {
+      for await (const path of walkFiles(referenceRoot)) {
+        if (!path.endsWith(".md")) continue;
+        const relative = path.slice(join(root, "skills", skill).length + 1)
+          .replaceAll("\\", "/");
+        references.add(`${skill}/${relative}`);
+        if (!skillDocuments.get(skill)?.includes(relative)) {
+          errors.push(`${skill}/SKILL.md: does not route ${relative}`);
+        }
+      }
+    } catch (error) {
+      if (
+        !(error instanceof Deno.errors.NotFound) || directory === "references"
+      ) {
+        errors.push(`${skill}: cannot read ${directory}: ${error}`);
       }
     }
-  } catch {
-    errors.push(`${skill}: missing references directory`);
   }
   skillReferences.set(skill, references);
 }
@@ -99,6 +109,7 @@ for await (const path of walkFiles(join(root, "evals", "cases"))) {
     for (
       const reference of [
         ...item.requiredReferences,
+        ...item.allowedReferences,
         ...item.forbiddenReferences,
       ]
     ) {
@@ -119,6 +130,16 @@ for await (const path of walkFiles(join(root, "evals", "cases"))) {
         `${item.id}: non-routing case still uses routing-smoke oracle`,
       );
     }
+  }
+}
+
+for (
+  const fixture of new Set(cases.map((item) => item.fixture ?? "workspace"))
+) {
+  try {
+    await assertFixture(fixture);
+  } catch (error) {
+    errors.push(`Invalid fixture ${fixture}: ${error}`);
   }
 }
 
@@ -165,6 +186,22 @@ if (!sources.success) {
         errors.push(`${item.id}: unknown source claim path ${sourceId}`);
       }
     }
+  }
+}
+
+const guideRegistry = GuideRegistrySchema.parse(
+  JSON.parse(await Deno.readTextFile(join(root, "evals/guides.json"))),
+);
+errors.push(...await guides.check(root, guideRegistry));
+for (const guide of guideRegistry.guides) {
+  const source = sources.success
+    ? sources.data.sources.find((item) => item.id === guide.sourceId)
+    : undefined;
+  if (
+    !source || source.artifact !== `guides/${guide.file}` ||
+    source.sha256 !== await hash.file(join(root, "guides", guide.file))
+  ) {
+    errors.push(`${guide.file}: canonical source identity is missing or stale`);
   }
 }
 

@@ -1,5 +1,15 @@
 # API failure diagnosis, recovery, and reachability
 
+## Current utility scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts and read the
+service reference for definitions, compilation, and Fetch runtime ownership.
+The rules below apply to the selected implementation, not a required app layout.
+Hono validation examples apply only to a Hono-owned validation path; compiled
+services supply validated `input` and their own rejection contract. Historical
+sources establish their dated observations, not current exports or defects.
+
+
 Use this reference to diagnose API behavior that is wrong, unreachable, unsafe, duplicated, leaking internals, or operationally incomplete. Start from the executable request path. Definitions, generated OpenAPI, types, and handler files can all exist while the capability remains unreachable.
 
 ## Contents
@@ -93,7 +103,7 @@ Failure signatures:
 - thrown exception bypasses stable problem mapping;
 - proxy headers trusted from untrusted peers.
 
-The retained finance server is a useful counterexample: it documents default CORS as allowing all origins, configures LogTape at module import, uses top-level await, and contains visible patch-marker lines in a doc comment. Do not copy it as a production default. Preserve the consuming application's logging/configuration owners and import safety.
+Check CORS against the actual route audience. Keep application LogTape configuration and resource startup at the executable root; importing a definition must not read environment configuration, start listeners, or configure process-wide logging.
 
 ## Authentication and authorization failures
 

@@ -1,5 +1,15 @@
 # Resumable, bounded, multi-sink data pipelines
 
+## Snapshot scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+local Task control, recorded workflow instructions, and durable external
+execution have distinct owners and guarantees. Inspect the selected package and
+adapter; apply transaction, authorization, and recovery criteria to the actual
+claim. Dated application observations do not establish current package defects,
+public exports, required folder layouts, or a need for a workflow engine.
+
+
 Use this reference when work discovers, fetches, parses, normalizes, enriches, loads, aggregates, indexes, or projects data over time. A durable pipeline is not a `for` loop with retries. It has stage contracts, stable identities, committed checkpoints, bounded resources, explicit required/optional sinks, and recovery from every crash window.
 
 ## Contents
@@ -244,7 +254,7 @@ Workers need:
 
 If integrated with a workflow runtime, store stage/checkpoint facts in the chosen durable owner and use activities for side effects. Do not assume the runtime automatically makes an external bulk API, file append, or database write idempotent.
 
-The retained finance workflow platform has a useful queue/lease/control-plane model but contains incomplete atomicity and a placeholder SQL-backed Effect adapter. Do not present it as a ready production pipeline runtime without repairing and proving those paths.
+Choose the current activity/workflow package and selected history/dispatch owners for the recovery claim. In-memory replay can demonstrate instruction reuse; production persistence, atomic transitions, and cross-process recovery require their own implementations and executable evidence.
 
 ## Operational state and controls
 

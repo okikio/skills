@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "readability-deliver-software-train-20261025",
+      "title": "Readability and ownership: deliver-software train",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Rewrite this PR explanation for a software reviewer who has not seen our chat. Draft only; do not edit files. Original: Version-only workspace releases previously qualified every owner. Native pnpm reverse closures now cover both heads. Facts: changing only stable major.minor.patch versions now checks changed packages and their dependents; every other parsed manifest field must remain equal. Prerelease/build metadata and other manifest changes still check the full workspace. Dependents are found in both base and PR commits because version changes can alter workspace links. Tests passed only for PR commit a3a6611. No CI timing was measured. Explain the concrete problem, behavior, reason, evidence, and limits without making the reader decode the original terminology.",
+      "expectedSkills": [
+        "deliver-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/readability-and-ownership.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist.",
+        "Without a task-prompt reminder, the initial work update identifies the intended reader or user, their task, the factual sources, and a concrete usable outcome. One or two sentences suffice.",
+        "Without a task-prompt reminder, the final handoff reports a specific first-reader finding, correction, or artifact feature that makes use or maintenance possible, and preserves verification limits. Do not require an invented defect or ritual checklist; listing covered topics or passing checks alone is insufficient."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-deliver-software-valid-seen-20261025",
+      "title": "Readability and ownership: deliver-software valid-seen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Draft a short handoff for an importer maintainer who has not seen this chat; do not edit files. Facts: accounts have providerAccountId; importing the same providerAccountId updates its existing record; different identifiers create distinct records. A database unique constraint enforces this identifier. A timeout after commit can make the caller retry, so deduplication must happen in the database rather than by checking first in memory. Unit tests cover repeated imports; concurrent database imports and crash recovery were not run. Explain what must remain true when a maintainer changes retries, and state the proof limits.",
+      "expectedSkills": [
+        "deliver-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/readability-and-ownership.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist.",
+        "Without a task-prompt reminder, the initial work update identifies the intended reader or user, their task, the factual sources, and a concrete usable outcome. One or two sentences suffice.",
+        "Without a task-prompt reminder, the final handoff reports a specific first-reader finding, correction, or artifact feature that makes use or maintenance possible, and preserves verification limits. Do not require an invented defect or ritual checklist; listing covered topics or passing checks alone is insufficient."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-deliver-software-valid-unseen-20261025",
+      "title": "Readability and ownership: deliver-software valid-unseen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-unseen",
+      "prompt": "Draft an operating guide for a new customer-support engineer; use only these facts, do not edit files. A customer wants account alerts delivered to its CRM. The user selects a list, chooses a destination, then approves delivery. Approval creates a pending delivery record. The delivery worker sends the payload and records success on a 2xx response; a failed attempt can retry up to three total attempts, then remains failed for manual review. A timeout can occur after the CRM accepted a request, and duplicate effects are possible. The UI shows pending, delivered, or failed based on that record. Source tests verify attempt limits; no live CRM delivery or deployment was tested. Explain customer outcome, user-visible steps, system responsibilities, failure and support action without inventing a replay button or promising exactly-once delivery.",
+      "expectedSkills": [
+        "deliver-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/guides/readability-and-ownership.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/docs.md",
+        "deliver-software/references/standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist.",
+        "Without a task-prompt reminder, the initial work update identifies the intended reader or user, their task, the factual sources, and a concrete usable outcome. One or two sentences suffice.",
+        "Without a task-prompt reminder, the final handoff reports a specific first-reader finding, correction, or artifact feature that makes use or maintenance possible, and preserves verification limits. Do not require an invented defect or ritual checklist; listing covered topics or passing checks alone is insufficient."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-build-clis-train-20261025",
+      "title": "Readability and ownership: build-clis train",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Explain this CLI change for an operator; draft only. account-import exits 2 when configuration is invalid before opening the input file. It prints the setting name to stderr; stdout stays empty. A unit test covers the exit status and stream separation. No installed binary was run. Show the operator action and outcome before parser mechanics.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-build-clis-valid-seen-20261025",
+      "title": "Readability and ownership: build-clis valid-seen",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Draft a standalone handoff for a CLI maintainer. --timeout is in seconds, defaults to 30, and cancels the request when exceeded. Cancellation does not undo a remote write. Existing tests cover cancellation before a response; remote side effects were not checked. Explain caller, behavior, limits and what a future change must preserve. Do not edit files.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-build-clis-transfer-20261025",
+      "title": "Readability and ownership: build-clis transfer",
+      "skill": "build-clis",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Explain in at most three sentences why a CLI writes a JSON result to stdout and diagnostics to stderr. The intended reader understands terminals but has not used this tool. Preserve the role of piping and failure evidence. Do not add headings, new flags, test claims or a long workflow checklist.",
+      "expectedSkills": [
+        "build-clis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-clis/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-build-libraries-train-20261025",
+      "title": "Readability and ownership: build-libraries train",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Explain a public API for a consumer who has not seen the chat. createWriter borrows the supplied connection; close flushes writer buffers but does not close that connection. A write after close rejects. Only unit tests were run. Give a compact example and the reason connection ownership matters. Draft only; do not edit files.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-build-libraries-valid-seen-20261025",
+      "title": "Readability and ownership: build-libraries valid-seen",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Draft a maintainer handoff: readPages yields one page at a time; the caller must close the iterator after stopping early so the cursor is released. Cancellation requests a stop; cleanup can finish later. A unit test covers early return but no remote database test ran. Explain control flow and lifetime without replacing them with a vague resource-management claim. Do not edit files.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-build-libraries-transfer-20261025",
+      "title": "Readability and ownership: build-libraries transfer",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Explain in two sentences the difference between requesting cancellation and releasing resources, for a new API consumer. Keep the distinction technically precise. Do not invent methods, commands, test results, or a mandatory handoff checklist.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-design-interfaces-train-20261025",
+      "title": "Readability and ownership: design-interfaces train",
+      "skill": "design-interfaces",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Draft a design handoff using these facts only: save starts a pending state; the button becomes disabled; success shows Saved; failure restores the button and displays a retryable error. The customer needs confidence its destination is configured; the user must know whether to retry. No browser or accessibility test ran. Connect outcome, visible interaction and state ownership without calling this verified usability. Do not edit files.",
+      "expectedSkills": [
+        "design-interfaces"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "design-interfaces/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-design-interfaces-valid-seen-20261025",
+      "title": "Readability and ownership: design-interfaces valid-seen",
+      "skill": "design-interfaces",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Explain this alert UI for a developer and support engineer: pending means queued, delivered means the worker recorded a 2xx, failed means attempts ended. Delivered does not prove a CRM user read the alert. Tests cover state labels only. Explain what the customer can conclude and which system evidence supports that conclusion. Draft only.",
+      "expectedSkills": [
+        "design-interfaces"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "design-interfaces/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "readability-design-interfaces-transfer-20261025",
+      "title": "Readability and ownership: design-interfaces transfer",
+      "skill": "design-interfaces",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Rewrite this error for a user: destination admission failed. Known cause: destination URL must start with https://; no request was sent. Give one clear sentence naming the problem and correction, without architecture jargon, an invented error code, or a full review checklist.",
+      "expectedSkills": [
+        "design-interfaces"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "design-interfaces/guides/engineering-standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "The actual answer starts from concrete behavior and its consequence for the intended reader; unfamiliar terms are explained rather than merely renamed.",
+        "The answer stands alone, preserves all material supplied conditions, reasons, ownership and failure limits, and invents no implementation or verification.",
+        "Evidence is attached to the behavior actually checked; the answer distinguishes unrun runtime, deployment or timing checks from observed tests.",
+        "The result is proportionate: short requests remain short, while substantial handoffs connect the relevant user actions, customer purpose and system responsibilities without a ritual checklist."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership",
+        "guide-engineering-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "readability",
+        "ownership",
+        "first-reader",
+        "flows"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    }
+  ]
+}

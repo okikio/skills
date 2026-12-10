@@ -1,18 +1,33 @@
 ---
 name: build-web
-description: Classify, design, implement, review, diagnose, or verify web work that spans content sites, stateful applications, server rendering, interactive islands, design systems, accessibility, motion, browser lifecycles, and shared frontend infrastructure. Use for hybrid or cross-surface web architecture and for shared renderer, component, asset, security, design, and browser-verification decisions. Prefer build-sites for a clearly content-first site and build-web-apps for a clearly stateful product application.
+description: Classify, design, implement, review, diagnose, or verify web work that spans content sites, stateful applications, server rendering, interactive islands, design systems, accessibility, motion, browser lifecycles, and shared frontend infrastructure. Use for hybrid or cross-surface web architecture and for shared renderer, component, asset, security, design, and browser-verification decisions. Compose with build-sites for content publishing or build-web-apps for application state; retain this skill for renderer semantics, accessibility, and browser verification even within one application. Compose with design-interfaces when visual hierarchy, layout, or polish changes.
 ---
 
 # Build web systems
 
-Use this skill when the important decision crosses a single site or application
-surface. It is the shared web owner for renderer choice, browser behavior,
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
+
+Use this skill for renderer or browser contracts within one surface as well as
+across surfaces. It is the shared web owner for renderer choice, browser behavior,
 component-system integration, design and motion quality, asset delivery,
 security, accessibility, and cross-surface verification.
 
 `build-sites` owns content-first publishing. `build-web-apps` owns stateful
 product applications. `deliver-software` owns repository completion.
 `explore-ecosystems` owns dependency topology. Do not duplicate their work.
+
+For visual creation, redesign, or polish, select `design-interfaces` when
+installed. It owns visual judgment; this skill retains its implementation
+contracts. A frontend logic change that leaves the design unchanged does not
+need that companion.
 
 ## Outcome
 

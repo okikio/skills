@@ -1,0 +1,18 @@
+{
+  "inspectedDate": "2026-10-14",
+  "repository": "/Users/okikio/Other/Code/utils",
+  "files": [
+    {
+      "path": "upstream/packages/query/mod.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/query/mod.ts",
+      "sourceSha256": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2",
+      "sha256": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2"
+    },
+    {
+      "path": "upstream/packages/task/mod.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/task/mod.ts",
+      "sourceSha256": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567",
+      "sha256": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567"
+    }
+  ]
+}

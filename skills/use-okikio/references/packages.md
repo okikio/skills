@@ -33,21 +33,21 @@ Do not convert an observed `deno.json` name into proof that a package was publis
 
 ## Current package map
 
-As reviewed 2026-07-17:
+As inspected 2026-10-14 for the current `okikio/utils` workspace; other package
+rows remain dated observations and require registry/export verification:
 
-| Identity | Evidence/status | Observed scope | Detailed reference |
-|---|---|---|---|
-| `@okikio/undent` | uploaded source `0.3.3`; public identity known from retained project | indentation removal/alignment plus `./unicode`; Deno and generated npm release | `references/undent.md` |
-| `@okikio/observables` | public JSR evidence previously verified at `1.4.0` | observable/reactive primitives; inspect exact exports/operators/adapters | `references/observables.md` |
-| `@okikio/sparql` | public JSR evidence previously verified at `0.0.2` | SPARQL builder/terms/execution/result helpers; early version | `references/sparql.md` |
-| `@okikio/wikitext` | uploaded source version `0.0.0` | tokenizer/parser/events/tree/filter/stringify/session experiments | `references/wikitext.md` |
-| `@utils/endpoint` | private finance workspace `1.0.0` | endpoint definitions/schemas/types, Standard Schema seam | `references/backend.md` |
-| `@utils/response` | private finance workspace `1.0.0` | success/error/problem/response schemas | `references/backend.md` |
-| `@utils/query` | private finance workspace `1.0.0` | filters/sorts/fields/cursors/count/query configs | `references/backend.md` |
-| `@utils/execution` | private finance workspace `1.0.0` | Drizzle and SPARQL query execution adapters | `references/backend.md` |
-| `@utils/db` | private finance workspace; manifest version inconsistent between files | PostgreSQL/Drizzle/schema/migration/client | `references/backend.md` |
-| `@utils/workflows` | private finance workspace `1.0.0`, incomplete durable runtime | control plane/store/workers/Effect seam | `references/workflows.md` |
-| `@utils/auth`, middleware, server, env | private finance workspace | Better Auth, Hono middleware/server/config | `references/backend.md` |
+| Identity | Evidence/status | Scope | Reference |
+| --- | --- | --- | --- |
+| Focused `@okikio/*` utilities | current workspace source, inspected `0.0.0`, experimental | Generic mechanisms under `packages/*`; authoritative forward utility contracts | `backend.md`, `workflows.md` |
+| `@okikio/utils` | experimental umbrella source | Lightweight inventory, focused forwarding subpaths, deliberately eager `/all` | `backend.md` |
+| `@okikio/undent` | historical supplied `0.3.3` | Dedentation, interpolation, Unicode width | `undent.md` |
+| `@okikio/observables` | registry evidence dated 2026-07-17 at `1.4.0` | Observable/operators and adapters | `observables.md` |
+| `@okikio/sparql` | registry evidence dated 2026-07-17 at `0.0.2` | Query/term/execution helpers | `sparql.md` |
+| `@okikio/wikitext` | historical supplied `0.0.0` | Token/event/tree/session experiments | `wikitext.md` |
+
+Core utilities and older application snapshots are historical context unless
+the request targets them. Their layout, exports, and defects do not define the
+current utility API. Local names and versions do not establish publication.
 
 Potential remembered names such as `@okikio/obserables` are misspelled until proven otherwise; do not install them. “Backend utils,” “service modules,” or “custom ClickHouse Drizzle library” describe code/architecture and do not establish a public package name.
 
@@ -108,7 +108,7 @@ Private `@utils/*` packages use workspace/import-map resolution. Preserve their 
 - verify service-level composition, not only package unit tests;
 - decide whether extraction to a public package is actually beneficial.
 
-Observed export maps matter. For example, `@utils/workflows` exports only `.`; its internal `runtime/*` paths are not declared public. `@utils/db` declares client/env/drizzle/schema/types subpaths. `@utils/execution` declares `./db` and `./sparql`.
+Inspect the current focused manifest and public module, plus its facade forwarding entry when used. See `backend.md` and `workflows.md` for current utility ownership and exact contracts. Package folder names do not prescribe the consuming repository's layout.
 
 Before importing an internal file to access a missing symbol, decide whether it should become an explicit supported export or remain internal. Do not bypass the export map casually.
 
@@ -217,7 +217,7 @@ deno info jsr:@okikio/observables@1.4.0
 deno info jsr:@okikio/sparql@0.0.2
 ```
 
-Network/registry access may be unavailable; use the consumer lockfile/cache/source and record the limitation. In uploaded source, run repository tasks such as `deno task release:verify` only with required dependencies/permissions, inspect the generated npm package, pack/install it in a clean consumer, and compare exports. For `@utils/*`, use workspace tasks and real service integration.
+Network/registry access may be unavailable; use the consumer lockfile/cache/source and record the limitation. In uploaded source, run repository tasks such as `deno task release:verify` only with required dependencies/permissions, inspect the generated npm package, pack/install it in a clean consumer, and compare exports. For current utility packages, discover the owning workspace tasks and exercise the actual consumer through its public entrypoints. The current workspace uses its pinned TypeScript `type` task for diagnostics; Deno runtime tests are a separate gate.
 
 ## Deliberate exclusions
 
@@ -232,4 +232,4 @@ Network/registry access may be unavailable; use the consumer lockfile/cache/sour
 
 ## Sources and freshness
 
-Grounded in uploaded `@okikio/undent` 0.3.3 source/build/release tooling, uploaded `@okikio/wikitext` 0.0.0 source/experiments, retained public-registry verification for `@okikio/observables` 1.4.0 and `@okikio/sparql` 0.0.2, and complete private finance `@utils/*` manifests/export maps/source, reviewed 2026-07-17. Public registry state can change; reverify before release or upgrade. Private/workspace identities remain local unless independently published.
+Grounded in uploaded `@okikio/undent` 0.3.3 source/build/release tooling, uploaded `@okikio/wikitext` 0.0.0 source/experiments, retained public-registry verification for `@okikio/observables` 1.4.0 and `@okikio/sparql` 0.0.2, reviewed 2026-07-17. Current utility claims instead use the `okikio/utils` workspace manifests, public modules, docs, and tests inspected 2026-10-14; the source ledger records exact artifacts. Public registry state can change; reverify before release or upgrade. Private/workspace identities remain local unless independently published.

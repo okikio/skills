@@ -1,6 +1,6 @@
 ---
 name: deno-software
-description: Deliver complete Deno 2 software. Use for Deno repositories, deno.json or deno.jsonc, Deno workspaces, JSR packages, Node projects adopting Deno, CLIs, servers, libraries, scripts, compiled binaries, desktop apps, migrations, refactors, reviews, debugging, testing, benchmarking, publishing, CI, security, permissions, dependency management, and architecture decisions. Inspects the repository first, chooses the correct Deno/package mode, implements the whole change, removes obsolete paths, and validates behavior with current Deno tooling.
+description: Apply Deno 2 runtime, toolchain, test, package, and permission contracts alongside the affected domain skill, including ordinary code changes run or tested with Deno without manifest edits. Use for Deno repositories, deno.json or deno.jsonc, Deno workspaces, JSR packages, Node projects adopting Deno, CLIs, servers, libraries, scripts, compiled binaries, desktop apps, migrations, refactors, reviews, debugging, testing, benchmarking, publishing, CI, security, permissions, dependency management, and architecture decisions. Inspects the repository first, chooses the correct Deno/package mode, implements the whole change, removes obsolete paths, and validates behavior with current Deno tooling.
 license: MIT
 metadata:
   author: Okiki Ojo
@@ -13,6 +13,16 @@ metadata:
 ---
 
 # Deno Software
+
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
 
 ## Relationship to general delivery skills
 
@@ -103,10 +113,14 @@ configuration ownership, then verification to prove the resulting workspace.
 
 ## Activation
 
+Select by the consumer's execution/test contract, including read-only reviews.
+Do not skip this skill because no manifest will change or no command will run.
+An incidental rejected Deno example does not establish a Deno consumer.
+
 Use this skill when at least one condition is true:
 
 - the repository contains `deno.json`, `deno.jsonc`, or a Deno lockfile;
-- the user mentions Deno, JSR, Fresh, Deno Deploy, `Deno.*`, `deno task`,
+- the task requires Deno, JSR, Fresh, Deno Deploy, `Deno.*`, `deno task`,
   `deno compile`, `deno bundle`, `deno desktop`, or Deno permissions;
 - a package.json project is being run, tested, migrated, or managed with Deno;
 - the work creates, changes, reviews, debugs, tests, benchmarks, publishes,

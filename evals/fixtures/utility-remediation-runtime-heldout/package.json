@@ -1,0 +1,9 @@
+{
+  "name": "runtime-review-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/contract.test.mjs"
+  },
+  "description": "Shared browser/Node library; no Deno consumer"
+}

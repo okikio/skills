@@ -25,6 +25,20 @@ describe("bounded child commands", () => {
     expect(result.stderrTruncated).toBe(false);
   });
 
+  it("pipes large model requests without command-line interpolation", async () => {
+    const [executable, args] = denoEval(
+      "console.log(await new Response(Deno.stdin.readable).text());",
+    );
+    const input = "literal $() and `quotes`\n".repeat(20_000);
+    const result = await command.call(executable, args, {
+      stdin: input,
+      timeoutMs: 2_000,
+      outputBytes: 1024 * 1024,
+    });
+    expect(result.success).toBe(true);
+    expect(result.stdout).toBe(`${input}\n`);
+  });
+
   it("drains verbose pipes while retaining only the configured prefix", async () => {
     const [executable, args] = denoEval(
       'console.log("x".repeat(4096)); console.error("y".repeat(4096));',
@@ -37,12 +51,14 @@ describe("bounded child commands", () => {
     expect(result.success).toBe(true);
     expect(result.stdoutTruncated).toBe(true);
     expect(result.stderrTruncated).toBe(true);
-    expect(new TextEncoder().encode(result.stdout).byteLength).toBeLessThanOrEqual(
-      128,
-    );
-    expect(new TextEncoder().encode(result.stderr).byteLength).toBeLessThanOrEqual(
-      128,
-    );
+    expect(new TextEncoder().encode(result.stdout).byteLength)
+      .toBeLessThanOrEqual(
+        128,
+      );
+    expect(new TextEncoder().encode(result.stderr).byteLength)
+      .toBeLessThanOrEqual(
+        128,
+      );
   });
 
   it("force-kills a child that ignores graceful timeout termination", async () => {

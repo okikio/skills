@@ -1,0 +1,147 @@
+ M .agents/guidance/README.md
+ M .agents/guidance/guides/engineering-standards.md
+ M .agents/guidance/guides/library-first-architecture-guidebook.md
+ M .agents/guidance/guides/writing-technical-docs-in-plain-english-handbook.md
+ M .agents/skills/build-clis/guides/engineering-standards.md
+ M .agents/skills/build-libraries/guides/engineering-standards.md
+ M .agents/skills/build-libraries/guides/library-first-architecture-guidebook.md
+ M .agents/skills/deliver-software/SKILL.md
+ M .agents/skills/deliver-software/guides/engineering-standards.md
+ M .agents/skills/deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md
+ M .agents/skills/deliver-software/references/base.md
+ M .agents/skills/deliver-software/references/diagrams.md
+ M .agents/skills/deliver-software/references/pulls.md
+ M .agents/skills/deliver-software/references/standards.md
+ M .agents/skills/deno-software/references/16-standalone.md
+ M .agents/skills/design-interfaces/guides/engineering-standards.md
+ M .github/workflows/ci.yml
+ M .github/workflows/release.yml
+ M .gitignore
+ D .mise/tasks/build/minio
+ M .mise/tasks/check/contracts
+ M .mise/tasks/check/locks
+ M .mise/tasks/check/research
+ M .mise/tasks/check/schema
+ M .mise/tasks/ci/changes
+ M .mise/tasks/ci/check
+ M .mise/tasks/ci/result
+ M .mise/tasks/ci/test
+ D .mise/tasks/companion/refresh
+ M .mise/tasks/prepare/frontend
+ M .mise/tasks/test/frontend
+ M .mise/tasks/test/integration
+ M .mise/tasks/test/sources
+ M AGENTS.md
+ M compose.yaml
+ M deno.jsonc
+ M deno.lock
+ M docs/README.md
+ M docs/deployment/pulumi-release-adoption-plan.md
+ M infra/frontend/README.md
+ M infra/operations/frontend-build.ts
+ M infra/operations/frontend-build_test.ts
+ M infra/operations/release-phase_test.ts
+ M infra/operations/release-state.ts
+ M infra/operations/release-state_test.ts
+ M infra/operations/release-workflow_test.ts
+ M infra/operations/release.ts
+ M mise.toml
+ M package.json
+ M packages/dataset/postgres/README.md
+ M packages/intelligence/client/package.json
+ D packages/knowledge/core/src/companion-lock.json
+ M pnpm-lock.yaml
+ M pnpm-workspace.yaml
+ M services/datasets/README.md
+ M services/enrichment/package.json
+ M services/gateway/deno.jsonc
+ M services/lists/README.md
+ M tests/README.md
+ M tests/contracts/ci.test.ts
+ M tests/contracts/integration-runner.test.ts
+ M tests/contracts/tooling-ownership.test.ts
+ M tests/fixtures/README.md
+ D tests/fixtures/collectors/11f83274a3b787b3f78b0415e736d37330f1ffbc/manifest.json
+ D tests/fixtures/collectors/11f83274a3b787b3f78b0415e736d37330f1ffbc/source.tar
+ D tests/fixtures/collectors/2efe2aedcae1aeda6493d069b0c3cd31f1bfc786/manifest.json
+ D tests/fixtures/collectors/2efe2aedcae1aeda6493d069b0c3cd31f1bfc786/source.tar
+ D tests/fixtures/collectors/4d73ffcb55b75e12db1ea9068e5faeecb4de05cd/manifest.json
+ D tests/fixtures/collectors/4d73ffcb55b75e12db1ea9068e5faeecb4de05cd/source.tar
+ D tests/fixtures/collectors/6c2e436398a661db9f33cb33a1664e97b69a2d4c/manifest.json
+ D tests/fixtures/collectors/6c2e436398a661db9f33cb33a1664e97b69a2d4c/source.tar
+ D tests/fixtures/collectors/7dc61cd065a3aabb8a3b6091aa1aaf6a919f40cb/manifest.json
+ D tests/fixtures/collectors/7dc61cd065a3aabb8a3b6091aa1aaf6a919f40cb/source.tar
+ D tests/fixtures/collectors/README.md
+ D tests/fixtures/collectors/b727375a524e2bd9ba9067f2b64673c27f586aaa/manifest.json
+ D tests/fixtures/collectors/b727375a524e2bd9ba9067f2b64673c27f586aaa/source.tar
+ D tests/fixtures/collectors/d76081c20f71b00b2e7951250e84c13cfd0f29b4/manifest.json
+ D tests/fixtures/collectors/d76081c20f71b00b2e7951250e84c13cfd0f29b4/source.tar
+ D tests/fixtures/collectors/e0cf39cc784b71d7ade9fecfa1be320667702904/manifest.json
+ D tests/fixtures/collectors/e0cf39cc784b71d7ade9fecfa1be320667702904/source.tar
+ M tests/fixtures/deno.jsonc
+ M tests/fixtures/intelligence-writer.ts
+ M tests/fixtures/intelligence.ts
+ M tests/fixtures/minio-container.ts
+ M tests/fixtures/package.json
+ M tests/fixtures/s3.ts
+ D tests/integration/fixtures/intelligence-artifact.test.ts
+ D tests/integration/fixtures/intelligence-writer.test.ts
+ M tests/local/README.md
+ M tests/local/storage.test.ts
+ M tests/package.json
+ M tools/README.md
+ M tools/affected.ts
+ M tools/affected_test.ts
+ M tools/ci.md
+ M tools/ci.ts
+ M tools/demo/README.md
+ D tools/demo/minio.Dockerfile
+ M tools/local/README.md
+ M tools/local/stores.ts
+ M tools/qualification/README.md
+ D tools/qualification/companion.py
+ D tools/qualification/companion_test.py
+ D tools/qualification/prepare-producer.py
+ D tools/qualification/prepare-producer_test.py
+ M tools/typecheck.ts
+ M utils/email/README.md
+ M utils/email/mod.test.ts
+ M utils/email/normalize.ts
+?? .agents/guidance/guides/readability-and-ownership.md
+?? .agents/skills/deliver-software/guides/readability-and-ownership.md
+?? .github/workflows/advisory.yml
+?? .mise/tasks/ci/plan
+?? .mise/tasks/ci/prepare
+?? .mise/tasks/ci/run
+?? .mise/tasks/ci/source
+?? docs/development/ci-workflow-plan-2026-10-23.md
+?? docs/development/ci-workflows.md
+?? docs/development/intelligence-fixtures.md
+?? docs/qualification/approved-signal-production-gates-2026-10-24.md
+?? docs/qualification/backend-reliability-2026-10-23/
+?? docs/qualification/ci-workflows-2026-10-23.md
+?? docs/qualification/customer-journey-status-2026-10-25.md
+?? docs/qualification/first-value-delivery-checklist-2026-10-24.md
+?? docs/qualification/first-value-evidence-2026-10-24/
+?? docs/qualification/first-value-handoff-2026-10-24.md
+?? docs/qualification/first-value-implementation-2026-10-24.md
+?? docs/qualification/first-value-implementation-evidence-2026-10-24/
+?? docs/qualification/first-value-reconciled-checklist-2026-10-24.md
+?? docs/qualification/first-value-reconciled-plan-2026-10-24.md
+?? docs/qualification/five-priority-release-verification-candidate-2026-10-24.md
+?? docs/qualification/foundation-current-state-2026-10-25.md
+?? docs/qualification/foundation-delivery-2026-10-24.md
+?? docs/qualification/foundation-evidence-2026-10-24/
+?? docs/qualification/lists-webhooks-live-check-2026-10-24.md
+?? docs/qualification/onboarding-investigation-2026-10-24.md
+?? docs/qualification/readability-coding-probe-2026-10-25.md
+?? docs/qualification/readability-coding-probe-2026-10-25/
+?? docs/qualification/research-latency-live-2026-10-25.md
+?? infra/operations/frontend-inputs.ts
+?? tests/fixtures/intelligence-source.test.ts
+?? tests/fixtures/intelligence-source.ts
+?? tests/fixtures/intelligence-writer.test.ts
+?? tests/integration/fixtures/intelligence-package.test.ts
+?? tools/ci-preparation.ts
+?? tools/ci-preparation_test.ts
+?? tools/ci-source.ts

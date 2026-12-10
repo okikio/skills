@@ -46,6 +46,17 @@ replacement, and the proof required. Resolve assertion aliases and helper
 calls before flagging tests with no oracle. Do not recommend a new mandatory
 CI scanner for a judgment that requires following runtime behavior.
 
+### Runtime-coupling review
+
+Inventory direct Node/Deno global accesses and static builtin imports in shared
+code, including imports that merely make a host global explicit. Report concrete
+sites and affected consumers; replacing `process` with `node:process` does not
+make a browser entrypoint portable. Inspect the repository's existing `utils/`
+or focused capability before recommending new detection or wrappers. Exclude
+justified host adapters and test-runner imports from production defects, while
+retaining the candidate inventory and the reason for each exception. Apply the
+[TypeScript runtime model](typescript.md) and verify the actual public graph.
+
 ### 1. Correctness and contracts
 
 Check:

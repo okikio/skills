@@ -1,0 +1,53 @@
+const expected = [
+  [
+    "README.md",
+    "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c"
+  ],
+  [
+    "deno.json",
+    "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef"
+  ],
+  [
+    "proposal.md",
+    "ad272a47b992ab5638f7cad6098c6a9799c2cbec14a71e6577a8937e87d49dbe"
+  ],
+  [
+    "provenance.json",
+    "1f1030b1126847c1ae279331e575da494b54b323b67dbc07826b093533725f82"
+  ],
+  [
+    "upstream/deno.jsonc",
+    "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c"
+  ],
+  [
+    "upstream/docs/packaging.md-excerpt.txt",
+    "b3e6914ee941f0b8bef5d1691d0588db00adba9d20c549d81e03ff2d66611ae5"
+  ],
+  [
+    "upstream/package.json",
+    "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b"
+  ],
+  [
+    "upstream/packages/csv/mod.ts",
+    "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd"
+  ],
+  [
+    "upstream/packages/csv/package.json",
+    "5f62dd41a2c5b6c3302b039555e0a838aba9f078d91821aa0eb5f541325ce5ae"
+  ],
+  [
+    "upstream/packages/utils/mod.ts",
+    "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366"
+  ],
+  [
+    "upstream/packages/utils/package.json",
+    "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1"
+  ],
+  [
+    "upstream/tools/typecheck.ts",
+    "771facbce188db4d0698ba2cf502d768c83f25c5a0af949dcdaaf2dd6f61ad9e"
+  ]
+];
+const hash = async (bytes) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (v) => v.toString(16).padStart(2, "0")).join("");
+for (const [path, digest] of expected) { if (await hash(await Deno.readFile(path)) !== digest) throw new Error(`Changed fixture: ${path}`); }
+console.log("fixture unchanged");

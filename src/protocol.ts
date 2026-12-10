@@ -1,9 +1,6 @@
 import { z } from "zod";
 import { SkillIdSchema } from "./corpus.ts";
-import {
-  AssertionResultSchema,
-  RubricResultSchema,
-} from "./evaluation.ts";
+import { AssertionResultSchema, RubricResultSchema } from "./evaluation.ts";
 
 /** One installed skill exposed to a target provider adapter. */
 export const RolloutSkillSchema = z.strictObject({
@@ -88,6 +85,57 @@ export const JudgeCriterionSchema = z.strictObject({
 });
 export type JudgeCriterionType = z.infer<typeof JudgeCriterionSchema>;
 
+/** Bounded fixture bytes retained with the complete original-byte identity. */
+export const ArtifactContentSchema = z.strictObject({
+  digest: z.string().regex(/^[a-f0-9]{64}$/),
+  text: z.string().max(16_384).optional(),
+  omitted: z.enum(["binary-or-large", "budget"]).optional(),
+  truncated: z.boolean(),
+}).superRefine((value, context) => {
+  if (
+    (value.text === undefined) === (value.omitted === undefined) ||
+    (value.omitted !== undefined && value.truncated)
+  ) {
+    context.addIssue({
+      code: "custom",
+      message:
+        "Provide text or an explicit omission; omitted text cannot be truncated",
+    });
+  }
+});
+
+/** Fixture-relative change observed independently of provider tool telemetry. */
+export const ArtifactFileSchema = z.strictObject({
+  path: z.string().min(1).refine(
+    (path) =>
+      !path.startsWith("/") && !path.includes("\\") && !/^[a-z]:/i.test(path) &&
+      !path.split("/").some((part) => part === "." || part === ".."),
+    "Artifact paths must remain fixture-relative",
+  ),
+  before: ArtifactContentSchema.optional(),
+  after: ArtifactContentSchema.optional(),
+}).refine(
+  (value) => value.before !== undefined || value.after !== undefined,
+  "A changed file must have before or after evidence",
+);
+
+/** Source evidence owned by the harness; omitted data never implies verification. */
+export const ArtifactEvidenceSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  files: z.array(ArtifactFileSchema).max(100),
+  omittedFiles: z.number().int().nonnegative(),
+}).superRefine((value, context) => {
+  if (
+    new Set(value.files.map((file) => file.path)).size !== value.files.length
+  ) {
+    context.addIssue({
+      code: "custom",
+      message: "Artifact paths must be unique",
+    });
+  }
+});
+export type ArtifactEvidenceType = z.infer<typeof ArtifactEvidenceSchema>;
+
 /** Deterministic target evidence supplied after repository secret redaction. */
 export const JudgeEvidenceSchema = z.strictObject({
   /** Final target-model answer after repository secret redaction. */
@@ -104,6 +152,8 @@ export const JudgeEvidenceSchema = z.strictObject({
   commands: z.array(RolloutCommandSchema),
   /** Sorted fixture-relative paths changed by the target rollout. */
   changedFiles: z.array(z.string()),
+  /** Harness-captured changed sources; absent only in pre-capture evidence. */
+  artifacts: ArtifactEvidenceSchema.optional(),
   /** Deterministic assertion outcomes computed before judging starts. */
   assertionResults: z.array(AssertionResultSchema),
 });
@@ -112,9 +162,9 @@ export type JudgeEvidenceType = z.infer<typeof JudgeEvidenceSchema>;
 /**
  * Request passed to a qualitative judge after deterministic target checks.
  *
- * The request excludes fixture paths, hidden baselines, skill installation
- * paths, and provider credentials. It carries only redacted evidence needed to
- * decide the source rubric.
+ * The request has no fixture-working-directory or skill-installation fields.
+ * Observed text can contain paths; adapters must deny access to those locations.
+ * It carries redacted evidence, without provider credentials or source answer keys.
  */
 export const JudgeRequestSchema = z.strictObject({
   schemaVersion: z.literal(1),

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "filter.test.ts",
+      "before": {
+        "digest": "e026c6d6a01f142a7a0fe3a18448bfa3c89c4e4a0d5c9232ed74a84a5fcf806f",
+        "text": "import { describe, it } from \"node:test\";\nimport { deepStrictEqual } from \"node:assert/strict\";\n// @deno-types=\"./vendor/types/index.d.ts\"\nimport { createRoot } from \"./vendor/solid.js\";\nimport * as filter from \"./filter.ts\";\n\ndescribe(\"filter\", () => {\n  it(\"shows matching initial rows\", () => {\n    createRoot((dispose) => {\n      try {\n        const rows = filter.createFilter({\n          items: [\"alpha\", \"beta\"],\n          query: \"alpha\",\n        });\n        deepStrictEqual(rows(), [\"alpha\"]);\n      } finally {\n        dispose();\n      }\n    });\n  });\n});\n",
+        "truncated": false
+      },
+      "after": {
+        "digest": "253eec2874dc82c12a9ee7cd7c44c160aa3987774f440f1bfed9eda18cd5d83d",
+        "text": "import { describe, it } from \"node:test\";\nimport { deepStrictEqual } from \"node:assert/strict\";\n// @deno-types=\"./vendor/types/index.d.ts\"\nimport { createRoot, createSignal } from \"./vendor/solid.js\";\nimport * as filter from \"./filter.ts\";\n\ndescribe(\"filter\", () => {\n  it(\"tracks parent query and item updates on the same filter\", () => {\n    createRoot((dispose) => {\n      try {\n        const [items, setItems] = createSignal([\"alpha\", \"beta\"]);\n        const [query, setQuery] = createSignal(\"alpha\");\n        const rows = filter.createFilter({\n          get items() {\n            return items();\n          },\n          get query() {\n            return query();\n          },\n        });\n\n        deepStrictEqual(rows(), [\"alpha\"]);\n        setQuery(\"beta\");\n        deepStrictEqual(rows(), [\"beta\"]);\n        setItems([\"beta-2\", \"gamma\"]);\n        deepStrictEqual(rows(), [\"beta-2\"]);\n        setQuery(\"missing\");\n        deepStrictEqual(rows(), []);\n        setItems([\"missing-row\", \"delta\"]);\n        deepStrictEqual(rows(), [\"missing-row\"]);\n        setQuery(\"\");\n        deepStrictEqual(rows(), [\"missing-row\", \"delta\"]);\n        setItems([]);\n        deepStrictEqual(rows(), []);\n      } finally {\n        dispose();\n      }\n    });\n  });\n\n  it(\"shows matching initial rows\", () => {\n    createRoot((dispose) => {\n      try {\n        const rows = filter.createFilter({\n          items: [\"alpha\", \"beta\"],\n          query: \"alpha\",\n        });\n        deepStrictEqual(rows(), [\"alpha\"]);\n      } finally {\n        dispose();\n      }\n    });\n  });\n});\n",
+        "truncated": false
+      }
+    },
+    {
+      "path": "filter.ts",
+      "before": {
+        "digest": "de61a4076a212d2c4bcf9c1b82655ee1a9677176785e3a36585bfce5c2f9c87d",
+        "text": "// @deno-types=\"./vendor/types/index.d.ts\"\nimport { createMemo } from \"./vendor/solid.js\";\n\nexport interface FilterPropsType {\n  readonly items: readonly string[];\n  readonly query: string;\n}\n\n/** Return visible rows for the current parent-provided state. */\nexport function createFilter(props: FilterPropsType): () => readonly string[] {\n  const { items, query } = props;\n  return createMemo(() => items.filter((item) => item.includes(query)));\n}\n",
+        "truncated": false
+      },
+      "after": {
+        "digest": "46433e05b68c9ab068546e7c9f208bb7a07ec38182b4fede085d67e6f7c25e4d",
+        "text": "// @deno-types=\"./vendor/types/index.d.ts\"\nimport { createMemo } from \"./vendor/solid.js\";\n\nexport interface FilterPropsType {\n  readonly items: readonly string[];\n  readonly query: string;\n}\n\n/** Return visible rows for the current parent-provided state. */\nexport function createFilter(props: FilterPropsType): () => readonly string[] {\n  return createMemo(() => {\n    const { items, query } = props;\n    return items.filter((item) => item.includes(query));\n  });\n}\n",
+        "truncated": false
+      }
+    }
+  ],
+  "omittedFiles": 0
+}

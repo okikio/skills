@@ -1,0 +1,154 @@
+--- before/utils/csv/write.ts
++++ after/utils/csv/write.ts
+@@ -93,6 +93,8 @@
+ 	maximumCellCharacters?: number;
+ 	/** Maximum logical input records, including caller-supplied headers and preamble. @default 1000000 */
+ 	maximumRows?: number;
++	/** Maximum cells per record, including headers and preamble. Positive safe integer; omitted means no width limit. */
++	maximumColumns?: number;
+ 	/** Maximum emitted byte chunk. One complete bounded cell is encoded at a time. @default 65536 */
+ 	chunkBytes?: number;
+ }
+@@ -116,11 +118,15 @@
+ 	const maximumBytes = opts.maximumBytes ?? 64 * 1024 * 1024;
+ 	const maximumCellCharacters = opts.maximumCellCharacters ?? 1_000_000;
+ 	const maximumRows = opts.maximumRows ?? 1_000_000;
++	const maximumColumns = opts.maximumColumns;
+ 	const chunkBytes = opts.chunkBytes ?? 65_536;
+ 	for (const value of [maximumBytes, maximumCellCharacters, maximumRows, chunkBytes]) {
+ 		if (!Number.isSafeInteger(value) || value < 1) {
+ 			throw new RangeError('CSV serialization limits must be positive safe integers.');
+ 		}
++	}
++	if (maximumColumns !== undefined && (!Number.isSafeInteger(maximumColumns) || maximumColumns < 1)) {
++		throw new RangeError('CSV serialization maximumColumns must be a positive safe integer.');
+ 	}
+ 	let total = 0;
+ 	function* chunks(bytes: Uint8Array) {
+@@ -137,6 +143,9 @@
+ 	for await (const row of rows) {
+ 		signal?.throwIfAborted();
+ 		if (count === maximumRows) throw new RangeError('CSV serialization exceeds its record limit.');
++		if (maximumColumns !== undefined && row.length > maximumColumns) {
++			throw new RangeError('CSV serialization exceeds its column limit.');
++		}
+ 		if (count++) yield* chunks(encode(selected.recordDelimiter, selected.encoding));
+ 		for (let index = 0; index < row.length; index++) {
+ 			const value = row[index]!;
+--- before/utils/csv/write.test.ts
++++ after/utils/csv/write.test.ts
+@@ -16,3 +16,86 @@
+ 		expect(encoded.endsWith(write.recordEnd)).toBe(false);
+ 	});
+ });
++
++/** Collect only small test documents; production consumers can write each chunk directly. */
++async function collect(chunks: Iterable<Uint8Array> | AsyncIterable<Uint8Array>): Promise<string> {
++	const bytes: number[] = [];
++	for await (const chunk of chunks) bytes.push(...chunk);
++	return new TextDecoder().decode(new Uint8Array(bytes));
++}
++
++describe('CSV serialization column limits', () => {
++	it('accepts exact limits and narrower records with source dialect framing', async () => {
++		const dialect = {
++			...write.standard,
++			delimiter: ';' as const,
++			recordDelimiter: '\r\n' as const,
++			lineEnding: 'crlf' as const,
++			quoting: 'all' as const,
++			finalNewline: false,
++		};
++		expect(await collect(write.serialize([['a', 'b'], ['c'], []], dialect, { maximumColumns: 2 })))
++			.toBe('"a";"b"\r\n"c"\r\n');
++		expect(await collect(write.serialize([['a']], undefined, { maximumColumns: 1 }))).toBe('a\n');
++		expect(await collect(write.serialize([['a']], undefined, { maximumColumns: Number.MAX_SAFE_INTEGER })))
++			.toBe('a\n');
++	});
++
++	it('rejects an oversized first or later record before emitting its separator or cells', async () => {
++		for (const priorRows of [[], [['valid', 'row']]]) {
++			const chunks: Uint8Array[] = [];
++			const consume = async () => {
++				for await (
++					const chunk of write.serialize([...priorRows, ['too', 'many', 'cells']], undefined, { maximumColumns: 2 })
++				) chunks.push(chunk);
++			};
++			await expect(consume()).rejects.toThrow(RangeError);
++			expect(await collect(chunks)).toBe(priorRows.length ? 'valid,row' : '');
++		}
++	});
++
++	it('rejects invalid limits before emitting a BOM or pulling the source', async () => {
++		for (const maximumColumns of [0, -1, 1.5, NaN, Infinity, -Infinity, Number.MAX_SAFE_INTEGER + 1, null, '2']) {
++			let pulled = false;
++			const rows = function* () {
++				pulled = true;
++				yield ['a'];
++			};
++			const output = write.serialize(rows(), { ...write.standard, encoding: 'utf-8-bom' }, {
++				maximumColumns: maximumColumns as number,
++			});
++			await expect(output.next()).rejects.toThrow(RangeError);
++			expect(pulled).toBe(false);
++		}
++	});
++
++	it('keeps wide records supported when the limit is omitted or undefined', async () => {
++		const row = Array.from({ length: 1024 }, () => 'value');
++		for (const options of [{}, { maximumColumns: undefined }]) {
++			expect(await collect(write.serialize([row], undefined, options))).toBe(row.join(',') + '\n');
++		}
++	});
++
++	it('closes synchronous and asynchronous sources on column rejection without pulling later records', async () => {
++		for (const asynchronous of [false, true]) {
++			let closed = 0, pulledLater = false;
++			const rows = function* () {
++				try {
++					yield ['valid'];
++					yield ['too', 'wide'];
++					pulledLater = true;
++					yield ['later'];
++				} finally {
++					closed++;
++				}
++			};
++			const asyncRows = async function* () {
++				yield* rows();
++			};
++			await expect(collect(write.serialize(asynchronous ? asyncRows() : rows(), undefined, { maximumColumns: 1 })))
++				.rejects.toThrow(RangeError);
++			expect(closed).toBe(1);
++			expect(pulledLater).toBe(false);
++		}
++	});
++});
+--- before/utils/csv/README.md
++++ after/utils/csv/README.md
+@@ -34,6 +34,25 @@
+ iterator on early exit. A source blocked on I/O must also observe the borrowed
+ signal. `write.spreadsheet(value)` is an explicit policy for generated cells;
+ ordinary serialization never rewrites source formula markers.
++
++To reject unexpectedly wide export records, opt into `maximumColumns`:
++
++```ts
++import * as csv from '@utils/csv';
++
++const records = [['name', 'role'], ['Ada', 'Engineer']];
++for await (const chunk of csv.serialize(records, undefined, { maximumColumns: 2 })) {
++	await destination.write(chunk); // Caller-owned byte destination.
++}
++```
++
++The limit must be a positive safe integer and counts cells in every record,
++including caller-supplied headers and preamble. Omitting it leaves record width
++unrestricted; the parser's default of 512 columns does not apply to serialization.
++A wider record raises `RangeError` before its separator or cells are emitted
++and closes the input iterator. Earlier records and a source BOM may already have
++been emitted. Serialization remains incremental: discard partial output on error
++and treat only successful EOF as a complete document.
+ 
+ The public runtime API is intended to read as a namespace:
+ 

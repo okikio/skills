@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "utility-authority-proof-20261014",
+  "targetSkill": "deliver-software",
+  "companions": [
+    "build-apis",
+    "build-data",
+    "build-libraries",
+    "build-workflows",
+    "deno-software",
+    "use-okikio"
+  ],
+  "evaluateCases": [
+    "authority-service-heldout",
+    "authority-package-heldout",
+    "authority-workflow-heldout",
+    "authority-query-heldout",
+    "authority-database-heldout"
+  ],
+  "releaseCases": [],
+  "seeds": [
+    11,
+    29,
+    47
+  ]
+}

@@ -46,6 +46,61 @@ The implementation is still the source of truth for what the software currently 
 
 When the user supplies a newer archive, branch, document, or test result, verify that it is the intended current source before editing. Compare it with earlier material instead of silently merging assumptions from both.
 
+## Readability and ownership
+
+Make every result clear enough for the user to understand, maintain, and share
+with someone who has not read the chat. Essential understanding must not depend
+on the author, an AI assistant, or missing conversation history. Apply this to
+explanations, research, plans, progress updates, code, names, comments, tests,
+interfaces, errors, documentation, commits, PRs, releases, and handoffs,
+including delegated work when delegation is authorized.
+
+Before starting, identify the intended reader, their task, the source of truth,
+and the context needed to follow the work. Include an understandable explanation
+and usable handoff in substantial acceptance criteria.
+
+For work spanning a product or several components, explain three connected
+views: the customer outcome and why it matters; the user's steps, visible
+results, and recovery options; and the system's owners, data, state changes, and
+failures. Trace one representative flow across them. Use concrete behavior
+before implementation vocabulary, and connect each technical decision to its
+effect on that flow. Do not substitute a list of components for the explanation.
+
+Before finishing, inspect the actual deliverable as a reader with the expected
+background who has not seen the conversation. Review words and names, sentences,
+explanation order, document navigation, code and system traceability, and
+ownership handoff. Lead with the concrete problem and behavior, then explain
+mechanisms, reasons, constraints, tradeoffs, and failures. Preserve necessary
+technical detail. The reader must be able to follow the steps, recognize the
+outcome, distinguish evidence from assumptions, and maintain the behavior.
+
+Revise essential gaps before claiming completion. Technical verification and
+understandable, maintainable, shareable work are both required. Scale the review
+to the task: a small answer needs a brief internal check, not a ritual checklist.
+Do not claim that technical checks or an AI review prove human comprehension.
+
+For substantial planning and review, use the
+[full readability standard](../guides/readability-and-ownership.md).
+
+Check each instruction against the available sources: does the reader actually
+have the named control, record, permission, or recovery mechanism? If that is
+unknown, identify the gap instead of inventing an operational step. Explain
+unfamiliar terms at first use in the artifact itself. Before finishing, reread
+the artifact for those terms, unsupported actions, and overstated evidence;
+repair what you find. A list of topics covered is not evidence of this review.
+
+For a coding change or other substantial task, make the two checks observable
+without waiting for a reminder. In the initial work update, name the intended
+reader or user, their task, the factual sources you will inspect, and what they
+must be able to use or maintain when the work is done. One or two concrete
+sentences suffice. Before the final response, review the actual changed code,
+tests, and documentation from that reader's position. Repair essential gaps,
+then report a specific review finding or explain how a concrete part of the
+artifact supports use or maintenance, together with the verification limits.
+A list of changed files, passing tests, or a claim that a review happened does
+not establish this check. Do not invent a defect to report or add a ritual
+checklist; a small coding fix needs only a short orientation and handoff.
+
 ## Review before change
 
 Do not edit from the prompt alone when the repository is available.
@@ -68,7 +123,11 @@ Trace a public operation through its important internal dependencies. Review bot
 
 Prefer library-first composition.
 
-Use these placement rules unless a repository has a more specific model:
+Separate generic mechanisms, domain capabilities, declarative definitions, and
+executable composition. The layout below is one application example, not a
+required directory taxonomy. The current `okikio/utils` workspace puts generic
+mechanisms in `packages/*`; preserve that ownership without creating a second
+`utils/` tree.
 
 ```text
 utils/       generic programming models and reusable mechanics
@@ -78,7 +137,7 @@ clis/        executable composition and human/process input
 apps/        user-facing composition roots
 ```
 
-Reusability alone does not make code a utility. A generic retry policy can be a utility. HLS parsing, version semantics, a technology registry, or a storage provider is a concrete capability and normally belongs in a package.
+Reusability alone does not make a capability domain-neutral. A retry policy may be generic; HLS parsing or a provider integration retains specific semantics. Package the actual contract within the repository's model rather than deciding its role from a folder name.
 
 Do not create `shared/`, `common/`, `misc/`, or `helpers/` as dumping grounds. Move a contract to the layer that owns the concept.
 
@@ -93,6 +152,15 @@ Observation streams, logs, and progress events report activity. They do not beco
 When a project has an execution context programming model, use it for scoped lifetime information such as cancellation, deadlines, clocks, identity, tracing, and child lifetime. Do not turn `ctx` into an ambient dependency bag. Inject concrete databases, stores, clients, writers, and other capabilities explicitly when they are real dependencies. Use the short parameter name `ctx` when its type and the surrounding API make the concept unambiguous.
 
 Do not preserve obsolete compatibility by default. When the requested change replaces an API or model, update current consumers, tests, exports, docs, configuration, persisted data, and user flows, then remove the obsolete path. Keep compatibility only when the user or an external contract explicitly requires it.
+
+## Apply the convention to its actual role
+
+Namespace imports are useful for coherent runtime operation families, not a
+blanket import style. Keep direct imports for test runners/assertions, schemas,
+and types when they communicate the role. Document non-obvious test helpers and
+invariants; trivial private fixtures do not require public API TSDoc. A runtime
+schema owns validated serialized data, not every ephemeral object or live handle.
+Preserve an explicit repository requirement and explain any material conflict.
 
 ## Naming and API shape
 
@@ -160,6 +228,12 @@ Prefer JavaScript-native constructs when JavaScript already expresses the intent
 Keep modules tree-shakeable and import-safe. Avoid hidden global state, provider connections, environment reads, logging configuration, worker startup, or other unrelated acquisition during module evaluation.
 
 Prefer Web APIs, then focused standard-library packages, then existing project utilities whose stronger semantics match the need, then focused maintained third-party libraries. Review existing dependencies before adding another implementation.
+
+In shared code, count direct Node/Deno globals and static runtime-module imports
+as portability smells. Inspect existing `utils/` or focused env/file/process
+owners before introducing another host dependency. Classify actual consumer
+breakage separately from intentional executable adapters and test-runner
+imports; see the TypeScript reference for the review and verification model.
 
 ## Writing and explanation style
 

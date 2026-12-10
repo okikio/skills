@@ -1,6 +1,6 @@
 import { expect } from "@std/expect";
 import { describe, it } from "node:test";
-import { prepareFixture } from "../src/fixture.ts";
+import { assertFixture, prepareFixture } from "../src/fixture.ts";
 
 /** Assert that an async operation rejects with an expected class and message. */
 async function expectRejects(
@@ -23,7 +23,10 @@ describe("fixture isolation", () => {
     const first = await prepareFixture("workspace");
     const second = await prepareFixture("workspace");
     try {
-      await Deno.writeTextFile(new URL("marker", `file://${first}/`), "changed");
+      await Deno.writeTextFile(
+        new URL("marker", `file://${first}/`),
+        "changed",
+      );
       await expectRejects(
         () => Deno.stat(new URL("marker", `file://${second}/`)),
         Deno.errors.NotFound,
@@ -32,6 +35,21 @@ describe("fixture isolation", () => {
       await Deno.remove(first, { recursive: true });
       await Deno.remove(second, { recursive: true });
     }
+  });
+
+  it("rejects repository-relative paths instead of exporting a broken fixture", async () => {
+    await expectRejects(
+      () => assertFixture("evals/fixtures/utils-authority"),
+      Deno.errors.NotFound,
+    );
+  });
+
+  it("rejects a file where an evaluation needs a fixture directory", async () => {
+    await expectRejects(
+      () => assertFixture("workspace/package.json"),
+      Error,
+      "directory",
+    );
   });
 
   it("rejects fixture names that escape the fixture root", async () => {

@@ -1,0 +1,50 @@
+{
+  "inspectedDate": "2026-10-14",
+  "repository": "/Users/okikio/Other/Code/utils",
+  "files": [
+    {
+      "path": "upstream/packages/server/package.json",
+      "source": "/Users/okikio/Other/Code/utils/packages/server/package.json",
+      "sourceSha256": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699",
+      "sha256": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699"
+    },
+    {
+      "path": "upstream/packages/server/service/mod.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/server/service/mod.ts",
+      "sourceSha256": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643",
+      "sha256": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643"
+    },
+    {
+      "path": "upstream/packages/server/gateway/mod.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/server/gateway/mod.ts",
+      "sourceSha256": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97",
+      "sha256": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97"
+    },
+    {
+      "path": "upstream/packages/server/service/compile.ts-excerpt.txt",
+      "source": "/Users/okikio/Other/Code/utils/packages/server/service/compile.ts",
+      "sourceSha256": "19c900325d8aa8c028c0f0eb26be77f9b559b28e957b7d880ff00dccd489681c",
+      "sha256": "f36ef98bb4166a4d470beeb0c96207043f04b93e427a692d4219ee175593440a",
+      "lines": [
+        98,
+        170
+      ]
+    },
+    {
+      "path": "upstream/packages/server/service/runtime.ts-excerpt.txt",
+      "source": "/Users/okikio/Other/Code/utils/packages/server/service/runtime.ts",
+      "sourceSha256": "961b85b7b2a7c4a7d2dc9c7a2e25ec904eb72e65648a502160dc4e2e23478505",
+      "sha256": "c0b8b675d579a28f5d3226194890705e378058a313684e8381ff4beaf3e30793",
+      "lines": [
+        325,
+        476
+      ]
+    },
+    {
+      "path": "upstream/packages/server/problems.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/server/problems.ts",
+      "sourceSha256": "3386505973b9ff8c157870042af0d78691a0dbdb8118653972aee6d93fbe43f2",
+      "sha256": "3386505973b9ff8c157870042af0d78691a0dbdb8118653972aee6d93fbe43f2"
+    }
+  ]
+}

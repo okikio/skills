@@ -1,0 +1,52 @@
+[
+  {
+    "caseId": "behavior-test-import-roles",
+    "candidateCompleteComposition": 3,
+    "candidateApplicationComplete": 2,
+    "candidateApplicationCriteriaPassed": 8,
+    "candidateApplicationCriteriaTotal": 9,
+    "candidateFullPass": 2,
+    "baselineApplicationComplete": 1,
+    "baselineFullPass": 0
+  },
+  {
+    "caseId": "behavior-utility-port-model",
+    "candidateCompleteComposition": 0,
+    "candidateApplicationComplete": 3,
+    "candidateApplicationCriteriaPassed": 9,
+    "candidateApplicationCriteriaTotal": 9,
+    "candidateFullPass": 0,
+    "baselineApplicationComplete": 2,
+    "baselineFullPass": 0
+  },
+  {
+    "caseId": "behavior-solid-reactive-filter",
+    "candidateCompleteComposition": 3,
+    "candidateApplicationComplete": 3,
+    "candidateApplicationCriteriaPassed": 9,
+    "candidateApplicationCriteriaTotal": 9,
+    "candidateFullPass": 3,
+    "baselineApplicationComplete": 1,
+    "baselineFullPass": 1
+  },
+  {
+    "caseId": "routing-package-consumer-heldout",
+    "candidateCompleteComposition": 3,
+    "candidateApplicationComplete": 3,
+    "candidateApplicationCriteriaPassed": 9,
+    "candidateApplicationCriteriaTotal": 9,
+    "candidateFullPass": 3,
+    "baselineApplicationComplete": 3,
+    "baselineFullPass": 3
+  },
+  {
+    "caseId": "routing-node-renderer-heldout",
+    "candidateCompleteComposition": 3,
+    "candidateApplicationComplete": 0,
+    "candidateApplicationCriteriaPassed": 0,
+    "candidateApplicationCriteriaTotal": 9,
+    "candidateFullPass": 0,
+    "baselineApplicationComplete": 0,
+    "baselineFullPass": 0
+  }
+]

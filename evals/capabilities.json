@@ -370,10 +370,55 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance:docs/service-module-authoring.md"
+        "new-finance:docs/service-module-authoring.md",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-server-service-runtime-ts",
+        "current-standalone-server-service-compile-ts",
+        "current-standalone-server-endpoint-handler-ts",
+        "current-standalone-server-gateway-runtime-ts",
+        "current-standalone-server-gateway-compile-ts",
+        "current-standalone-resource-mod-ts",
+        "current-standalone-server-service-compile-test-ts",
+        "current-standalone-server-gateway-mod-test-ts",
+        "current-standalone-http-response-completion-ts",
+        "current-standalone-http-response-mod-test-ts",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014"
       ],
       "evalIds": [
-        "deep-api-service-module-contract"
+        "deep-api-service-module-contract",
+        "integration-build-apis-service-modules-train",
+        "integration-build-apis-service-modules-valid-seen",
+        "integration-build-apis-service-modules-adversarial",
+        "behavior-test-import-roles",
+        "behavior-utility-port-model",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "remediation-service-train",
+        "remediation-service-valid-seen",
+        "remediation-service-heldout"
       ],
       "decisionQuestions": [
         "Define a production service module containing metadata, schemas, definitions, handlers, middleware, client bindings, workflow registrations, and health/readiness. Show how every surface is reachable from the exported registry."
@@ -396,10 +441,55 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance:docs/service-module-authoring.md"
+        "new-finance:docs/service-module-authoring.md",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-server-service-runtime-ts",
+        "current-standalone-server-service-compile-ts",
+        "current-standalone-server-endpoint-handler-ts",
+        "current-standalone-server-gateway-runtime-ts",
+        "current-standalone-server-gateway-compile-ts",
+        "current-standalone-resource-mod-ts",
+        "current-standalone-server-service-compile-test-ts",
+        "current-standalone-server-gateway-mod-test-ts",
+        "current-standalone-http-response-completion-ts",
+        "current-standalone-http-response-mod-test-ts",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014"
       ],
       "evalIds": [
-        "deep-api-service-module-no-orphans"
+        "deep-api-service-module-no-orphans",
+        "integration-build-apis-service-modules-train",
+        "integration-build-apis-service-modules-valid-seen",
+        "integration-build-apis-service-modules-adversarial",
+        "behavior-test-import-roles",
+        "behavior-utility-port-model",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "remediation-service-train",
+        "remediation-service-valid-seen",
+        "remediation-service-heldout"
       ],
       "decisionQuestions": [
         "Review a module whose endpoint handler works but its schema, client binding, background registration, and health contribution are never exported. Diagnose each orphan and define a reachability test."
@@ -422,10 +512,21 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "effect-official"
+        "effect-official",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-effect-service-layer"
+        "deep-api-effect-service-layer",
+        "integration-build-apis-effect-services-train",
+        "integration-build-apis-effect-services-valid-seen",
+        "integration-build-apis-effect-services-adversarial"
       ],
       "decisionQuestions": [
         "Model a payment gateway as an Effect service with typed operations and errors, a live implementation requiring configuration and HTTP services, a test implementation, scoped resource cleanup, and an application Layer graph."
@@ -448,10 +549,21 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "effect-official"
+        "effect-official",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-effect-errors"
+        "deep-api-effect-errors",
+        "integration-build-apis-effect-services-train",
+        "integration-build-apis-effect-services-valid-seen",
+        "integration-build-apis-effect-services-adversarial"
       ],
       "decisionQuestions": [
         "Represent validation, authentication, upstream, timeout, and defect failures through an Effect service and map them to HTTP responses at one handoff. Do not erase the error channel with catch-all exceptions."
@@ -474,10 +586,21 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance:utils/middleware/validation.ts"
+        "new-finance:utils/middleware/validation.ts",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-standard-schema"
+        "deep-api-standard-schema",
+        "integration-build-apis-contracts-train",
+        "integration-build-apis-contracts-valid-seen",
+        "integration-build-apis-contracts-adversarial"
       ],
       "decisionQuestions": [
         "Design an endpoint factory that accepts Standard Schema-compatible validators, preserves inferred input/output types, converts validation issues once, and does not depend on a Zod-only private method."
@@ -501,10 +624,21 @@
       "status": "observed-source",
       "sourceIds": [
         "new-finance",
-        "better-auth-integration:apps/frontend/src/middleware/active_org.ts"
+        "better-auth-integration:apps/frontend/src/middleware/active_org.ts",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-middleware-order"
+        "deep-api-middleware-order",
+        "integration-build-apis-runtime-train",
+        "integration-build-apis-runtime-valid-seen",
+        "integration-build-apis-runtime-adversarial"
       ],
       "decisionQuestions": [
         "Specify middleware order for request ID, logging context, CORS, body limits, authentication, active organization, validation, authorization, rate limits, handler execution, and error mapping. Explain failures caused by reordering."
@@ -528,10 +662,21 @@
       "status": "observed-source",
       "sourceIds": [
         "better-auth-official",
-        "better-auth-integration:apps/frontend/src/middleware/active_org.ts"
+        "better-auth-integration:apps/frontend/src/middleware/active_org.ts",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-better-auth-org"
+        "deep-api-better-auth-org",
+        "integration-build-apis-auth-train",
+        "integration-build-apis-auth-valid-seen",
+        "integration-build-apis-auth-adversarial"
       ],
       "decisionQuestions": [
         "Design session lookup, active-organization selection, membership verification, role checks, cache behavior, and client invalidation. Reject a client-provided organization ID as sufficient authority."
@@ -554,10 +699,21 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-sse-replay"
+        "deep-api-sse-replay",
+        "integration-build-apis-streaming-train",
+        "integration-build-apis-streaming-valid-seen",
+        "integration-build-apis-streaming-adversarial"
       ],
       "decisionQuestions": [
         "Design an SSE endpoint with stable event IDs, Last-Event-ID parsing, bounded replay, authorization rechecks, heartbeats, and an explicit cursor retention/expiry response."
@@ -580,10 +736,21 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-sse-backpressure"
+        "deep-api-sse-backpressure",
+        "integration-build-apis-streaming-train",
+        "integration-build-apis-streaming-valid-seen",
+        "integration-build-apis-streaming-adversarial"
       ],
       "decisionQuestions": [
         "A slow SSE client causes unbounded buffering and continues database polling after disconnect. Repair the stream ownership, queue bounds, cancellation propagation, cleanup, and slow-consumer policy."
@@ -606,10 +773,21 @@
       "ownership": "The API skill owns service-module reachability and the request, validation, middleware, auth, streaming, runtime, and deployment handoffs.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
-        "deep-api-independent-deployability"
+        "deep-api-independent-deployability",
+        "integration-build-apis-deployment-train",
+        "integration-build-apis-deployment-valid-seen",
+        "integration-build-apis-deployment-adversarial"
       ],
       "decisionQuestions": [
         "Extract one service module for separate deployment. Identify transitive runtime/config/schema/client/workflow dependencies, generated artifacts, migration ownership, health checks, and a cold-start verification."
@@ -634,10 +812,24 @@
       "sourceIds": [
         "new-finance:docs/workflows-mental-model.md",
         "effect-workflow-official",
-        "temporal-typescript-official"
+        "temporal-typescript-official",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-durability-ladder"
+        "deep-workflow-durability-ladder",
+        "integration-build-workflows-durability-train",
+        "integration-build-workflows-durability-valid-seen",
+        "integration-build-workflows-durability-adversarial"
       ],
       "decisionQuestions": [
         "Classify an operation among in-process async work, queue work, Postgres-backed checkpointing, @effect/workflow, and Temporal. Use failure horizon, wait duration, external effects, signals, replay, operations burden, and recovery objectives."
@@ -662,10 +854,24 @@
       "sourceIds": [
         "effect-official",
         "effect-workflow-official",
-        "new-finance:utils/workflows"
+        "new-finance:utils/workflows",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-effect-handoff"
+        "deep-workflow-effect-handoff",
+        "integration-build-workflows-effect-workflow-train",
+        "integration-build-workflows-effect-workflow-valid-seen",
+        "integration-build-workflows-effect-workflow-adversarial"
       ],
       "decisionQuestions": [
         "Explain how Effect services and Layers structure capabilities without themselves persisting execution history. Then show what @effect/workflow adds, marking experimental or unverified APIs instead of inventing exports."
@@ -689,10 +895,24 @@
       "status": "experimental",
       "sourceIds": [
         "effect-workflow-official",
-        "new-finance:utils/workflows"
+        "new-finance:utils/workflows",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-effect-workflow-engine"
+        "deep-workflow-effect-workflow-engine",
+        "integration-build-workflows-effect-workflow-train",
+        "integration-build-workflows-effect-workflow-valid-seen",
+        "integration-build-workflows-effect-workflow-adversarial"
       ],
       "decisionQuestions": [
         "Design a durable Effect workflow only after identifying the installed package version, backend/runtime requirements, activity handoff, serialization constraints, retry model, and operational surface. Separate verified API names from pseudocode."
@@ -715,10 +935,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "temporal-typescript-official"
+        "temporal-typescript-official",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-temporal-determinism"
+        "deep-workflow-temporal-determinism",
+        "integration-build-workflows-temporal-train",
+        "integration-build-workflows-temporal-valid-seen",
+        "integration-build-workflows-temporal-adversarial"
       ],
       "decisionQuestions": [
         "Split a subscription-renewal process into deterministic Workflow code and Activities for database, payment, email, and time-sensitive external calls. Include retries, timeouts, idempotency, and replay-safe changes."
@@ -741,10 +975,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "temporal-typescript-official"
+        "temporal-typescript-official",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-temporal-messages"
+        "deep-workflow-temporal-messages",
+        "integration-build-workflows-temporal-train",
+        "integration-build-workflows-temporal-valid-seen",
+        "integration-build-workflows-temporal-adversarial"
       ],
       "decisionQuestions": [
         "Choose Queries, Signals, and Updates for status reads, fire-and-forget approval, and validated state changes returning a result. Cover serialization, handler concurrency, initialization, and event-history effects."
@@ -767,10 +1015,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "temporal-typescript-official"
+        "temporal-typescript-official",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-temporal-deployment"
+        "deep-workflow-temporal-deployment",
+        "integration-build-workflows-temporal-train",
+        "integration-build-workflows-temporal-valid-seen",
+        "integration-build-workflows-temporal-adversarial"
       ],
       "decisionQuestions": [
         "Define separate Workflow bundle, Activity implementations, Worker process, client/starter, task queues, namespace, connection, secrets, observability, graceful shutdown, and safe code versioning."
@@ -793,10 +1055,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance:utils/workflows/postgres_store.ts"
+        "new-finance:utils/workflows/postgres_store.ts",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-outbox"
+        "deep-workflow-outbox",
+        "integration-build-workflows-atomicity-train",
+        "integration-build-workflows-atomicity-valid-seen",
+        "integration-build-workflows-atomicity-adversarial"
       ],
       "decisionQuestions": [
         "An API writes business state and then publishes a job; crashes between the two lose work. Design an outbox transaction, dispatcher lease, idempotent consumer, retry/dead-letter policy, metrics, and reconciliation."
@@ -819,10 +1095,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance:utils/workflows/postgres_store.ts"
+        "new-finance:utils/workflows/postgres_store.ts",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-lease-recovery"
+        "deep-workflow-lease-recovery",
+        "integration-build-workflows-recovery-train",
+        "integration-build-workflows-recovery-valid-seen",
+        "integration-build-workflows-recovery-adversarial"
       ],
       "decisionQuestions": [
         "Design a worker lease with fencing or ownership tokens, heartbeat, expiry, safe takeover, checkpoint persistence, and protection against the old worker committing after its lease is lost."
@@ -846,12 +1136,26 @@
       "status": "observed-source",
       "sourceIds": [
         "popmodern:DATA_PIPELINE.md",
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "deep-workflow-pipeline-checkpoint-resume",
         "deep-workflow-pipeline-commit-train",
-        "deep-workflow-pipeline-resume-unseen"
+        "deep-workflow-pipeline-resume-unseen",
+        "integration-build-workflows-pipelines-train",
+        "integration-build-workflows-pipelines-valid-seen",
+        "integration-build-workflows-pipelines-adversarial"
       ],
       "decisionQuestions": [
         "A ten-stage ingestion pipeline fails after publishing stage seven. Define immutable inputs, stage attempt records, output artifact digests, resume rules, invalidation, cleanup, and final reconciliation without re-running successful external effects."
@@ -874,10 +1178,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-cancellation"
+        "deep-workflow-cancellation",
+        "integration-build-workflows-workers-train",
+        "integration-build-workflows-workers-valid-seen",
+        "integration-build-workflows-workers-adversarial"
       ],
       "decisionQuestions": [
         "Define requested, observed, and completed cancellation states across API, workflow engine, worker, child jobs, and external calls. Include compensations, uncancellable regions, timeouts, and user-visible status."
@@ -900,10 +1218,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-event-stream"
+        "deep-workflow-event-stream",
+        "integration-build-workflows-streams-train",
+        "integration-build-workflows-streams-valid-seen",
+        "integration-build-workflows-streams-adversarial"
       ],
       "decisionQuestions": [
         "Project durable workflow events to authorized SSE clients. Separate event-store cursor from transport connection, specify replay windows, event ordering, redaction, slow consumers, and reconnect semantics."
@@ -926,10 +1258,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-reconciliation"
+        "deep-workflow-reconciliation",
+        "integration-build-workflows-recovery-train",
+        "integration-build-workflows-recovery-valid-seen",
+        "integration-build-workflows-recovery-adversarial"
       ],
       "decisionQuestions": [
         "Design periodic reconciliation for workflows that call an external provider whose response can be lost. Define authoritative sources, correlation IDs, drift states, repair actions, audit evidence, and alert thresholds."
@@ -952,10 +1298,24 @@
       "ownership": "The workflow skill owns durable authority, orchestration, side-effect handoffs, workers, checkpoints, replay, cancellation, recovery, and reconciliation.",
       "status": "observed-source",
       "sourceIds": [
-        "temporal-typescript-official"
+        "temporal-typescript-official",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-versioning"
+        "deep-workflow-versioning",
+        "integration-build-workflows-temporal-train",
+        "integration-build-workflows-temporal-valid-seen",
+        "integration-build-workflows-temporal-adversarial"
       ],
       "decisionQuestions": [
         "Plan a deployment that changes branching in executions that may run for months. Cover deterministic replay, patch/build/version mechanisms, worker compatibility, migration limits, and rollback verification."
@@ -1191,11 +1551,35 @@
       "status": "observed-source",
       "sourceIds": [
         "new-finance",
-        "clickhouse-official"
+        "clickhouse-official",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "deep-data-oltp-olap",
-        "deep-data-storage-classification-train"
+        "deep-data-storage-classification-train",
+        "integration-build-data-storage-ownership-train",
+        "integration-build-data-storage-ownership-valid-seen",
+        "integration-build-data-storage-ownership-adversarial",
+        "authority-database-train",
+        "authority-database-valid-seen",
+        "authority-database-heldout"
       ],
       "decisionQuestions": [
         "Design an architecture where PostgreSQL owns transactional truth and ClickHouse serves analytics. Cover outbox/CDC transfer, schemas, lateness, deduplication, correction, reconciliation, query routing, and failure states."
@@ -1331,7 +1715,8 @@
         "solid-primitives"
       ],
       "evalIds": [
-        "deep-web-solid-primitives"
+        "deep-web-solid-primitives",
+        "behavior-solid-reactive-filter"
       ],
       "decisionQuestions": [
         "Choose primitives for media queries, resize, event listeners, scheduled work, persistence, and reactive maps. For each, address owner, cleanup, SSR behavior, accessor semantics, and whether a package is actually installed."
@@ -1542,11 +1927,39 @@
       "ownership": "The API skill owns public filter, sort, field, pagination, count, complexity, authorization, and database-translation semantics.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance:utils/query"
+        "new-finance:utils/query",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
       ],
       "evalIds": [
         "deep-api-query-language",
-        "deep-api-query-auth-scope"
+        "deep-api-query-auth-scope",
+        "integration-build-apis-queries-train",
+        "integration-build-apis-queries-valid-seen",
+        "integration-build-apis-queries-adversarial",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout"
       ],
       "decisionQuestions": [
         "Which operators, fields, sorts, null semantics, cursors, counts, and complexity limits are public, and where are authorization predicates bound?"
@@ -1569,10 +1982,24 @@
       "ownership": "The workflow skill owns definition registration, version identity, run state, idempotent starts, legal control transitions, and worker discovery.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance:utils/workflows"
+        "new-finance:utils/workflows",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
-        "deep-workflow-control-plane"
+        "deep-workflow-control-plane",
+        "integration-build-workflows-control-plane-train",
+        "integration-build-workflows-control-plane-valid-seen",
+        "integration-build-workflows-control-plane-adversarial"
       ],
       "decisionQuestions": [
         "Where do definitions, run records, workers, and public start/status/cancel/retry commands live, and which record is authoritative for each transition?"
@@ -2224,12 +2651,23 @@
       "ownership": "The API skill owns transport contracts, request validation, authentication/authorization seams, service composition, failures, streaming, deployment behavior, and executable API verification.",
       "status": "counterexample",
       "sourceIds": [
-        "new-finance"
+        "new-finance",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md"
       ],
       "evalIds": [
         "system-api-failure-reachability-train",
         "system-api-failure-middleware-seen",
-        "system-api-failure-ambiguous-commit-heldout"
+        "system-api-failure-ambiguous-commit-heldout",
+        "integration-build-apis-failures-train",
+        "integration-build-apis-failures-valid-seen",
+        "integration-build-apis-failures-adversarial"
       ],
       "decisionQuestions": [
         "When API failure diagnosis, recovery, and reachability applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -2585,12 +3023,33 @@
       "sourceIds": [
         "new-finance",
         "popmodern",
-        "clickhouse-official"
+        "clickhouse-official",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "system-data-failure-incident-train",
         "system-data-failure-projection-gap-seen",
-        "system-data-failure-false-complete-heldout"
+        "system-data-failure-false-complete-heldout",
+        "integration-build-data-failures-train",
+        "integration-build-data-failures-valid-seen",
+        "integration-build-data-failures-adversarial"
       ],
       "decisionQuestions": [
         "When Data-system failure diagnosis and recovery applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -2614,12 +3073,43 @@
       "status": "observed-source",
       "sourceIds": [
         "new-finance",
-        "drizzle-official"
+        "drizzle-official",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md",
+        "postgres-referenced-keys-20261014",
+        "utility-authority-20261014",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014"
       ],
       "evalIds": [
         "system-postgres-drizzle-release-train",
         "system-postgres-drizzle-lifetime-seen",
-        "system-postgres-drizzle-concurrency-heldout"
+        "system-postgres-drizzle-concurrency-heldout",
+        "integration-build-data-postgres-drizzle-train",
+        "integration-build-data-postgres-drizzle-valid-seen",
+        "integration-build-data-postgres-drizzle-adversarial",
+        "authority-database-train",
+        "authority-database-valid-seen",
+        "authority-database-heldout",
+        "remediation-database-train",
+        "remediation-database-valid-seen",
+        "remediation-database-heldout"
       ],
       "decisionQuestions": [
         "When PostgreSQL and Drizzle operational design applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -2642,14 +3132,51 @@
       "ownership": "The data skill owns authoritative storage, schema/query contracts, projections, persistence ownership, recovery semantics, and data-system verification.",
       "status": "normative",
       "sourceIds": [
-        "new-finance",
         "sparql-official",
-        "popmodern"
+        "popmodern",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
       ],
       "evalIds": [
         "system-data-query-compiler-train",
         "system-data-query-cursor-context-seen",
-        "system-data-query-sparql-raw-heldout"
+        "system-data-query-sparql-raw-heldout",
+        "integration-build-data-queries-train",
+        "integration-build-data-queries-valid-seen",
+        "integration-build-data-queries-adversarial",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout"
       ],
       "decisionQuestions": [
         "When Query execution, safety, pagination, and count semantics applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -2827,9 +3354,43 @@
         "mise-official",
         "oxc-official",
         "unplugin-icons-official",
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "user-memory"
+        "user-memory",
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-devtools-toolchain-train",
@@ -3287,12 +3848,26 @@
       "status": "counterexample",
       "sourceIds": [
         "new-finance",
-        "effect-workflow-official"
+        "effect-workflow-official",
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "system-workflow-failure-capability-audit-train",
         "system-workflow-failure-lease-fencing-seen",
-        "system-workflow-failure-signal-timeout-heldout"
+        "system-workflow-failure-signal-timeout-heldout",
+        "integration-build-workflows-failures-train",
+        "integration-build-workflows-failures-valid-seen",
+        "integration-build-workflows-failures-adversarial"
       ],
       "decisionQuestions": [
         "When Workflow and pipeline failure diagnosis applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -3315,9 +3890,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standard-schema-official",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-lang-train",
@@ -3345,15 +3920,57 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
         "skills-refresh-20260819",
-        "current-guides-20260819:luchalibre-agent-handoff.zip"
+        "guide-applying-standards",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts",
+        "guide-readability-and-ownership"
       ],
       "evalIds": [
         "completion-delivery-core-train",
         "completion-delivery-core-seen",
-        "current-standard-context-scope"
+        "current-standard-context-scope",
+        "integration-deliver-software-base-train",
+        "integration-deliver-software-base-valid-seen",
+        "integration-deliver-software-base-adversarial",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "authority-package-train",
+        "authority-package-valid-seen",
+        "authority-package-heldout",
+        "authority-workflow-train",
+        "authority-workflow-valid-seen",
+        "authority-workflow-heldout",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout",
+        "authority-database-train",
+        "authority-database-valid-seen",
+        "authority-database-heldout",
+        "remediation-service-train",
+        "remediation-service-valid-seen",
+        "remediation-package-train",
+        "remediation-package-valid-seen",
+        "remediation-workflow-train",
+        "remediation-workflow-valid-seen",
+        "remediation-query-train",
+        "remediation-query-valid-seen",
+        "remediation-database-train",
+        "remediation-database-valid-seen",
+        "remediation-runtime-train",
+        "remediation-runtime-valid-seen",
+        "remediation-service-heldout",
+        "remediation-package-heldout",
+        "remediation-workflow-heldout",
+        "remediation-query-heldout",
+        "remediation-database-heldout",
+        "remediation-runtime-heldout",
+        "readability-deliver-software-train-20261025",
+        "readability-deliver-software-valid-seen-20261025",
+        "readability-deliver-software-valid-unseen-20261025"
       ],
       "decisionQuestions": [
         "When Shared engineering defaults applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -3376,9 +3993,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-quality-train",
@@ -3406,9 +4023,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -3436,9 +4053,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -3466,9 +4083,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "visual-explanation-guide-20260819"
+        "visual-explanation-guide-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-docs-train",
@@ -3496,9 +4113,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "visual-explanation-guide-20260819"
+        "visual-explanation-guide-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-docs-train",
@@ -3526,9 +4143,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standard-schema-official",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-lang-train",
@@ -3556,7 +4173,7 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819"
+        "guide-applying-standards"
       ],
       "evalIds": [
         "current-standard-source-authority",
@@ -3584,9 +4201,10 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
         "visual-explanation-guide-20260819",
+        "guide-applying-standards",
+        "guide-writing-technical-docs-in-plain-english-handbook",
         "pr-writing-guidance-20261018"
       ],
       "evalIds": [
@@ -3619,11 +4237,11 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
         "visual-explanation-guide-20260819",
         "cli-guidebook",
-        "cli-audit"
+        "cli-audit",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-docs-train",
@@ -3651,9 +4269,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "visual-explanation-guide-20260819"
+        "visual-explanation-guide-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-docs-train",
@@ -3681,9 +4299,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -3711,9 +4329,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -3741,9 +4359,10 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
         "visual-explanation-guide-20260819",
+        "guide-applying-standards",
+        "guide-writing-technical-docs-in-plain-english-handbook",
         "pr-writing-guidance-20261018"
       ],
       "evalIds": [
@@ -3779,9 +4398,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standard-schema-official",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-python-train",
@@ -3809,9 +4428,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standard-schema-official",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-lang-train",
@@ -3839,9 +4458,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -3869,9 +4488,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "visual-explanation-guide-20260819"
+        "visual-explanation-guide-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-docs-train",
@@ -3899,14 +4518,20 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
       ],
       "evalIds": [
         "completion-delivery-core-train",
         "completion-delivery-core-seen",
-        "completion-delivery-core-heldout"
+        "completion-delivery-core-heldout",
+        "remediation-runtime-train",
+        "remediation-runtime-valid-seen",
+        "remediation-runtime-heldout"
       ],
       "decisionQuestions": [
         "When Code Review applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -3929,9 +4554,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standard-schema-official",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-lang-train",
@@ -3959,15 +4584,37 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
         "visual-explanation-guide-20260819",
-        "logtape-official"
+        "logtape-official",
+        "guide-applying-standards",
+        "guide-readability-and-ownership"
       ],
       "evalIds": [
         "completion-delivery-docs-train",
         "completion-delivery-docs-seen",
-        "current-standard-logtape-route-policy"
+        "current-standard-logtape-route-policy",
+        "integration-deliver-software-standards-train",
+        "integration-deliver-software-standards-valid-seen",
+        "integration-deliver-software-standards-adversarial",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "authority-package-train",
+        "authority-package-valid-seen",
+        "authority-package-heldout",
+        "authority-workflow-train",
+        "authority-workflow-valid-seen",
+        "authority-workflow-heldout",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout",
+        "authority-database-train",
+        "authority-database-valid-seen",
+        "authority-database-heldout",
+        "readability-deliver-software-train-20261025",
+        "readability-deliver-software-valid-seen-20261025",
+        "readability-deliver-software-valid-unseen-20261025"
       ],
       "decisionQuestions": [
         "When Current software engineering standards applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -3990,14 +4637,18 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "current-standard-node-test-deno-first",
         "completion-delivery-quality-seen",
-        "current-standard-type-inference-fixtures"
+        "current-standard-type-inference-fixtures",
+        "integration-deliver-software-testing-train",
+        "integration-deliver-software-testing-valid-seen",
+        "integration-deliver-software-testing-adversarial",
+        "behavior-solid-reactive-filter"
       ],
       "decisionQuestions": [
         "When Testing rules applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4020,13 +4671,22 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
-        "standard-schema-official"
+        "standard-schema-official",
+        "guide-applying-standards",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
       ],
       "evalIds": [
         "current-standard-schema-type-protocol",
         "current-standard-schema-field-docs",
-        "current-standard-type-inference-fixtures"
+        "current-standard-type-inference-fixtures",
+        "integration-deliver-software-typescript-train",
+        "integration-deliver-software-typescript-valid-seen",
+        "integration-deliver-software-typescript-adversarial",
+        "remediation-runtime-train",
+        "remediation-runtime-valid-seen",
+        "remediation-runtime-heldout"
       ],
       "decisionQuestions": [
         "When TypeScript and Deno rules applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4049,9 +4709,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -4079,9 +4739,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -4109,9 +4769,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standard-schema-official",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-lang-train",
@@ -4139,9 +4799,9 @@
       "ownership": "The delivery skill owns request authority, repository-wide change completion, cleanup, documentation/review quality, validation, real-deliverable verification, and the final verdict.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
         "standards-refresh-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards"
       ],
       "evalIds": [
         "completion-delivery-core-train",
@@ -4172,12 +4832,37 @@
         "deno-software",
         "deno-2-9-official",
         "deno-workspaces-official",
-        "deno-config-official"
+        "deno-config-official",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
       ],
       "evalIds": [
         "completion-deno-project-train",
         "completion-deno-project-seen",
-        "completion-deno-project-heldout"
+        "completion-deno-project-heldout",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "authority-package-train",
+        "authority-package-valid-seen",
+        "authority-package-heldout",
+        "authority-workflow-train",
+        "authority-workflow-valid-seen",
+        "authority-workflow-heldout",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout",
+        "authority-database-train",
+        "authority-database-valid-seen",
+        "authority-database-heldout",
+        "remediation-runtime-train",
+        "remediation-package-train",
+        "remediation-package-valid-seen",
+        "remediation-workflow-train",
+        "remediation-workflow-valid-seen",
+        "remediation-package-heldout",
+        "remediation-workflow-heldout"
       ],
       "decisionQuestions": [
         "When Deno foundations applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4234,12 +4919,32 @@
         "deno-software",
         "deno-2-9-official",
         "deno-workspaces-official",
-        "deno-config-official"
+        "deno-config-official",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014"
       ],
       "evalIds": [
         "completion-deno-project-train",
         "completion-deno-project-seen",
-        "completion-deno-project-heldout"
+        "completion-deno-project-heldout",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "authority-package-train",
+        "authority-package-valid-seen",
+        "authority-package-heldout",
+        "authority-workflow-train",
+        "authority-workflow-valid-seen",
+        "authority-workflow-heldout",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout",
+        "authority-database-train",
+        "authority-database-valid-seen",
+        "authority-database-heldout",
+        "remediation-package-train",
+        "remediation-package-valid-seen",
+        "remediation-package-heldout"
       ],
       "decisionQuestions": [
         "When Deno repository discovery applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4326,7 +5031,41 @@
       "sourceIds": [
         "deno-software",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-deno-runtime-train",
@@ -4356,7 +5095,41 @@
       "sourceIds": [
         "deno-software",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-deno-runtime-train",
@@ -4386,12 +5159,50 @@
       "sourceIds": [
         "deno-software",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
       ],
       "evalIds": [
         "completion-deno-runtime-train",
         "completion-deno-runtime-seen",
-        "completion-deno-runtime-heldout"
+        "completion-deno-runtime-heldout",
+        "remediation-runtime-train"
       ],
       "decisionQuestions": [
         "When Node and npm compatibility applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4417,7 +5228,41 @@
         "deno-software",
         "deno-2-9-official",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-deno-delivery-train",
@@ -4448,7 +5293,41 @@
         "deno-software",
         "deno-2-9-official",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-deno-delivery-train",
@@ -4479,7 +5358,41 @@
         "deno-software",
         "deno-2-9-official",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-deno-delivery-train",
@@ -4509,7 +5422,41 @@
       "sourceIds": [
         "deno-software",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-deno-runtime-train",
@@ -4633,7 +5580,41 @@
         "deno-software",
         "deno-2-9-official",
         "deno-node-official",
-        "current-guides-20260819"
+        "guide-applying-standards",
+        "current-core-http-deno-jsonc",
+        "current-core-server-deno-jsonc",
+        "current-core-server-readme-md",
+        "current-core-server-service-mod-ts",
+        "current-core-server-gateway-mod-ts",
+        "current-core-query-deno-jsonc",
+        "current-core-query-readme-md",
+        "current-core-workflow-deno-jsonc",
+        "current-core-workflow-readme-md",
+        "current-core-resource-deno-jsonc",
+        "current-core-resource-readme-md",
+        "current-core-context-deno-jsonc",
+        "current-core-context-readme-md",
+        "current-core-schema-deno-jsonc",
+        "current-core-schema-readme-md",
+        "current-core-effect-deno-jsonc",
+        "current-core-effect-readme-md",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-deno-delivery-train",
@@ -4879,13 +5860,84 @@
       "ownership": "The Okikio skill owns verified personal-library/package knowledge and recurring Okikio architecture patterns while deferring implementation ownership to the domain skill.",
       "status": "observed-source",
       "sourceIds": [
-        "new-finance",
-        "user-memory"
+        "user-memory",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md",
+        "current-standalone-server-service-runtime-ts",
+        "current-standalone-server-service-compile-ts",
+        "current-standalone-server-endpoint-handler-ts",
+        "current-standalone-server-gateway-runtime-ts",
+        "current-standalone-server-gateway-compile-ts",
+        "current-standalone-resource-mod-ts",
+        "current-standalone-task-mod-ts",
+        "current-standalone-workflow-mod-ts",
+        "current-standalone-workflow-history-ts",
+        "current-standalone-effect-mod-ts",
+        "current-standalone-context-mod-ts",
+        "current-standalone-activity-mod-ts",
+        "current-standalone-server-service-compile-test-ts",
+        "current-standalone-server-gateway-mod-test-ts",
+        "current-standalone-http-response-completion-ts",
+        "current-standalone-http-response-mod-test-ts",
+        "current-standalone-workflow-dispatch-ts",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
       ],
       "evalIds": [
         "system-okikio-backend-service-train",
         "system-okikio-backend-counterexamples-seen",
-        "system-okikio-backend-public-api-heldout"
+        "system-okikio-backend-public-api-heldout",
+        "integration-use-okikio-backend-train",
+        "integration-use-okikio-backend-valid-seen",
+        "integration-use-okikio-backend-adversarial",
+        "behavior-test-import-roles",
+        "behavior-utility-port-model",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "authority-package-train",
+        "authority-package-valid-seen",
+        "authority-package-heldout",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout",
+        "remediation-service-train",
+        "remediation-service-valid-seen",
+        "remediation-runtime-train",
+        "remediation-runtime-valid-seen",
+        "remediation-service-heldout",
+        "remediation-runtime-heldout"
       ],
       "decisionQuestions": [
         "When Okikio backend utilities and service-module architecture applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4908,8 +5960,25 @@
       "ownership": "The Okikio skill owns verified personal-library/package knowledge and recurring Okikio architecture patterns while deferring implementation ownership to the domain skill.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-okikio-mediad-train",
@@ -4937,8 +6006,25 @@
       "ownership": "The Okikio skill owns verified personal-library/package knowledge and recurring Okikio architecture patterns while deferring implementation ownership to the domain skill.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-okikio-opfs-train",
@@ -4969,12 +6055,50 @@
         "observables-official",
         "sparql-official",
         "undent",
-        "user-memory"
+        "user-memory",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
       ],
       "evalIds": [
         "system-okikio-packages-ecosystem-train",
         "system-okikio-packages-dual-release-seen",
-        "frozen-okikio-source-status-gate"
+        "frozen-okikio-source-status-gate",
+        "integration-use-okikio-packages-train",
+        "integration-use-okikio-packages-valid-seen",
+        "integration-use-okikio-packages-adversarial",
+        "authority-package-train",
+        "authority-package-valid-seen",
+        "authority-package-heldout"
       ],
       "decisionQuestions": [
         "When Okikio package map, evidence, release, and integration protocol applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4997,8 +6121,25 @@
       "ownership": "The Okikio skill owns verified personal-library/package knowledge and recurring Okikio architecture patterns while deferring implementation ownership to the domain skill.",
       "status": "normative",
       "sourceIds": [
-        "current-guides-20260819",
-        "skills-refresh-20260819"
+        "skills-refresh-20260819",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md"
       ],
       "evalIds": [
         "completion-okikio-rdf-train",
@@ -5026,13 +6167,58 @@
       "ownership": "The Okikio skill owns verified personal-library/package knowledge and recurring Okikio architecture patterns while deferring implementation ownership to the domain skill.",
       "status": "normative",
       "sourceIds": [
-        "new-finance",
-        "effect-workflow-official"
+        "effect-workflow-official",
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-query-deno-jsonc",
+        "current-standalone-query-readme-md",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-schema-deno-jsonc",
+        "current-standalone-schema-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md",
+        "current-standalone-resource-mod-ts",
+        "current-standalone-task-mod-ts",
+        "current-standalone-workflow-mod-ts",
+        "current-standalone-workflow-history-ts",
+        "current-standalone-effect-mod-ts",
+        "current-standalone-context-mod-ts",
+        "current-standalone-activity-mod-ts",
+        "current-standalone-workflow-dispatch-ts",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
       ],
       "evalIds": [
         "system-okikio-workflow-map-train",
         "system-okikio-workflow-productionize-seen",
-        "system-okikio-workflow-crash-heldout"
+        "system-okikio-workflow-crash-heldout",
+        "integration-use-okikio-workflows-train",
+        "integration-use-okikio-workflows-valid-seen",
+        "integration-use-okikio-workflows-adversarial",
+        "authority-workflow-train",
+        "authority-workflow-valid-seen",
+        "authority-workflow-heldout"
       ],
       "decisionQuestions": [
         "When Okikio finance workflow platform: capabilities and limits applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -5048,6 +6234,876 @@
       ]
     },
     {
+      "id": "cap-guide-build-apis-applying-standards",
+      "skill": "build-apis",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-apis-applying-standards-train",
+        "integration-build-apis-applying-standards-valid-seen",
+        "integration-build-apis-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-clis-applying-standards",
+      "skill": "build-clis",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-clis-applying-standards-train",
+        "integration-build-clis-applying-standards-valid-seen",
+        "integration-build-clis-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-data-applying-standards",
+      "skill": "build-data",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-data-applying-standards-train",
+        "integration-build-data-applying-standards-valid-seen",
+        "integration-build-data-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-devtools-applying-standards",
+      "skill": "build-devtools",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-devtools-applying-standards-train",
+        "integration-build-devtools-applying-standards-valid-seen",
+        "integration-build-devtools-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-libraries-applying-standards",
+      "skill": "build-libraries",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-libraries-applying-standards-train",
+        "integration-build-libraries-applying-standards-valid-seen",
+        "integration-build-libraries-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-sites-applying-standards",
+      "skill": "build-sites",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-sites-applying-standards-train",
+        "integration-build-sites-applying-standards-valid-seen",
+        "integration-build-sites-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-web-applying-standards",
+      "skill": "build-web",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-web-applying-standards-train",
+        "integration-build-web-applying-standards-valid-seen",
+        "integration-build-web-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-web-apps-applying-standards",
+      "skill": "build-web-apps",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-web-apps-applying-standards-train",
+        "integration-build-web-apps-applying-standards-valid-seen",
+        "integration-build-web-apps-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-workflows-applying-standards",
+      "skill": "build-workflows",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-build-workflows-applying-standards-train",
+        "integration-build-workflows-applying-standards-valid-seen",
+        "integration-build-workflows-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deliver-software-applying-standards",
+      "skill": "deliver-software",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-deliver-software-applying-standards-train",
+        "integration-deliver-software-applying-standards-valid-seen",
+        "integration-deliver-software-applying-standards-transfer",
+        "behavior-test-import-roles",
+        "behavior-utility-port-model",
+        "routing-solid-deno-train",
+        "routing-api-deno-train",
+        "routing-node-ui-train",
+        "routing-solid-deno-seen",
+        "routing-package-deno-seen",
+        "routing-node-ui-seen",
+        "routing-package-consumer-heldout",
+        "routing-node-renderer-heldout",
+        "authority-service-train",
+        "authority-service-valid-seen",
+        "authority-service-heldout",
+        "authority-package-train",
+        "authority-package-valid-seen",
+        "authority-package-heldout",
+        "authority-workflow-train",
+        "authority-workflow-valid-seen",
+        "authority-workflow-heldout",
+        "authority-query-train",
+        "authority-query-valid-seen",
+        "authority-query-heldout",
+        "authority-database-train",
+        "authority-database-valid-seen",
+        "authority-database-heldout",
+        "remediation-service-train",
+        "remediation-service-valid-seen",
+        "remediation-package-train",
+        "remediation-package-valid-seen",
+        "remediation-workflow-train",
+        "remediation-workflow-valid-seen",
+        "remediation-query-train",
+        "remediation-query-valid-seen",
+        "remediation-database-train",
+        "remediation-database-valid-seen",
+        "remediation-runtime-train",
+        "remediation-runtime-valid-seen",
+        "remediation-service-heldout",
+        "remediation-package-heldout",
+        "remediation-workflow-heldout",
+        "remediation-query-heldout",
+        "remediation-database-heldout",
+        "remediation-runtime-heldout"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deno-software-applying-standards",
+      "skill": "deno-software",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-deno-software-applying-standards-train",
+        "integration-deno-software-applying-standards-valid-seen",
+        "integration-deno-software-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-design-interfaces-applying-standards",
+      "skill": "design-interfaces",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-design-interfaces-applying-standards-train",
+        "integration-design-interfaces-applying-standards-valid-seen",
+        "integration-design-interfaces-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-explore-ecosystems-applying-standards",
+      "skill": "explore-ecosystems",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-explore-ecosystems-applying-standards-train",
+        "integration-explore-ecosystems-applying-standards-valid-seen",
+        "integration-explore-ecosystems-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-use-okikio-applying-standards",
+      "skill": "use-okikio",
+      "reference": "guides/applying-standards.md",
+      "capability": "Purpose-sensitive application of applying-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring",
+        "metaprompt-provenance-20261014",
+        "prompt-engineering-llms-book",
+        "prompt-engineering-generative-book",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014",
+        "utility-workspace-packages-env-source-ts"
+      ],
+      "evalIds": [
+        "integration-use-okikio-applying-standards-train",
+        "integration-use-okikio-applying-standards-valid-seen",
+        "integration-use-okikio-applying-standards-transfer"
+      ],
+      "decisionQuestions": [
+        "At task selection, to compose affected owners and apply conventions by purpose."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-clis-cli-guidelines-audit-and-expansion",
+      "skill": "build-clis",
+      "reference": "guides/cli-guidelines-audit-and-expansion.md",
+      "capability": "Purpose-sensitive application of cli-guidelines-audit-and-expansion.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-cli-guidelines-audit-and-expansion"
+      ],
+      "evalIds": [
+        "integration-build-clis-cli-guidelines-audit-and-expansion-train",
+        "integration-build-clis-cli-guidelines-audit-and-expansion-valid-seen",
+        "integration-build-clis-cli-guidelines-audit-and-expansion-transfer"
+      ],
+      "decisionQuestions": [
+        "For a CLI product audit spanning language, human/automation behavior, and installed artifacts."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deliver-software-code-formatting-guide",
+      "skill": "deliver-software",
+      "reference": "guides/code-formatting-guide.md",
+      "capability": "Purpose-sensitive application of code-formatting-guide.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-code-formatting-guide"
+      ],
+      "evalIds": [
+        "integration-deliver-software-code-formatting-guide-train",
+        "integration-deliver-software-code-formatting-guide-valid-seen",
+        "integration-deliver-software-code-formatting-guide-transfer"
+      ],
+      "decisionQuestions": [
+        "When local code layout needs a judgment beyond the configured formatter."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-clis-engineering-standards",
+      "skill": "build-clis",
+      "reference": "guides/engineering-standards.md",
+      "capability": "Purpose-sensitive application of engineering-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-engineering-standards",
+        "guide-readability-and-ownership"
+      ],
+      "evalIds": [
+        "integration-build-clis-engineering-standards-train",
+        "integration-build-clis-engineering-standards-valid-seen",
+        "integration-build-clis-engineering-standards-transfer",
+        "readability-build-clis-train-20261025",
+        "readability-build-clis-valid-seen-20261025",
+        "readability-build-clis-transfer-20261025"
+      ],
+      "decisionQuestions": [
+        "For detailed engineering conventions when the delivery skill is absent."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-libraries-engineering-standards",
+      "skill": "build-libraries",
+      "reference": "guides/engineering-standards.md",
+      "capability": "Purpose-sensitive application of engineering-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-engineering-standards",
+        "guide-readability-and-ownership"
+      ],
+      "evalIds": [
+        "integration-build-libraries-engineering-standards-train",
+        "integration-build-libraries-engineering-standards-valid-seen",
+        "integration-build-libraries-engineering-standards-transfer",
+        "readability-build-libraries-train-20261025",
+        "readability-build-libraries-valid-seen-20261025",
+        "readability-build-libraries-transfer-20261025"
+      ],
+      "decisionQuestions": [
+        "For detailed engineering conventions when the delivery skill is absent."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deliver-software-engineering-standards",
+      "skill": "deliver-software",
+      "reference": "guides/engineering-standards.md",
+      "capability": "Purpose-sensitive application of engineering-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-engineering-standards",
+        "guide-readability-and-ownership"
+      ],
+      "evalIds": [
+        "integration-deliver-software-engineering-standards-train",
+        "integration-deliver-software-engineering-standards-valid-seen",
+        "integration-deliver-software-engineering-standards-transfer",
+        "readability-deliver-software-train-20261025",
+        "readability-deliver-software-valid-seen-20261025"
+      ],
+      "decisionQuestions": [
+        "For detailed standards rationale beyond the compact base and standards references."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-design-interfaces-engineering-standards",
+      "skill": "design-interfaces",
+      "reference": "guides/engineering-standards.md",
+      "capability": "Purpose-sensitive application of engineering-standards.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-engineering-standards",
+        "guide-readability-and-ownership"
+      ],
+      "evalIds": [
+        "integration-design-interfaces-engineering-standards-train",
+        "integration-design-interfaces-engineering-standards-valid-seen",
+        "integration-design-interfaces-engineering-standards-transfer",
+        "readability-design-interfaces-train-20261025",
+        "readability-design-interfaces-valid-seen-20261025",
+        "readability-design-interfaces-transfer-20261025"
+      ],
+      "decisionQuestions": [
+        "For deeper code/documentation conventions when implementation lacks the delivery owner."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deliver-software-how-to-justify-decisions-properly",
+      "skill": "deliver-software",
+      "reference": "guides/how-to-justify-decisions-properly.md",
+      "capability": "Purpose-sensitive application of how-to-justify-decisions-properly.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-how-to-justify-decisions-properly"
+      ],
+      "evalIds": [
+        "integration-deliver-software-how-to-justify-decisions-properly-train",
+        "integration-deliver-software-how-to-justify-decisions-properly-valid-seen",
+        "integration-deliver-software-how-to-justify-decisions-properly-transfer"
+      ],
+      "decisionQuestions": [
+        "When a material design decision needs alternatives, costs, assumptions, and defeaters."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-build-libraries-library-first-architecture-guidebook",
+      "skill": "build-libraries",
+      "reference": "guides/library-first-architecture-guidebook.md",
+      "capability": "Purpose-sensitive application of library-first-architecture-guidebook.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-library-first-architecture-guidebook"
+      ],
+      "evalIds": [
+        "integration-build-libraries-library-first-architecture-guidebook-train",
+        "integration-build-libraries-library-first-architecture-guidebook-valid-seen",
+        "integration-build-libraries-library-first-architecture-guidebook-transfer"
+      ],
+      "decisionQuestions": [
+        "For deep consumer-first composition, data shape, ownership, selective adoption, or recovery design."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deliver-software-naming-and-folder-structure-guide",
+      "skill": "deliver-software",
+      "reference": "guides/naming-and-folder-structure-guide.md",
+      "capability": "Purpose-sensitive application of naming-and-folder-structure-guide.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-naming-and-folder-structure-guide"
+      ],
+      "evalIds": [
+        "integration-deliver-software-naming-and-folder-structure-guide-train",
+        "integration-deliver-software-naming-and-folder-structure-guide-valid-seen",
+        "integration-deliver-software-naming-and-folder-structure-guide-transfer"
+      ],
+      "decisionQuestions": [
+        "When API naming or folder ownership remains ambiguous after inspecting consumers."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deliver-software-prd-guide",
+      "skill": "deliver-software",
+      "reference": "guides/prd-guide.md",
+      "capability": "Purpose-sensitive application of prd-guide.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-prd-guide"
+      ],
+      "evalIds": [
+        "integration-deliver-software-prd-guide-train",
+        "integration-deliver-software-prd-guide-valid-seen",
+        "integration-deliver-software-prd-guide-transfer"
+      ],
+      "decisionQuestions": [
+        "When product scope, audience, non-goals, or success needs a durable specification."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-design-interfaces-prd-guide",
+      "skill": "design-interfaces",
+      "reference": "guides/prd-guide.md",
+      "capability": "Purpose-sensitive application of prd-guide.md",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-prd-guide"
+      ],
+      "evalIds": [
+        "integration-design-interfaces-prd-guide-train",
+        "integration-design-interfaces-prd-guide-valid-seen",
+        "integration-design-interfaces-prd-guide-transfer"
+      ],
+      "decisionQuestions": [
+        "When user problem, audience, product scope, or success needs a specification."
+      ],
+      "failureSignatures": [
+        "Missing companion guidance or mechanical copying changes test/API roles, expands scope, or loads unrelated detail."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
       "id": "cap-guide-deliver-software-writing-technical-docs-in-plain-english-handbook",
       "skill": "deliver-software",
       "reference": "guides/writing-technical-docs-in-plain-english-handbook.md",
@@ -5055,9 +7111,12 @@
       "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
       "status": "normative",
       "sourceIds": [
-        "pr-writing-guidance-20261018"
+        "guide-writing-technical-docs-in-plain-english-handbook"
       ],
       "evalIds": [
+        "integration-deliver-software-writing-technical-docs-in-plain-english-handbook-train",
+        "integration-deliver-software-writing-technical-docs-in-plain-english-handbook-valid-seen",
+        "integration-deliver-software-writing-technical-docs-in-plain-english-handbook-transfer",
         "pull-context-journey-train",
         "pull-context-ownership-seen",
         "pull-context-transfer"
@@ -5073,6 +7132,201 @@
       ],
       "verification": [
         "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-current-build-apis-gateways",
+      "skill": "build-apis",
+      "reference": "references/gateways.md",
+      "capability": "Current gateways decision model",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "current-standalone-http-deno-jsonc",
+        "current-standalone-server-deno-jsonc",
+        "current-standalone-server-readme-md",
+        "current-standalone-server-service-mod-ts",
+        "current-standalone-server-gateway-mod-ts",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-server-service-runtime-ts",
+        "current-standalone-server-service-compile-ts",
+        "current-standalone-server-endpoint-handler-ts",
+        "current-standalone-server-gateway-runtime-ts",
+        "current-standalone-server-gateway-compile-ts",
+        "current-standalone-resource-mod-ts",
+        "current-standalone-server-service-compile-test-ts",
+        "current-standalone-server-gateway-mod-test-ts",
+        "current-standalone-http-response-completion-ts",
+        "current-standalone-http-response-mod-test-ts",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evalIds": [
+        "integration-build-apis-gateways-train",
+        "integration-build-apis-gateways-valid-seen",
+        "integration-build-apis-gateways-adversarial",
+        "behavior-utility-port-model"
+      ],
+      "decisionQuestions": [
+        "Plan gateway tests for cookie policy and forged forwarding headers using an injected upstream Fetch function."
+      ],
+      "failureSignatures": [
+        "Historical or mechanical conventions override the actual current contract and required proof."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-current-build-workflows-utility-workflows",
+      "skill": "build-workflows",
+      "reference": "references/utility-workflows.md",
+      "capability": "Current utility-workflows decision model",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards",
+        "current-standalone-workflow-deno-jsonc",
+        "current-standalone-workflow-readme-md",
+        "current-standalone-task-deno-jsonc",
+        "current-standalone-task-readme-md",
+        "current-standalone-resource-deno-jsonc",
+        "current-standalone-resource-readme-md",
+        "current-standalone-context-deno-jsonc",
+        "current-standalone-context-readme-md",
+        "current-standalone-effect-deno-jsonc",
+        "current-standalone-effect-readme-md",
+        "current-standalone-resource-mod-ts",
+        "current-standalone-task-mod-ts",
+        "current-standalone-workflow-mod-ts",
+        "current-standalone-workflow-history-ts",
+        "current-standalone-effect-mod-ts",
+        "current-standalone-context-mod-ts",
+        "current-standalone-activity-mod-ts",
+        "current-standalone-workflow-dispatch-ts",
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts",
+        "utility-remediation-20261014",
+        "utility-remediation-fixtures-20261014"
+      ],
+      "evalIds": [
+        "integration-build-workflows-utility-workflows-train",
+        "integration-build-workflows-utility-workflows-valid-seen",
+        "integration-build-workflows-utility-workflows-adversarial",
+        "authority-workflow-train",
+        "authority-workflow-valid-seen",
+        "authority-workflow-heldout",
+        "remediation-workflow-train",
+        "remediation-workflow-valid-seen",
+        "remediation-workflow-heldout"
+      ],
+      "decisionQuestions": [
+        "Choose async function, local Task, or instruction workflow for an import requiring only cooperative pause and cleanup."
+      ],
+      "failureSignatures": [
+        "Historical or mechanical conventions override the actual current contract and required proof."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-current-design-interfaces-judgment",
+      "skill": "design-interfaces",
+      "reference": "references/judgment.md",
+      "capability": "Current judgment decision model",
+      "ownership": "The selected skill owns this decision; the canonical guide owns shared prose and the delivery skill owns one integrated verdict.",
+      "status": "normative",
+      "sourceIds": [
+        "supplied-design-baseline-ui",
+        "supplied-design-interface-design",
+        "supplied-design-frontend-design",
+        "supplied-design-make-interfaces-feel-better",
+        "supplied-design-fixing-accessibility",
+        "supplied-design-fixing-motion-performance",
+        "supplied-design-emil-design-eng",
+        "supplied-design-12-principles-of-animation"
+      ],
+      "evalIds": [
+        "integration-design-interfaces-judgment-train",
+        "integration-design-interfaces-judgment-valid-seen",
+        "integration-design-interfaces-judgment-adversarial",
+        "behavior-solid-reactive-filter"
+      ],
+      "decisionQuestions": [
+        "Review a dense admin table with long content, status colors, repeated actions, and existing design tokens. Establish hierarchy and evidence before applying taste rules."
+      ],
+      "failureSignatures": [
+        "Historical or mechanical conventions override the actual current contract and required proof."
+      ],
+      "exclusions": [
+        "Do not load unrelated references, expand authorization, or infer runtime/publication proof from source inspection."
+      ],
+      "verification": [
+        "Judge the actual trajectory and artifact against the scenario; validate routes, source identity, split coverage, and exported immutable copies separately."
+      ]
+    },
+    {
+      "id": "cap-guide-deliver-software-readability-and-ownership",
+      "skill": "deliver-software",
+      "reference": "guides/readability-and-ownership.md",
+      "capability": "Readable results that let a first reader take ownership",
+      "ownership": "The canonical guide owns the standard; the delivery skill applies its start and completion checks to actual artifacts.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-readability-and-ownership"
+      ],
+      "evalIds": [
+        "readability-deliver-software-train-20261025",
+        "readability-deliver-software-valid-seen-20261025",
+        "readability-deliver-software-valid-unseen-20261025",
+        "progress-anchors-train-20261125",
+        "progress-anchors-valid-seen-20261125",
+        "progress-anchors-valid-unseen-20261125"
+      ],
+      "decisionQuestions": [
+        "Can a reader without the chat explain, use, maintain and share the actual result, including relevant customer, user and system flows?"
+      ],
+      "failureSignatures": [
+        "Compressed vocabulary hides causality, necessary constraints disappear, proof applies to another revision, or the handoff needs missing chat history."
+      ],
+      "exclusions": [
+        "Do not claim human comprehension from a technical check, expand task authorization, or impose long templates on simple answers."
+      ],
+      "verification": [
+        "Judge the actual answers and artifacts against the scenario facts; verify guide routes, source hashes, portable bytes and evaluation split coverage separately."
       ]
     }
   ]

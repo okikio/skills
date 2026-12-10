@@ -2,6 +2,7 @@ import { expect } from "@std/expect";
 import { describe, it } from "node:test";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SkillOptWorkspaceSchema } from "../src/workspace.ts";
 
 /** Repository root used by subprocess-backed SkillOpt fixtures. */
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -77,28 +78,32 @@ describe("SkillOpt workspace export", () => {
       await exportWorkspace("release");
       expect(await exists(join(target, "optimize", "context.md"))).toBe(false);
       expect(await exists(join(target, "optimize", "initial.md"))).toBe(false);
-      expect(await exists(
-        join(
-          target,
-          "optimize",
-          "candidate",
-          "skills",
-          "build-clis",
-          "references",
-          "config.md",
+      expect(
+        await exists(
+          join(
+            target,
+            "optimize",
+            "candidate",
+            "skills",
+            "build-clis",
+            "references",
+            "config.md",
+          ),
         ),
-      )).toBe(true);
-      expect(await exists(
-        join(
-          target,
-          "optimize",
-          "companions",
-          "skills",
-          "explore-ecosystems",
-          "references",
-          "topology.md",
+      ).toBe(true);
+      expect(
+        await exists(
+          join(
+            target,
+            "optimize",
+            "companions",
+            "skills",
+            "explore-ecosystems",
+            "references",
+            "topology.md",
+          ),
         ),
-      )).toBe(true);
+      ).toBe(true);
 
       const optimize = await Deno.readTextFile(
         join(target, "optimize", "data", "train.jsonl"),
@@ -118,6 +123,12 @@ describe("SkillOpt workspace export", () => {
         "candidate/skills/build-clis/SKILL.md",
       ]);
       expect(workspace.optimizationUnit).toBe("root-router");
+      const guidePath =
+        "candidate/skills/build-clis/guides/applying-standards.md";
+      expect(workspace.immutablePaths).toContain(guidePath);
+      expect(await Deno.readTextFile(join(target, "optimize", guidePath))).toBe(
+        await Deno.readTextFile(join(root, "guides/applying-standards.md")),
+      );
       expect(workspace.immutablePaths).toContain(
         "candidate/skills/build-clis/references/config.md",
       );
@@ -195,6 +206,29 @@ describe("SkillOpt workspace export", () => {
     }
   });
 
+  it("exports one selected guide with the same reference identity contract", async () => {
+    const target = join(root, ".skillopt", "build-clis");
+    try {
+      await exportWorkspace("optimize", "guides/applying-standards.md");
+      const workspace = JSON.parse(
+        await Deno.readTextFile(
+          join(target, "optimize", "workspace.json"),
+        ),
+      );
+      const validated = SkillOptWorkspaceSchema.parse(workspace);
+      expect(validated.targetReference).toBe("guides/applying-standards.md");
+      expect(validated.mutablePaths).toEqual([
+        "candidate/skills/build-clis/guides/applying-standards.md",
+      ]);
+      const verified = await verifyWorkspace("optimize");
+      expect(verified.code, new TextDecoder().decode(verified.stderr)).toBe(0);
+    } finally {
+      await Deno.remove(target, { recursive: true }).catch((error) => {
+        if (!(error instanceof Deno.errors.NotFound)) throw error;
+      });
+    }
+  });
+
   it("rejects changed exported evaluation data", async () => {
     const target = join(root, ".skillopt", "build-clis");
     try {
@@ -219,5 +253,46 @@ describe("SkillOpt workspace export", () => {
       });
     }
   });
-
+  it("exports an exact case selection and preserves it after an invalid selection", async () => {
+    const destination = join(root, ".skillopt", "selection-test");
+    const base = [
+      "run",
+      "--allow-read",
+      "--allow-write",
+      "scripts/export_skillopt.ts",
+      "--skill",
+      "deliver-software",
+      "--mode",
+      "evaluate",
+      "--out",
+      ".skillopt/selection-test",
+    ];
+    try {
+      const exported = await new Deno.Command(Deno.execPath(), {
+        cwd: root,
+        args: [...base, "--case", "behavior-test-import-roles"],
+        stdout: "piped",
+        stderr: "piped",
+      }).output();
+      expect(exported.code, new TextDecoder().decode(exported.stderr)).toBe(0);
+      const path = join(destination, "workspace.json");
+      const before = await Deno.readTextFile(path);
+      const manifest = SkillOptWorkspaceSchema.parse(JSON.parse(before));
+      expect(manifest.cases.map((item) => item.id)).toEqual([
+        "behavior-test-import-roles",
+      ]);
+      for (const id of ["missing-case", "integration-frozen-api-tests"]) {
+        const rejected = await new Deno.Command(Deno.execPath(), {
+          cwd: root,
+          args: [...base, "--case", id],
+          stdout: "piped",
+          stderr: "piped",
+        }).output();
+        expect(rejected.code).not.toBe(0);
+        expect(await Deno.readTextFile(path)).toBe(before);
+      }
+    } finally {
+      await Deno.remove(destination, { recursive: true });
+    }
+  });
 });

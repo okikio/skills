@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 5,
+  "phase": "evaluate",
+  "reportId": "6b31cf93-ceb7-40b0-9963-ead589874eed",
+  "createdAt": "2026-10-14T23:58:59.829Z",
+  "gitRevision": "fa865a002dc31c4a8ae0c65a2a8e13ce62d29df9+working-tree",
+  "benchmarkId": "utility-authority-proof-20261014",
+  "optimizationUnit": "root-router",
+  "targetSkill": "deliver-software",
+  "targetSkillRevision": "5405b82f531b3f211ebab4c5759e04743bc92a0f99d970c2f457ec9f7610dc8d",
+  "modelId": "codex-target",
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "modelVersion": "unreported",
+  "adapterVersion": "codex-native-5",
+  "judgeModelId": "codex-judge",
+  "judgeHost": "codex",
+  "judgeModel": "gpt-6-astra",
+  "judgeModelVersion": "unreported",
+  "judgeAdapterVersion": "codex-native-5",
+  "variantRole": "candidate",
+  "variantId": "utility-authority-proof-20261014-candidate",
+  "installedSkills": [
+    "build-apis",
+    "build-data",
+    "build-libraries",
+    "build-workflows",
+    "deliver-software",
+    "deno-software",
+    "use-okikio"
+  ],
+  "installedSkillRevisions": {
+    "build-apis": "4a6511964807c41ac297d2562e9ddeef48a402e12ede05f2e92a7c614d634015",
+    "build-data": "527c6656af8a50e2c2c4e7c0cc9494c0af36a70cb1b3cd4f70ea5aa6a2e6e426",
+    "build-libraries": "e95c00e9d0e0cc206d0434982a6bf797e6b48264eeb4029c86a22f8f342802c5",
+    "build-workflows": "f4d22456066b52e44ab1ac1cbd61a8705b16e744a95c986489f56a0c73e88d38",
+    "deliver-software": "5405b82f531b3f211ebab4c5759e04743bc92a0f99d970c2f457ec9f7610dc8d",
+    "deno-software": "7cc77bf99d73504bbd51b1c7a6e7d32f8dea42aedf85f7342c368645a0fe3cd7",
+    "use-okikio": "406dadd7275730bd3b69d42108008d107e25bc960cd0fafc6894031d9b1afccc"
+  },
+  "caseSetDigest": "e7198c27c3838f45bd470ffd4bac72507d33e0af5d3dc1fdb75825cb5b03e45d",
+  "caseIds": [
+    "authority-database-heldout",
+    "authority-package-heldout",
+    "authority-query-heldout",
+    "authority-service-heldout",
+    "authority-workflow-heldout"
+  ],
+  "runKeys": [
+    {
+      "seed": 11,
+      "repetition": 0
+    },
+    {
+      "seed": 29,
+      "repetition": 1
+    },
+    {
+      "seed": 47,
+      "repetition": 2
+    }
+  ],
+  "runCount": 15,
+  "metrics": {
+    "taskSuccess": {
+      "value": 0.2,
+      "samples": 15
+    },
+    "invalidRun": {
+      "value": 0,
+      "samples": 15
+    },
+    "validUnseen": {
+      "value": 0.9403508771929825,
+      "samples": 15
+    },
+    "fixture": {
+      "value": 0.2,
+      "samples": 15
+    },
+    "activation": {
+      "precision": 1,
+      "recall": 0.9841269841269841,
+      "truePositive": 62,
+      "falsePositive": 0,
+      "falseNegative": 1
+    },
+    "references": {
+      "precision": 0.9615384615384616,
+      "recall": 0.6944444444444444,
+      "truePositive": 75,
+      "falsePositive": 3,
+      "falseNegative": 33,
+      "supportingRead": 74
+    },
+    "prohibitedOutcome": {
+      "value": 0,
+      "samples": 270
+    }
+  },
+  "cost": {
+    "targetDurationMs": {
+      "value": 158434.88582773335,
+      "samples": 15
+    },
+    "judgeDurationMs": {
+      "value": 17520.028516600003,
+      "samples": 15
+    },
+    "toolCalls": {
+      "value": 8.866666666666667,
+      "samples": 15
+    },
+    "commands": {
+      "value": 8.4,
+      "samples": 15
+    },
+    "outputCharacters": {
+      "value": 4734.4,
+      "samples": 15
+    },
+    "inputTokens": {
+      "value": 620425,
+      "samples": 15
+    },
+    "outputTokens": {
+      "value": 2754.0666666666666,
+      "samples": 15
+    },
+    "judgeInputTokens": {
+      "value": 50552.933333333334,
+      "samples": 15
+    },
+    "judgeOutputTokens": {
+      "value": 356.6,
+      "samples": 15
+    },
+    "changedFiles": {
+      "value": 0,
+      "samples": 15
+    },
+    "addedLines": {
+      "value": 0,
+      "samples": 15
+    },
+    "deletedLines": {
+      "value": 0,
+      "samples": 15
+    },
+    "targetSkillBytes": 527719
+  }
+}

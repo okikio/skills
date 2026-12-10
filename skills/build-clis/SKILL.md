@@ -5,6 +5,16 @@ description: Design, implement, refactor, review, diagnose, test, package, or re
 
 # Build command-line applications
 
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
+
 `deliver-software` owns request authority and repository completion.
 `deno-software` owns Deno manifests, tasks, permissions, compilation, and
 publication. `explore-ecosystems` owns dependency topology. `build-libraries`
@@ -207,3 +217,8 @@ Report blocked checks separately from failed checks. If the change makes a
 performance claim, run a named representative benchmark against a recorded
 baseline and report absolute change, relative change, variability, and semantic
 oracles.
+
+## Detailed guides
+
+- [cli-guidelines-audit-and-expansion.md](guides/cli-guidelines-audit-and-expansion.md): For a CLI product audit spanning language, human/automation behavior, and installed artifacts.
+- [engineering-standards.md](guides/engineering-standards.md): For detailed engineering conventions when the delivery skill is absent.

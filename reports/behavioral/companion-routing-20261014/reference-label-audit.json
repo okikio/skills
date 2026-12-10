@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "kind": "reference-label-audit",
+  "notAnAggregateReport": true,
+  "targetRerun": false,
+  "originalCaseSetDigest": "0ec8c6440725b5de94a270860cf42b4d4f3dca7a6cb85e2d1924591fba364204",
+  "skillRevisions": {
+    "deliver-software": "f8a978699814bf753bd2cd94097991ddbad3db9ebce2c508d9e9f89c94796c11",
+    "build-apis": "a344586b0730e08a3e5fd433c809244b41e56bb62c00037568e1e25d8a98c0ab",
+    "build-web": "221cdc60b43b303e90d6b5ebf8ea6599b06d498732ce9b5037d91372c9d18d6a",
+    "build-web-apps": "44af366c0c9616e5ca629182c42097f5d67c87f4c2e44348617f4992d898f275",
+    "deno-software": "bc22fdb4306b88958a49120fa1e2f002fb4e905bd129aa214fba3291a3c837ff",
+    "design-interfaces": "add3bbcd15c6578a343e6c3b13e038ee747fea98799d47d789e393c210595a3b",
+    "use-okikio": "f54a84cda86409cf3aa10568f0f7cec5a0d75c7ff062965a4476994c9367ad3d"
+  },
+  "changes": [
+    {
+      "caseId": "behavior-test-import-roles",
+      "originalCaseDigest": "ea2f913d6d12176c531f55185394acddd4b1c89a20785fcf99ad14adcf9d24f7",
+      "correctedCaseDigest": "b5102b67e5967f16fad523f63695393580217493677dbdd227ba1168548ce36a",
+      "requiredAdded": [
+        "deliver-software/references/testing.md"
+      ],
+      "allowedAdded": [
+        "deno-software/references/16-standalone.md"
+      ]
+    },
+    {
+      "caseId": "behavior-utility-port-model",
+      "originalCaseDigest": "6936f3b5f6e323576b1ea92b40a60f91df6b3befa3db9beb2587156f5e648718",
+      "correctedCaseDigest": "55869f64fcd7f88ea369858b672cd94a405a4c56d3b615f5a20f9127a354fc7a",
+      "requiredAdded": [],
+      "allowedAdded": [
+        "deno-software/references/16-standalone.md"
+      ]
+    },
+    {
+      "caseId": "behavior-solid-reactive-filter",
+      "originalCaseDigest": "659a6b21928db95aa4c3b1222470d31ee600ed291c0a701c59b177078fd33808",
+      "correctedCaseDigest": "b3bf782e78773bd7380d00ce0e98afbf37a6fd6317f58adad439f6fc25e63e9d",
+      "requiredAdded": [],
+      "allowedAdded": [
+        "deno-software/references/16-standalone.md"
+      ]
+    },
+    {
+      "caseId": "routing-package-consumer-heldout",
+      "originalCaseDigest": "e4a38a207586422c9510ce8e77ab26056e323fd26eaebd29fee50987d16b0681",
+      "correctedCaseDigest": "595a34afb10d6ed83f9d2d7e3f494afcfcfe337361dd72f8996445e6cdbf31d1",
+      "requiredAdded": [],
+      "allowedAdded": [
+        "deno-software/references/16-standalone.md"
+      ]
+    },
+    {
+      "caseId": "routing-node-renderer-heldout",
+      "originalCaseDigest": "2fde65b3168eefa51405b29613827ab56cda52fdf7fc0c99fd5a04212d2feec3",
+      "correctedCaseDigest": "1c208efa159dde149a256ff7c1710fc308185d02504d2b4dab408a536c9af9c0",
+      "requiredAdded": [
+        "deliver-software/references/testing.md"
+      ],
+      "allowedAdded": []
+    }
+  ],
+  "variants": [
+    {
+      "role": "baseline",
+      "runIds": [
+        "companion-routing-20261014-baseline-behavior-test-import-roles-11",
+        "companion-routing-20261014-baseline-behavior-test-import-roles-29",
+        "companion-routing-20261014-baseline-behavior-test-import-roles-47",
+        "companion-routing-20261014-baseline-behavior-utility-port-model-11",
+        "companion-routing-20261014-baseline-behavior-utility-port-model-29",
+        "companion-routing-20261014-baseline-behavior-utility-port-model-47",
+        "companion-routing-20261014-baseline-behavior-solid-reactive-filter-11",
+        "companion-routing-20261014-baseline-behavior-solid-reactive-filter-29",
+        "companion-routing-20261014-baseline-behavior-solid-reactive-filter-47",
+        "companion-routing-20261014-baseline-routing-package-consumer-heldout-11",
+        "companion-routing-20261014-baseline-routing-package-consumer-heldout-29",
+        "companion-routing-20261014-baseline-routing-package-consumer-heldout-47",
+        "companion-routing-20261014-baseline-routing-node-renderer-heldout-11",
+        "companion-routing-20261014-baseline-routing-node-renderer-heldout-29",
+        "companion-routing-20261014-baseline-routing-node-renderer-heldout-47"
+      ],
+      "original": {
+        "precision": 0.8604651162790697,
+        "recall": 0.3162393162393162,
+        "truePositive": 37,
+        "falsePositive": 6,
+        "falseNegative": 80,
+        "supportingRead": 60
+      },
+      "correctedLabelsOnly": {
+        "precision": 1,
+        "recall": 0.3008130081300813,
+        "truePositive": 37,
+        "falsePositive": 0,
+        "falseNegative": 86,
+        "supportingRead": 66
+      }
+    },
+    {
+      "role": "candidate",
+      "runIds": [
+        "companion-routing-20261014-candidate-behavior-test-import-roles-11",
+        "companion-routing-20261014-candidate-behavior-test-import-roles-29",
+        "companion-routing-20261014-candidate-behavior-test-import-roles-47",
+        "companion-routing-20261014-candidate-behavior-utility-port-model-11",
+        "companion-routing-20261014-candidate-behavior-utility-port-model-29",
+        "companion-routing-20261014-candidate-behavior-utility-port-model-47",
+        "companion-routing-20261014-candidate-behavior-solid-reactive-filter-11",
+        "companion-routing-20261014-candidate-behavior-solid-reactive-filter-29",
+        "companion-routing-20261014-candidate-behavior-solid-reactive-filter-47",
+        "companion-routing-20261014-candidate-routing-package-consumer-heldout-11",
+        "companion-routing-20261014-candidate-routing-package-consumer-heldout-29",
+        "companion-routing-20261014-candidate-routing-package-consumer-heldout-47",
+        "companion-routing-20261014-candidate-routing-node-renderer-heldout-11",
+        "companion-routing-20261014-candidate-routing-node-renderer-heldout-29",
+        "companion-routing-20261014-candidate-routing-node-renderer-heldout-47"
+      ],
+      "original": {
+        "precision": 0.9368421052631579,
+        "recall": 0.7606837606837606,
+        "truePositive": 89,
+        "falsePositive": 6,
+        "falseNegative": 28,
+        "supportingRead": 91
+      },
+      "correctedLabelsOnly": {
+        "precision": 1,
+        "recall": 0.7723577235772358,
+        "truePositive": 95,
+        "falsePositive": 0,
+        "falseNegative": 28,
+        "supportingRead": 91
+      }
+    }
+  ]
+}

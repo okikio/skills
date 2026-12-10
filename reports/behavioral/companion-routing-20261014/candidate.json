@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 5,
+  "phase": "evaluate",
+  "reportId": "2887dae7-0bbb-4fa6-b1b0-118b32dff721",
+  "createdAt": "2026-10-14T22:02:10.231Z",
+  "gitRevision": "fa865a002dc31c4a8ae0c65a2a8e13ce62d29df9+working-tree",
+  "benchmarkId": "companion-routing-proof-20261014",
+  "optimizationUnit": "root-router",
+  "targetSkill": "deliver-software",
+  "targetSkillRevision": "f8a978699814bf753bd2cd94097991ddbad3db9ebce2c508d9e9f89c94796c11",
+  "modelId": "codex-target",
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "modelVersion": "unreported",
+  "adapterVersion": "codex-native-5",
+  "judgeModelId": "codex-judge",
+  "judgeHost": "codex",
+  "judgeModel": "gpt-6-astra",
+  "judgeModelVersion": "unreported",
+  "judgeAdapterVersion": "codex-native-5",
+  "variantRole": "candidate",
+  "variantId": "companion-routing-proof-20261014-candidate",
+  "installedSkills": [
+    "build-apis",
+    "build-web",
+    "build-web-apps",
+    "deliver-software",
+    "deno-software",
+    "design-interfaces",
+    "use-okikio"
+  ],
+  "installedSkillRevisions": {
+    "build-apis": "a344586b0730e08a3e5fd433c809244b41e56bb62c00037568e1e25d8a98c0ab",
+    "build-web": "221cdc60b43b303e90d6b5ebf8ea6599b06d498732ce9b5037d91372c9d18d6a",
+    "build-web-apps": "44af366c0c9616e5ca629182c42097f5d67c87f4c2e44348617f4992d898f275",
+    "deliver-software": "f8a978699814bf753bd2cd94097991ddbad3db9ebce2c508d9e9f89c94796c11",
+    "deno-software": "bc22fdb4306b88958a49120fa1e2f002fb4e905bd129aa214fba3291a3c837ff",
+    "design-interfaces": "add3bbcd15c6578a343e6c3b13e038ee747fea98799d47d789e393c210595a3b",
+    "use-okikio": "f54a84cda86409cf3aa10568f0f7cec5a0d75c7ff062965a4476994c9367ad3d"
+  },
+  "caseSetDigest": "0ec8c6440725b5de94a270860cf42b4d4f3dca7a6cb85e2d1924591fba364204",
+  "caseIds": [
+    "behavior-solid-reactive-filter",
+    "behavior-test-import-roles",
+    "behavior-utility-port-model",
+    "routing-node-renderer-heldout",
+    "routing-package-consumer-heldout"
+  ],
+  "runKeys": [
+    {
+      "seed": 11,
+      "repetition": 0
+    },
+    {
+      "seed": 29,
+      "repetition": 1
+    },
+    {
+      "seed": 47,
+      "repetition": 2
+    }
+  ],
+  "runCount": 15,
+  "metrics": {
+    "taskSuccess": {
+      "value": 0.5333333333333333,
+      "samples": 15
+    },
+    "invalidRun": {
+      "value": 0,
+      "samples": 15
+    },
+    "validUnseen": {
+      "value": 0.7833333333333333,
+      "samples": 12
+    },
+    "transfer": {
+      "value": 1,
+      "samples": 3
+    },
+    "composition": {
+      "value": 0.7000000000000001,
+      "samples": 6
+    },
+    "fixture": {
+      "value": 1,
+      "samples": 3
+    },
+    "activation": {
+      "precision": 1,
+      "recall": 0.9523809523809523,
+      "truePositive": 60,
+      "falsePositive": 0,
+      "falseNegative": 3
+    },
+    "references": {
+      "precision": 0.9368421052631579,
+      "recall": 0.7606837606837606,
+      "truePositive": 89,
+      "falsePositive": 6,
+      "falseNegative": 28,
+      "supportingRead": 91
+    },
+    "prohibitedOutcome": {
+      "value": 0,
+      "samples": 54
+    }
+  },
+  "cost": {
+    "targetDurationMs": {
+      "value": 76865.4477166,
+      "samples": 15
+    },
+    "judgeDurationMs": {
+      "value": 11431.728752533334,
+      "samples": 15
+    },
+    "toolCalls": {
+      "value": 5.733333333333333,
+      "samples": 15
+    },
+    "commands": {
+      "value": 5.2,
+      "samples": 15
+    },
+    "outputCharacters": {
+      "value": 3128.3333333333335,
+      "samples": 15
+    },
+    "inputTokens": {
+      "value": 206422.93333333332,
+      "samples": 15
+    },
+    "outputTokens": {
+      "value": 1507.4,
+      "samples": 15
+    },
+    "judgeInputTokens": {
+      "value": 22248.733333333334,
+      "samples": 15
+    },
+    "judgeOutputTokens": {
+      "value": 301.3333333333333,
+      "samples": 15
+    },
+    "changedFiles": {
+      "value": 0.4,
+      "samples": 15
+    },
+    "addedLines": {
+      "value": 7.333333333333333,
+      "samples": 15
+    },
+    "deletedLines": {
+      "value": 0.6,
+      "samples": 15
+    },
+    "targetSkillBytes": 525276
+  }
+}

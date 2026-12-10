@@ -1,0 +1,152 @@
+						},
+					),
+				);
+			}
+		});
+	};
+
+	try {
+		const bodyLimit = operation.execution.bodyLimit;
+		if (bodyLimit !== undefined && request.body !== null) {
+			const bounded = await boundedRequest(request, bodyLimit);
+			if (bounded === bodyTooLarge) {
+				return await finish(
+					await toResponse(
+						problem.create(ServerProblems.BodyTooLarge, {
+							detail: `The request body exceeds ${bodyLimit} bytes.`,
+							instance: new URL(request.url).pathname,
+						}),
+						activeRequest,
+					),
+				);
+			}
+			if (bounded === invalidBody) {
+				return await finish(
+					await toResponse(
+						problem.create(ServerProblems.InvalidRequest, {
+							detail: 'The Content-Length header is invalid.',
+							instance: new URL(request.url).pathname,
+						}),
+						activeRequest,
+					),
+				);
+			}
+			activeRequest = bounded;
+			mutableState = { ...mutableState, request: activeRequest };
+		}
+
+		const pipeline = runMiddleware(
+			operation.middleware.wholeRequest,
+			mutableState,
+			middlewareByDefinition,
+			async () =>
+				await runMiddleware(
+					operation.middleware.beforeValidation,
+					mutableState,
+					middlewareByDefinition,
+					async () => await authenticateAndValidate(),
+				),
+		);
+		const result = await raceWithSignal(pipeline, requestContext.signal);
+		return await finish(await finalizeResult(operation, result, activeRequest));
+	} catch (error) {
+		if (request.signal.aborted) {
+			if (observed) {
+				await emitObservers(
+					operation.service.observers,
+					observers,
+					serviceEvent(
+						'aborted',
+						operation,
+						activeRequest,
+						prepared,
+						{ error: request.signal.reason ?? error },
+					),
+				);
+			}
+			await disposeRequest();
+			throw request.signal.reason ?? new DOMException('Request aborted.', 'AbortError');
+		}
+		if (observed) {
+			await emitObservers(
+				operation.service.observers,
+				observers,
+				serviceEvent(
+					'failed',
+					operation,
+					activeRequest,
+					prepared,
+					{ error },
+				),
+			);
+		}
+		if (error instanceof context.ContextDeadlineExceededError) {
+			return await finish(
+				await toResponse(
+					problem.create(ServerProblems.DeadlineExceeded, {
+						instance: new URL(request.url).pathname,
+						cause: error,
+					}),
+					activeRequest,
+				),
+			);
+		}
+		return await finish(
+			await toResponse(
+				problem.create(ServerProblems.Internal, {
+					instance: new URL(request.url).pathname,
+					cause: error,
+				}),
+				activeRequest,
+			),
+		);
+	}
+
+	/**
+	 * Runs authentication and validation while preserving the module's cancellation and completion contract.
+	 *
+	 * It links service definitions to exact implementations before traffic and keeps request-stage ownership visible at runtime.
+	 *
+	 * @internal
+	 */
+	async function authenticateAndValidate(): Promise<ServiceStageResult> {
+		const authentication = await runAdapter(
+			options.adapters?.authenticate,
+			operation.authentication,
+			mutableState,
+		);
+		if (authentication.result !== undefined) return authentication.result;
+		mutableState = applyPatch(mutableState, authentication.patch);
+
+		const parsed = await parseInputs(operation, activeRequest, options.requestParsing);
+		if (!parsed.success) {
+			const unsupported = parsed.issues.some((issue) => issue.code === 'unsupported-content-type');
+			return problem.create(unsupported ? ServerProblems.UnsupportedMediaType : ServerProblems.InvalidRequest, {
+				detail: unsupported
+					? 'The request Content-Type is not supported by this operation.'
+					: 'One or more request values are invalid.',
+				instance: new URL(request.url).pathname,
+				extensions: { issues: parsed.issues },
+			});
+		}
+		mutableState = { ...mutableState, input: parsed.input };
+
+		return await runMiddleware(
+			operation.middleware.afterValidation,
+			mutableState,
+			middlewareByDefinition,
+			async () => {
+				const enterOperation = async (): Promise<ServiceStageResult> => {
+					let executionContext = mutableState.ctx;
+					// Expose validated request state as one service-specific view. Permission
+					// providers can inspect it without making @okikio/permission depend on HTTP.
+					executionContext = context.view(executionContext, {
+						service: freezeState(mutableState),
+					}) as typeof executionContext;
+					executionContext = requirements.bind(executionContext, operation.reachableRequirements);
+					executionContext = options.requirementContext?.(
+						executionContext,
+						freezeState(mutableState),
+						operation.reachableRequirements,
+					) ?? executionContext;
+					await requirements.apply(executionContext, operation.requirements);

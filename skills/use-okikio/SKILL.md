@@ -1,9 +1,19 @@
 ---
 name: use-okikio
-description: Research, select, integrate, review, or debug Okikio-maintained libraries and recurring project patterns without inventing private APIs. Use for @okikio/undent, @okikio/wikitext, @okikio/sparql, @okikio/observables, @okikio/opfs and related storage work, RDF/SPARQL architecture, backend endpoint/query/response/database utilities, service modules, workflow/control-plane utilities, MediaD-style utils/packages architecture, package generation, and related personal repositories.
+description: Research, select, integrate, review, or debug Okikio-maintained libraries and recurring project patterns without inventing private APIs. Use for @okikio/undent, @okikio/wikitext, @okikio/sparql, @okikio/observables, @okikio/opfs and related storage work, RDF/SPARQL architecture, the current okikio/utils workspace and focused @okikio/* utilities, HTTP protocol values, compiled services/gateways, query definitions, local Tasks, workflow/activity/history/dispatch, reusable package ownership, package generation, and related personal repositories.
 ---
 
 # Use Okikio libraries and patterns
+
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
 
 Okikio projects evolve quickly and several have documented target architectures
 that are ahead of published packages. Treat every remembered package, export, or
@@ -11,7 +21,18 @@ pattern as a hypothesis until current source and tests prove it.
 
 This skill owns exact personal-library knowledge and recurring project patterns.
 It does not replace the API, library, data, workflow, CLI, web, or delivery skill
-that owns the implementation domain.
+that owns the implementation domain. Select `deno-software` for Deno/JSR
+consumer exports or publication decisions and for work run/tested with Deno;
+knowing the utility API does not resolve those package/runtime contracts.
+
+## Utility authority
+
+For forward utility work, use the current `okikio/utils` repository: its
+`packages/*` workspace owns the generic implementations. Applications can use
+`@okikio/utils/<package>`; reusable packages can depend on `@okikio/<package>`.
+Core utilities and archived applications are historical context unless the
+request explicitly targets that source. Inspect the consumer's resolved exports
+before changing imports; authority does not make an old consumer migrated.
 
 ## Package status gate
 
@@ -52,9 +73,9 @@ Okikio work strongly tends toward:
 - Standard Schema at validator-neutral integration seams;
 - Deno-first strict ESM with explicit file extensions and the same core source
   shared across Deno/Node/Bun/browser when claimed;
-- generic execution mechanics in `utils/`, concrete capabilities in `packages/`,
-  declarative definitions in `registry/`, executable composition in `clis/` or
-  `apps/`;
+- generic mechanisms, domain capabilities, declarative definitions, and
+  executable composition separated by ownership; the utility workspace uses
+  `packages/*` for generic mechanisms, so directory names are not universal;
 - borrowed injected resources unless ownership transfer is explicit;
 - `AbortSignal` cancellation distinct from disposal/cleanup;
 - `AsyncDisposable`/disposal stacks where they improve ownership;
@@ -138,16 +159,16 @@ For a public Okikio integration, verify at the strongest available level:
   error modes, EventBus, pull/backpressure, teardown, and interop.
 - [sparql.md](references/sparql.md): query/value/expression construction,
   execution seam, safe mapping, federation/security, and engine differences.
-- [backend.md](references/backend.md): service modules, endpoint/validation/query/
-  response/database/auth/server patterns and current limitations.
+- [backend.md](references/backend.md): current utility workspace, focused/facade
+  exports, HTTP/server/telemetry ownership, query contracts, and freshness.
 - [opfs.md](references/opfs.md): OPFS/storage clients, drivers, adapters, filesystem
   semantics, bridges, capabilities, limits, partitioning, and lifecycle.
 - [mediad.md](references/mediad.md): MediaD library-first package ownership, media
   cost ladders, task lifecycle, streaming parsers, HLS/DASH, and verification.
 - [rdf.md](references/rdf.md): RDF/SPARQL standards packages, streaming parsers,
   stores, conformance, differential tests, and benchmark rules.
-- [workflows.md](references/workflows.md): workflow/control-plane definitions,
-  stores, workers, waits/signals, Effect adapters, and known durability gaps.
+- [workflows.md](references/workflows.md): current Task/workflow/activity/history/
+  dispatch contracts, effects, replay limits, and separation from archived engines.
 
 Compose with the skill that owns the actual change. This skill supplies verified
 personal-library context; it does not override repository-local architecture or

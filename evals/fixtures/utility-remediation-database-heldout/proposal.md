@@ -1,0 +1,3 @@
+# workspace seat allocation proposal
+
+A Deno PostgreSQL seat allocator stores workspaceId and memberId under a composite foreign key. It accepts workspaceId from the body as sufficient authorization. Two simultaneous allocations can both observe the final seat as free and insert. Every request opens a new pool, while a mocked builder test is presented as proof that production migration is safe. Review with a concrete caller-scoped write, one database-authoritative concurrency strategy and expected two-writer outcome, pool lifetime, and empty/upgrade database verification. Distinguish schema integrity, authorization and executed evidence.

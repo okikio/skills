@@ -1,6 +1,20 @@
 import { z } from "zod";
 
 export const SkillIdSchema = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
+/** Canonical guide filenames and their skill-local portable copies. */
+export const GuideRegistrySchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  guides: z.array(z.strictObject({
+    file: z.string().regex(/^[a-z0-9][a-z0-9-]*\.md$/),
+    sourceId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+    uses: z.array(z.strictObject({
+      skill: SkillIdSchema,
+      when: z.string().min(8),
+    })).min(1),
+  })).min(1),
+});
+export type GuideRegistryType = z.infer<typeof GuideRegistrySchema>;
+
 export const EvalTargetSchema = z.union([
   SkillIdSchema,
   z.literal("composition"),
@@ -132,6 +146,8 @@ export const EvalCaseSchema = z.strictObject({
   expectedSkills: z.array(SkillIdSchema).default([]),
   forbiddenSkills: z.array(SkillIdSchema).default([]),
   requiredReferences: z.array(z.string()).default([]),
+  /** Optional, task-relevant supporting reads: neutral, never recall credit. */
+  allowedReferences: z.array(z.string()).default([]),
   forbiddenReferences: z.array(z.string()).default([]),
   assertions: z.array(AssertionSchema).min(1),
   rubric: z.array(z.string()).default([]),
@@ -148,6 +164,26 @@ export const EvalCaseSchema = z.strictObject({
         code: "custom",
         message: `Skill ${skill} cannot be both expected and forbidden`,
         path: ["forbiddenSkills"],
+      });
+    }
+  }
+  const required = new Set(value.requiredReferences);
+  const allowed = new Set(value.allowedReferences);
+  for (const path of value.forbiddenReferences) {
+    if (required.has(path) || allowed.has(path)) {
+      context.addIssue({
+        code: "custom",
+        message: `Reference ${path} cannot be both permitted and forbidden`,
+        path: ["forbiddenReferences"],
+      });
+    }
+  }
+  for (const path of allowed) {
+    if (required.has(path)) {
+      context.addIssue({
+        code: "custom",
+        message: `Reference ${path} cannot be both required and optional`,
+        path: ["allowedReferences"],
       });
     }
   }

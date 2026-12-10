@@ -1,0 +1,19 @@
+{
+  "lock": false,
+  "tasks": {
+    "test": "deno test filter.test.ts",
+    "verify": "deno run --allow-read=vendor verify.ts",
+    "check": "deno check filter.ts filter.test.ts verify.ts"
+  },
+  "imports": {
+    "csstype": "./vendor/csstype/index.d.ts"
+  },
+  "compilerOptions": {
+    "lib": [
+      "deno.ns",
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ]
+  }
+}

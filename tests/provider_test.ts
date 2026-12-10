@@ -8,8 +8,11 @@ import * as provider from "../src/provider.ts";
 /** Write one deterministic adapter that implements both protocol request kinds. */
 async function createAdapter(root: string): Promise<string> {
   const path = join(root, "adapter.ts");
-  await Deno.writeTextFile(path, `
-    const [requestPath, responsePath] = Deno.args;
+  await Deno.writeTextFile(
+    path,
+    `
+    const [requestPath, responsePath, repository] = Deno.args;
+    if (repository && !(await Deno.stat(repository + "/deno.json")).isFile) throw new Error("Invalid repository root");
     const request = JSON.parse(await Deno.readTextFile(requestPath));
     if (request.kind === "rollout") {
       await Deno.writeTextFile(responsePath, JSON.stringify({
@@ -41,7 +44,8 @@ async function createAdapter(root: string): Promise<string> {
     } else {
       throw new Error("Unexpected request kind");
     }
-  `);
+  `,
+  );
   return path;
 }
 
@@ -58,6 +62,7 @@ function model(adapter: string) {
       adapter,
       "{request}",
       "{response}",
+      "{repository}",
     ],
     requests: ["rollout", "judge"],
     adapterVersion: "2",
@@ -141,7 +146,9 @@ describe("provider adapter invocation", () => {
     const root = await Deno.makeTempDir({ prefix: "skills-provider-" });
     try {
       const adapter = join(root, "mutating-adapter.ts");
-      await Deno.writeTextFile(adapter, `
+      await Deno.writeTextFile(
+        adapter,
+        `
         const [requestPath, responsePath] = Deno.args;
         const request = JSON.parse(await Deno.readTextFile(requestPath));
         await Deno.writeTextFile(requestPath, JSON.stringify({ ...request, seed: 99 }));
@@ -158,7 +165,8 @@ describe("provider adapter invocation", () => {
           toolCalls: [],
           commands: [],
         }));
-      `);
+      `,
+      );
       const request = RolloutRequestSchema.parse({
         schemaVersion: 1,
         kind: "rollout",

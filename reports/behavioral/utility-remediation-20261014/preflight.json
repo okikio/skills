@@ -1,0 +1,40 @@
+{
+  "kind": "bounded-remediation-preflight",
+  "createdAt": "2026-10-15T02:22:06.725122+00:00",
+  "target": "OpenAI gpt-6.1-sol through signed-in Codex CLI",
+  "judge": "OpenAI gpt-6-astra through signed-in Codex CLI",
+  "adapterVersion": "codex-native-6",
+  "maxCalibrationPairs": 24,
+  "calibrationPassesMax": 2,
+  "calibrationCases": [
+    "remediation-service-train",
+    "remediation-service-valid-seen",
+    "remediation-package-train",
+    "remediation-package-valid-seen",
+    "remediation-workflow-train",
+    "remediation-workflow-valid-seen",
+    "remediation-query-train",
+    "remediation-query-valid-seen",
+    "remediation-database-train",
+    "remediation-database-valid-seen",
+    "remediation-runtime-train",
+    "remediation-runtime-valid-seen"
+  ],
+  "finalHeldoutPairs": 36,
+  "heldoutCases": [
+    "remediation-service-heldout",
+    "remediation-package-heldout",
+    "remediation-workflow-heldout",
+    "remediation-query-heldout",
+    "remediation-database-heldout",
+    "remediation-runtime-heldout"
+  ],
+  "frozenCasesDispatched": 0,
+  "payload": "Locked consumer review prompts; selected content from seven skills; raw current utility manifests/implementation excerpts and authored consumer snippets from eighteen hashed fixtures. No utility repository edits, credentials or unrelated files.",
+  "locks": {
+    "reports/behavioral/utility-remediation-20261014/prior-case-lock.json": "d17aac0e2009a280b92fed67e52949795f52429f797e87c74d4b1e10e10487f8",
+    "reports/behavioral/utility-remediation-20261014/heldout-lock.json": "922c83e96443a1988bc6d2ed1235e1b64257939f6ff4d22e636946588904f61d",
+    "reports/behavioral/utility-remediation-20261014/fixture-lock.json": "e52afb56237134a16a044b8d96e1e4decdeffd323142d28232019e026863044b"
+  },
+  "automaticPromotion": false
+}

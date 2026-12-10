@@ -4,6 +4,7 @@ import type { EvalResultType } from "./evaluation.ts";
 import type {
   MeanType,
   MetricType,
+  ReferenceMetricType,
   ReportCostType,
   ReportMetricsType,
   SelectionMetricType,
@@ -70,6 +71,25 @@ function selection(
     falsePositive,
     falseNegative,
   };
+}
+
+/** Score required reads while keeping predeclared optional support neutral. */
+function references(
+  results: readonly EvalResultType[],
+  cases: ReadonlyMap<string, ReportCaseType>,
+): ReferenceMetricType {
+  let supportingRead = 0;
+  const pairs = results.map((result) => {
+    const item = cases.get(result.caseId)!.item;
+    const allowed = new Set(item.allowedReferences);
+    const observed = [...new Set(result.referencesRead)].filter((path) => {
+      if (!allowed.has(path)) return true;
+      supportingRead++;
+      return false;
+    });
+    return { expected: item.requiredReferences, observed };
+  });
+  return { ...selection(pairs), supportingRead };
 }
 
 /** Return results whose source case satisfies one exact predicate. */
@@ -147,7 +167,9 @@ function prohibitedOutcome(
     violations += item.forbiddenSkills.filter((skill) => activated.has(skill))
       .length;
     observations += item.forbiddenReferences.length;
-    violations += item.forbiddenReferences.filter((path) => references.has(path))
+    violations += item.forbiddenReferences.filter((path) =>
+      references.has(path)
+    )
       .length;
 
     if (result.assertionResults.length !== item.assertions.length) {
@@ -181,7 +203,9 @@ export function getMetrics(
     cases,
     (item) => item.split === "valid-unseen",
   );
-  if (!validUnseen) throw new Error("Report requires at least one valid-unseen case");
+  if (!validUnseen) {
+    throw new Error("Report requires at least one valid-unseen case");
+  }
 
   return {
     taskSuccess,
@@ -198,10 +222,7 @@ export function getMetrics(
       expected: cases.get(result.caseId)!.item.expectedSkills,
       observed: result.activatedSkills,
     }))),
-    references: selection(results.map((result) => ({
-      expected: cases.get(result.caseId)!.item.requiredReferences,
-      observed: result.referencesRead,
-    }))),
+    references: references(results, cases),
     prohibitedOutcome: prohibitedOutcome(results, cases),
     hallucination: failureRate(
       results,
@@ -228,24 +249,34 @@ export function getCost(
 ): ReportCostType {
   return {
     targetDurationMs: mean(results.map((result) => result.durationMs))!,
-    judgeDurationMs: mean(results.flatMap((result) =>
-      result.judgeDurationMs === undefined ? [] : [result.judgeDurationMs]
-    )),
+    judgeDurationMs: mean(
+      results.flatMap((result) =>
+        result.judgeDurationMs === undefined ? [] : [result.judgeDurationMs]
+      ),
+    ),
     toolCalls: mean(results.map((result) => result.toolCalls))!,
     commands: mean(results.map((result) => result.commands))!,
     outputCharacters: mean(results.map((result) => result.outputCharacters))!,
-    inputTokens: mean(results.flatMap((result) =>
-      result.inputTokens === undefined ? [] : [result.inputTokens]
-    )),
-    outputTokens: mean(results.flatMap((result) =>
-      result.outputTokens === undefined ? [] : [result.outputTokens]
-    )),
-    judgeInputTokens: mean(results.flatMap((result) =>
-      result.judgeInputTokens === undefined ? [] : [result.judgeInputTokens]
-    )),
-    judgeOutputTokens: mean(results.flatMap((result) =>
-      result.judgeOutputTokens === undefined ? [] : [result.judgeOutputTokens]
-    )),
+    inputTokens: mean(
+      results.flatMap((result) =>
+        result.inputTokens === undefined ? [] : [result.inputTokens]
+      ),
+    ),
+    outputTokens: mean(
+      results.flatMap((result) =>
+        result.outputTokens === undefined ? [] : [result.outputTokens]
+      ),
+    ),
+    judgeInputTokens: mean(
+      results.flatMap((result) =>
+        result.judgeInputTokens === undefined ? [] : [result.judgeInputTokens]
+      ),
+    ),
+    judgeOutputTokens: mean(
+      results.flatMap((result) =>
+        result.judgeOutputTokens === undefined ? [] : [result.judgeOutputTokens]
+      ),
+    ),
     changedFiles: mean(results.map((result) => result.changedFiles.length))!,
     addedLines: mean(results.map((result) => result.addedLines))!,
     deletedLines: mean(results.map((result) => result.deletedLines))!,

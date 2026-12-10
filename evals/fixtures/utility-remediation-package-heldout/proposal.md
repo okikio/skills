@@ -1,0 +1,3 @@
+# offline CSV merger proposal
+
+A Deno/Node/browser offline CSV merger wants to ship a single namespace import from @okikio/utils/all, reach a CSV helper through an internal source path, and promise stable published 0.0.0 utility dependencies. The release claim calls check a Deno compiler invocation and treats that check as proof of browser bundle size, generated declarations and installed Node execution. Review these claims using current manifests and the supplied task wrapper. Choose supported narrow imports and describe separate falsifying checks for type, runtime, bundle and installed artifact claims.

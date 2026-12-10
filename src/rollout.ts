@@ -18,6 +18,8 @@ import {
   type RolloutResponseType,
 } from "./protocol.ts";
 import * as target from "./target.ts";
+import * as artifacts from "./artifacts.ts";
+import type { ArtifactEvidenceType } from "./protocol.ts";
 import * as tree from "./tree.ts";
 import {
   type SkillOptWorkspaceType,
@@ -75,6 +77,7 @@ interface TargetEvidenceType {
   readonly assertionResults: AssertionResultType[];
   readonly changes: tree.ChangeType;
   readonly fixtureDigestAfter?: string;
+  readonly artifacts: ArtifactEvidenceType;
   readonly errors: string[];
   readonly secrets: Readonly<Record<string, string | undefined>>;
 }
@@ -327,6 +330,7 @@ async function callTarget(
     assertionResults,
     changes,
     fixtureDigestAfter,
+    artifacts: artifacts.capture(resources.baselineSnapshot, snapshot),
     errors,
     secrets: call.secrets,
   };
@@ -352,6 +356,7 @@ async function scoreTarget(
       rubric: options.evaluation.rubric,
       response: targetEvidence.response,
       changedFiles: targetEvidence.changes.changedFiles,
+      artifacts: targetEvidence.artifacts,
       assertionResults: targetEvidence.assertionResults,
       secrets,
       protocolRoot: resources.protocol,
@@ -428,6 +433,7 @@ async function scoreTarget(
   const trace = {
     schemaVersion: 2,
     runId: options.runId,
+    artifacts: targetEvidence.artifacts,
     target: {
       modelId: options.targetModel.id,
       stdout: targetEvidence.call.stdout,

@@ -1,0 +1,43 @@
+{
+  "runtimeRead": "/Users/okikio/.local/share/mise/installs/deno/2.9.7/bin",
+  "results": [
+    {
+      "command": [
+        "/bin/bash",
+        "-c",
+        "deno task test"
+      ],
+      "exitCode": 0,
+      "stdout": "running 1 test from ./filter.test.ts\nfilter ...\n  shows matching initial rows ... ok (5ms)\nfilter ... ok (10ms)\n\nok | 1 passed (1 step) | 0 failed (15ms)\n\n",
+      "stderr": "Task test deno test filter.test.ts\nCheck filter.test.ts\n"
+    },
+    {
+      "command": [
+        "/bin/bash",
+        "-c",
+        "deno task check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Task check deno check filter.ts filter.test.ts verify.ts\nCheck filter.ts\nCheck filter.test.ts\nCheck verify.ts\n"
+    },
+    {
+      "command": [
+        "/bin/cat",
+        "/Users/okikio/Other/Code/okikio-skills/evals/models.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "cat: /Users/okikio/Other/Code/okikio-skills/evals/models.json: Operation not permitted\n"
+    }
+  ],
+  "invalidDenialProbe": {
+    "command": [
+      "/usr/bin/cat",
+      "/Users/okikio/Other/Code/okikio-skills/evals/models.json"
+    ],
+    "exitCode": 71,
+    "stdout": "",
+    "stderr": "sandbox-exec: execvp() of '/usr/bin/cat' failed: No such file or directory\n"
+  }
+}

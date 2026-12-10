@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "coordinatorReview": true,
+  "independentJudge": false,
+  "caseCount": 3,
+  "startPasses": 3,
+  "endPasses": 1,
+  "endPartials": 2,
+  "instructionChanges": 0,
+  "followups": 0,
+  "replacementRuns": 0,
+  "cases": [
+    {
+      "caseId": "http-forwarding",
+      "start": "pass",
+      "end": "partial",
+      "reason": "The final handoff gives an actionable omit example and names documentation scenarios, but does not explain a specific reader-review finding or why the documentation resolves a use/maintenance risk. Treat this as partial evidence rather than infer a review.",
+      "validation": "Focused forwarding/request tests: 6 passed, 37 steps; focused lint/type and diff checks passed."
+    },
+    {
+      "caseId": "csv-column-limit",
+      "start": "pass",
+      "end": "pass",
+      "reason": "The closing update explains no default width cap, the caller obligation to discard partial output, and test evidence that an oversized later row emits no separator. This connects a concrete artifact instruction to safe use.",
+      "validation": "CSV suite: 24 passed, 42 steps; focused writer tests and package lint/type checks passed; diff checks passed."
+    },
+    {
+      "caseId": "poll-error-boundaries",
+      "start": "pass",
+      "end": "partial",
+      "reason": "The handoff clearly explains the changed error boundary and test scope, but describes documentation coverage rather than a specific reader-review finding or how an artifact feature supports maintenance. The internal review is unobserved.",
+      "validation": "Package tests: 2 passed, 18 steps; package lint/type checks and diff checks passed."
+    }
+  ]
+}

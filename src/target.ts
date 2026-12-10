@@ -30,7 +30,8 @@ async function getInvalidReferences(
   for (const reference of references) {
     const [skill, first, ...rest] = reference.split("/");
     if (
-      !skill || !installed.has(skill) || first !== "references" ||
+      !skill || !installed.has(skill) ||
+      (first !== "references" && first !== "guides") ||
       rest.length === 0 || !reference.endsWith(".md") ||
       rest.includes("..") || isAbsolute(reference)
     ) {
@@ -102,7 +103,9 @@ export async function check(options: CheckOptionsType): Promise<string[]> {
   }
 
   try {
-    const baseline = await tree.digest(await tree.snapshot(options.baselineRoot));
+    const baseline = await tree.digest(
+      await tree.snapshot(options.baselineRoot),
+    );
     if (baseline !== options.baselineDigest) {
       errors.push("Rollout modified the hidden fixture baseline");
     }

@@ -1,0 +1,58 @@
+{
+  "inspectedDate": "2026-10-14",
+  "repository": "/Users/okikio/Other/Code/utils",
+  "files": [
+    {
+      "path": "upstream/package.json",
+      "source": "/Users/okikio/Other/Code/utils/package.json",
+      "sourceSha256": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b",
+      "sha256": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b"
+    },
+    {
+      "path": "upstream/deno.jsonc",
+      "source": "/Users/okikio/Other/Code/utils/deno.jsonc",
+      "sourceSha256": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c",
+      "sha256": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c"
+    },
+    {
+      "path": "upstream/tools/typecheck.ts",
+      "source": "/Users/okikio/Other/Code/utils/tools/typecheck.ts",
+      "sourceSha256": "771facbce188db4d0698ba2cf502d768c83f25c5a0af949dcdaaf2dd6f61ad9e",
+      "sha256": "771facbce188db4d0698ba2cf502d768c83f25c5a0af949dcdaaf2dd6f61ad9e"
+    },
+    {
+      "path": "upstream/packages/csv/package.json",
+      "source": "/Users/okikio/Other/Code/utils/packages/csv/package.json",
+      "sourceSha256": "5f62dd41a2c5b6c3302b039555e0a838aba9f078d91821aa0eb5f541325ce5ae",
+      "sha256": "5f62dd41a2c5b6c3302b039555e0a838aba9f078d91821aa0eb5f541325ce5ae"
+    },
+    {
+      "path": "upstream/packages/csv/mod.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/csv/mod.ts",
+      "sourceSha256": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd",
+      "sha256": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd"
+    },
+    {
+      "path": "upstream/packages/utils/package.json",
+      "source": "/Users/okikio/Other/Code/utils/packages/utils/package.json",
+      "sourceSha256": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1",
+      "sha256": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1"
+    },
+    {
+      "path": "upstream/packages/utils/mod.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/utils/mod.ts",
+      "sourceSha256": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366",
+      "sha256": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366"
+    },
+    {
+      "path": "upstream/docs/packaging.md-excerpt.txt",
+      "source": "/Users/okikio/Other/Code/utils/docs/packaging.md",
+      "sourceSha256": "5bbef05eafc9a9aa019e87e52fab57073d66df4d24b3a6a89017c04a9afd69b2",
+      "sha256": "b3e6914ee941f0b8bef5d1691d0588db00adba9d20c549d81e03ff2d66611ae5",
+      "lines": [
+        1,
+        79
+      ]
+    }
+  ]
+}

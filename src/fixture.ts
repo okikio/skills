@@ -22,6 +22,14 @@ function resolveFixture(name: string): string {
   return source;
 }
 
+/** Reject a missing or non-directory fixture before export or target dispatch. */
+export async function assertFixture(name: string): Promise<void> {
+  const source = resolveFixture(name);
+  if (!(await Deno.stat(source)).isDirectory) {
+    throw new Error(`Fixture ${name} must be a directory`);
+  }
+}
+
 /**
  * Copies a pinned fixture into a disposable directory.
  *
@@ -33,6 +41,7 @@ function resolveFixture(name: string): string {
  * failure is reported together with the primary copy failure.
  */
 export async function prepareFixture(name: string): Promise<string> {
+  await assertFixture(name);
   const source = resolveFixture(name);
   const target = await Deno.makeTempDir({
     prefix: `skills-${basename(name)}-`,

@@ -22,6 +22,15 @@ Preserve a repository's established runner when the project deliberately uses an
 
 Runtime-specific tests are appropriate when they prove a capability that cannot exist in the other runtime, such as OPFS, WebCodecs, a Node filesystem adapter, or a Bun-specific API.
 
+## Apply the convention to its actual role
+
+Namespace imports are useful for coherent runtime operation families, not a
+blanket import style. Keep direct imports for test runners/assertions, schemas,
+and types when they communicate the role. Document non-obvious test helpers and
+invariants; trivial private fixtures do not require public API TSDoc. A runtime
+schema owns validated serialized data, not every ephemeral object or live handle.
+Preserve an explicit repository requirement and explain any material conflict.
+
 ## Test the contract, not the current line structure
 
 A test should state which contract or regression it protects.

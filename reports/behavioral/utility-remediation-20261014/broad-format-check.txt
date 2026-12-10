@@ -1,0 +1,1985 @@
+
+from /Users/okikio/Other/Code/okikio-skills/tests/schema_test.ts:
+59 | -
+
+
+from /Users/okikio/Other/Code/okikio-skills/scripts/validate_skillopt_matrix.ts:
+  6 | -  type EvalCaseType,
+    | ...
+  7 | +  type EvalCaseType,
+    | ...
+ 35 | -  if (result.success && !result.timedOut &&
+ 35 | +  if (
+ 36 | -    !result.stdoutTruncated && !result.stderrTruncated) return;
+ 36 | +    result.success && !result.timedOut &&
+ 37 | +    !result.stdoutTruncated && !result.stderrTruncated
+ 38 | +  ) return;
+
+
+from /Users/okikio/Other/Code/okikio-skills/tests/evaluator_test.ts:
+ 46 | -      expect((await evaluateAssertion(
+ 46 | +      expect(
+ 47 | -        { kind: "contains", value: "verified", caseSensitive: false },
+ 47 | +        (await evaluateAssertion(
+ 48 | -        "VERIFIED",
+ 48 | +          { kind: "contains", value: "verified", caseSensitive: false },
+ 49 | -        root,
+ 49 | +          "VERIFIED",
+ 50 | -      )).passed).toBe(true);
+ 50 | +          root,
+ 51 | -      expect((await evaluateAssertion(
+ 51 | +        )).passed,
+ 52 | -        { kind: "not-contains", value: "published", caseSensitive: false },
+ 52 | +      ).toBe(true);
+ 53 | -        "validated locally",
+ 53 | +      expect(
+ 54 | -        root,
+ 54 | +        (await evaluateAssertion(
+ 55 | -      )).passed).toBe(true);
+ 55 | +          { kind: "not-contains", value: "published", caseSensitive: false },
+ 56 | +          "validated locally",
+ 57 | +          root,
+ 58 | +        )).passed,
+ 59 | +      ).toBe(true);
+    | ...
+ 65 | -        () => evaluateAssertion(
+ 69 | +        () =>
+ 66 | -          { kind: "file-exists", value: "../outside" },
+ 70 | +          evaluateAssertion(
+ 67 | -          "",
+ 71 | +            { kind: "file-exists", value: "../outside" },
+ 68 | -          root,
+ 72 | +            "",
+ 69 | -        ),
+ 73 | +            root,
+ 74 | +          ),
+    | ...
+ 84 | -      const result = await evaluateAssertion({
+ 89 | +      const result = await evaluateAssertion(
+ 85 | -        kind: "command",
+ 90 | +        {
+ 86 | -        command: [
+ 91 | +          kind: "command",
+ 87 | -          Deno.execPath(),
+ 92 | +          command: [
+ 88 | -          "eval",
+ 93 | +            Deno.execPath(),
+ 89 | -          `console.log(Deno.env.get("${name}") ?? "missing")`,
+ 94 | +            "eval",
+ 90 | -        ],
+ 95 | +            `console.log(Deno.env.get("${name}") ?? "missing")`,
+ 91 | -        expectedExitCode: 0,
+ 96 | +          ],
+ 92 | -        stdout: "^missing$",
+ 97 | +          expectedExitCode: 0,
+ 93 | -        timeoutMs: 2_000,
+ 98 | +          stdout: "^missing$",
+ 94 | -      }, "", root);
+ 99 | +          timeoutMs: 2_000,
+100 | +        },
+101 | +        "",
+102 | +        root,
+103 | +      );
+    | ...
+111 | -      expect((await evaluateAssertion(
+120 | +      expect(
+112 | -        { kind: "file-changed", value: "doc.md" },
+121 | +        (await evaluateAssertion(
+113 | -        "",
+122 | +          { kind: "file-changed", value: "doc.md" },
+114 | -        candidate,
+123 | +          "",
+115 | -        baseline,
+124 | +          candidate,
+116 | -      )).passed).toBe(true);
+125 | +          baseline,
+117 | -      expect((await evaluateAssertion(
+126 | +        )).passed,
+118 | -        { kind: "file-unchanged", value: "doc.md" },
+127 | +      ).toBe(true);
+119 | -        "",
+128 | +      expect(
+120 | -        candidate,
+129 | +        (await evaluateAssertion(
+121 | -        baseline,
+130 | +          { kind: "file-unchanged", value: "doc.md" },
+122 | -      )).passed).toBe(false);
+131 | +          "",
+132 | +          candidate,
+133 | +          baseline,
+134 | +        )).passed,
+135 | +      ).toBe(false);
+
+
+from /Users/okikio/Other/Code/okikio-skills/tests/rollout_test.ts:
+156 | -      for await (const entry of Deno.readDir(`${prepared}/skills`)) entries.push(entry);
+156 | +      for await (const entry of Deno.readDir(`${prepared}/skills`)) {
+157 | +        entries.push(entry);
+158 | +      }
+    | ...
+163 | -
+
+
+from /Users/okikio/Other/Code/okikio-skills/scripts/gate_skillopt.ts:
+ 34 | -  return left.length === right.length && left.every((value, index) =>
+ 34 | +  return left.length === right.length &&
+ 35 | -    value.seed === right[index]?.seed &&
+ 35 | +    left.every((value, index) =>
+ 36 | -    value.repetition === right[index]?.repetition
+ 36 | +      value.seed === right[index]?.seed &&
+ 37 | -  );
+ 37 | +      value.repetition === right[index]?.repetition
+ 38 | +    );
+    | ...
+ 51 | -    (left !== undefined && right !== undefined && left.samples === right.samples);
+ 52 | +    (left !== undefined && right !== undefined &&
+ 53 | +      left.samples === right.samples);
+    | ...
+ 97 | -  caseIds: sameArray([...baseline.caseIds].sort(), [...candidate.caseIds].sort()),
+ 99 | +  caseIds: sameArray(
+100 | +    [...baseline.caseIds].sort(),
+101 | +    [...candidate.caseIds].sort(),
+102 | +  ),
+    | ...
+101 | -    baseline.metrics.taskSuccess.samples === candidate.metrics.taskSuccess.samples,
+106 | +    baseline.metrics.taskSuccess.samples ===
+107 | +      candidate.metrics.taskSuccess.samples,
+    | ...
+103 | -    baseline.metrics.invalidRun.samples === candidate.metrics.invalidRun.samples,
+109 | +    baseline.metrics.invalidRun.samples ===
+110 | +      candidate.metrics.invalidRun.samples,
+    | ...
+105 | -    baseline.metrics.validUnseen.samples === candidate.metrics.validUnseen.samples,
+112 | +    baseline.metrics.validUnseen.samples ===
+113 | +      candidate.metrics.validUnseen.samples,
+    | ...
+173 | -  higherRegression("transfer", baseline.metrics.transfer, candidate.metrics.transfer),
+181 | +  higherRegression(
+182 | +    "transfer",
+183 | +    baseline.metrics.transfer,
+184 | +    candidate.metrics.transfer,
+185 | +  ),
+    | ...
+180 | -  higherRegression("artifact", baseline.metrics.artifact, candidate.metrics.artifact),
+192 | +  higherRegression(
+181 | -  higherRegression("fixture", baseline.metrics.fixture, candidate.metrics.fixture),
+193 | +    "artifact",
+194 | +    baseline.metrics.artifact,
+195 | +    candidate.metrics.artifact,
+196 | +  ),
+197 | +  higherRegression(
+198 | +    "fixture",
+199 | +    baseline.metrics.fixture,
+200 | +    candidate.metrics.fixture,
+201 | +  ),
+    | ...
+204 | -if (candidate.metrics.activation.precision < baseline.metrics.activation.precision) {
+224 | +if (
+225 | +  candidate.metrics.activation.precision < baseline.metrics.activation.precision
+226 | +) {
+    | ...
+210 | -if (candidate.metrics.references.precision < baseline.metrics.references.precision) {
+232 | +if (
+233 | +  candidate.metrics.references.precision < baseline.metrics.references.precision
+234 | +) {
+    | ...
+236 | -const accepted = benchmarkValid && improved && regressions.length === 0 && efficient;
+260 | +const accepted = benchmarkValid && improved && regressions.length === 0 &&
+261 | +  efficient;
+
+
+from /Users/okikio/Other/Code/okikio-skills/scripts/rollout_skillopt.ts:
+  1 | -import {
+  1 | +import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+  2 | -  dirname,
+  3 | -  isAbsolute,
+  4 | -  join,
+  5 | -  relative,
+  6 | -  resolve,
+  7 | -} from "node:path";
+    | ...
+ 91 | -if (judgeId && !judgeModel) throw new Error(`Unknown judge adapter: ${judgeId}`);
+ 85 | +if (judgeId && !judgeModel) {
+ 86 | +  throw new Error(`Unknown judge adapter: ${judgeId}`);
+ 87 | +}
+    | ...
+ 93 | -  throw new Error(`Judge adapter ${judgeModel.id} does not support judge requests`);
+ 89 | +  throw new Error(
+ 90 | +    `Judge adapter ${judgeModel.id} does not support judge requests`,
+ 91 | +  );
+
+
+from /Users/okikio/Other/Code/okikio-skills/scripts/report_skillopt.ts:
+ 87 | -if (phase === "evaluate" && (workspaces.length !== 1 || evaluateIndexes.length !== 1)) {
+ 87 | +if (
+ 88 | +  phase === "evaluate" &&
+ 89 | +  (workspaces.length !== 1 || evaluateIndexes.length !== 1)
+ 90 | +) {
+    | ...
+ 92 | -  (workspaces.length !== 2 || evaluateIndexes.length !== 1 || releaseIndexes.length !== 1)
+ 95 | +  (workspaces.length !== 2 || evaluateIndexes.length !== 1 ||
+ 96 | +    releaseIndexes.length !== 1)
+    | ...
+105 | -      throw new Error(`${record.id}: case appears in more than one report workspace`);
+109 | +      throw new Error(
+110 | +        `${record.id}: case appears in more than one report workspace`,
+111 | +      );
+    | ...
+133 | -const targetSkillBytes = targetOmitted
+139 | +const targetSkillBytes = targetOmitted ? 0 : await tree.getBytes(
+134 | -  ? 0
+140 | +  join(dirname(manifestPaths[0]!), "candidate", "skills", targetSkill),
+135 | -  : await tree.getBytes(
+141 | +);
+136 | -    join(dirname(manifestPaths[0]!), "candidate", "skills", targetSkill),
+137 | -  );
+
+
+from /Users/okikio/Other/Code/okikio-skills/src/evaluation.ts:
+ 88 | -      message: "configured judge results require judgeHost and judgeAdapterVersion",
+ 88 | +      message:
+ 89 | +        "configured judge results require judgeHost and judgeAdapterVersion",
+    | ...
+ 92 | -  if (!judgeConfigured && [
+ 93 | +  if (
+ 93 | -    value.judgeHost,
+ 94 | +    !judgeConfigured && [
+ 94 | -    value.judgeModel,
+ 95 | +      value.judgeHost,
+ 95 | -    value.judgeModelVersion,
+ 96 | +      value.judgeModel,
+ 96 | -    value.judgeAdapterVersion,
+ 97 | +      value.judgeModelVersion,
+ 97 | -    value.judgeDurationMs,
+ 98 | +      value.judgeAdapterVersion,
+ 98 | -    value.judgeInputTokens,
+ 99 | +      value.judgeDurationMs,
+ 99 | -    value.judgeOutputTokens,
+100 | +      value.judgeInputTokens,
+100 | -  ].some((item) => item !== undefined)) {
+101 | +      value.judgeOutputTokens,
+102 | +    ].some((item) => item !== undefined)
+103 | +  ) {
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/deno.jsonc:
+  2 | -	"nodeModulesDir": "manual",
+  2 | +  "nodeModulesDir": "manual",
+  3 | -	"workspace": [
+  3 | +  "workspace": [
+  4 | -		"packages/*"
+  4 | +    "packages/*"
+  5 | -	],
+  5 | +  ],
+  6 | -	"tasks": {
+  6 | +  "tasks": {
+  7 | -		"fmt": "deno fmt --check",
+  7 | +    "fmt": "deno fmt --check",
+  8 | -		"check": "deno task type",
+  8 | +    "check": "deno task type",
+  9 | -		"type": "deno run --no-lock --no-check --allow-read --allow-run tools/typecheck.ts",
+  9 | +    "type": "deno run --no-lock --no-check --allow-read --allow-run tools/typecheck.ts",
+ 10 | -		"test": "deno task bench:prepare && deno test -A",
+ 10 | +    "test": "deno task bench:prepare && deno test -A",
+ 11 | -		"test:node": "deno task bench:prepare && deno run --allow-run tools/check-node.ts",
+ 11 | +    "test:node": "deno task bench:prepare && deno run --allow-run tools/check-node.ts",
+ 12 | -		"lint": "deno lint",
+ 12 | +    "lint": "deno lint",
+ 13 | -		"docs:check": "deno run --allow-read --allow-run tools/check-docs.ts",
+ 13 | +    "docs:check": "deno run --allow-read --allow-run tools/check-docs.ts",
+ 14 | -		"docs:api": "deno run --allow-read --allow-write --allow-run tools/build-docs.ts write",
+ 14 | +    "docs:api": "deno run --allow-read --allow-write --allow-run tools/build-docs.ts write",
+ 15 | -		"docs:api:check": "deno run --allow-read --allow-run tools/build-docs.ts check",
+ 15 | +    "docs:api:check": "deno run --allow-read --allow-run tools/build-docs.ts check",
+ 16 | -		"docs:html": "deno run --allow-read --allow-write --allow-run tools/build-docs.ts html",
+ 16 | +    "docs:html": "deno run --allow-read --allow-write --allow-run tools/build-docs.ts html",
+ 17 | -		"hono:check": "deno run --allow-read --allow-env tools/hono-inventory.ts check",
+ 17 | +    "hono:check": "deno run --allow-read --allow-env tools/hono-inventory.ts check",
+ 18 | -		"verify": "deno task fmt && deno task lint && deno task check && deno task utils:check && deno task docs:check && deno task docs:api:check && deno task hono:check && deno task test && deno task test:node && deno task audit:fragile && deno task qualification:check && deno task package:check && deno task treeshake:check && deno task bench:check && deno task consumer:check && deno task release:versions",
+ 18 | +    "verify": "deno task fmt && deno task lint && deno task check && deno task utils:check && deno task docs:check && deno task docs:api:check && deno task hono:check && deno task test && deno task test:node && deno task audit:fragile && deno task qualification:check && deno task package:check && deno task treeshake:check && deno task bench:check && deno task consumer:check && deno task release:versions",
+ 19 | -		"bench": "deno task bench:prepare && deno run -A bench/measure.ts",
+ 19 | +    "bench": "deno task bench:prepare && deno run -A bench/measure.ts",
+ 20 | -		"bench:compare": "deno run -A bench/repeat.ts",
+ 20 | +    "bench:compare": "deno run -A bench/repeat.ts",
+ 21 | -		"bench:profile": "deno task bench:prepare && node bench/profile.mjs",
+ 21 | +    "bench:profile": "deno task bench:prepare && node bench/profile.mjs",
+ 22 | -		"bench:prepare": "node tools/challenger-build.mjs",
+ 22 | +    "bench:prepare": "node tools/challenger-build.mjs",
+ 23 | -		"bench:challengers": "deno task bench:prepare && node bench/challenger-repeat.mjs",
+ 23 | +    "bench:challengers": "deno task bench:prepare && node bench/challenger-repeat.mjs",
+ 24 | -		"bench:profile:bun": "deno task bench:prepare && node bench/profile-bun.mjs",
+ 24 | +    "bench:profile:bun": "deno task bench:prepare && node bench/profile-bun.mjs",
+ 25 | -		"package:check": "deno run -A tools/check-packaging.ts",
+ 25 | +    "package:check": "deno run -A tools/check-packaging.ts",
+ 26 | -		"utils:sync": "deno run -A tools/sync-utils-exports.ts --write",
+ 26 | +    "utils:sync": "deno run -A tools/sync-utils-exports.ts --write",
+ 27 | -		"utils:check": "deno run -A tools/sync-utils-exports.ts --check",
+ 27 | +    "utils:check": "deno run -A tools/sync-utils-exports.ts --check",
+ 28 | -		"treeshake:check": "deno run -A tools/check-treeshake.ts",
+ 28 | +    "treeshake:check": "deno run -A tools/check-treeshake.ts",
+ 29 | -		"audit:duplicates": "deno run --no-lock --no-check --allow-read --allow-env --allow-ffi tools/audit-duplicates.ts",
+ 29 | +    "audit:duplicates": "deno run --no-lock --no-check --allow-read --allow-env --allow-ffi tools/audit-duplicates.ts",
+ 30 | -		"audit:code": "deno run --no-lock --no-check --allow-read --allow-env --allow-ffi tools/audit-duplicates.ts",
+ 30 | +    "audit:code": "deno run --no-lock --no-check --allow-read --allow-env --allow-ffi tools/audit-duplicates.ts",
+ 31 | -		"bench:check": "deno task bench:prepare && deno run -A bench/check.ts --check",
+ 31 | +    "bench:check": "deno task bench:prepare && deno run -A bench/check.ts --check",
+ 32 | -		"consumer:check": "deno run -A tools/check-consumers.ts",
+ 32 | +    "consumer:check": "deno run -A tools/check-consumers.ts",
+ 33 | -		"npm:build": "node tools/npm.ts build",
+ 33 | +    "npm:build": "node tools/npm.ts build",
+ 34 | -		"npm:check": "node tools/npm.ts check",
+ 34 | +    "npm:check": "node tools/npm.ts check",
+ 35 | -		"npm:pack": "node tools/npm.ts pack",
+ 35 | +    "npm:pack": "node tools/npm.ts pack",
+ 36 | -		"npm:consumer": "node tools/npm.ts consumer",
+ 36 | +    "npm:consumer": "node tools/npm.ts consumer",
+ 37 | -		"npm:verify": "node tools/npm.ts verify",
+ 37 | +    "npm:verify": "node tools/npm.ts verify",
+ 38 | -		"audit:fragile": "deno run --no-check --allow-read --allow-env --allow-ffi tools/audit-fragile-tests.ts",
+ 38 | +    "audit:fragile": "deno run --no-check --allow-read --allow-env --allow-ffi tools/audit-fragile-tests.ts",
+ 39 | -		"qualification:check": "deno run --no-check --allow-read --allow-env --allow-ffi tools/check-qualification.ts",
+ 39 | +    "qualification:check": "deno run --no-check --allow-read --allow-env --allow-ffi tools/check-qualification.ts",
+ 40 | -		"release:versions": "deno run --allow-read .bumpy/release.ts check",
+ 40 | +    "release:versions": "deno run --allow-read .bumpy/release.ts check",
+ 41 | -		"bench:npm": "deno run --no-check --allow-read --allow-run bench/npm-imports.bench.ts"
+ 41 | +    "bench:npm": "deno run --no-check --allow-read --allow-run bench/npm-imports.bench.ts"
+ 42 | -	},
+ 42 | +  },
+ 43 | -	"exports": {},
+ 43 | +  "exports": {},
+ 44 | -	"imports": {
+ 44 | +  "imports": {
+ 45 | -		"csv-parse/sync": "npm:csv-parse@7.0.3/sync",
+ 45 | +    "csv-parse/sync": "npm:csv-parse@7.0.3/sync",
+ 46 | -		"@std/csv": "npm:@jsr/std__csv@1.0.6",
+ 46 | +    "@std/csv": "npm:@jsr/std__csv@1.0.6",
+ 47 | -		"elysia": "npm:elysia@1.4.30",
+ 47 | +    "elysia": "npm:elysia@1.4.30",
+ 48 | -		"elysia/": "npm:elysia@1.4.30/",
+ 48 | +    "elysia/": "npm:elysia@1.4.30/",
+ 49 | -		"vixeny": "npm:vixeny@0.1.53",
+ 49 | +    "vixeny": "npm:vixeny@0.1.53",
+ 50 | -		"hono": "npm:hono@4.13.5",
+ 50 | +    "hono": "npm:hono@4.13.5",
+ 51 | -		"hono/": "npm:hono@4.13.5/",
+ 51 | +    "hono/": "npm:hono@4.13.5/",
+ 52 | -		"parse5": "npm:parse5@8.0.1",
+ 52 | +    "parse5": "npm:parse5@8.0.1",
+ 53 | -		"saxes": "npm:saxes@6.0.0",
+ 53 | +    "saxes": "npm:saxes@6.0.0",
+ 54 | -		"p-limit": "npm:p-limit@7.3.3",
+ 54 | +    "p-limit": "npm:p-limit@7.3.3",
+ 55 | -		"neverthrow": "npm:neverthrow@8.2.0",
+ 55 | +    "neverthrow": "npm:neverthrow@8.2.0",
+ 56 | -		"@okikio/observables": "jsr:@okikio/observables@^1.4.0",
+ 56 | +    "@okikio/observables": "jsr:@okikio/observables@^1.4.0",
+ 57 | -		"@standard-schema/spec": "npm:@standard-schema/spec@^1.1.0",
+ 57 | +    "@standard-schema/spec": "npm:@standard-schema/spec@^1.1.0",
+ 58 | -		"@std/async": "jsr:@std/async@^1.5.0",
+ 58 | +    "@std/async": "jsr:@std/async@^1.5.0",
+ 59 | -		"@std/encoding": "jsr:@std/encoding@^1.0.11",
+ 59 | +    "@std/encoding": "jsr:@std/encoding@^1.0.11",
+ 60 | -		"@std/expect": "npm:@jsr/std__expect@^1.0.20",
+ 60 | +    "@std/expect": "npm:@jsr/std__expect@^1.0.20",
+ 61 | -		"@std/semver": "npm:@jsr/std__semver@1.0.8",
+ 61 | +    "@std/semver": "npm:@jsr/std__semver@1.0.8",
+ 62 | -		"@std/jsonc": "npm:@jsr/std__jsonc@1.0.2",
+ 62 | +    "@std/jsonc": "npm:@jsr/std__jsonc@1.0.2",
+ 63 | -		"@std/xml": "jsr:@std/xml@^0.2.0",
+ 63 | +    "@std/xml": "jsr:@std/xml@^0.2.0",
+ 64 | -		"fast-check": "npm:fast-check@^4.9.0",
+ 64 | +    "fast-check": "npm:fast-check@^4.9.0",
+ 65 | -		"mitata": "npm:mitata@^1.0.34",
+ 65 | +    "mitata": "npm:mitata@^1.0.34",
+ 66 | -		"oxc-parser": "npm:oxc-parser@^0.145.0",
+ 66 | +    "oxc-parser": "npm:oxc-parser@^0.145.0",
+ 67 | -		"css-tree": "npm:css-tree@^3.2.1",
+ 67 | +    "css-tree": "npm:css-tree@^3.2.1",
+ 68 | -		"zod": "npm:zod@^4.5.4"
+ 68 | +    "zod": "npm:zod@^4.5.4"
+ 69 | -	},
+ 69 | +  },
+ 70 | -	"compilerOptions": {
+ 70 | +  "compilerOptions": {
+ 71 | -		"lib": [
+ 71 | +    "lib": [
+ 72 | -			"deno.window",
+ 72 | +      "deno.window",
+ 73 | -			"dom",
+ 73 | +      "dom",
+ 74 | -			"dom.iterable"
+ 74 | +      "dom.iterable"
+ 75 | -		],
+ 75 | +    ],
+ 76 | -		"types": [
+ 76 | +    "types": [
+ 77 | -			"npm:@types/node"
+ 77 | +      "npm:@types/node"
+ 78 | -		],
+ 78 | +    ],
+ 79 | -		"strict": true,
+ 79 | +    "strict": true,
+ 80 | -		"noImplicitOverride": true,
+ 80 | +    "noImplicitOverride": true,
+ 81 | -		"noUncheckedIndexedAccess": true,
+ 81 | +    "noUncheckedIndexedAccess": true,
+ 82 | -		"verbatimModuleSyntax": true
+ 82 | +    "verbatimModuleSyntax": true
+ 83 | -	},
+ 83 | +  },
+ 84 | -	"fmt": {
+ 84 | +  "fmt": {
+ 85 | -		// PNPM owns the generated lockfile format; installs can rewrite it.
+ 85 | +    // PNPM owns the generated lockfile format; installs can rewrite it.
+ 86 | -		"exclude": ["pnpm-lock.yaml"],
+ 86 | +    "exclude": ["pnpm-lock.yaml"],
+ 87 | -		"lineWidth": 120,
+ 87 | +    "lineWidth": 120,
+ 88 | -		"semiColons": true,
+ 88 | +    "semiColons": true,
+ 89 | -		"singleQuote": true,
+ 89 | +    "singleQuote": true,
+ 90 | -		"useTabs": true,
+ 90 | +    "useTabs": true,
+ 91 | -		"indentWidth": 2
+ 91 | +    "indentWidth": 2
+ 92 | -	},
+ 92 | +  },
+ 93 | -	"lint": {
+ 93 | +  "lint": {
+ 94 | -		"rules": {
+ 94 | +    "rules": {
+ 95 | -			"tags": [
+ 95 | +      "tags": [
+ 96 | -				"recommended"
+ 96 | +        "recommended"
+ 97 | -			],
+ 97 | +      ],
+ 98 | -			"exclude": [
+ 98 | +      "exclude": [
+ 99 | -				"no-slow-types",
+ 99 | +        "no-slow-types",
+100 | -				"require-await"
+100 | +        "require-await"
+101 | -			]
+101 | +      ]
+102 | -		}
+102 | +    }
+103 | -	},
+103 | +  },
+104 | -	"allowScripts": {}
+104 | +  "allowScripts": {}
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/package.json:
+ 2 | -	"name": "root",
+ 2 | +  "name": "root",
+ 3 | -	"private": true,
+ 3 | +  "private": true,
+ 4 | -	"type": "module",
+ 4 | +  "type": "module",
+ 5 | -	"version": "0.0.0",
+ 5 | +  "version": "0.0.0",
+ 6 | -	"workspaces": [
+ 6 | +  "workspaces": [
+ 7 | -		"packages/*"
+ 7 | +    "packages/*"
+ 8 | -	],
+ 8 | +  ],
+ 9 | -	"license": "MIT",
+ 9 | +  "license": "MIT",
+10 | -	"scripts": {
+10 | +  "scripts": {
+11 | -		"bump": "bumpy add",
+11 | +    "bump": "bumpy add",
+12 | -		"bump:check": "bumpy check --strict",
+12 | +    "bump:check": "bumpy check --strict",
+13 | -		"package:check": "deno task package:check",
+13 | +    "package:check": "deno task package:check",
+14 | -		"treeshake:check": "deno task treeshake:check",
+14 | +    "treeshake:check": "deno task treeshake:check",
+15 | -		"verify": "deno task verify"
+15 | +    "verify": "deno task verify"
+16 | -	},
+16 | +  },
+17 | -	"devDependencies": {
+17 | +  "devDependencies": {
+18 | -		"@arethetypeswrong/cli": "0.18.5",
+18 | +    "@arethetypeswrong/cli": "0.18.5",
+19 | -		"@okikio/activity": "workspace:*",
+19 | +    "@okikio/activity": "workspace:*",
+20 | -		"@okikio/capacity": "workspace:*",
+20 | +    "@okikio/capacity": "workspace:*",
+21 | -		"@okikio/catalog": "workspace:*",
+21 | +    "@okikio/catalog": "workspace:*",
+22 | -		"@okikio/codec": "workspace:*",
+22 | +    "@okikio/codec": "workspace:*",
+23 | -		"@okikio/concurrency": "workspace:*",
+23 | +    "@okikio/concurrency": "workspace:*",
+24 | -		"@okikio/context": "workspace:*",
+24 | +    "@okikio/context": "workspace:*",
+25 | -		"@okikio/css": "workspace:*",
+25 | +    "@okikio/css": "workspace:*",
+26 | -		"@okikio/csv": "workspace:*",
+26 | +    "@okikio/csv": "workspace:*",
+27 | -		"@okikio/deno": "workspace:*",
+27 | +    "@okikio/deno": "workspace:*",
+28 | -		"@okikio/dispose": "workspace:*",
+28 | +    "@okikio/dispose": "workspace:*",
+29 | -		"@okikio/duration": "workspace:*",
+29 | +    "@okikio/duration": "workspace:*",
+30 | -		"@okikio/effect": "workspace:*",
+30 | +    "@okikio/effect": "workspace:*",
+31 | -		"@okikio/email": "workspace:*",
+31 | +    "@okikio/email": "workspace:*",
+32 | -		"@okikio/entitlement": "workspace:*",
+32 | +    "@okikio/entitlement": "workspace:*",
+33 | -		"@okikio/env": "workspace:*",
+33 | +    "@okikio/env": "workspace:*",
+34 | -		"@okikio/failure": "workspace:*",
+34 | +    "@okikio/failure": "workspace:*",
+35 | -		"@okikio/fault": "workspace:*",
+35 | +    "@okikio/fault": "workspace:*",
+36 | -		"@okikio/hono": "workspace:*",
+36 | +    "@okikio/hono": "workspace:*",
+37 | -		"@okikio/html": "workspace:*",
+37 | +    "@okikio/html": "workspace:*",
+38 | -		"@okikio/http": "workspace:*",
+38 | +    "@okikio/http": "workspace:*",
+39 | -		"@okikio/meter": "workspace:*",
+39 | +    "@okikio/meter": "workspace:*",
+40 | -		"@okikio/permission": "workspace:*",
+40 | +    "@okikio/permission": "workspace:*",
+41 | -		"@okikio/pool": "workspace:*",
+41 | +    "@okikio/pool": "workspace:*",
+42 | -		"@okikio/process": "workspace:*",
+42 | +    "@okikio/process": "workspace:*",
+43 | -		"@okikio/query": "workspace:*",
+43 | +    "@okikio/query": "workspace:*",
+44 | -		"@okikio/queue": "workspace:*",
+44 | +    "@okikio/queue": "workspace:*",
+45 | -		"@okikio/record": "workspace:*",
+45 | +    "@okikio/record": "workspace:*",
+46 | -		"@okikio/requirement": "workspace:*",
+46 | +    "@okikio/requirement": "workspace:*",
+47 | -		"@okikio/resilience": "workspace:*",
+47 | +    "@okikio/resilience": "workspace:*",
+48 | -		"@okikio/resource": "workspace:*",
+48 | +    "@okikio/resource": "workspace:*",
+49 | -		"@okikio/result": "workspace:*",
+49 | +    "@okikio/result": "workspace:*",
+50 | -		"@okikio/robots": "workspace:*",
+50 | +    "@okikio/robots": "workspace:*",
+51 | -		"@okikio/schema": "workspace:*",
+51 | +    "@okikio/schema": "workspace:*",
+52 | -		"@okikio/server": "workspace:*",
+52 | +    "@okikio/server": "workspace:*",
+53 | -		"@okikio/sitemap": "workspace:*",
+53 | +    "@okikio/sitemap": "workspace:*",
+54 | -		"@okikio/streams": "workspace:*",
+54 | +    "@okikio/streams": "workspace:*",
+55 | -		"@okikio/task": "workspace:*",
+55 | +    "@okikio/task": "workspace:*",
+56 | -		"@okikio/telemetry": "workspace:*",
+56 | +    "@okikio/telemetry": "workspace:*",
+57 | -		"@okikio/utils": "workspace:*",
+57 | +    "@okikio/utils": "workspace:*",
+58 | -		"@okikio/version": "workspace:*",
+58 | +    "@okikio/version": "workspace:*",
+59 | -		"@okikio/worker": "workspace:*",
+59 | +    "@okikio/worker": "workspace:*",
+60 | -		"@okikio/workflow": "workspace:*",
+60 | +    "@okikio/workflow": "workspace:*",
+61 | -		"@standard-schema/spec": "1.1.0",
+61 | +    "@standard-schema/spec": "1.1.0",
+62 | -		"@std/async": "npm:@jsr/std__async@1.5.0",
+62 | +    "@std/async": "npm:@jsr/std__async@1.5.0",
+63 | -		"@std/csv": "npm:@jsr/std__csv@1.0.6",
+63 | +    "@std/csv": "npm:@jsr/std__csv@1.0.6",
+64 | -		"@std/expect": "npm:@jsr/std__expect@^1.0.20",
+64 | +    "@std/expect": "npm:@jsr/std__expect@^1.0.20",
+65 | -		"@std/jsonc": "npm:@jsr/std__jsonc@1.0.2",
+65 | +    "@std/jsonc": "npm:@jsr/std__jsonc@1.0.2",
+66 | -		"@std/semver": "npm:@jsr/std__semver@1.0.8",
+66 | +    "@std/semver": "npm:@jsr/std__semver@1.0.8",
+67 | -		"@types/css-tree": "3.2.0",
+67 | +    "@types/css-tree": "3.2.0",
+68 | -		"@types/deno": "2.7.0",
+68 | +    "@types/deno": "2.7.0",
+69 | -		"@types/node": "26.4.0",
+69 | +    "@types/node": "26.4.0",
+70 | -		"@varlock/bumpy": "1.18.1",
+70 | +    "@varlock/bumpy": "1.18.1",
+71 | -		"css-tree": "3.2.1",
+71 | +    "css-tree": "3.2.1",
+72 | -		"csv-parse": "7.0.3",
+72 | +    "csv-parse": "7.0.3",
+73 | -		"fast-check": "4.9.0",
+73 | +    "fast-check": "4.9.0",
+74 | -		"elysia": "1.4.30",
+74 | +    "elysia": "1.4.30",
+75 | -		"hono": "4.13.5",
+75 | +    "hono": "4.13.5",
+76 | -		"mitata": "1.0.34",
+76 | +    "mitata": "1.0.34",
+77 | -		"neverthrow": "8.2.0",
+77 | +    "neverthrow": "8.2.0",
+78 | -		"oxc-parser": "0.145.0",
+78 | +    "oxc-parser": "0.145.0",
+79 | -		"p-limit": "7.3.3",
+79 | +    "p-limit": "7.3.3",
+80 | -		"parse5": "8.0.1",
+80 | +    "parse5": "8.0.1",
+81 | -		"publint": "0.3.24",
+81 | +    "publint": "0.3.24",
+82 | -		"saxes": "6.0.0",
+82 | +    "saxes": "6.0.0",
+83 | -		"tsdown": "0.22.14",
+83 | +    "tsdown": "0.22.14",
+84 | -		"typescript": "6.0.3",
+84 | +    "typescript": "6.0.3",
+85 | -		"typescript-native": "npm:typescript@7.0.2",
+85 | +    "typescript-native": "npm:typescript@7.0.2",
+86 | -		"vixeny": "0.1.53",
+86 | +    "vixeny": "0.1.53",
+87 | -		"zod": "^4.5.4"
+87 | +    "zod": "^4.5.4"
+88 | -	},
+88 | +  },
+89 | -	"packageManager": "pnpm@11.17.0"
+89 | +  "packageManager": "pnpm@11.17.0"
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/library-streaming-cleanup/verify.mjs:
+12 | -    `${message}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`,
+12 | +    `${message}: expected ${JSON.stringify(expected)}, got ${
+13 | +      JSON.stringify(actual)
+14 | +    }`,
+
+
+from /Users/okikio/Other/Code/okikio-skills/src/workspace.ts:
+  8 | -
+    | ...
+ 71 | -  if (ownedSkills.length !== revisionSkills.length ||
+ 70 | +  if (
+ 72 | -    ownedSkills.some((skill, index) => skill !== revisionSkills[index])) {
+ 71 | +    ownedSkills.length !== revisionSkills.length ||
+ 72 | +    ownedSkills.some((skill, index) => skill !== revisionSkills[index])
+ 73 | +  ) {
+    | ...
+ 75 | -      message: "skillRevisions must describe exactly targetSkill and companionSkills",
+ 76 | +      message:
+ 77 | +        "skillRevisions must describe exactly targetSkill and companionSkills",
+    | ...
+120 | -    if (immutable.has(path)) failures.push(`${path}: both mutable and immutable`);
+122 | +    if (immutable.has(path)) {
+123 | +      failures.push(`${path}: both mutable and immutable`);
+124 | +    }
+    | ...
+144 | -    if (!immutable.has(path)) failures.push(`${path}: unowned immutable digest`);
+148 | +    if (!immutable.has(path)) {
+149 | +      failures.push(`${path}: unowned immutable digest`);
+150 | +    }
+    | ...
+176 | -      else if (actual !== expected) failures.push(`${skill}: skill revision changed`);
+182 | +      else if (actual !== expected) {
+183 | +        failures.push(`${skill}: skill revision changed`);
+184 | +      }
+    | ...
+216 | -          if (!expectedDigest) failures.push(`${item.id}: unregistered exported case`);
+224 | +          if (!expectedDigest) {
+217 | -          else if (digest !== expectedDigest) {
+225 | +            failures.push(`${item.id}: unregistered exported case`);
+226 | +          } else if (digest !== expectedDigest) {
+    | ...
+233 | -    if (!observed.has(record.id)) failures.push(`${record.id}: exported case is missing`);
+242 | +    if (!observed.has(record.id)) {
+243 | +      failures.push(`${record.id}: exported case is missing`);
+244 | +    }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/generator-drift/generated.json:
+1 | -{"version":"1","values":["alpha","beta"]}
+1 | +{ "version": "1", "values": ["alpha", "beta"] }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/library-selective-adoption/verify.mjs:
+11 | -  const result = spawnSync(process.execPath, ["--input-type=module", "-e", source], {
+11 | +  const result = spawnSync(process.execPath, [
+12 | +    "--input-type=module",
+13 | +    "-e",
+14 | +    source,
+15 | +  ], {
+   | ...
+61 | -check(!/browser\.mjs/.test(rootSource), "root source imports the browser adapter");
+65 | +check(
+66 | +  !/browser\.mjs/.test(rootSource),
+67 | +  "root source imports the browser adapter",
+68 | +);
+
+
+from /Users/okikio/Other/Code/okikio-skills/src/rollout.ts:
+  3 | -import { type EvalCaseType, EvalCaseSchema } from "./corpus.ts";
+  3 | +import { EvalCaseSchema, type EvalCaseType } from "./corpus.ts";
+    | ...
+  6 | -  type EvalResultType,
+    | ...
+  7 | +  type EvalResultType,
+    | ...
+ 24 | -import {
+ 24 | +import { type SkillOptWorkspaceType, verifyWorkspace } from "./workspace.ts";
+ 25 | -  type SkillOptWorkspaceType,
+ 26 | -  verifyWorkspace,
+ 27 | -} from "./workspace.ts";
+    | ...
+168 | -async function release(paths: readonly (string | undefined)[]): Promise<Error[]> {
+165 | +async function release(
+166 | +  paths: readonly (string | undefined)[],
+167 | +): Promise<Error[]> {
+    | ...
+255 | -    targetSkill: options.withoutTarget ? undefined : options.workspace.targetSkill,
+254 | +    targetSkill: options.withoutTarget
+255 | +      ? undefined
+256 | +      : options.workspace.targetSkill,
+    | ...
+282 | -  errors.push(...await target.check({
+283 | +  errors.push(
+283 | -    response,
+284 | +    ...await target.check({
+284 | -    installedSkills: resources.installedIds,
+285 | +      response,
+285 | -    skillsRoot: resources.skills,
+286 | +      installedSkills: resources.installedIds,
+286 | -    skillRevisions: resources.revisions,
+287 | +      skillsRoot: resources.skills,
+287 | -    baselineRoot: resources.baseline,
+288 | +      skillRevisions: resources.revisions,
+288 | -    baselineDigest: resources.fixtureDigestBefore,
+289 | +      baselineRoot: resources.baseline,
+289 | -  }));
+290 | +      baselineDigest: resources.fixtureDigestBefore,
+291 | +    }),
+292 | +  );
+    | ...
+345 | -  const requiresJudge = options.evaluation.oracleStrength === "trajectory-rubric" ||
+348 | +  const requiresJudge =
+349 | +    options.evaluation.oracleStrength === "trajectory-rubric" ||
+    | ...
+374 | -  const passedAssertions = targetEvidence.assertionResults.filter((item) =>
+378 | +  const passedAssertions =
+375 | -    item.passed
+379 | +    targetEvidence.assertionResults.filter((item) => item.passed).length;
+376 | -  ).length;
+    | ...
+404 | -    judgeAdapterVersion: requiresJudge ? options.judgeModel?.adapterVersion : undefined,
+407 | +    judgeAdapterVersion: requiresJudge
+408 | +      ? options.judgeModel?.adapterVersion
+409 | +      : undefined,
+    | ...
+469 | -    evidence = await scoreTarget(options, resources, await callTarget(options, resources));
+474 | +    evidence = await scoreTarget(
+475 | +      options,
+476 | +      resources,
+477 | +      await callTarget(options, resources),
+478 | +    );
+    | ...
+489 | -  if (!evidence) throw new Error("SkillOpt rollout ended without normalized evidence");
+498 | +  if (!evidence) {
+499 | +    throw new Error("SkillOpt rollout ended without normalized evidence");
+500 | +  }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/server/package.json:
+ 2 | -	"name": "@okikio/server",
+ 2 | +  "name": "@okikio/server",
+ 3 | -	"version": "0.0.0",
+ 3 | +  "version": "0.0.0",
+ 4 | -	"type": "module",
+ 4 | +  "type": "module",
+ 5 | -	"sideEffects": false,
+ 5 | +  "sideEffects": false,
+ 6 | -	"license": "MIT",
+ 6 | +  "license": "MIT",
+ 7 | -	"exports": {
+ 7 | +  "exports": {
+ 8 | -		".": "./mod.ts",
+ 8 | +    ".": "./mod.ts",
+ 9 | -		"./endpoint": "./endpoint/mod.ts",
+ 9 | +    "./endpoint": "./endpoint/mod.ts",
+10 | -		"./endpoint/definition": "./endpoint/definition.ts",
+10 | +    "./endpoint/definition": "./endpoint/definition.ts",
+11 | -		"./endpoint/handler": "./endpoint/handler.ts",
+11 | +    "./endpoint/handler": "./endpoint/handler.ts",
+12 | -		"./endpoint/openapi": "./endpoint/openapi.ts",
+12 | +    "./endpoint/openapi": "./endpoint/openapi.ts",
+13 | -		"./endpoint/path": "./endpoint/path.ts",
+13 | +    "./endpoint/path": "./endpoint/path.ts",
+14 | -		"./endpoint/types": "./endpoint/types.ts",
+14 | +    "./endpoint/types": "./endpoint/types.ts",
+15 | -		"./gateway": "./gateway/mod.ts",
+15 | +    "./gateway": "./gateway/mod.ts",
+16 | -		"./gateway/definition": "./gateway/definition.ts",
+16 | +    "./gateway/definition": "./gateway/definition.ts",
+17 | -		"./gateway/types": "./gateway/types.ts",
+17 | +    "./gateway/types": "./gateway/types.ts",
+18 | -		"./http": "./http/mod.ts",
+18 | +    "./http": "./http/mod.ts",
+19 | -		"./http/router": "./http/router.ts",
+19 | +    "./http/router": "./http/router.ts",
+20 | -		"./http/types": "./http/types.ts",
+20 | +    "./http/types": "./http/types.ts",
+21 | -		"./middleware": "./middleware/mod.ts",
+21 | +    "./middleware": "./middleware/mod.ts",
+22 | -		"./middleware/types": "./middleware/types.ts",
+22 | +    "./middleware/types": "./middleware/types.ts",
+23 | -		"./service": "./service/mod.ts",
+23 | +    "./service": "./service/mod.ts",
+24 | -		"./service/definition": "./service/definition.ts",
+24 | +    "./service/definition": "./service/definition.ts",
+25 | -		"./service/resilience": "./service/resilience.ts",
+25 | +    "./service/resilience": "./service/resilience.ts",
+26 | -		"./service/types": "./service/types.ts"
+26 | +    "./service/types": "./service/types.ts"
+27 | -	},
+27 | +  },
+28 | -	"dependencies": {
+28 | +  "dependencies": {
+29 | -		"@standard-schema/spec": "^1.1.0",
+29 | +    "@standard-schema/spec": "^1.1.0",
+30 | -		"@std/async": "npm:@jsr/std__async@^1.5.0",
+30 | +    "@std/async": "npm:@jsr/std__async@^1.5.0",
+31 | -		"@okikio/catalog": "workspace:^",
+31 | +    "@okikio/catalog": "workspace:^",
+32 | -		"@okikio/context": "workspace:^",
+32 | +    "@okikio/context": "workspace:^",
+33 | -		"@okikio/duration": "workspace:^",
+33 | +    "@okikio/duration": "workspace:^",
+34 | -		"@okikio/effect": "workspace:^",
+34 | +    "@okikio/effect": "workspace:^",
+35 | -		"@okikio/env": "workspace:^",
+35 | +    "@okikio/env": "workspace:^",
+36 | -		"@okikio/http": "workspace:^",
+36 | +    "@okikio/http": "workspace:^",
+37 | -		"@okikio/query": "workspace:^",
+37 | +    "@okikio/query": "workspace:^",
+38 | -		"@okikio/record": "workspace:^",
+38 | +    "@okikio/record": "workspace:^",
+39 | -		"@okikio/requirement": "workspace:^",
+39 | +    "@okikio/requirement": "workspace:^",
+40 | -		"@okikio/resilience": "workspace:^",
+40 | +    "@okikio/resilience": "workspace:^",
+41 | -		"@okikio/resource": "workspace:^",
+41 | +    "@okikio/resource": "workspace:^",
+42 | -		"@okikio/workflow": "workspace:^",
+42 | +    "@okikio/workflow": "workspace:^",
+43 | -		"@okikio/fault": "workspace:^"
+43 | +    "@okikio/fault": "workspace:^"
+44 | -	},
+44 | +  },
+45 | -	"devDependencies": {
+45 | +  "devDependencies": {
+46 | -		"@std/expect": "npm:@jsr/std__expect@^1.0.20",
+46 | +    "@std/expect": "npm:@jsr/std__expect@^1.0.20",
+47 | -		"@okikio/failure": "workspace:^",
+47 | +    "@okikio/failure": "workspace:^",
+48 | -		"@okikio/permission": "workspace:^"
+48 | +    "@okikio/permission": "workspace:^"
+49 | -	}
+49 | +  }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/schema/package.json:
+ 2 | -	"name": "@okikio/schema",
+ 2 | +  "name": "@okikio/schema",
+ 3 | -	"version": "0.0.0",
+ 3 | +  "version": "0.0.0",
+ 4 | -	"type": "module",
+ 4 | +  "type": "module",
+ 5 | -	"sideEffects": false,
+ 5 | +  "sideEffects": false,
+ 6 | -	"license": "MIT",
+ 6 | +  "license": "MIT",
+ 7 | -	"exports": {
+ 7 | +  "exports": {
+ 8 | -		".": "./mod.ts",
+ 8 | +    ".": "./mod.ts",
+ 9 | -		"./types": "./types.ts"
+ 9 | +    "./types": "./types.ts"
+10 | -	},
+10 | +  },
+11 | -	"dependencies": {
+11 | +  "dependencies": {
+12 | -		"@standard-schema/spec": "^1.1.0"
+12 | +    "@standard-schema/spec": "^1.1.0"
+13 | -	},
+13 | +  },
+14 | -	"devDependencies": {
+14 | +  "devDependencies": {
+15 | -		"@std/expect": "npm:@jsr/std__expect@^1.0.20"
+15 | +    "@std/expect": "npm:@jsr/std__expect@^1.0.20"
+16 | -	}
+16 | +  }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/http/mod.ts:
+17 | -export * as cookie from './cookie/mod.ts';
+17 | +export * as cookie from "./cookie/mod.ts";
+18 | -export * as problem from './problem/mod.ts';
+18 | +export * as problem from "./problem/mod.ts";
+19 | -export * as request from './request/mod.ts';
+19 | +export * as request from "./request/mod.ts";
+20 | -export * as response from './response/mod.ts';
+20 | +export * as response from "./response/mod.ts";
+21 | -export * as webhook from './webhook/mod.ts';
+21 | +export * as webhook from "./webhook/mod.ts";
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/utils/mod.ts:
+18 | -	[
+18 | +  [
+19 | -		'@okikio/activity',
+19 | +    "@okikio/activity",
+20 | -		'@okikio/capacity',
+20 | +    "@okikio/capacity",
+21 | -		'@okikio/catalog',
+21 | +    "@okikio/catalog",
+22 | -		'@okikio/codec',
+22 | +    "@okikio/codec",
+23 | -		'@okikio/concurrency',
+23 | +    "@okikio/concurrency",
+24 | -		'@okikio/context',
+24 | +    "@okikio/context",
+25 | -		'@okikio/css',
+25 | +    "@okikio/css",
+26 | -		'@okikio/csv',
+26 | +    "@okikio/csv",
+27 | -		'@okikio/deno',
+27 | +    "@okikio/deno",
+28 | -		'@okikio/dispose',
+28 | +    "@okikio/dispose",
+29 | -		'@okikio/duration',
+29 | +    "@okikio/duration",
+30 | -		'@okikio/effect',
+30 | +    "@okikio/effect",
+31 | -		'@okikio/email',
+31 | +    "@okikio/email",
+32 | -		'@okikio/entitlement',
+32 | +    "@okikio/entitlement",
+33 | -		'@okikio/env',
+33 | +    "@okikio/env",
+34 | -		'@okikio/failure',
+34 | +    "@okikio/failure",
+35 | -		'@okikio/fault',
+35 | +    "@okikio/fault",
+36 | -		'@okikio/hono',
+36 | +    "@okikio/hono",
+37 | -		'@okikio/html',
+37 | +    "@okikio/html",
+38 | -		'@okikio/http',
+38 | +    "@okikio/http",
+39 | -		'@okikio/meter',
+39 | +    "@okikio/meter",
+40 | -		'@okikio/permission',
+40 | +    "@okikio/permission",
+41 | -		'@okikio/pool',
+41 | +    "@okikio/pool",
+42 | -		'@okikio/process',
+42 | +    "@okikio/process",
+43 | -		'@okikio/query',
+43 | +    "@okikio/query",
+44 | -		'@okikio/queue',
+44 | +    "@okikio/queue",
+45 | -		'@okikio/record',
+45 | +    "@okikio/record",
+46 | -		'@okikio/requirement',
+46 | +    "@okikio/requirement",
+47 | -		'@okikio/resilience',
+47 | +    "@okikio/resilience",
+48 | -		'@okikio/resource',
+48 | +    "@okikio/resource",
+49 | -		'@okikio/result',
+49 | +    "@okikio/result",
+50 | -		'@okikio/robots',
+50 | +    "@okikio/robots",
+51 | -		'@okikio/schema',
+51 | +    "@okikio/schema",
+52 | -		'@okikio/server',
+52 | +    "@okikio/server",
+53 | -		'@okikio/sitemap',
+53 | +    "@okikio/sitemap",
+54 | -		'@okikio/streams',
+54 | +    "@okikio/streams",
+55 | -		'@okikio/task',
+55 | +    "@okikio/task",
+56 | -		'@okikio/telemetry',
+56 | +    "@okikio/telemetry",
+57 | -		'@okikio/version',
+57 | +    "@okikio/version",
+58 | -		'@okikio/worker',
+58 | +    "@okikio/worker",
+59 | -		'@okikio/workflow',
+59 | +    "@okikio/workflow",
+60 | -	] as const,
+60 | +  ] as const,
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/http/package.json:
+ 2 | -	"name": "@okikio/http",
+ 2 | +  "name": "@okikio/http",
+ 3 | -	"version": "0.0.0",
+ 3 | +  "version": "0.0.0",
+ 4 | -	"type": "module",
+ 4 | +  "type": "module",
+ 5 | -	"sideEffects": false,
+ 5 | +  "sideEffects": false,
+ 6 | -	"license": "MIT",
+ 6 | +  "license": "MIT",
+ 7 | -	"exports": {
+ 7 | +  "exports": {
+ 8 | -		".": "./mod.ts",
+ 8 | +    ".": "./mod.ts",
+ 9 | -		"./cookie": "./cookie/mod.ts",
+ 9 | +    "./cookie": "./cookie/mod.ts",
+10 | -		"./problem": "./problem/mod.ts",
+10 | +    "./problem": "./problem/mod.ts",
+11 | -		"./problem/testing": "./problem/testing/mod.ts",
+11 | +    "./problem/testing": "./problem/testing/mod.ts",
+12 | -		"./request": "./request/mod.ts",
+12 | +    "./request": "./request/mod.ts",
+13 | -		"./webhook": "./webhook/mod.ts",
+13 | +    "./webhook": "./webhook/mod.ts",
+14 | -		"./webhook/standard": "./webhook/standard.ts",
+14 | +    "./webhook/standard": "./webhook/standard.ts",
+15 | -		"./response": "./response/mod.ts",
+15 | +    "./response": "./response/mod.ts",
+16 | -		"./response/body": "./response/body.ts",
+16 | +    "./response/body": "./response/body.ts",
+17 | -		"./response/types": "./response/types.ts",
+17 | +    "./response/types": "./response/types.ts",
+18 | -		"./response/headers": "./response/headers.ts",
+18 | +    "./response/headers": "./response/headers.ts",
+19 | -		"./response/completion": "./response/completion.ts",
+19 | +    "./response/completion": "./response/completion.ts",
+20 | -		"./response/http": "./response/http.ts",
+20 | +    "./response/http": "./response/http.ts",
+21 | -		"./response/status": "./response/status.ts",
+21 | +    "./response/status": "./response/status.ts",
+22 | -		"./problem/types": "./problem/types.ts",
+22 | +    "./problem/types": "./problem/types.ts",
+23 | -		"./request/types": "./request/types.ts",
+23 | +    "./request/types": "./request/types.ts",
+24 | -		"./headers": "./headers.ts"
+24 | +    "./headers": "./headers.ts"
+25 | -	},
+25 | +  },
+26 | -	"dependencies": {
+26 | +  "dependencies": {
+27 | -		"@standard-schema/spec": "^1.1.0",
+27 | +    "@standard-schema/spec": "^1.1.0",
+28 | -		"@std/encoding": "npm:@jsr/std__encoding@^1.0.11",
+28 | +    "@std/encoding": "npm:@jsr/std__encoding@^1.0.11",
+29 | -		"@std/http": "npm:@jsr/std__http@^1.1.3",
+29 | +    "@std/http": "npm:@jsr/std__http@^1.1.3",
+30 | -		"@okikio/catalog": "workspace:^",
+30 | +    "@okikio/catalog": "workspace:^",
+31 | -		"@okikio/record": "workspace:^"
+31 | +    "@okikio/record": "workspace:^"
+32 | -	},
+32 | +  },
+33 | -	"devDependencies": {
+33 | +  "devDependencies": {
+34 | -		"@std/expect": "npm:@jsr/std__expect@^1.0.20",
+34 | +    "@std/expect": "npm:@jsr/std__expect@^1.0.20",
+35 | -		"fast-check": "^4.9.0"
+35 | +    "fast-check": "^4.9.0"
+36 | -	}
+36 | +  }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/server/gateway/mod.ts:
+26 | -	compose,
+26 | +  compose,
+27 | -	credentials,
+27 | +  credentials,
+28 | -	define,
+28 | +  define,
+29 | -	mount,
+29 | +  mount,
+30 | -	noStore,
+30 | +  noStore,
+31 | -	observer,
+31 | +  observer,
+32 | -	passThroughCache,
+32 | +  passThroughCache,
+33 | -	policy,
+33 | +  policy,
+34 | -	redirects,
+34 | +  redirects,
+35 | -	select,
+35 | +  select,
+36 | -} from './definition.ts';
+36 | +} from "./definition.ts";
+37 | -export { compile, document, GatewayCompilationError, validate } from './compile.ts';
+37 | +export {
+38 | -export { create, match, prepare } from './runtime.ts';
+38 | +  compile,
+39 | -export { GatewayProblems } from './problems.ts';
+39 | +  document,
+40 | +  GatewayCompilationError,
+41 | +  validate,
+42 | +} from "./compile.ts";
+43 | +export { create, match, prepare } from "./runtime.ts";
+44 | +export { GatewayProblems } from "./problems.ts";
+   | ...
+41 | -	CompiledGateway,
+46 | +  CompiledGateway,
+42 | -	CompiledGatewayRoute,
+47 | +  CompiledGatewayRoute,
+43 | -	CompileGatewayOptions,
+48 | +  CompileGatewayOptions,
+44 | -	CreateGatewayOptions,
+49 | +  CreateGatewayOptions,
+45 | -	GatewayCachePolicy,
+50 | +  GatewayCachePolicy,
+46 | -	GatewayCredentialPolicy,
+51 | +  GatewayCredentialPolicy,
+47 | -	GatewayDefinition,
+52 | +  GatewayDefinition,
+48 | -	GatewayDefinitionInput,
+53 | +  GatewayDefinitionInput,
+49 | -	GatewayManifest,
+54 | +  GatewayManifest,
+50 | -	GatewayMetadataHeaders,
+55 | +  GatewayMetadataHeaders,
+51 | -	GatewayMount,
+56 | +  GatewayMount,
+52 | -	GatewayObserverDefinition,
+57 | +  GatewayObserverDefinition,
+53 | -	GatewayObserverEvent,
+58 | +  GatewayObserverEvent,
+54 | -	GatewayObserverEventKind,
+59 | +  GatewayObserverEventKind,
+55 | -	GatewayObserverHandler,
+60 | +  GatewayObserverHandler,
+56 | -	GatewayOrigin,
+61 | +  GatewayOrigin,
+57 | -	GatewayPolicy,
+62 | +  GatewayPolicy,
+58 | -	GatewayPolicyInput,
+63 | +  GatewayPolicyInput,
+59 | -	GatewayRedirectPolicy,
+64 | +  GatewayRedirectPolicy,
+60 | -	GatewayRequestPatch,
+65 | +  GatewayRequestPatch,
+61 | -	GatewayRequestState,
+66 | +  GatewayRequestState,
+62 | -	GatewayRouteManifestEntry,
+67 | +  GatewayRouteManifestEntry,
+63 | -	GatewayRuntime,
+68 | +  GatewayRuntime,
+64 | -	GatewayRuntimeAdapters,
+69 | +  GatewayRuntimeAdapters,
+65 | -	GatewaySelection,
+70 | +  GatewaySelection,
+66 | -	GatewayServiceArtifact,
+71 | +  GatewayServiceArtifact,
+67 | -	GatewayValidationIssue,
+72 | +  GatewayValidationIssue,
+68 | -	GatewayValidationResult,
+73 | +  GatewayValidationResult,
+69 | -	GatewayValidationSubject,
+74 | +  GatewayValidationSubject,
+70 | -} from './types.ts';
+75 | +} from "./types.ts";
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/utils/package.json:
+  2 | -	"name": "@okikio/utils",
+  2 | +  "name": "@okikio/utils",
+  3 | -	"version": "0.0.0",
+  3 | +  "version": "0.0.0",
+  4 | -	"type": "module",
+  4 | +  "type": "module",
+  5 | -	"sideEffects": [
+  5 | +  "sideEffects": [
+  6 | -		"./dispose/polyfill.ts",
+  6 | +    "./dispose/polyfill.ts",
+  7 | -		"./duration/polyfill.ts"
+  7 | +    "./duration/polyfill.ts"
+  8 | -	],
+  8 | +  ],
+  9 | -	"license": "MIT",
+  9 | +  "license": "MIT",
+ 10 | -	"exports": {
+ 10 | +  "exports": {
+ 11 | -		".": "./mod.ts",
+ 11 | +    ".": "./mod.ts",
+ 12 | -		"./all": "./all.ts",
+ 12 | +    "./all": "./all.ts",
+ 13 | -		"./activity": "./activity.ts",
+ 13 | +    "./activity": "./activity.ts",
+ 14 | -		"./activity/engine": "./activity/engine.ts",
+ 14 | +    "./activity/engine": "./activity/engine.ts",
+ 15 | -		"./activity/local": "./activity/local.ts",
+ 15 | +    "./activity/local": "./activity/local.ts",
+ 16 | -		"./activity/process": "./activity/process.ts",
+ 16 | +    "./activity/process": "./activity/process.ts",
+ 17 | -		"./activity/types": "./activity/types.ts",
+ 17 | +    "./activity/types": "./activity/types.ts",
+ 18 | -		"./activity/worker": "./activity/worker.ts",
+ 18 | +    "./activity/worker": "./activity/worker.ts",
+ 19 | -		"./capacity": "./capacity.ts",
+ 19 | +    "./capacity": "./capacity.ts",
+ 20 | -		"./capacity/standard": "./capacity/standard.ts",
+ 20 | +    "./capacity/standard": "./capacity/standard.ts",
+ 21 | -		"./capacity/types": "./capacity/types.ts",
+ 21 | +    "./capacity/types": "./capacity/types.ts",
+ 22 | -		"./catalog": "./catalog.ts",
+ 22 | +    "./catalog": "./catalog.ts",
+ 23 | -		"./catalog/types": "./catalog/types.ts",
+ 23 | +    "./catalog/types": "./catalog/types.ts",
+ 24 | -		"./codec": "./codec.ts",
+ 24 | +    "./codec": "./codec.ts",
+ 25 | -		"./codec/types": "./codec/types.ts",
+ 25 | +    "./codec/types": "./codec/types.ts",
+ 26 | -		"./concurrency": "./concurrency.ts",
+ 26 | +    "./concurrency": "./concurrency.ts",
+ 27 | -		"./concurrency/bounded": "./concurrency/bounded.ts",
+ 27 | +    "./concurrency/bounded": "./concurrency/bounded.ts",
+ 28 | -		"./concurrency/channel": "./concurrency/channel.ts",
+ 28 | +    "./concurrency/channel": "./concurrency/channel.ts",
+ 29 | -		"./context": "./context.ts",
+ 29 | +    "./context": "./context.ts",
+ 30 | -		"./context/types": "./context/types.ts",
+ 30 | +    "./context/types": "./context/types.ts",
+ 31 | -		"./css": "./css.ts",
+ 31 | +    "./css": "./css.ts",
+ 32 | -		"./csv": "./csv.ts",
+ 32 | +    "./csv": "./csv.ts",
+ 33 | -		"./csv/dialect": "./csv/dialect.ts",
+ 33 | +    "./csv/dialect": "./csv/dialect.ts",
+ 34 | -		"./csv/encoding": "./csv/encoding.ts",
+ 34 | +    "./csv/encoding": "./csv/encoding.ts",
+ 35 | -		"./csv/headers": "./csv/headers.ts",
+ 35 | +    "./csv/headers": "./csv/headers.ts",
+ 36 | -		"./csv/options": "./csv/options.ts",
+ 36 | +    "./csv/options": "./csv/options.ts",
+ 37 | -		"./csv/parse": "./csv/parse.ts",
+ 37 | +    "./csv/parse": "./csv/parse.ts",
+ 38 | -		"./csv/stream": "./csv/stream.ts",
+ 38 | +    "./csv/stream": "./csv/stream.ts",
+ 39 | -		"./csv/types": "./csv/types.ts",
+ 39 | +    "./csv/types": "./csv/types.ts",
+ 40 | -		"./csv/write": "./csv/write.ts",
+ 40 | +    "./csv/write": "./csv/write.ts",
+ 41 | -		"./deno": "./deno.ts",
+ 41 | +    "./deno": "./deno.ts",
+ 42 | -		"./deno/file": "./deno/file.ts",
+ 42 | +    "./deno/file": "./deno/file.ts",
+ 43 | -		"./deno/permissions": "./deno/permissions.ts",
+ 43 | +    "./deno/permissions": "./deno/permissions.ts",
+ 44 | -		"./deno/port": "./deno/port.ts",
+ 44 | +    "./deno/port": "./deno/port.ts",
+ 45 | -		"./deno/signals": "./deno/signals.ts",
+ 45 | +    "./deno/signals": "./deno/signals.ts",
+ 46 | -		"./deno/types": "./deno/types.ts",
+ 46 | +    "./deno/types": "./deno/types.ts",
+ 47 | -		"./dispose": "./dispose.ts",
+ 47 | +    "./dispose": "./dispose.ts",
+ 48 | -		"./dispose/polyfill": "./dispose/polyfill.ts",
+ 48 | +    "./dispose/polyfill": "./dispose/polyfill.ts",
+ 49 | -		"./dispose/ponyfill": "./dispose/ponyfill.ts",
+ 49 | +    "./dispose/ponyfill": "./dispose/ponyfill.ts",
+ 50 | -		"./duration": "./duration.ts",
+ 50 | +    "./duration": "./duration.ts",
+ 51 | -		"./duration/polyfill": "./duration/polyfill.ts",
+ 51 | +    "./duration/polyfill": "./duration/polyfill.ts",
+ 52 | -		"./duration/temporal": "./duration/temporal.ts",
+ 52 | +    "./duration/temporal": "./duration/temporal.ts",
+ 53 | -		"./duration/types": "./duration/types.ts",
+ 53 | +    "./duration/types": "./duration/types.ts",
+ 54 | -		"./effect": "./effect.ts",
+ 54 | +    "./effect": "./effect.ts",
+ 55 | -		"./effect/types": "./effect/types.ts",
+ 55 | +    "./effect/types": "./effect/types.ts",
+ 56 | -		"./email": "./email.ts",
+ 56 | +    "./email": "./email.ts",
+ 57 | -		"./email/classify": "./email/classify.ts",
+ 57 | +    "./email/classify": "./email/classify.ts",
+ 58 | -		"./email/extract": "./email/extract.ts",
+ 58 | +    "./email/extract": "./email/extract.ts",
+ 59 | -		"./email/normalize": "./email/normalize.ts",
+ 59 | +    "./email/normalize": "./email/normalize.ts",
+ 60 | -		"./email/types": "./email/types.ts",
+ 60 | +    "./email/types": "./email/types.ts",
+ 61 | -		"./entitlement": "./entitlement.ts",
+ 61 | +    "./entitlement": "./entitlement.ts",
+ 62 | -		"./entitlement/types": "./entitlement/types.ts",
+ 62 | +    "./entitlement/types": "./entitlement/types.ts",
+ 63 | -		"./env": "./env.ts",
+ 63 | +    "./env": "./env.ts",
+ 64 | -		"./env/standard": "./env/standard.ts",
+ 64 | +    "./env/standard": "./env/standard.ts",
+ 65 | -		"./env/types": "./env/types.ts",
+ 65 | +    "./env/types": "./env/types.ts",
+ 66 | -		"./env/valibot": "./env/valibot.ts",
+ 66 | +    "./env/valibot": "./env/valibot.ts",
+ 67 | -		"./env/zod": "./env/zod.ts",
+ 67 | +    "./env/zod": "./env/zod.ts",
+ 68 | -		"./failure": "./failure.ts",
+ 68 | +    "./failure": "./failure.ts",
+ 69 | -		"./failure/types": "./failure/types.ts",
+ 69 | +    "./failure/types": "./failure/types.ts",
+ 70 | -		"./fault": "./fault.ts",
+ 70 | +    "./fault": "./fault.ts",
+ 71 | -		"./fault/types": "./fault/types.ts",
+ 71 | +    "./fault/types": "./fault/types.ts",
+ 72 | -		"./hono": "./hono.ts",
+ 72 | +    "./hono": "./hono.ts",
+ 73 | -		"./html": "./html.ts",
+ 73 | +    "./html": "./html.ts",
+ 74 | -		"./http": "./http.ts",
+ 74 | +    "./http": "./http.ts",
+ 75 | -		"./http/cookie": "./http/cookie.ts",
+ 75 | +    "./http/cookie": "./http/cookie.ts",
+ 76 | -		"./http/headers": "./http/headers.ts",
+ 76 | +    "./http/headers": "./http/headers.ts",
+ 77 | -		"./http/problem": "./http/problem.ts",
+ 77 | +    "./http/problem": "./http/problem.ts",
+ 78 | -		"./http/problem/testing": "./http/problem/testing.ts",
+ 78 | +    "./http/problem/testing": "./http/problem/testing.ts",
+ 79 | -		"./http/problem/types": "./http/problem/types.ts",
+ 79 | +    "./http/problem/types": "./http/problem/types.ts",
+ 80 | -		"./http/request": "./http/request.ts",
+ 80 | +    "./http/request": "./http/request.ts",
+ 81 | -		"./http/request/types": "./http/request/types.ts",
+ 81 | +    "./http/request/types": "./http/request/types.ts",
+ 82 | -		"./http/response": "./http/response.ts",
+ 82 | +    "./http/response": "./http/response.ts",
+ 83 | -		"./http/response/body": "./http/response/body.ts",
+ 83 | +    "./http/response/body": "./http/response/body.ts",
+ 84 | -		"./http/response/completion": "./http/response/completion.ts",
+ 84 | +    "./http/response/completion": "./http/response/completion.ts",
+ 85 | -		"./http/response/headers": "./http/response/headers.ts",
+ 85 | +    "./http/response/headers": "./http/response/headers.ts",
+ 86 | -		"./http/response/http": "./http/response/http.ts",
+ 86 | +    "./http/response/http": "./http/response/http.ts",
+ 87 | -		"./http/response/status": "./http/response/status.ts",
+ 87 | +    "./http/response/status": "./http/response/status.ts",
+ 88 | -		"./http/response/types": "./http/response/types.ts",
+ 88 | +    "./http/response/types": "./http/response/types.ts",
+ 89 | -		"./http/webhook": "./http/webhook.ts",
+ 89 | +    "./http/webhook": "./http/webhook.ts",
+ 90 | -		"./http/webhook/standard": "./http/webhook/standard.ts",
+ 90 | +    "./http/webhook/standard": "./http/webhook/standard.ts",
+ 91 | -		"./meter": "./meter.ts",
+ 91 | +    "./meter": "./meter.ts",
+ 92 | -		"./meter/types": "./meter/types.ts",
+ 92 | +    "./meter/types": "./meter/types.ts",
+ 93 | -		"./permission": "./permission.ts",
+ 93 | +    "./permission": "./permission.ts",
+ 94 | -		"./permission/definition": "./permission/definition.ts",
+ 94 | +    "./permission/definition": "./permission/definition.ts",
+ 95 | -		"./permission/types": "./permission/types.ts",
+ 95 | +    "./permission/types": "./permission/types.ts",
+ 96 | -		"./pool": "./pool.ts",
+ 96 | +    "./pool": "./pool.ts",
+ 97 | -		"./pool/types": "./pool/types.ts",
+ 97 | +    "./pool/types": "./pool/types.ts",
+ 98 | -		"./process": "./process.ts",
+ 98 | +    "./process": "./process.ts",
+ 99 | -		"./process/channel": "./process/channel.ts",
+ 99 | +    "./process/channel": "./process/channel.ts",
+100 | -		"./process/channel/types": "./process/channel/types.ts",
+100 | +    "./process/channel/types": "./process/channel/types.ts",
+101 | -		"./process/deno": "./process/deno.ts",
+101 | +    "./process/deno": "./process/deno.ts",
+102 | -		"./process/node": "./process/node.ts",
+102 | +    "./process/node": "./process/node.ts",
+103 | -		"./process/types": "./process/types.ts",
+103 | +    "./process/types": "./process/types.ts",
+104 | -		"./query": "./query.ts",
+104 | +    "./query": "./query.ts",
+105 | -		"./query/definition": "./query/definition.ts",
+105 | +    "./query/definition": "./query/definition.ts",
+106 | -		"./query/operators": "./query/operators.ts",
+106 | +    "./query/operators": "./query/operators.ts",
+107 | -		"./query/types": "./query/types.ts",
+107 | +    "./query/types": "./query/types.ts",
+108 | -		"./queue": "./queue.ts",
+108 | +    "./queue": "./queue.ts",
+109 | -		"./queue/fifo": "./queue/fifo.ts",
+109 | +    "./queue/fifo": "./queue/fifo.ts",
+110 | -		"./queue/types": "./queue/types.ts",
+110 | +    "./queue/types": "./queue/types.ts",
+111 | -		"./record": "./record.ts",
+111 | +    "./record": "./record.ts",
+112 | -		"./record/types": "./record/types.ts",
+112 | +    "./record/types": "./record/types.ts",
+113 | -		"./requirement": "./requirement.ts",
+113 | +    "./requirement": "./requirement.ts",
+114 | -		"./requirement/definition": "./requirement/definition.ts",
+114 | +    "./requirement/definition": "./requirement/definition.ts",
+115 | -		"./requirement/types": "./requirement/types.ts",
+115 | +    "./requirement/types": "./requirement/types.ts",
+116 | -		"./resilience": "./resilience.ts",
+116 | +    "./resilience": "./resilience.ts",
+117 | -		"./resilience/types": "./resilience/types.ts",
+117 | +    "./resilience/types": "./resilience/types.ts",
+118 | -		"./resource": "./resource.ts",
+118 | +    "./resource": "./resource.ts",
+119 | -		"./resource/types": "./resource/types.ts",
+119 | +    "./resource/types": "./resource/types.ts",
+120 | -		"./result": "./result.ts",
+120 | +    "./result": "./result.ts",
+121 | -		"./robots": "./robots.ts",
+121 | +    "./robots": "./robots.ts",
+122 | -		"./schema": "./schema.ts",
+122 | +    "./schema": "./schema.ts",
+123 | -		"./schema/types": "./schema/types.ts",
+123 | +    "./schema/types": "./schema/types.ts",
+124 | -		"./server": "./server.ts",
+124 | +    "./server": "./server.ts",
+125 | -		"./server/endpoint": "./server/endpoint.ts",
+125 | +    "./server/endpoint": "./server/endpoint.ts",
+126 | -		"./server/endpoint/definition": "./server/endpoint/definition.ts",
+126 | +    "./server/endpoint/definition": "./server/endpoint/definition.ts",
+127 | -		"./server/endpoint/handler": "./server/endpoint/handler.ts",
+127 | +    "./server/endpoint/handler": "./server/endpoint/handler.ts",
+128 | -		"./server/endpoint/openapi": "./server/endpoint/openapi.ts",
+128 | +    "./server/endpoint/openapi": "./server/endpoint/openapi.ts",
+129 | -		"./server/endpoint/path": "./server/endpoint/path.ts",
+129 | +    "./server/endpoint/path": "./server/endpoint/path.ts",
+130 | -		"./server/endpoint/types": "./server/endpoint/types.ts",
+130 | +    "./server/endpoint/types": "./server/endpoint/types.ts",
+131 | -		"./server/gateway": "./server/gateway.ts",
+131 | +    "./server/gateway": "./server/gateway.ts",
+132 | -		"./server/gateway/definition": "./server/gateway/definition.ts",
+132 | +    "./server/gateway/definition": "./server/gateway/definition.ts",
+133 | -		"./server/gateway/types": "./server/gateway/types.ts",
+133 | +    "./server/gateway/types": "./server/gateway/types.ts",
+134 | -		"./server/http": "./server/http.ts",
+134 | +    "./server/http": "./server/http.ts",
+135 | -		"./server/http/router": "./server/http/router.ts",
+135 | +    "./server/http/router": "./server/http/router.ts",
+136 | -		"./server/http/types": "./server/http/types.ts",
+136 | +    "./server/http/types": "./server/http/types.ts",
+137 | -		"./server/middleware": "./server/middleware.ts",
+137 | +    "./server/middleware": "./server/middleware.ts",
+138 | -		"./server/middleware/types": "./server/middleware/types.ts",
+138 | +    "./server/middleware/types": "./server/middleware/types.ts",
+139 | -		"./server/service": "./server/service.ts",
+139 | +    "./server/service": "./server/service.ts",
+140 | -		"./server/service/definition": "./server/service/definition.ts",
+140 | +    "./server/service/definition": "./server/service/definition.ts",
+141 | -		"./server/service/resilience": "./server/service/resilience.ts",
+141 | +    "./server/service/resilience": "./server/service/resilience.ts",
+142 | -		"./server/service/types": "./server/service/types.ts",
+142 | +    "./server/service/types": "./server/service/types.ts",
+143 | -		"./sitemap": "./sitemap.ts",
+143 | +    "./sitemap": "./sitemap.ts",
+144 | -		"./streams": "./streams.ts",
+144 | +    "./streams": "./streams.ts",
+145 | -		"./streams/types": "./streams/types.ts",
+145 | +    "./streams/types": "./streams/types.ts",
+146 | -		"./task": "./task.ts",
+146 | +    "./task": "./task.ts",
+147 | -		"./task/types": "./task/types.ts",
+147 | +    "./task/types": "./task/types.ts",
+148 | -		"./telemetry": "./telemetry.ts",
+148 | +    "./telemetry": "./telemetry.ts",
+149 | -		"./telemetry/lifecycle": "./telemetry/lifecycle.ts",
+149 | +    "./telemetry/lifecycle": "./telemetry/lifecycle.ts",
+150 | -		"./telemetry/logtape": "./telemetry/logtape.ts",
+150 | +    "./telemetry/logtape": "./telemetry/logtape.ts",
+151 | -		"./telemetry/otel": "./telemetry/otel.ts",
+151 | +    "./telemetry/otel": "./telemetry/otel.ts",
+152 | -		"./telemetry/server": "./telemetry/server.ts",
+152 | +    "./telemetry/server": "./telemetry/server.ts",
+153 | -		"./telemetry/types": "./telemetry/types.ts",
+153 | +    "./telemetry/types": "./telemetry/types.ts",
+154 | -		"./version": "./version.ts",
+154 | +    "./version": "./version.ts",
+155 | -		"./version/numeric": "./version/numeric.ts",
+155 | +    "./version/numeric": "./version/numeric.ts",
+156 | -		"./version/resolve": "./version/resolve.ts",
+156 | +    "./version/resolve": "./version/resolve.ts",
+157 | -		"./version/semver": "./version/semver.ts",
+157 | +    "./version/semver": "./version/semver.ts",
+158 | -		"./version/types": "./version/types.ts",
+158 | +    "./version/types": "./version/types.ts",
+159 | -		"./worker": "./worker.ts",
+159 | +    "./worker": "./worker.ts",
+160 | -		"./worker/deno": "./worker/deno.ts",
+160 | +    "./worker/deno": "./worker/deno.ts",
+161 | -		"./worker/types": "./worker/types.ts",
+161 | +    "./worker/types": "./worker/types.ts",
+162 | -		"./workflow": "./workflow.ts",
+162 | +    "./workflow": "./workflow.ts",
+163 | -		"./workflow/dispatch": "./workflow/dispatch.ts",
+163 | +    "./workflow/dispatch": "./workflow/dispatch.ts",
+164 | -		"./workflow/history": "./workflow/history.ts",
+164 | +    "./workflow/history": "./workflow/history.ts",
+165 | -		"./workflow/types": "./workflow/types.ts"
+165 | +    "./workflow/types": "./workflow/types.ts"
+166 | -	},
+166 | +  },
+167 | -	"dependencies": {
+167 | +  "dependencies": {
+168 | -		"@okikio/activity": "workspace:^",
+168 | +    "@okikio/activity": "workspace:^",
+169 | -		"@okikio/capacity": "workspace:^",
+169 | +    "@okikio/capacity": "workspace:^",
+170 | -		"@okikio/catalog": "workspace:^",
+170 | +    "@okikio/catalog": "workspace:^",
+171 | -		"@okikio/codec": "workspace:^",
+171 | +    "@okikio/codec": "workspace:^",
+172 | -		"@okikio/concurrency": "workspace:^",
+172 | +    "@okikio/concurrency": "workspace:^",
+173 | -		"@okikio/context": "workspace:^",
+173 | +    "@okikio/context": "workspace:^",
+174 | -		"@okikio/css": "workspace:^",
+174 | +    "@okikio/css": "workspace:^",
+175 | -		"@okikio/csv": "workspace:^",
+175 | +    "@okikio/csv": "workspace:^",
+176 | -		"@okikio/deno": "workspace:^",
+176 | +    "@okikio/deno": "workspace:^",
+177 | -		"@okikio/dispose": "workspace:^",
+177 | +    "@okikio/dispose": "workspace:^",
+178 | -		"@okikio/duration": "workspace:^",
+178 | +    "@okikio/duration": "workspace:^",
+179 | -		"@okikio/effect": "workspace:^",
+179 | +    "@okikio/effect": "workspace:^",
+180 | -		"@okikio/email": "workspace:^",
+180 | +    "@okikio/email": "workspace:^",
+181 | -		"@okikio/entitlement": "workspace:^",
+181 | +    "@okikio/entitlement": "workspace:^",
+182 | -		"@okikio/env": "workspace:^",
+182 | +    "@okikio/env": "workspace:^",
+183 | -		"@okikio/failure": "workspace:^",
+183 | +    "@okikio/failure": "workspace:^",
+184 | -		"@okikio/fault": "workspace:^",
+184 | +    "@okikio/fault": "workspace:^",
+185 | -		"@okikio/hono": "workspace:^",
+185 | +    "@okikio/hono": "workspace:^",
+186 | -		"@okikio/html": "workspace:^",
+186 | +    "@okikio/html": "workspace:^",
+187 | -		"@okikio/http": "workspace:^",
+187 | +    "@okikio/http": "workspace:^",
+188 | -		"@okikio/meter": "workspace:^",
+188 | +    "@okikio/meter": "workspace:^",
+189 | -		"@okikio/permission": "workspace:^",
+189 | +    "@okikio/permission": "workspace:^",
+190 | -		"@okikio/pool": "workspace:^",
+190 | +    "@okikio/pool": "workspace:^",
+191 | -		"@okikio/process": "workspace:^",
+191 | +    "@okikio/process": "workspace:^",
+192 | -		"@okikio/query": "workspace:^",
+192 | +    "@okikio/query": "workspace:^",
+193 | -		"@okikio/queue": "workspace:^",
+193 | +    "@okikio/queue": "workspace:^",
+194 | -		"@okikio/record": "workspace:^",
+194 | +    "@okikio/record": "workspace:^",
+195 | -		"@okikio/requirement": "workspace:^",
+195 | +    "@okikio/requirement": "workspace:^",
+196 | -		"@okikio/resilience": "workspace:^",
+196 | +    "@okikio/resilience": "workspace:^",
+197 | -		"@okikio/resource": "workspace:^",
+197 | +    "@okikio/resource": "workspace:^",
+198 | -		"@okikio/result": "workspace:^",
+198 | +    "@okikio/result": "workspace:^",
+199 | -		"@okikio/robots": "workspace:^",
+199 | +    "@okikio/robots": "workspace:^",
+200 | -		"@okikio/schema": "workspace:^",
+200 | +    "@okikio/schema": "workspace:^",
+201 | -		"@okikio/server": "workspace:^",
+201 | +    "@okikio/server": "workspace:^",
+202 | -		"@okikio/sitemap": "workspace:^",
+202 | +    "@okikio/sitemap": "workspace:^",
+203 | -		"@okikio/streams": "workspace:^",
+203 | +    "@okikio/streams": "workspace:^",
+204 | -		"@okikio/task": "workspace:^",
+204 | +    "@okikio/task": "workspace:^",
+205 | -		"@okikio/telemetry": "workspace:^",
+205 | +    "@okikio/telemetry": "workspace:^",
+206 | -		"@okikio/version": "workspace:^",
+206 | +    "@okikio/version": "workspace:^",
+207 | -		"@okikio/worker": "workspace:^",
+207 | +    "@okikio/worker": "workspace:^",
+208 | -		"@okikio/workflow": "workspace:^"
+208 | +    "@okikio/workflow": "workspace:^"
+209 | -	}
+209 | +  }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/workflow/package.json:
+ 2 | -	"name": "@okikio/workflow",
+ 2 | +  "name": "@okikio/workflow",
+ 3 | -	"version": "0.0.0",
+ 3 | +  "version": "0.0.0",
+ 4 | -	"type": "module",
+ 4 | +  "type": "module",
+ 5 | -	"sideEffects": false,
+ 5 | +  "sideEffects": false,
+ 6 | -	"license": "MIT",
+ 6 | +  "license": "MIT",
+ 7 | -	"exports": {
+ 7 | +  "exports": {
+ 8 | -		".": "./mod.ts",
+ 8 | +    ".": "./mod.ts",
+ 9 | -		"./dispatch": "./dispatch.ts",
+ 9 | +    "./dispatch": "./dispatch.ts",
+10 | -		"./history": "./history.ts",
+10 | +    "./history": "./history.ts",
+11 | -		"./types": "./types.ts"
+11 | +    "./types": "./types.ts"
+12 | -	},
+12 | +  },
+13 | -	"dependencies": {
+13 | +  "dependencies": {
+14 | -		"@standard-schema/spec": "^1.1.0",
+14 | +    "@standard-schema/spec": "^1.1.0",
+15 | -		"@std/encoding": "npm:@jsr/std__encoding@^1.0.11",
+15 | +    "@std/encoding": "npm:@jsr/std__encoding@^1.0.11",
+16 | -		"@okikio/catalog": "workspace:^",
+16 | +    "@okikio/catalog": "workspace:^",
+17 | -		"@okikio/context": "workspace:^",
+17 | +    "@okikio/context": "workspace:^",
+18 | -		"@okikio/dispose": "workspace:^",
+18 | +    "@okikio/dispose": "workspace:^",
+19 | -		"@okikio/duration": "workspace:^",
+19 | +    "@okikio/duration": "workspace:^",
+20 | -		"@okikio/effect": "workspace:^",
+20 | +    "@okikio/effect": "workspace:^",
+21 | -		"@okikio/failure": "workspace:^",
+21 | +    "@okikio/failure": "workspace:^",
+22 | -		"@okikio/fault": "workspace:^",
+22 | +    "@okikio/fault": "workspace:^",
+23 | -		"@okikio/queue": "workspace:^",
+23 | +    "@okikio/queue": "workspace:^",
+24 | -		"@okikio/requirement": "workspace:^",
+24 | +    "@okikio/requirement": "workspace:^",
+25 | -		"@okikio/resilience": "workspace:^",
+25 | +    "@okikio/resilience": "workspace:^",
+26 | -		"@okikio/result": "workspace:^",
+26 | +    "@okikio/result": "workspace:^",
+27 | -		"@okikio/schema": "workspace:^",
+27 | +    "@okikio/schema": "workspace:^",
+28 | -		"@okikio/record": "workspace:^"
+28 | +    "@okikio/record": "workspace:^"
+29 | -	},
+29 | +  },
+30 | -	"devDependencies": {
+30 | +  "devDependencies": {
+31 | -		"@std/expect": "npm:@jsr/std__expect@^1.0.20",
+31 | +    "@std/expect": "npm:@jsr/std__expect@^1.0.20",
+32 | -		"@okikio/task": "workspace:^"
+32 | +    "@okikio/task": "workspace:^"
+33 | -	}
+33 | +  }
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/csv/mod.ts:
+18 | -export { normalizeHeader } from './headers.ts';
+18 | +export { normalizeHeader } from "./headers.ts";
+19 | -export { parse, parseBytes } from './parse.ts';
+19 | +export { parse, parseBytes } from "./parse.ts";
+20 | -export { parseStream } from './stream.ts';
+20 | +export { parseStream } from "./stream.ts";
+21 | -export { CsvParseError } from './types.ts';
+21 | +export { CsvParseError } from "./types.ts";
+   | ...
+23 | -	CsvColumn,
+23 | +  CsvColumn,
+24 | -	CsvDelimiter,
+24 | +  CsvDelimiter,
+25 | -	CsvDiagnostic,
+25 | +  CsvDiagnostic,
+26 | -	CsvDiagnosticCode,
+26 | +  CsvDiagnosticCode,
+27 | -	CsvDocument,
+27 | +  CsvDocument,
+28 | -	CsvEncoding,
+28 | +  CsvEncoding,
+29 | -	CsvLineEnding,
+29 | +  CsvLineEnding,
+30 | -	CsvParseOptions,
+30 | +  CsvParseOptions,
+31 | -	CsvRow,
+31 | +  CsvRow,
+32 | -	CsvStreamDocument,
+32 | +  CsvStreamDocument,
+33 | -	CsvStreamMetadata,
+33 | +  CsvStreamMetadata,
+34 | -	CsvStreamOptions,
+34 | +  CsvStreamOptions,
+35 | -} from './types.ts';
+35 | +} from "./types.ts";
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/query/mod.ts:
+ 25 | -export { define, is } from './definition.ts';
+ 25 | +export { define, is } from "./definition.ts";
+ 26 | -export { field } from './fields.ts';
+ 26 | +export { field } from "./fields.ts";
+ 27 | -export { asc, desc } from './sort.ts';
+ 27 | +export { asc, desc } from "./sort.ts";
+ 28 | -export { cursor, offset, pagination, paginationParameters } from './pagination.ts';
+ 29 | -export { document, requirements, validateAdapter } from './description.ts';
+ 30 | -export { QueryValidationError } from './validation.ts';
+ 31 | -export { inspect, normalize } from './normalize.ts';
+ 32 | -export { stringify } from './url.ts';
+ 33 | -export { inspectExpression } from './expression.ts';
+    | ...
+ 35 | -	between,
+ 29 | +  cursor,
+ 36 | -	contains,
+ 30 | +  offset,
+ 37 | -	endsWith,
+ 31 | +  pagination,
+ 38 | -	eq,
+ 32 | +  paginationParameters,
+ 39 | -	gt,
+ 33 | +} from "./pagination.ts";
+ 40 | -	gte,
+ 34 | +export { document, requirements, validateAdapter } from "./description.ts";
+ 41 | -	icontains,
+ 35 | +export { QueryValidationError } from "./validation.ts";
+ 42 | -	inArray,
+ 36 | +export { inspect, normalize } from "./normalize.ts";
+ 43 | -	inArray as in,
+ 37 | +export { stringify } from "./url.ts";
+ 44 | -	isNotNull,
+ 38 | +export { inspectExpression } from "./expression.ts";
+ 45 | -	isNull,
+ 39 | +export {
+ 46 | -	lt,
+ 40 | +  between,
+ 47 | -	lte,
+ 41 | +  contains,
+ 48 | -	ne,
+ 42 | +  endsWith,
+ 49 | -	nin,
+ 43 | +  eq,
+ 50 | -	notInArray,
+ 44 | +  gt,
+ 51 | -	startsWith,
+ 45 | +  gte,
+ 52 | -} from './operators.ts';
+ 46 | +  icontains,
+ 47 | +  inArray,
+ 48 | +  inArray as in,
+ 49 | +  isNotNull,
+ 50 | +  isNull,
+ 51 | +  lt,
+ 52 | +  lte,
+ 53 | +  ne,
+ 54 | +  nin,
+ 55 | +  notInArray,
+ 56 | +  startsWith,
+ 57 | +} from "./operators.ts";
+    | ...
+ 54 | -	QueryBooleanExpression,
+ 59 | +  QueryBooleanExpression,
+ 55 | -	QueryExpression,
+ 60 | +  QueryExpression,
+ 56 | -	QueryExpressionInspection,
+ 61 | +  QueryExpressionInspection,
+ 57 | -	QueryExpressionLeafPredicate,
+ 62 | +  QueryExpressionLeafPredicate,
+ 58 | -	QueryExpressionLeafVisit,
+ 63 | +  QueryExpressionLeafVisit,
+ 59 | -	QueryExpressionPath,
+ 64 | +  QueryExpressionPath,
+ 60 | -} from './expression.ts';
+ 65 | +} from "./expression.ts";
+    | ...
+ 62 | -	CursorCodec,
+ 67 | +  CursorCodec,
+ 63 | -	CursorPagination,
+ 68 | +  CursorPagination,
+ 64 | -	CursorPaginationDefinition,
+ 69 | +  CursorPaginationDefinition,
+ 65 | -	CursorPaginationOptions,
+ 70 | +  CursorPaginationOptions,
+ 66 | -	CursorPaginationParameters,
+ 71 | +  CursorPaginationParameters,
+ 67 | -	OffsetPagination,
+ 72 | +  OffsetPagination,
+ 68 | -	OffsetPaginationDefinition,
+ 73 | +  OffsetPaginationDefinition,
+ 69 | -	OffsetPaginationOptions,
+ 74 | +  OffsetPaginationOptions,
+ 70 | -	OffsetPaginationParameters,
+ 75 | +  OffsetPaginationParameters,
+ 71 | -	PaginationModesDefinition,
+ 76 | +  PaginationModesDefinition,
+ 72 | -	PaginationModesOptions,
+ 77 | +  PaginationModesOptions,
+ 73 | -	QueryAdapterCapabilities,
+ 78 | +  QueryAdapterCapabilities,
+ 74 | -	QueryAdapterIssue,
+ 79 | +  QueryAdapterIssue,
+ 75 | -	QueryAdapterValidationResult,
+ 80 | +  QueryAdapterValidationResult,
+ 76 | -	QueryDefinition,
+ 81 | +  QueryDefinition,
+ 77 | -	QueryDefinitionInput,
+ 82 | +  QueryDefinitionInput,
+ 78 | -	QueryDocument,
+ 83 | +  QueryDocument,
+ 79 | -	QueryExpressionKind,
+ 84 | +  QueryExpressionKind,
+ 80 | -	QueryField,
+ 85 | +  QueryField,
+ 81 | -	QueryFieldOptions,
+ 86 | +  QueryFieldOptions,
+ 82 | -	QueryFields,
+ 87 | +  QueryFields,
+ 83 | -	QueryFieldSelection,
+ 88 | +  QueryFieldSelection,
+ 84 | -	QueryFieldsetDefinition,
+ 89 | +  QueryFieldsetDefinition,
+ 85 | -	QueryFieldsetInput,
+ 90 | +  QueryFieldsetInput,
+ 86 | -	QueryFieldsets,
+ 91 | +  QueryFieldsets,
+ 87 | -	QueryFieldValue,
+ 92 | +  QueryFieldValue,
+ 88 | -	QueryFilter,
+ 93 | +  QueryFilter,
+ 89 | -	QueryFilters,
+ 94 | +  QueryFilters,
+ 90 | -	QueryInspection,
+ 95 | +  QueryInspection,
+ 91 | -	QueryIssue,
+ 96 | +  QueryIssue,
+ 92 | -	QueryOperator,
+ 97 | +  QueryOperator,
+ 93 | -	QueryOperatorName,
+ 98 | +  QueryOperatorName,
+ 94 | -	QueryOrder,
+ 99 | +  QueryOrder,
+ 95 | -	QueryPaginationDefinition,
+100 | +  QueryPaginationDefinition,
+ 96 | -	QueryPaginationParameters,
+101 | +  QueryPaginationParameters,
+ 97 | -	QueryParseResult,
+102 | +  QueryParseResult,
+ 98 | -	QueryRequirements,
+103 | +  QueryRequirements,
+ 99 | -	QuerySort,
+104 | +  QuerySort,
+100 | -	QuerySortDirection,
+105 | +  QuerySortDirection,
+101 | -	QueryValue,
+106 | +  QueryValue,
+102 | -	ResourceFieldSelection,
+107 | +  ResourceFieldSelection,
+103 | -	SimpleFieldSelection,
+108 | +  SimpleFieldSelection,
+104 | -} from './types.ts';
+109 | +} from "./types.ts";
+
+
+from /Users/okikio/Other/Code/okikio-skills/evals/fixtures/utils-authority/packages/server/service/mod.ts:
+26 | -export { compose, define, leafEndpoints, observer, policy, select } from './definition.ts';
+26 | +export {
+27 | -export { joinPath } from '@okikio/server/endpoint/path';
+27 | +  compose,
+28 | -export { implement } from './implementation.ts';
+28 | +  define,
+29 | -export { authenticated, compile, document, ServiceCompilationError, validate } from './compile.ts';
+29 | +  leafEndpoints,
+30 | -export { create, ServiceRuntimeConfigurationError } from './runtime.ts';
+30 | +  observer,
+31 | -export { resilience, retry, RetryableOperationError } from './resilience.ts';
+31 | +  policy,
+32 | -export type { ServiceRetryOptions } from './resilience.ts';
+32 | +  select,
+33 | -export { openapi } from './openapi.ts';
+33 | +} from "./definition.ts";
+34 | -export type { ServiceOpenApiOptions } from './openapi.ts';
+34 | +export { joinPath } from "@okikio/server/endpoint/path";
+35 | +export { implement } from "./implementation.ts";
+36 | +export {
+37 | +  authenticated,
+38 | +  compile,
+39 | +  document,
+40 | +  ServiceCompilationError,
+41 | +  validate,
+42 | +} from "./compile.ts";
+43 | +export { create, ServiceRuntimeConfigurationError } from "./runtime.ts";
+44 | +export { resilience, retry, RetryableOperationError } from "./resilience.ts";
+45 | +export type { ServiceRetryOptions } from "./resilience.ts";
+46 | +export { openapi } from "./openapi.ts";
+47 | +export type { ServiceOpenApiOptions } from "./openapi.ts";
+   | ...
+36 | -	CompiledService,
+49 | +  CompiledService,
+37 | -	CreateServiceOptions,
+50 | +  CreateServiceOptions,
+38 | -	EffectiveServiceOperation,
+51 | +  EffectiveServiceOperation,
+39 | -	ServiceContextStore,
+52 | +  ServiceContextStore,
+40 | -	ServiceContributions,
+53 | +  ServiceContributions,
+41 | -	ServiceDefinition,
+54 | +  ServiceDefinition,
+42 | -	ServiceDefinitionInput,
+55 | +  ServiceDefinitionInput,
+43 | -	ServiceImplementation,
+56 | +  ServiceImplementation,
+44 | -	ServiceImplementationInput,
+57 | +  ServiceImplementationInput,
+45 | -	ServiceInputValues,
+58 | +  ServiceInputValues,
+46 | -	ServiceManifest,
+59 | +  ServiceManifest,
+47 | -	ServiceObserverDefinition,
+60 | +  ServiceObserverDefinition,
+48 | -	ServiceObserverEvent,
+61 | +  ServiceObserverEvent,
+49 | -	ServiceObserverEventKind,
+62 | +  ServiceObserverEventKind,
+50 | -	ServiceObserverHandler,
+63 | +  ServiceObserverHandler,
+51 | -	ServicePolicy,
+64 | +  ServicePolicy,
+52 | -	ServicePolicyInput,
+65 | +  ServicePolicyInput,
+53 | -	ServiceRequestState,
+66 | +  ServiceRequestState,
+54 | -	ServiceRequestStatePatch,
+67 | +  ServiceRequestStatePatch,
+55 | -	ServiceRequestValues,
+68 | +  ServiceRequestValues,
+56 | -	ServiceResilienceAdapter,
+69 | +  ServiceResilienceAdapter,
+57 | -	ServiceRoute,
+70 | +  ServiceRoute,
+58 | -	ServiceRouteManifestEntry,
+71 | +  ServiceRouteManifestEntry,
+59 | -	ServiceRuntime,
+72 | +  ServiceRuntime,
+60 | -	ServiceRuntimeAdapters,
+73 | +  ServiceRuntimeAdapters,
+61 | -	ServiceRuntimeRoute,
+74 | +  ServiceRuntimeRoute,
+62 | -	ServiceSelection,
+75 | +  ServiceSelection,
+63 | -	ServiceStageResult,
+76 | +  ServiceStageResult,
+64 | -	ServiceValidationIssue,
+77 | +  ServiceValidationIssue,
+65 | -	ServiceValidationResult,
+78 | +  ServiceValidationResult,
+66 | -	ServiceValidationSubject,
+79 | +  ServiceValidationSubject,
+67 | -	ServiceValuePatch,
+80 | +  ServiceValuePatch,
+68 | -} from './types.ts';
+81 | +} from "./types.ts";
+
+error: Found 26 not formatted files in 230 files

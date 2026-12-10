@@ -6,6 +6,10 @@ deterministic assertions, qualitative judging, aggregate reports, and candidate
 gating. Model hosts connect through the provider-neutral protocol in
 [`adapter-contract.md`](./adapter-contract.md).
 
+The enabled native target and judge are `codex-target` and `codex-judge`.
+See [native setup and behavioral proof limits](native-codex-adapter.md) for the
+focused benchmark and account/runtime requirements.
+
 ## Optimization flow
 
 1. Run `deno task skillopt:export --skill deno-software --mode optimize`.
@@ -24,7 +28,10 @@ gating. Model hosts connect through the provider-neutral protocol in
 7. Export a held-out workspace with `--mode evaluate`. It contains
    valid-unseen, transfer, and adversarial cases but never frozen cases.
 8. Roll out the baseline and candidate over the **same exact case/run matrix**.
-   Qualitative cases require an explicit `--judge` adapter. Use
+   Repeated `--case` flags can select a focused matrix; every selected case must
+   be eligible for the mode and installed topology. `--out .skillopt/<session>/...`
+   preserves separate immutable experiments. Reports still require the complete
+   exact exported matrix. Qualitative cases require an explicit `--judge` adapter. Use
    `--without-target` for a real no-skill baseline instead of hiding the target
    from telemetry after it was installed.
 9. Build one aggregate report per variant with `skillopt:report`. An evaluate
@@ -49,8 +56,8 @@ one explicitly selected judge entry:
 deno task skillopt:rollout \
   --workspace .skillopt/deno-software/evaluate/workspace.json \
   --case deno-library-artifact-valid-unseen \
-  --model codex-default \
-  --judge claude-default \
+  --model codex-target \
+  --judge codex-judge \
   --variant candidate-a \
   --seed 7 \
   --repetition 0 \
@@ -64,8 +71,8 @@ repetition but deliberately omits the target skill:
 deno task skillopt:rollout \
   --workspace .skillopt/deno-software/evaluate/workspace.json \
   --case deno-library-artifact-valid-unseen \
-  --model codex-default \
-  --judge claude-default \
+  --model codex-target \
+  --judge codex-judge \
   --variant no-skill \
   --without-target \
   --seed 7 \
@@ -96,8 +103,11 @@ invocation, sandboxing, and telemetry translation. See
 [`adapter-contract.md`](./adapter-contract.md) for the exact request and response
 contract.
 
-All built-in provider entries remain disabled until the corresponding external
-version-2 adapter is installed and verified. Each adapter declares whether it
+The verified native `codex-target` and `codex-judge` entries are enabled. Run
+the focused paired benchmark with `deno task skillopt:behavior`; see
+[native adapter and evidence limits](./native-codex-adapter.md). Other provider
+placeholders remain disabled until their version-2 adapter is installed and
+verified. Each adapter declares whether it
 supports target `rollout` requests, qualitative `judge` requests, or both. If a
 provider cannot report actual skill activation or reference reads, keep it
 disabled for routing/reference-efficiency benchmarks rather than manufacturing
@@ -182,3 +192,33 @@ outside the disposable fixture and skill installation roots.
 Run `deno task skillopt:matrix` before release to prove that every registered
 capability reference, root router, and frozen composition topology can be
 exported and that every resulting workspace passes the integrity verifier.
+
+## Shared-guide candidates
+
+Portable `guides/*.md` copies participate in skill revision hashes and immutable
+file ownership. `--reference guides/<name>.md` selects one copy as the reference
+optimization unit and the exact required-reference case set. An accepted
+candidate must be reviewed and applied to the canonical `guides/` file, then
+synchronized; exports never update source guides or promote candidates.
+
+## Reference scoring (aggregate schema 5)
+
+Each case declares `requiredReferences` for coverage and `allowedReferences` for
+optional supporting decisions. Author both before exporting a model workspace.
+Required reads earn true-positive credit; missing required reads reduce recall.
+Allowed reads are counted separately as `supportingRead`, with no precision or
+recall credit. All other observed reads remain false positives, including
+forbidden reads, which also count as prohibited outcomes. The three sets must be
+disjoint. Do not populate allowed reads from a target's observed trajectory.
+
+Include normative baseline reads and task-specific mandatory references in the
+required set. A minimum-reference list is not an exhaustive relevance oracle;
+list legitimate optional depth explicitly rather than penalizing it. Byte-identical
+application-guide copies may be optional support once the required guide was read.
+This does not permit reading entire skill trees without an unresolved decision.
+
+Reports now use aggregate schema 5. Schema 4 reports retain their original metric
+and remain historical evidence; the gate rejects them instead of silently mixing
+metric definitions. New comparisons must export and run both variants under the
+same case metadata. The no-target control still omits only the target skill and
+keeps all companion revisions fixed; it does not isolate changes to companions.

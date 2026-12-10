@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "lockedAt": "2026-10-15T02:20:44.756505+00:00",
+  "cases": {
+    "remediation-service-heldout": "797701d0b9c49c47ccce2b5509435f75bb5dd4d2301d4b48532b4a143509053e",
+    "remediation-package-heldout": "4c22aa438078024e34dcc7ce361ace7e4004b3b3f2502df8a801be3f0ae551ce",
+    "remediation-workflow-heldout": "e2b86584a282b92ac8404b74b6ba68cf2af8895502ab826bbd7fdbdf8e58a757",
+    "remediation-query-heldout": "de884bd8c076c688958ab5835b3d2e9324c2e8d592ff818ddfd3c522013409f3",
+    "remediation-database-heldout": "53f8d94d30e4de0e19ce2823a8d1827283281c719788b146511f34bdfa92474c",
+    "remediation-runtime-heldout": "0ebfc79f1c2dcc343d163070c99dfff8a1c2ce196da42cdf24c5a0b72d9d13fd"
+  },
+  "fixtureLockSha256": "e52afb56237134a16a044b8d96e1e4decdeffd323142d28232019e026863044b",
+  "rule": "Locked before calibration. Do not tune against final outputs or prior held-out/frozen outcomes.",
+  "preflightCorrection": "Required-reference coverage metadata corrected before any model dispatch; prompts, rubrics and fixtures unchanged."
+}

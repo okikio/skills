@@ -1,16 +1,44 @@
 ---
 name: deliver-software
-description: Plan, implement, refactor, review, validate, and verify software work to completion under cross-project engineering standards. Use for codebase changes, architecture or migration plans, completion audits, code reviews, Deno and strict TypeScript, Python, schema-backed contracts, dependencies, tests, benchmarks, TSDoc and comments, technical documentation, diagrams, commits, pull requests, changelogs, and browser interfaces in HTML, CSS, React, Solid, or Astro. Especially use when a refactor must remove legacy paths, a multi-part plan must not stop at a partial slice, or a runnable deliverable needs executable proof.
+description: Apply software engineering standards while planning, changing, testing, documenting, reviewing, refactoring, or verifying a repository. Use for ordinary code and test changes, naming and folder decisions, schema/type contracts, TSDoc, technical prose, migrations, and completion evidence. Compose with the affected domain skills and deno-software for work run or tested with Deno, or Deno/JSR package and export decisions. Owns one integrated plan and verdict; it is not limited to release or publication work.
 ---
 
 # Deliver Software
+
+## Start and completion requirements
+
+For a coding change or other substantial task, make the two checks observable
+without waiting for a reminder. In the initial work update, name the intended
+reader or user, their task, the factual sources you will inspect, and what they
+must be able to use or maintain when the work is done. One or two concrete
+sentences suffice. Before the final response, review the actual changed code,
+tests, and documentation from that reader's position. Repair essential gaps,
+then report a specific review finding or explain how a concrete part of the
+artifact supports use or maintenance, together with the verification limits.
+A list of changed files, passing tests, or a claim that a review happened does
+not establish this check. Do not invent a defect to report or add a ritual
+checklist; a small coding fix needs only a short orientation and handoff.
+
+## Select the complete task
+
+Use this skill for ordinary code, tests, naming, TSDoc, documentation, reviews,
+and refactors as well as delivery. Read [applying standards](guides/applying-standards.md)
+to select every affected domain/runtime owner and apply rules by purpose.
+Keep one discovery pass, one plan, and one verdict; do not load every reference.
+The base and standards references carry compact rules. Long guides below supply
+detail only when a concrete decision needs it.
 
 ## Composition contract
 
 Own the general delivery lifecycle when a domain skill is also active. Let the
 domain skill own changing APIs, configuration grammar, compatibility contracts,
 and domain-specific verification. Discover once, produce one integrated plan,
-and report one completion verdict. For ambiguous migrations and refactors, read
+and report one completion verdict. Select `deno-software` when manifests, tasks,
+tests, or the requested consumer establish Deno as a runtime/toolchain, including
+ordinary logic changes that will use those tasks. The reviewed code's runtime controls selection even when this session is
+read-only or executes no Deno command. Deno/JSR dependency, export,
+and publication reviews also need its package contract; TypeScript alone does
+not establish Deno. For ambiguous migrations and refactors, read
 [delivery cases](references/cases.md).
 
 Apply a compact routing layer over the bundled engineering instructions. Load the
@@ -138,6 +166,23 @@ For substantial work, define acceptance criteria that cover both what must exist
 and what must no longer remain. Enumerate every in-scope deliverable so the work
 cannot silently stop after the first visible slice.
 
+Identify the intended reader, their task, the source of truth, and the context
+needed to follow the result. For substantial work, state these briefly in the
+initial work update: who needs the result, what they need to do, which sources
+establish the facts, and what a usable outcome must contain. This can be one
+sentence; do not replace it with a generic promise to review quality.
+Include an understandable explanation and usable
+handoff in substantial acceptance criteria. Apply the
+[readability and ownership standard](guides/readability-and-ownership.md) when
+planning or reviewing substantial work. Read that guide before drafting a
+maintainer handoff, operating guide, or explanation spanning several components;
+a link alone does not apply its checks. Small tasks need a brief internal check.
+
+For product or multi-component work, trace a representative customer outcome,
+the user's steps and visible results, and the system's owners, data, state
+changes, and failures. Explain how technical decisions affect that flow. A list
+of components or compressed implementation terms is not a usable explanation.
+
 ### 2. Inspect before inventing
 
 Search in this order when the repository provides each layer:
@@ -232,6 +277,17 @@ Also check plan completion separately from deliverable completion. Claim
 completion only when the full plan was covered and the concrete deliverable was
 proven, or clearly report the remaining gap or blocker.
 
+Inspect the actual deliverable as a reader with the expected background who has
+not seen the chat. Review names, sentences, explanation order, document
+navigation, code and system traceability, and ownership handoff. The reader must
+be able to understand, maintain, and share it without the author or an AI
+assistant. Preserve reasons, constraints, tradeoffs, and failure conditions.
+Before the completion claim, check the actual draft for unexplained terms and
+for actions, interfaces, evidence, or guarantees that its sources do not establish.
+Repair those gaps; listing covered topics is not a first-reader review.
+Technical verification and readable work are both required. Do not imply that checks prove comprehension
+or turn every final response into a checklist.
+
 ## Use role separation deliberately
 
 Read a role brief before delegating or performing a distinct pass:
@@ -261,8 +317,11 @@ task state, findings, verification, plan review, and one final verdict. Do not
 claim checks that were not run. Keep small tasks concise while preserving the
 same completion standard internally.
 
-## PR writing background
+## Detailed guides
 
-For substantial first-reader product and system context, read the
-[plain-English writing handbook](guides/writing-technical-docs-in-plain-english-handbook.md).
-Use controlled STE only when explicitly selected.
+- [engineering-standards.md](guides/engineering-standards.md): For detailed standards rationale beyond the compact base and standards references.
+- [naming-and-folder-structure-guide.md](guides/naming-and-folder-structure-guide.md): When API naming or folder ownership remains ambiguous after inspecting consumers.
+- [code-formatting-guide.md](guides/code-formatting-guide.md): When local code layout needs a judgment beyond the configured formatter.
+- [writing-technical-docs-in-plain-english-handbook.md](guides/writing-technical-docs-in-plain-english-handbook.md): For substantial document structure, first-reader product and system context in PRs, or the controlled STE mode only when explicitly selected.
+- [how-to-justify-decisions-properly.md](guides/how-to-justify-decisions-properly.md): When a material design decision needs alternatives, costs, assumptions, and defeaters.
+- [prd-guide.md](guides/prd-guide.md): When product scope, audience, non-goals, or success needs a durable specification.

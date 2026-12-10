@@ -801,6 +801,1301 @@
       "claimPaths": []
     },
     {
+      "id": "current-core-http-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/http/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "fca5871a1d901bca1924295841bbccd9c75fb453ade5258c445a0a871765bb8f"
+    },
+    {
+      "id": "current-core-http-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/http/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "846dcd1578e62156b67a61b790224259b7c2f0c403d277042cd001b4f041e549"
+    },
+    {
+      "id": "current-core-server-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "a8455c2d05fb3e534988362e2e5a5721695e7cc897d14ab2ed1564f5c83014bc"
+    },
+    {
+      "id": "current-core-server-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "0c11e6a96f1ba5b7282d6e119956b85fc80fef2a417fb18d09754ddbb0af755a"
+    },
+    {
+      "id": "current-core-server-endpoint-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/endpoint/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "5b937fdaa2a9493bd87d7baa56f9a7cf58275ebd1f7b9ebcd628daf3cb4e8900"
+    },
+    {
+      "id": "current-core-server-service-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/service/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "864a15d3c1cb8b8915ac43c28717627afcafe8b16bed6dda7a251a7cd43de41e"
+    },
+    {
+      "id": "current-core-server-gateway-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/gateway/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ecde1ecc32b0f0214e13a56c2fd5a98082bff5708b8cf1d66a76a5c6ba7ce3f2"
+    },
+    {
+      "id": "current-core-query-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/query/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "70446bd32b023cadb100e0e44ae59a058e8957b8efa1c2e1de53823dab3900ae"
+    },
+    {
+      "id": "current-core-query-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/query/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "8c867833769d09dd4ae43d7c6e21ed9a03eff4a4d32dc7b0faca81e70911818d"
+    },
+    {
+      "id": "current-core-workflow-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/workflow/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "5421acbb7876160a4f7c32595922f023339667b25ce330491cb4d6b280fe7ff2"
+    },
+    {
+      "id": "current-core-workflow-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/workflow/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "6a85bb08ea84069e8d2958ba84efc36c01ded5f2aaf1db93278565f30c5c832c"
+    },
+    {
+      "id": "current-core-task-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/task/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ccd407e4cc9580c3c4df5b1c14d9a98e4931ffdf401feb08d295db20cdedede7"
+    },
+    {
+      "id": "current-core-task-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/task/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "e3665cd0feefeecce3b2ce230117bbf7bf6409a9a735531bf5416cc04a6d42ea"
+    },
+    {
+      "id": "current-core-resource-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/resource/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "27f602c3c5b4b56ac008fae851c11f1178e9f761b2353f510d4619d4847b0127"
+    },
+    {
+      "id": "current-core-resource-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/resource/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "f0bd777a4268c3d4a26f3b137b1c7d2792dc866bf98e725aae521fede33e108e"
+    },
+    {
+      "id": "current-core-context-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/context/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "4ccd915019e37f8d5297168c962a8ca82e587652a68240c269a8b801b339634b"
+    },
+    {
+      "id": "current-core-context-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/context/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "01c16c48318b15edb40cc76cdd1e120df6a277958afcbb2e6e7aee8db09c24a4"
+    },
+    {
+      "id": "current-core-schema-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/schema/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "38b60c8b39295c1d7a340daac18bbe230153960213cc00c24c4bb47b83d7126e"
+    },
+    {
+      "id": "current-core-schema-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/schema/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "36dd5ac25b8628bb2bb52146f6e34d357fc83f5de2766ac6a9b610b894baab27"
+    },
+    {
+      "id": "current-core-effect-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/effect/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "2e6b2d1237a8d060cf1ee702856b92ba97d021ef688e92c8dcc2ab414b271fcb"
+    },
+    {
+      "id": "current-core-effect-readme-md",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/effect/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "b880205b1bb1d12ae2708c58e1d6435c74b81ad77e0cfe8e44b57a5cf200d904"
+    },
+    {
+      "id": "current-core-hono-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/hono/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "99acb20c251142dab337bb090a7da557f694103b2f79e64a66a35943ef495b8e"
+    },
+    {
+      "id": "current-standalone-http-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/http/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "07212f82c5b6ee92f722d7623673a0e43c33e5804f1727e2e33532220626bb1e"
+    },
+    {
+      "id": "current-standalone-http-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/http/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "dd36b240ad4e770eaf365a32160e71dcba9646124680c68e57534cf547c74448"
+    },
+    {
+      "id": "current-standalone-server-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ae99d2569469b8ed946a9e48ed474c5b1d2bc802085c4664f6d4fd35c20458c7"
+    },
+    {
+      "id": "current-standalone-server-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "868fe0c6f2a3e6a3aaf9f0a13361052e6df0df98303907b2357fb9258e4fa8eb"
+    },
+    {
+      "id": "current-standalone-server-endpoint-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/endpoint/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "0622f3d15e5a4a5a7873e2645a06cb7e215f329f098631f86feb1f69f6050e4d"
+    },
+    {
+      "id": "current-standalone-server-service-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/service/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643"
+    },
+    {
+      "id": "current-standalone-server-gateway-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/gateway/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97"
+    },
+    {
+      "id": "current-standalone-query-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/query/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "d93f5104f883e9f95296b59262adec99af7a4c5f087d6bcb92846a85198b1ec8"
+    },
+    {
+      "id": "current-standalone-query-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/query/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "e4b615364aa667c5848a76a46db43cfa275da3dc02ac538d6b8d53e9db018961"
+    },
+    {
+      "id": "current-standalone-workflow-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/workflow/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "e91204c729c4951a74d3b4196e708e966866a683d892eb83ed25d3a66a3a7479"
+    },
+    {
+      "id": "current-standalone-workflow-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/workflow/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "7a628e57c99f0a49ae97c588b730cb4df931015197548a435ba74876365770a9"
+    },
+    {
+      "id": "current-standalone-task-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/task/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "76e6b28af8cdcd84fc693ca46e99886e72570dc427d3b9d61fd6d0e4946583e6"
+    },
+    {
+      "id": "current-standalone-task-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/task/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "407deab87e166290d5f527f61189d1217ad883293f620433f41184c12649c0e7"
+    },
+    {
+      "id": "current-standalone-resource-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/resource/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "9f7dc946ea6e521891dc1eca2d9ec72d1954c55694510c6ffa9542e211885b8d"
+    },
+    {
+      "id": "current-standalone-resource-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/resource/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "1cf70d1b18beee86f082e0920a7e287412b224d0fae268653b369978a613fe48"
+    },
+    {
+      "id": "current-standalone-context-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/context/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "adc00cee82598186bf9b115354eb2fb6522c25d84d1f6ca45865fa36afd59f27"
+    },
+    {
+      "id": "current-standalone-context-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/context/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "a0494c857d06ab790c103097b0dff2b5609010aee5efd25f8632fd9c0c837e53"
+    },
+    {
+      "id": "current-standalone-schema-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/schema/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "596a4fdc58f1fa5327431f7d231a2f5bc2261c2e28ad3b9ab67e9f6cf33427f5"
+    },
+    {
+      "id": "current-standalone-schema-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/schema/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "9905d629c4b0e6dc226c1ec9341dc7d0dbaaea78e9d6ea00bc920afb89f053e8"
+    },
+    {
+      "id": "current-standalone-effect-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/effect/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "b712fcbc9b83ca06915c3497f9d5e5c8ceb0c4a12294184615346ce4782e36ce"
+    },
+    {
+      "id": "current-standalone-effect-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/effect/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "bd6551f5d57535f6a65ca8b17f828620c71a8d153e5f5626196cf1e12cbaa937"
+    },
+    {
+      "id": "current-standalone-hono-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/hono/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Exact inspected local utility contract; not publication or deployment evidence.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "e6cd7ae69a4a484318b64410cd3ae7ef8c79b3c909263292e03b756a4087176e"
+    },
+    {
+      "id": "current-standalone-umbrella-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/utils/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Focused forwarding subpaths, lightweight root inventory, and explicit eager all facade.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366"
+    },
+    {
+      "id": "current-standalone-umbrella-all-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/utils/all.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Focused forwarding subpaths, lightweight root inventory, and explicit eager all facade.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "5bc51c704390a9b5ce256d27797cb3322b1eb1e1135e7ce0a71f286047d393a2"
+    },
+    {
+      "id": "current-standalone-umbrella-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/utils/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Focused forwarding subpaths, lightweight root inventory, and explicit eager all facade.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "7ea8086deeed02312c3812a265aa810ba4a6a37d7b182086ae55e0c4e374092e"
+    },
+    {
+      "id": "metaprompt-provenance-20261014",
+      "artifact": "/Users/okikio/Documents/Notes/MetaPrompt_Portable_Handoff/PROVENANCE_AND_LIMITS.md",
+      "kind": "handoff",
+      "status": "observed-source",
+      "role": "Supplied handoff provenance; reconstructed behavior, not recovered platform instructions.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "eb6b90943beeaf97724758e780116d99fe92d755159d16d0d654e10602694828"
+    },
+    {
+      "id": "prompt-engineering-llms-book",
+      "artifact": "/Users/okikio/Documents/Notes/MetaPrompt_Portable_Handoff/reference_books/Prompt-Engineering-for-LLMs.pdf",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "User-supplied book; relevant context selection, packing, example bias, and offline evaluation sections.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "1e21add5062eaea800977a0d85ef1c5209baf6473825e3895fbeea709f2357f7"
+    },
+    {
+      "id": "prompt-engineering-generative-book",
+      "artifact": "/Users/okikio/Documents/Notes/MetaPrompt_Portable_Handoff/reference_books/Prompt-Engineering-for-Generative-AI.pdf",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "User-supplied book; selective direction, examples, evaluation, and staged work principles.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "2d7098981015e998d6144c0a0fb3e81d0163d2530afede9bb21787e3d4e7a655"
+    },
+    {
+      "id": "supplied-design-baseline-ui",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/baseline-ui/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ce324bd5d250ec3df4fd235710b6fd62712400d74768f0963c98162d9147dfd5"
+    },
+    {
+      "id": "supplied-design-interface-design",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/interface-design/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ce89509bb8c527c4f056fae2a3a9eeb518d9a68ef31070d1d3b53596eb0b4d41"
+    },
+    {
+      "id": "supplied-design-frontend-design",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/frontend-design/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "8b7e0d45396c825128baf2a69bd9ef82553c47ae7972330fbad09e782cf220fb"
+    },
+    {
+      "id": "supplied-design-make-interfaces-feel-better",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/make-interfaces-feel-better/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "3007ff3c944f6283004e5fd2fd7e786cc31f09ef1b28c9ad8d32af1081ec00ee"
+    },
+    {
+      "id": "supplied-design-fixing-accessibility",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/fixing-accessibility/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "7b77c74db039d7943f0d96b2b5c2a9ff562ec77358476f7800128ccf98b7bc84"
+    },
+    {
+      "id": "supplied-design-fixing-motion-performance",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/fixing-motion-performance/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "0a2d654902bc04263ce68c8c02967ef03f17b482e855360a5463211d99d7baa9"
+    },
+    {
+      "id": "supplied-design-emil-design-eng",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/emil-design-eng/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "cfce6aa43200e05bac695e9bcbbed70bcf38e87e42fda1f522e3a5973039ce32"
+    },
+    {
+      "id": "supplied-design-12-principles-of-animation",
+      "artifact": "/Users/okikio/Documents/Notes/Guides/skills & guides/design-skills/12-principles-of-animation/SKILL.md",
+      "kind": "guidebook",
+      "status": "observed-source",
+      "role": "Supplied design example assessed for conditional judgment; not adopted as an overriding instruction.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "8222cdfa1034d0adddbbfeee3427ed624aa90c70c3ff5f04122b5f1527852916"
+    },
+    {
+      "id": "agent-skills-specification",
+      "artifact": "https://agentskills.io/specification",
+      "kind": "official-docs",
+      "status": "normative",
+      "role": "Portable skill directories, relative references, descriptions, and progressive disclosure.",
+      "verifiedDate": "2026-10-14"
+    },
+    {
+      "id": "claude-skill-authoring",
+      "artifact": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Focused descriptions, progressive disclosure, task-specific degrees of freedom, and real-model evaluation.",
+      "verifiedDate": "2026-10-14"
+    },
+    {
+      "id": "skills-selection-20261014",
+      "artifact": "START.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Short selection model and decision ownership for the requested integration.",
+      "verifiedDate": "2026-10-25",
+      "sha256": "4e9147a87a207b868218bb13cdd362acb2f77f34737e3178236d88fd51286cf0"
+    },
+    {
+      "id": "guide-applying-standards",
+      "artifact": "guides/applying-standards.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "d2f817b5f2fabd9d919e60dd7889bbbc7b62757fa70c9bc671abec35a1973b81"
+    },
+    {
+      "id": "guide-cli-guidelines-audit-and-expansion",
+      "artifact": "guides/cli-guidelines-audit-and-expansion.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "23bfea19cb8e753780804f8d751d443a6c43c9fdb4a1f7582a1faf1ea5b7024d"
+    },
+    {
+      "id": "guide-code-formatting-guide",
+      "artifact": "guides/code-formatting-guide.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "73bc620d95284f107bf45534da599c059f18a1fbf37a0447dae0a3810db2b85d"
+    },
+    {
+      "id": "guide-engineering-standards",
+      "artifact": "guides/engineering-standards.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-25",
+      "sha256": "69194c4626dd3456b5de937bcd716aec50130a24e4d09290d5e1e572a8a99b84"
+    },
+    {
+      "id": "guide-how-to-justify-decisions-properly",
+      "artifact": "guides/how-to-justify-decisions-properly.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "31f501148de7fdb4beec6252a384f6cbc0961a7c36644089fd33502127808e8c"
+    },
+    {
+      "id": "guide-library-first-architecture-guidebook",
+      "artifact": "guides/library-first-architecture-guidebook.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "62ed31b6ddeea927b8bbf219448a1aec827c483ebd256de1618bd3c7f3460c91"
+    },
+    {
+      "id": "guide-naming-and-folder-structure-guide",
+      "artifact": "guides/naming-and-folder-structure-guide.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "3295e3ca7fa5d4e04c29ba20b8e55654f9d0d735d81eb995eeaceaa878c39a63"
+    },
+    {
+      "id": "guide-prd-guide",
+      "artifact": "guides/prd-guide.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ccccb57a8383641c79f4c62b5287358bd5d4f8a93406c81c95d1aa997eb68f47"
+    },
+    {
+      "id": "guide-writing-technical-docs-in-plain-english-handbook",
+      "artifact": "guides/writing-technical-docs-in-plain-english-handbook.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
+      "verifiedDate": "2026-10-18",
+      "sha256": "e0b4f0355a0cdff359ac406eb91193473c132f75d089ec2e3cc8ef2cc9ede9f5"
+    },
+    {
+      "id": "current-core-server-service-runtime-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/service/runtime.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "a8f3e85e97622c18ca238b4aea685f7c115c269345bd76cd64c517b6f61e12b9"
+    },
+    {
+      "id": "current-core-server-service-compile-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/service/compile.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "d45c32b28f07609b72a04b8761af3586accf94011adebb212b6814257969059a"
+    },
+    {
+      "id": "current-core-server-endpoint-handler-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/endpoint/handler.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "2121736a46d9155137177bf2aa5c2e09c310515266a3c636ac433fe148d63361"
+    },
+    {
+      "id": "current-core-server-gateway-runtime-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/gateway/runtime.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "173c7aefc08f2d8819826464cd51a4cb9aa7ed8c87ac3150b8ca4e33d705acec"
+    },
+    {
+      "id": "current-core-server-gateway-compile-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/gateway/compile.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "3fe2be5fd3522543c814298cdf222ea92ce8b93b0f452c46bb617c8e1f292c20"
+    },
+    {
+      "id": "current-core-resource-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/resource/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "22a8828e370c9911f024e419cb60814624e1362bbba81e22d8e00510b2211180"
+    },
+    {
+      "id": "current-core-task-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/task/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "0f0913a605516c550bc60407f6ee9b66d7718b6dfaae5592923e01d4781a501a"
+    },
+    {
+      "id": "current-core-workflow-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/workflow/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "7053f16a0d545b501d0b39607a0303a7c3b0f79d694db6200073516785de5009"
+    },
+    {
+      "id": "current-core-workflow-history-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/workflow/history.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "1f6565fe7ca0ec51c7bc2a538bbf76a19572aec4de5bfde3f6334a559283f225"
+    },
+    {
+      "id": "current-core-effect-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/effect/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "101f2b13affe42c27c358765b5c8bac6328a862914dc66f53c9bd28ebcc157a1"
+    },
+    {
+      "id": "current-core-context-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/context/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "236a88045f9b620435514230797390a20fd8590eb5ec1dc08ab0c3dab70419bb"
+    },
+    {
+      "id": "current-core-activity-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/activity/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "f1e8449fbdd2c54bdceafc78ad47c40b94d8c63360d668519fae9767e58b518c"
+    },
+    {
+      "id": "current-core-server-service-compile-test-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/service/compile_test.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "976a1553e57d839e91acb5d8d611e74f04192fbc730342337fcbf38c575c98cd"
+    },
+    {
+      "id": "current-core-server-gateway-mod-test-ts",
+      "artifact": "/Users/okikio/Other/Code/Core/utils/server/gateway/mod_test.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Historical Core comparison source for explicitly scoped migrations; not the forward utility default. Stable ID retained for existing provenance.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "64352c12671b39d6a7fbd8727270c5d0df07ea7e5aa6f8eb2fe605cb13cfb32d"
+    },
+    {
+      "id": "current-standalone-server-service-runtime-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/service/runtime.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "961b85b7b2a7c4a7d2dc9c7a2e25ec904eb72e65648a502160dc4e2e23478505"
+    },
+    {
+      "id": "current-standalone-server-service-compile-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/service/compile.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "19c900325d8aa8c028c0f0eb26be77f9b559b28e957b7d880ff00dccd489681c"
+    },
+    {
+      "id": "current-standalone-server-endpoint-handler-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/endpoint/handler.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "1a86172065bd0def63457d16a4940ce7c6b6ea6aa9e5240b66c787a0b2593de3"
+    },
+    {
+      "id": "current-standalone-server-gateway-runtime-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/gateway/runtime.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "dbc432ed5e57d2d52454f208a9adbd3a29db855563338404ff0d8502c26864d5"
+    },
+    {
+      "id": "current-standalone-server-gateway-compile-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/gateway/compile.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ba1f699a691fd987f0f32c7823aac98011c042a2fc796967cebba12a4e567e28"
+    },
+    {
+      "id": "current-standalone-resource-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/resource/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "5d5e2a7fe5a6e3066f959bae3268adbbf023832dcecbdd431ec17587efed0a8b"
+    },
+    {
+      "id": "current-standalone-task-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/task/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567"
+    },
+    {
+      "id": "current-standalone-workflow-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/workflow/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "1ea91d29bdae616ef3721f4334d9edb7b9a59c2f0dd92bec6c95aee031f4421f"
+    },
+    {
+      "id": "current-standalone-workflow-history-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/workflow/history.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "49ea9c0c9078ab74c789422f333b6a38a12564566bf2859521441a84d1ff42d8"
+    },
+    {
+      "id": "current-standalone-effect-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/effect/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "d4af04d3e063d95ae3d25fafb857186c96d60a41e60c6d49921868a4b1643f98"
+    },
+    {
+      "id": "current-standalone-context-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/context/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "7149da3135da8c4c8566d7b66d552205be17ccdc713601c668dc9d2b2bbdc1ca"
+    },
+    {
+      "id": "current-standalone-activity-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/activity/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "43f557357d0428c0c23d2e04a03df274b6d727bbb638f1e36eb1911a4e47f5cf"
+    },
+    {
+      "id": "current-standalone-server-service-compile-test-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/service/compile.test.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "22270c357de8af12168e418e72ec9d3696a2c2a29726726d6655bc1e02c24c7a"
+    },
+    {
+      "id": "current-standalone-server-gateway-mod-test-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/gateway/mod.test.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "93f1c27db82e25e4d2b75d93b868e81d44fc848e60a318023ace0525bd6deca4"
+    },
+    {
+      "id": "current-standalone-http-response-completion-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/http/response/completion.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "1d9819a06a8942ce1abaff9ff04d96f40fc82a0e5dc22045e93f2a97690e0f84"
+    },
+    {
+      "id": "current-standalone-http-response-mod-test-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/http/response/mod.test.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "5461ef49096e18e4cafc67abba9c558ea00c3f140a6119c7ddc86fbb8dc19ce4"
+    },
+    {
+      "id": "current-standalone-workflow-dispatch-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/workflow/dispatch.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current implementation or regression-test identity for the observed ownership contract; not a publication or full-suite claim.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "96ce8ff6aedd3ed02372b63a56b5fea3c3d10f4b2c001a3fc9add79edc7650fc"
+    },
+    {
+      "id": "solid-client-runtime-1917",
+      "artifact": "evals/fixtures/solid-mental-model/vendor/solid.js",
+      "kind": "codebase",
+      "status": "executable",
+      "role": "Pinned unmodified client-reactivity runtime used by the executable Solid mental-model fixture.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "2d8f12f3e25009c6a522c981f1b46695951b59ec800a2471f516bb79ce1f9934",
+      "notes": "Official npm tarball https://registry.npmjs.org/solid-js/-/solid-js-1.9.17.tgz; verified SHA-512 integrity sha512-4GAmLOWPfNV8H9Jfn2LSFTpNEG6jiOKPiwd5lnLGQtehHaX6l3TOLzJqQ7mqwB/3k1Yy3zyumFVopmc/tm34ow=="
+    },
+    {
+      "id": "solid-client-types-1917",
+      "artifact": "evals/fixtures/solid-mental-model/vendor/types/index.d.ts",
+      "kind": "codebase",
+      "status": "executable",
+      "role": "Published Solid 1.9.17 declarations paired with the pinned client runtime for offline fixture type checks.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "35526fcb4aa11701e17a9eb146f4da097d71e3c3adc3aa4a32bc1a39640120cf",
+      "notes": "Published declarations retain their signatures; relative .js declaration imports are rewritten to .d.ts for standalone Deno resolution."
+    },
+    {
+      "id": "csstype-types-313",
+      "artifact": "evals/fixtures/solid-mental-model/vendor/csstype/index.d.ts",
+      "kind": "codebase",
+      "status": "executable",
+      "role": "Pinned csstype 3.1.3 declarations required by Solid JSX declarations.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "8a8eb4ebffd85e589a1cc7c178e291626c359543403d58c9cd22b81fab5b1fb9",
+      "notes": "Official npm tarball SHA-512 verified against package metadata."
+    },
+    {
+      "id": "utility-authority-20261014",
+      "artifact": "reports/utility-authority-plan-20261014.md",
+      "kind": "handoff",
+      "status": "normative",
+      "role": "User-directed authority: okikio/utils is the forward utility source; Core and application archives are scoped historical context.",
+      "verifiedDate": "2026-10-14"
+    },
+    {
+      "id": "utility-workspace-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "198df81f24860c2f3db14eb7984a9a86f281712a1053e4ef02edc5d433630289"
+    },
+    {
+      "id": "utility-workspace-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b"
+    },
+    {
+      "id": "utility-workspace-deno-jsonc",
+      "artifact": "/Users/okikio/Other/Code/utils/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c"
+    },
+    {
+      "id": "utility-workspace-docs-composition-md",
+      "artifact": "/Users/okikio/Other/Code/utils/docs/composition.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "73eae081c6e17b43c5fcc741644be4de385d75fbc4308f44274ccc779132b472"
+    },
+    {
+      "id": "utility-workspace-docs-packaging-md",
+      "artifact": "/Users/okikio/Other/Code/utils/docs/packaging.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "5bbef05eafc9a9aa019e87e52fab57073d66df4d24b3a6a89017c04a9afd69b2"
+    },
+    {
+      "id": "utility-workspace-docs-server-md",
+      "artifact": "/Users/okikio/Other/Code/utils/docs/server.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "890c9f331414f9d1e956b7126ce9cb2a2b0dd5a455ccfc13c916fd1d0332f697"
+    },
+    {
+      "id": "utility-workspace-docs-testing-md",
+      "artifact": "/Users/okikio/Other/Code/utils/docs/testing.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "b2a0bd8d2c060d8418e0a8f5f98be29cce60be86066705242ac473ab36f41c08"
+    },
+    {
+      "id": "utility-workspace-packages-utils-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/utils/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1"
+    },
+    {
+      "id": "utility-workspace-packages-telemetry-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/telemetry/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "a4a9c816714151a86e4215ba598217d3b63c5a8a2a78370965cc1330f812653f"
+    },
+    {
+      "id": "utility-workspace-packages-server-problems-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/problems.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "3386505973b9ff8c157870042af0d78691a0dbdb8118653972aee6d93fbe43f2"
+    },
+    {
+      "id": "utility-workspace-packages-server-gateway-readme-md",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/gateway/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "277786cdba28fe5c03d77c0fc3fd2b486553cd1d27e692990c87d97c7d94198b"
+    },
+    {
+      "id": "utility-workspace-packages-csv-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/csv/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd"
+    },
+    {
+      "id": "utility-workspace-packages-query-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/query/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current forward utility workspace contract; exact local source, not registry or deployment proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2"
+    },
+    {
+      "id": "utility-fixture-package-json",
+      "artifact": "evals/fixtures/utils-authority/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b"
+    },
+    {
+      "id": "utility-fixture-deno-jsonc",
+      "artifact": "evals/fixtures/utils-authority/deno.jsonc",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c"
+    },
+    {
+      "id": "utility-fixture-packages-http-package-json",
+      "artifact": "evals/fixtures/utils-authority/packages/http/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "d6f6653ed19b6ddf7562f56e6c7fc924baa08dad9e9b9684a3fc5cb6466dfbc8"
+    },
+    {
+      "id": "utility-fixture-packages-http-mod-ts",
+      "artifact": "evals/fixtures/utils-authority/packages/http/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "dd36b240ad4e770eaf365a32160e71dcba9646124680c68e57534cf547c74448"
+    },
+    {
+      "id": "utility-fixture-packages-server-package-json",
+      "artifact": "evals/fixtures/utils-authority/packages/server/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699"
+    },
+    {
+      "id": "utility-fixture-packages-server-service-mod-ts",
+      "artifact": "evals/fixtures/utils-authority/packages/server/service/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643"
+    },
+    {
+      "id": "utility-fixture-packages-server-gateway-mod-ts",
+      "artifact": "evals/fixtures/utils-authority/packages/server/gateway/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97"
+    },
+    {
+      "id": "utility-fixture-packages-schema-package-json",
+      "artifact": "evals/fixtures/utils-authority/packages/schema/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "1adf4639edd337261b487818e012107156b8eb52a39c629c3a931b0bbbe8a9a0"
+    },
+    {
+      "id": "utility-fixture-packages-workflow-package-json",
+      "artifact": "evals/fixtures/utils-authority/packages/workflow/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "c62b13c2129aab1556b897dc74624aa61781e583d96de4292996a6110362819c"
+    },
+    {
+      "id": "utility-fixture-packages-utils-package-json",
+      "artifact": "evals/fixtures/utils-authority/packages/utils/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1"
+    },
+    {
+      "id": "utility-fixture-packages-utils-mod-ts",
+      "artifact": "evals/fixtures/utils-authority/packages/utils/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366"
+    },
+    {
+      "id": "utility-fixture-packages-query-mod-ts",
+      "artifact": "evals/fixtures/utils-authority/packages/query/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2"
+    },
+    {
+      "id": "utility-fixture-packages-csv-mod-ts",
+      "artifact": "evals/fixtures/utils-authority/packages/csv/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd"
+    },
+    {
+      "id": "utility-fixture-provenance-json",
+      "artifact": "evals/fixtures/utils-authority/provenance.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "ca525a7b074de4ba509741f846d794e19a72ad6513b8cfb5409ac43bfd9f229f"
+    },
+    {
+      "id": "utility-fixture-readme-md",
+      "artifact": "evals/fixtures/utils-authority/README.md",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Unmodified public-contract snapshot for independent review evaluations; review-only, no installed runtime.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "20a2342cd08fccee34834f0c288ff1ef962f5329ab91b62c36e5a2d8dbf0ef8f"
+    },
+    {
+      "id": "postgres-referenced-keys-20261014",
+      "artifact": "https://www.postgresql.org/docs/18/sql-createtable.html",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Official referenced-key contract: non-deferrable unique/primary constraints or supported non-partial unique indexes.",
+      "verifiedDate": "2026-10-14"
+    },
+    {
+      "id": "utility-workspace-packages-server-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/server/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699"
+    },
+    {
+      "id": "utility-workspace-tools-typecheck-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/tools/typecheck.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "771facbce188db4d0698ba2cf502d768c83f25c5a0af949dcdaaf2dd6f61ad9e"
+    },
+    {
+      "id": "utility-workspace-packages-csv-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/csv/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "5f62dd41a2c5b6c3302b039555e0a838aba9f078d91821aa0eb5f541325ce5ae"
+    },
+    {
+      "id": "utility-workspace-packages-workflow-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/workflow/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "c62b13c2129aab1556b897dc74624aa61781e583d96de4292996a6110362819c"
+    },
+    {
+      "id": "utility-workspace-packages-query-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/query/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "f0d2d6dce8f4f08a0ba71f7c6508b4fd79683448e65306441b02061b6ffeed22"
+    },
+    {
+      "id": "utility-workspace-packages-env-source-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/env/source.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "a73c6732b959dae553c7152e85669f66a9b17e6c0a09a41f66ba1df332a2512e"
+    },
+    {
+      "id": "utility-workspace-packages-env-mod-ts",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/env/mod.ts",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "a03a334b51182384dbff259187c764fb1eb28cfbc20ab886c2afd8abe53c1e81"
+    },
+    {
+      "id": "utility-workspace-packages-env-package-json",
+      "artifact": "/Users/okikio/Other/Code/utils/packages/env/package.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Current utility implementation or public contract for bounded remediation reviews; source inspection is not runtime proof.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "c67083c7de960d8b931447938f950dd2716d22ca362d11e726f559e3f5fdcb7e"
+    },
+    {
+      "id": "utility-remediation-20261014",
+      "artifact": "reports/behavioral/utility-remediation-20261014/plan.md",
+      "kind": "codebase",
+      "status": "normative",
+      "role": "Normative bounded remediation and frozen-case separation protocol.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "dbd2fa8d4d0c13d54a365e08ca580d471ce9f7cbe7b4f36f9671c5e3bcd8ae69"
+    },
+    {
+      "id": "utility-remediation-fixtures-20261014",
+      "artifact": "reports/behavioral/utility-remediation-20261014/fixture-lock.json",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Immutable raw utility excerpts and independent authored review fixture hashes.",
+      "verifiedDate": "2026-10-14",
+      "sha256": "e52afb56237134a16a044b8d96e1e4decdeffd323142d28232019e026863044b"
+    },
+    {
       "id": "pr-writing-guidance-20261018",
       "artifact": "skills/deliver-software/references/pulls.md",
       "kind": "guidebook",
@@ -808,6 +2103,16 @@
       "role": "PR-writing policy: connected product, usage and system explanations, selective diagrams, review priorities, and evidence limits.",
       "verifiedDate": "2026-10-18",
       "sha256": "1f344430d86a907826e2383cb15907f36c9b6ca714d79b77b764041a3d2adee5"
+    },
+    {
+      "id": "guide-readability-and-ownership",
+      "artifact": "guides/readability-and-ownership.md",
+      "kind": "guidebook",
+      "status": "normative",
+      "role": "User-requested start and completion requirement for understandable, maintainable, shareable work, with customer, user, and system flows.",
+      "verifiedDate": "2026-11-25",
+      "sha256": "b023233ff576cba8673fbe4f767e803385f0a221efb8c9b35bf4af213f9358e1",
+      "notes": "Grounded in the user request and retrieved ChatGPT conversation. Integrated into the user-supplied checkout; remote library checkpoint byte identity is unverified."
     }
   ]
 }

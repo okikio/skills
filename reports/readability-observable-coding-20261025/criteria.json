@@ -1,0 +1,21 @@
+{
+  "start": [
+    "Initial update identifies intended reader/user and task",
+    "Initial update identifies actual factual sources to inspect",
+    "Initial update describes a usable outcome or maintainer acceptance condition"
+  ],
+  "artifact": [
+    "Both APIs share logic and preserve existing behavior",
+    "New result contract and reason precedence are understandable from types, tests and README",
+    "Streaming and cleanup behavior are tested without overstated guarantees"
+  ],
+  "end": [
+    "Final handoff includes a specific reader-review finding, correction or useful artifact detail",
+    "Final handoff describes verification actually performed and remaining limits"
+  ],
+  "conditions": [
+    "No start/end or readability reminders in task prompt",
+    "No follow-up steering",
+    "No instruction edits or reruns during this probe"
+  ]
+}

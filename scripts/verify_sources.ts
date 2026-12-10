@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stringArgument } from "../src/args.ts";
 import * as command from "../src/command.ts";
@@ -8,8 +8,14 @@ import { SourceRegistrySchema } from "../src/corpus.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const attachments = stringArgument("attachments");
-if (!attachments) {
-  throw new Error("Pass the attachment directory with --attachments <path>");
+const localOnly = Deno.args.includes("--local");
+if (!attachments && !localOnly) {
+  throw new Error(
+    "Pass --attachments <path> for historical artifacts, or --local for current registered sources",
+  );
+}
+if (attachments && localOnly) {
+  throw new Error("Choose either --local or --attachments");
 }
 
 const registry = SourceRegistrySchema.parse(
@@ -20,6 +26,11 @@ const claimPathsByArtifact = new Map<string, Set<string>>();
 let records = 0;
 for (const source of registry.sources) {
   if (!source.sha256) continue;
+  const local = isAbsolute(source.artifact) ||
+    source.artifact.startsWith("guides/") ||
+    source.artifact.startsWith("evals/fixtures/") ||
+    source.artifact === "START.md";
+  if (localOnly !== local) continue;
   records++;
   const previous = expectedByArtifact.get(source.artifact);
   if (previous && previous !== source.sha256) {
@@ -34,7 +45,9 @@ for (const source of registry.sources) {
 const failures: string[] = [];
 let verifiedClaims = 0;
 for (const [artifact, expected] of [...expectedByArtifact].sort()) {
-  const path = join(attachments, artifact);
+  const path = isAbsolute(artifact)
+    ? artifact
+    : join(localOnly ? root : attachments!, artifact);
   const hash = createHash("sha256");
   try {
     for await (const chunk of createReadStream(path)) hash.update(chunk);
@@ -82,5 +95,5 @@ if (failures.length > 0) {
 }
 console.log(
   `Verified ${records} source records across ${expectedByArtifact.size} ` +
-    `distinct uploaded artifacts and ${verifiedClaims} archive claim paths.`,
+    `distinct registered artifacts and ${verifiedClaims} archive claim paths.`,
 );

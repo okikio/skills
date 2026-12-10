@@ -1,5 +1,15 @@
 # HTTP runtime, middleware, errors, and resources
 
+## Current utility scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts and read the
+service reference for definitions, compilation, and Fetch runtime ownership.
+The rules below apply to the selected implementation, not a required app layout.
+Hono validation examples apply only to a Hono-owned validation path; compiled
+services supply validated `input` and their own rejection contract. Historical
+sources establish their dated observations, not current exports or defects.
+
+
 ## Contents
 
 - [Adapter preflight](#adapter-preflight)
@@ -40,7 +50,7 @@ Use three levels:
 | Service/group | service capability context, shared org policy, rate limits | Mount on explicit prefix/group |
 | Route | auth requirement, resource authorization, source validation | Keep visible beside handler |
 
-A typical order is:
+For a directly authored Hono stack, a typical order is:
 
 1. request ID/correlation and safe request context;
 2. trusted proxy/origin/security policy;
@@ -91,8 +101,12 @@ response already committed
 ```
 
 Handlers can map expected domain errors close to the route, but they should not
-emit the same final error log and rethrow into the root logger. Validation errors
-normally produce 422 without running the handler. Authentication uses 401;
+emit the same final error log and rethrow into the root logger. Use the selected
+runtime's declared validation rejection, never a universal 422. The current
+compiled utility service uses `ServerProblems.InvalidRequest` (400) for invalid
+input and authenticates before normal body parsing/validation. Its declared
+middleware lanes determine order; a Hono example does not reorder that runtime.
+Authentication uses 401;
 known authenticated-but-disallowed policy uses 403; hide resource existence with
 404 only when that is the explicit security contract.
 

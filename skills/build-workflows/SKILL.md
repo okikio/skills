@@ -5,6 +5,20 @@ description: Design, implement, migrate, review, diagnose, or verify durable wor
 
 # Build durable workflows and pipelines
 
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
+
+If the reviewed workflow is run or tested by Deno, load `deno-software` even
+for a read-only review of local control or replay. The execution environment is
+independent of whether a change to runtime configuration was requested.
+
 Durability is a recovery property, not a naming convention. Start from the state
 that must survive process loss, then design execution, queues, effects, leases,
 checkpoints, timers, signals, and operator recovery around that authority.
@@ -155,6 +169,10 @@ Deliberately test:
 A happy-path retry unit test does not prove durability.
 
 ## Reference routing
+
+- [utility-workflows.md](references/utility-workflows.md): current Context/Task/
+  activity/history/dispatch model and the proof separating local replay from
+  durable restart; use for current Core or standalone utility work.
 
 - [durability.md](references/durability.md): authority, engine selection,
   identities, determinism, completion, and durability classification.

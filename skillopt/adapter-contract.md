@@ -49,6 +49,9 @@ For example:
 }
 ```
 
+`{repository}` is an optional checkout-root placeholder for repository-owned
+adapter scripts. It is substituted as an argument without shell evaluation.
+
 The runner clears the child environment and passes only names in `env` that are
 present. A name in `secretEnv` must also appear in `env`. Secret values are
 redacted from persisted structured traces and from target evidence before it is
@@ -114,7 +117,8 @@ The adapter writes one `RolloutResponseSchema` document:
 
 Token counts are optional. Omit data the provider does not expose rather than
 fabricating it. `activatedSkills` can contain only supplied skills.
-`referencesRead` uses `<skill>/references/<path>.md`; the repository verifies
+`referencesRead` uses `<skill>/references/<path>.md` or
+`<skill>/guides/<path>.md`; the repository verifies
 that every reported path names a real file in the disposable installed tree.
 
 ## Qualitative judge request
@@ -159,8 +163,9 @@ The judge receives `JudgeRequestSchema`:
 }
 ```
 
-The judge does **not** receive the fixture root, hidden baseline, mutable skill
-installation, source answer keys, or provider credentials. Target evidence is
+The judge receives no fixture working-directory or skill-installation fields,
+source answer keys, or provider credentials. Observed commands/output may retain
+paths as text; the adapter must prevent filesystem access to those locations. Target evidence is
 redacted before this request is serialized. The judge command runs from the
 protocol directory rather than the task fixture.
 
@@ -168,6 +173,14 @@ If the target adapter or target telemetry is invalid, the runner skips the
 judge and records every required rubric criterion as failed. A failed
 deterministic assertion does not skip judging, but it remains authoritative and
 cannot be overridden by a favorable judge result.
+
+New harness runs also supply `evidence.artifacts`: bounded, independently
+captured before/after text and full-byte digests for changed fixture files.
+Truncation, unavailable text and omitted file counts are explicit. This is
+persisted in the redacted trace and reused unchanged for infrastructure-only
+judge retries. Older stored evidence may omit this field; missing source must
+never be invented from a model's claim. See the limits in
+[native adapter setup](native-codex-adapter.md).
 
 ## Qualitative judge response
 
@@ -278,8 +291,8 @@ After exporting a workspace and enabling configured target and judge adapters:
 deno task skillopt:rollout \
   --workspace .skillopt/deno-software/evaluate/workspace.json \
   --case deno-library-artifact-valid-unseen \
-  --model codex-default \
-  --judge claude-default \
+  --model codex-target \
+  --judge codex-judge \
   --variant candidate-a \
   --seed 7 \
   --repetition 0

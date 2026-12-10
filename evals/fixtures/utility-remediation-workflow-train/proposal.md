@@ -1,0 +1,3 @@
+# thumbnail processing proposal
+
+A Deno thumbnail feature has three callers: a bounded metadata read needing only its value, an interactive conversion needing pause/cancel and joined cleanup, and a named multi-step publication that must reuse completed steps. The proposal wraps all three in one memory-backed workflow and calls this durable restart plus exactly-once external upload. It reads Task status as the result before cleanup settles. Choose a concrete minimum implementation per caller; explain Task.done and the proof missing for fresh-process restart and a crash after upload but before recording completion.

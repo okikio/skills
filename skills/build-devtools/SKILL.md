@@ -5,6 +5,16 @@ description: Design, implement, migrate, review, diagnose, benchmark, package, o
 
 # Build developer tools
 
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
+
 Developer tooling is production infrastructure for the repository. A tool is not
 complete because it runs once on one workstation. It must have an owner,
 reproducible inputs, deterministic or intentionally variable outputs, failure

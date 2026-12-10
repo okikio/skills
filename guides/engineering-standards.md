@@ -2,9 +2,34 @@
 
 **Status:** current cross-project engineering standard  
 **Revision:** 2026-08-19  
-**Applies to:** Kaiju Platform, Kaiju Crawl, MediaD, OPFS, Luchalibre, Testrange, related packages, and new TypeScript projects unless a repository has a more specific rule
+**Applies to:** TypeScript repositories using these standards; repository-specific instructions narrow their application
 
 **Clarified on October 14, 2026:** functional composition, service-owned contracts, Mise tasks, and CI selection.
+
+## Apply by purpose (2026-10-14)
+
+Treat conventions as protections for a concrete contract. Namespace imports
+make coherent runtime operation families legible; direct test-runner/assertion,
+schema, and type imports remain appropriate. A private test fixture is not a
+public API. Document test helpers when they own a non-obvious invariant, not to
+meet a mechanical comment quota. Runtime schemas own validated serialized data,
+not every ephemeral local object or live behavioral interface.
+
+Use the current `okikio/utils` workspace exports and tests for utility contracts.
+Core utilities and older application snapshots supply historical context when
+that source is explicitly the task. They do not override the forward contract.
+Read the selected skill's current utility reference and verify the consumer's
+resolved revision before adapting an example.
+
+## Relationship to the compact baseline
+
+`skills/deliver-software/references/base.md` is the repository's compact current
+cross-project baseline. This guide supplies rationale and examples when a
+decision needs depth; it does not silently override that baseline or a newer
+repository instruction. In an isolated installation, load the installed
+delivery skill's base reference when available and use the bundled application
+guide if it is absent. The path here identifies ownership, not a required
+sibling file dependency.
 
 ## Why this standard exists
 
@@ -17,6 +42,39 @@ The main idea is straightforward:
 > A reader should be able to understand what the system owns, how data and resources move through it, what can fail, and how the implementation was verified without reconstructing the design from scattered code and chat history.
 
 That affects architecture, names, schemas, comments, documentation, testing, logs, tooling, and the final artifact.
+
+## Readability and ownership
+
+Make every result clear enough for the user to understand, maintain, and share
+with someone who has not read the chat. Essential understanding must not depend
+on the author, an AI assistant, or missing conversation history. Apply this to
+explanations, research, plans, progress updates, code, names, comments, tests,
+interfaces, errors, documentation, commits, PRs, releases, and handoffs,
+including delegated work when delegation is authorized.
+
+Before starting, identify the intended reader, their task, the source of truth,
+and the context needed to follow the work. Include an understandable explanation
+and usable handoff in substantial acceptance criteria.
+
+For work spanning a product or several components, explain three connected
+views: the customer outcome and why it matters; the user's steps, visible
+results, and recovery options; and the system's owners, data, state changes, and
+failures. Trace one representative flow across them. Use concrete behavior
+before implementation vocabulary, and connect each technical decision to its
+effect on that flow. Do not substitute a list of components for the explanation.
+
+Before finishing, inspect the actual deliverable as a reader with the expected
+background who has not seen the conversation. Review words and names, sentences,
+explanation order, document navigation, code and system traceability, and
+ownership handoff. Lead with the concrete problem and behavior, then explain
+mechanisms, reasons, constraints, tradeoffs, and failures. Preserve necessary
+technical detail. The reader must be able to follow the steps, recognize the
+outcome, distinguish evidence from assumptions, and maintain the behavior.
+
+Revise essential gaps before claiming completion. Technical verification and
+understandable, maintainable, shareable work are both required. Scale the review
+to the task: a small answer needs a brief internal check, not a ritual checklist.
+Do not claim that technical checks or an AI review prove human comprehension.
 
 ## Authority when sources disagree
 
@@ -73,9 +131,12 @@ For a non-trivial change, inspect enough of these to understand the real effect:
 
 A public operation should be traceable through its important internal dependencies. Review the normal path and the paths that can corrupt state, leak resources, leave stale work active, or disagree across runtimes.
 
-## Architecture has three main placement levels
+## Architecture separates ownership roles
 
-The same placement rule now appears repeatedly across the projects:
+These are ownership roles, with one possible application layout below. The
+utility repository puts generic mechanisms under `packages/*`; its directory
+name does not make them product capabilities. Use the existing repository's
+layout and dependency graph rather than adding a second `utils/` tree.
 
 ```text
 utils/
@@ -91,7 +152,7 @@ clis/ and apps/
   executable composition, user interaction, and product policy
 ```
 
-### `utils/` is for generic mechanics
+### Generic mechanics remain useful outside the product
 
 A utility should remain meaningful outside the current domain.
 
@@ -109,7 +170,7 @@ process control
 generic codec representation conversion
 ```
 
-### `packages/` is for concrete capabilities
+### Concrete capabilities own domain semantics
 
 A concrete capability can be reusable without being generic.
 
@@ -127,7 +188,7 @@ media inspection
 storage providers
 ```
 
-Do not move a concrete capability into `utils/` merely because several applications use it.
+Sharing across applications does not erase a capability's domain semantics. Name and package the actual contract; folder names alone do not decide ownership.
 
 ### Composition belongs at executable roots
 
@@ -153,13 +214,13 @@ A reusable library can expose the capability. The executable decides how the pro
 Dependencies should move toward more foundational code.
 
 ```text
-apps / clis
+executable composition
     |
     v
-packages
+domain capabilities
     |
     v
-utils
+generic mechanisms
 ```
 
 Focused third-party libraries and Web APIs can enter at the layer that actually uses them.

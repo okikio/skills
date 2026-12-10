@@ -1,0 +1,73 @@
+export function compile<
+	Definition extends ServiceDefinition,
+	Host extends object = EmptyEndpointHost,
+>(implementation: ServiceImplementation<Definition, Host>): CompiledService<Definition, Host> {
+	try {
+		return compileImplementation(implementation);
+	} catch (error) {
+		if (error instanceof ServiceCompilationError) throw error;
+		throw new ServiceCompilationError(Object.freeze([
+			issue(
+				'invalid-definition',
+				error instanceof Error
+					? `Service ${JSON.stringify(implementation.definition.id)} could not be compiled: ${error.message}`
+					: `Service ${JSON.stringify(implementation.definition.id)} could not be compiled.`,
+			),
+		]));
+	}
+}
+
+/**
+ * Compiles implementation into the immutable runtime form used by execution.
+ *
+ * It links service definitions to exact implementations before traffic and keeps request-stage ownership visible at runtime.
+ *
+ * @internal
+ */
+function compileImplementation<
+	Definition extends ServiceDefinition,
+	Host extends object = EmptyEndpointHost,
+>(implementation: ServiceImplementation<Definition, Host>): CompiledService<Definition, Host> {
+	const definition = implementation.definition;
+
+	// Phase 1: validate and flatten the static route graph before considering
+	// runtime implementations. This preserves authoring provenance for later
+	// diagnostics and generated artifacts.
+	const validation = validate(definition);
+	const issues: ServiceValidationIssue[] = validation.valid ? [] : [...validation.issues];
+	const routes = validation.valid ? validation.routes : collectRoutes(definition);
+
+	// Phase 2: index every supplied runtime binding by exact imported identity.
+	// String IDs remain diagnostic projections and never select behavior.
+	const handlerByEndpoint = indexEndpointHandlers(implementation.endpoints, routes, issues);
+	const middlewareByDefinition = indexMiddlewareHandlers(implementation.middleware, issues);
+	const resourceByDefinition = indexResourceImplementations(implementation.resources.implementations, issues);
+	const policyTargets = new Map(
+		definition.policies.map((policy) => [policy, new Set(leafEndpoints(policy.endpoints))] as const),
+	);
+	const effective: EffectiveServiceOperation[] = [];
+	const usedMiddleware = new Set<MiddlewareDefinition>();
+	const usedResources = new Set<ResourceDefinition>();
+
+	// Phase 3: resolve the effective contract for each concrete method/path.
+	// Contributions are additive from service -> targeted policies -> groups ->
+	// endpoint -> operation; inner layers cannot silently erase outer contributions.
+	for (const route of routes) {
+		const handler = handlerByEndpoint.get(route.endpoint)?.get(route.operation);
+		if (!handler) {
+			issues.push(
+				issue(
+					'missing-endpoint-handler',
+					`Operation ${JSON.stringify(route.operation.id)} has no endpoint handler.`,
+					route.operation,
+				),
+			);
+			continue;
+		}
+		const sources = contributionSources(definition, route, policyTargets);
+		const middlewareInput: readonly MiddlewareInput[] = sources.flatMap(
+			(source) => source.middleware === undefined ? [] : [source.middleware],
+		);
+		const middlewareValidation = middleware.validate(middlewareInput);
+		if (!middlewareValidation.valid) {
+			for (const item of middlewareValidation.issues) {

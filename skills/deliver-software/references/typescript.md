@@ -10,6 +10,27 @@ Keep modules tree-shakeable and import-safe. Do not connect providers, configure
 
 Prefer JavaScript-native TypeScript. Use types to make runtime contracts precise without hiding the JavaScript model behind unnecessary ceremony.
 
+## Runtime coupling is a review signal
+
+Treat direct Node/Deno globals and static runtime-module imports in shared
+code as portability smells: `Deno.*`, ambient `process`/`Buffer`/`global`, and
+`node:*` or equivalent bare builtin imports can couple module resolution,
+permissions, types or import-time work to a host. Count the concrete sites, then
+trace their owner and actual consumers before declaring a defect. Inspect
+existing `utils/` and focused package exports first; an env, file, process or
+encoding utility may already preserve the required contract. Prefer that owner
+or a native Web operation to duplicating host detection throughout domain code.
+
+Keep intentional host APIs in explicit runtime adapters or executable roots.
+Test-runner imports such as `node:test` are not portable production imports.
+Guarded lazy lookup at that adapter is different from unguarded shared-code
+access. Optional chaining an undeclared global, adding ambient types, or moving
+`node:*` into a dynamic import does not by itself prove browser-safe resolution.
+Verify public import graphs and isolated runtime types, then execute each
+claimed consumer. A supported Node `process.getBuiltinModule` can avoid static
+resolution where present; verify its version and capability instead of assuming
+it exists in every runtime.
+
 ## Readable flow before abstraction
 
 Code should tell one understandable story from top to bottom.
@@ -19,6 +40,15 @@ Keep a local callback inline when it is small and obvious in context. Extract a 
 Do not extract helpers merely to shorten a function. A function earns its own name when the name explains a real operation or contract.
 
 Prefer early returns when a branch can finish the work directly. Avoid mutable placeholder results that only exist to be returned later.
+
+## Apply the convention to its actual role
+
+Namespace imports are useful for coherent runtime operation families, not a
+blanket import style. Keep direct imports for test runners/assertions, schemas,
+and types when they communicate the role. Document non-obvious test helpers and
+invariants; trivial private fixtures do not require public API TSDoc. A runtime
+schema owns validated serialized data, not every ephemeral object or live handle.
+Preserve an explicit repository requirement and explain any material conflict.
 
 ## Naming
 

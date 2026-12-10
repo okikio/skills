@@ -1,0 +1,140 @@
+{
+  "kind": "offline-evaluation-preflight",
+  "notAnAggregateReport": true,
+  "modelRunsStarted": 0,
+  "status": "explicitly-approved-dispatch-ready",
+  "target": {
+    "adapter": "codex-target",
+    "model": "gpt-6.1-sol"
+  },
+  "judge": {
+    "adapter": "codex-judge",
+    "model": "gpt-6-astra"
+  },
+  "destination": "OpenAI model services through the existing signed-in Codex CLI",
+  "adapterVersion": "codex-native-5",
+  "plannedMatrix": {
+    "cases": [
+      "authority-service-heldout",
+      "authority-package-heldout",
+      "authority-workflow-heldout",
+      "authority-query-heldout",
+      "authority-database-heldout"
+    ],
+    "independentRepetitionLabels": [
+      11,
+      29,
+      47
+    ],
+    "variants": [
+      "without-deliver-software",
+      "with-deliver-software"
+    ],
+    "targetJudgePairs": 30
+  },
+  "workspace": ".skillopt/behavioral/utility-authority-20261014-v3/evaluate/workspace.json",
+  "workspaceSha256": "16b65fc42e77a1699915580b8484f0ac8723425fd3c24b6240a30235a81618c8",
+  "caseSetDigest": "e7198c27c3838f45bd470ffd4bac72507d33e0af5d3dc1fdb75825cb5b03e45d",
+  "heldoutLockDigest": "f808cc250df9fe15f91239d0bf28ebd9977de89ce54ad3253f1453c354c8890f",
+  "skillRevisions": {
+    "deliver-software": "5405b82f531b3f211ebab4c5759e04743bc92a0f99d970c2f457ec9f7610dc8d",
+    "build-apis": "4a6511964807c41ac297d2562e9ddeef48a402e12ede05f2e92a7c614d634015",
+    "build-data": "527c6656af8a50e2c2c4e7c0cc9494c0af36a70cb1b3cd4f70ea5aa6a2e6e426",
+    "build-libraries": "e95c00e9d0e0cc206d0434982a6bf797e6b48264eeb4029c86a22f8f342802c5",
+    "build-workflows": "f4d22456066b52e44ab1ac1cbd61a8705b16e744a95c986489f56a0c73e88d38",
+    "deno-software": "7cc77bf99d73504bbd51b1c7a6e7d32f8dea42aedf85f7342c368645a0fe3cd7",
+    "use-okikio": "406dadd7275730bd3b69d42108008d107e25bc960cd0fafc6894031d9b1afccc"
+  },
+  "frozenCasesUnchanged": 59,
+  "frozenCasesInMatrix": 0,
+  "fixture": {
+    "path": "evals/fixtures/utils-authority",
+    "files": 15,
+    "bytes": 35764,
+    "sourceSnapshots": [
+      {
+        "path": "package.json",
+        "source": "/Users/okikio/Other/Code/utils/package.json",
+        "sha256": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b"
+      },
+      {
+        "path": "deno.jsonc",
+        "source": "/Users/okikio/Other/Code/utils/deno.jsonc",
+        "sha256": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c"
+      },
+      {
+        "path": "packages/http/package.json",
+        "source": "/Users/okikio/Other/Code/utils/packages/http/package.json",
+        "sha256": "d6f6653ed19b6ddf7562f56e6c7fc924baa08dad9e9b9684a3fc5cb6466dfbc8"
+      },
+      {
+        "path": "packages/http/mod.ts",
+        "source": "/Users/okikio/Other/Code/utils/packages/http/mod.ts",
+        "sha256": "dd36b240ad4e770eaf365a32160e71dcba9646124680c68e57534cf547c74448"
+      },
+      {
+        "path": "packages/server/package.json",
+        "source": "/Users/okikio/Other/Code/utils/packages/server/package.json",
+        "sha256": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699"
+      },
+      {
+        "path": "packages/server/service/mod.ts",
+        "source": "/Users/okikio/Other/Code/utils/packages/server/service/mod.ts",
+        "sha256": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643"
+      },
+      {
+        "path": "packages/server/gateway/mod.ts",
+        "source": "/Users/okikio/Other/Code/utils/packages/server/gateway/mod.ts",
+        "sha256": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97"
+      },
+      {
+        "path": "packages/schema/package.json",
+        "source": "/Users/okikio/Other/Code/utils/packages/schema/package.json",
+        "sha256": "1adf4639edd337261b487818e012107156b8eb52a39c629c3a931b0bbbe8a9a0"
+      },
+      {
+        "path": "packages/workflow/package.json",
+        "source": "/Users/okikio/Other/Code/utils/packages/workflow/package.json",
+        "sha256": "c62b13c2129aab1556b897dc74624aa61781e583d96de4292996a6110362819c"
+      },
+      {
+        "path": "packages/utils/package.json",
+        "source": "/Users/okikio/Other/Code/utils/packages/utils/package.json",
+        "sha256": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1"
+      },
+      {
+        "path": "packages/utils/mod.ts",
+        "source": "/Users/okikio/Other/Code/utils/packages/utils/mod.ts",
+        "sha256": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366"
+      },
+      {
+        "path": "packages/query/mod.ts",
+        "source": "/Users/okikio/Other/Code/utils/packages/query/mod.ts",
+        "sha256": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2"
+      },
+      {
+        "path": "packages/csv/mod.ts",
+        "source": "/Users/okikio/Other/Code/utils/packages/csv/mod.ts",
+        "sha256": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd"
+      }
+    ]
+  },
+  "exposure": "Target sees case prompts, installed skill discovery and requested skill/reference/fixture content; judge sees rubric and observed target trajectory. Full installed skill trees are available only through bounded permitted reads. No credentials are part of the fixture or cases.",
+  "checks": {
+    "corpus": "passed: 14 skills, 174 resources, 816 cases",
+    "guides": "passed: 9 canonical guides, 26 portable copies",
+    "localSources": "passed: 130 exact artifact digests",
+    "harness": "passed: 15 suites, 59 steps",
+    "immutableExport": "passed: 140 immutable paths, 0 mutable skill paths",
+    "entrypointValidation": "passed: use-okikio and build-apis",
+    "gitDiffCheck": "passed"
+  },
+  "limits": [
+    "No behavioral result exists for this revision until approved dispatch completes.",
+    "Review judgments do not establish runtime, database, registry, deployment, or cross-runtime execution.",
+    "The paired control omits only delivery and holds six current companions fixed, so it does not isolate an old-versus-new bundle effect.",
+    "Historical UI/site casebooks and dated third-party observations remain explicitly scoped examples."
+  ],
+  "approval": "User explicitly approved this payload and both destinations on 2026-10-14; corrected path points to the identical approved 15-file snapshot.",
+  "fixturePathCorrection": "fixture-path-audit.json"
+}

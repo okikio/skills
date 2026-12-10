@@ -1,0 +1,29 @@
+[
+  {
+    "id": "http-forwarding",
+    "files": [
+      "utils/http/headers.ts",
+      "utils/http/headers.test.ts",
+      "utils/http/README.md"
+    ],
+    "prompt": "Add an optional second argument to forward() in utils/http/headers.ts with an omit: readonly string[] option so gateway callers can explicitly strip fields such as authorization or cookie before forwarding. Preserve the current default behavior, Connection-nominated and fixed hop-header removal, independent Set-Cookie values, and input immutability. Omission names should use Headers' normal case-insensitive matching; invalid header names should throw without mutating the source. Add tests for caller omissions, mixed case, absent names, cookies, the existing defaults and invalid names. Update the HTTP README with an example. Limit changes to utils/http/headers.ts, utils/http/headers.test.ts and utils/http/README.md. Run focused tests and relevant checks. Preserve other dirty work; do not stage, commit, or modify manifests or locks."
+  },
+  {
+    "id": "csv-column-limit",
+    "files": [
+      "utils/csv/write.ts",
+      "utils/csv/write.test.ts",
+      "utils/csv/README.md"
+    ],
+    "prompt": "Add an opt-in maximumColumns limit to SerializeOptions and serialize() in utils/csv/write.ts so export callers can reject unexpectedly wide records. When omitted, preserve the current behavior. When supplied, require a positive safe integer and reject a row wider than that bound with a RangeError before emitting that row's separator or cells. Prior valid rows may already have been emitted; this remains a streaming API. Preserve existing row/byte/cell limits, dialect handling and iterator cleanup. Add regression tests for exact limits, oversized rows, invalid options, default compatibility and source cleanup on rejection. Update the CSV README with a usage example and the partial-output behavior. Limit changes to utils/csv/write.ts, utils/csv/write.test.ts and utils/csv/README.md. Run focused tests and relevant checks; report any existing check blockers. Preserve other dirty work; do not stage, commit, or modify manifests or locks."
+  },
+  {
+    "id": "poll-error-boundaries",
+    "files": [
+      "utils/resilience/poll.ts",
+      "utils/resilience/poll.test.ts",
+      "utils/resilience/README.md"
+    ],
+    "prompt": "Fix poll() in utils/resilience/poll.ts so its isRetryable classifier and consecutive-failure retry budget apply only to failures thrown by iteration(). Errors from idle-interval evaluation/validation and idle-delay execution must escape unchanged instead of being treated as retryable iteration failures. Preserve cancellation behavior, successful-iteration failure-count reset, retry-delay failures, onError notifications and the existing initial interval validation. Add deterministic tests using the injected delay, including a dynamic interval that becomes invalid after startup, a rejecting idle delay, ordinary transient iteration retries and cancellation. Update the resilience README to explain the error boundary. Limit changes to utils/resilience/poll.ts, utils/resilience/poll.test.ts and utils/resilience/README.md. Run the relevant package checks and tests. Preserve other dirty work; do not stage, commit, or modify manifests or locks."
+  }
+]

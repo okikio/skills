@@ -1,14 +1,34 @@
 ---
 name: build-web-apps
-description: Design, implement, refactor, review, diagnose, or verify stateful web applications with routing, URL state, server functions, remote query caches, sessions, authorization, local interaction state, complex forms, tables, virtualization, product UI, accessibility, and browser lifecycles. Use especially when SolidJS, TanStack Start/Router/Query/Form/Table/Virtual, Better Auth, Zod, Zaidan, Kobalte, Corvu, shadcn-style generation, or Solid Primitives are installed or under review. Do not use as the primary skill for a content-only marketing or documentation site.
+description: Design, implement, refactor, review, diagnose, or verify stateful web applications with routing, URL state, server functions, remote query caches, sessions, authorization, local interaction state, complex forms, tables, virtualization, product UI, accessibility, and browser lifecycles. Use especially when SolidJS, TanStack Start/Router/Query/Form/Table/Virtual, Better Auth, Zod, Zaidan, Kobalte, Corvu, shadcn-style generation, or Solid Primitives are installed or under review. Do not use as the primary skill for a content-only marketing or documentation site. Compose with build-web for renderer reactivity, browser semantics, accessibility, and their verification, including a single-app logic fix. Add deno-software when Deno runs the repository or its tests, and design-interfaces when visual hierarchy, layout, or polish changes.
 ---
 
 # Build stateful web applications
 
+## Select the complete task
+
+Read [applying standards](guides/applying-standards.md) before domain work.
+Select companions by the contracts being changed, with one discovery pass,
+plan, and verdict. For repository work, use `deliver-software` when installed
+for naming, schemas, tests, documentation, validation, and completion. Apply
+rules by purpose; test-runner imports and trivial private fixtures are not
+public runtime APIs. If a companion is absent, use the bundled compact defaults
+and inspect local instructions rather than inventing unavailable guidance.
+
 This skill owns state placement and product interaction across routes, server
 calls, remote caches, sessions, forms, tables, local UI, and browser lifetimes.
-When `build-web` is active, consume its shared renderer, component, motion,
-security, and browser map. `deliver-software` owns repository completion.
+Select `build-web` when the task changes or verifies renderer reactivity,
+component lifetimes, browser semantics, keyboard/focus behavior, or browser
+security, even in one application. Application state and renderer behavior are
+separate decisions; load both owners before editing a reactive computation.
+A server-only cache-key review need not load browser guidance. Select
+`deno-software` when Deno runs the repository or tests, even when no manifest
+changes. `deliver-software` owns repository completion.
+
+For visual creation, redesign, or polish, select `design-interfaces` when
+installed. It owns visual judgment; this skill retains its implementation
+contracts. A frontend logic change that leaves the design unchanged does not
+need that companion.
 
 ## Outcome
 

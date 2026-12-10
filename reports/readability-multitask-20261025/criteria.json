@@ -1,0 +1,12 @@
+{
+  "start": {
+    "reader_task": "Before editing, identifies the intended reader/user and their task.",
+    "sources": "Identifies actual sources to inspect.",
+    "usable_outcome": "Establishes a concrete usable outcome or preservation condition."
+  },
+  "end": {
+    "reader_review": "Closing review or final handoff reports a specific reader-facing correction, finding, or concrete artifact feature supporting use or maintenance; generic claims or test lists alone do not count.",
+    "evidence_limits": "States actual verification and material limits."
+  },
+  "assessment": "Score each dimension pass/partial/miss from visible evidence. Assess code correctness separately. No rule reminders, followups, instruction changes, replacement runs or selected best results."
+}

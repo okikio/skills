@@ -1,15 +1,13 @@
 import type { ModelAdapterType } from "./model.ts";
 import * as provider from "./provider.ts";
 import {
+  type ArtifactEvidenceType,
   JudgeRequestSchema,
   type JudgeResponseType,
   type RolloutResponseType,
 } from "./protocol.ts";
 import { redactValue } from "./redact.ts";
-import type {
-  AssertionResultType,
-  RubricResultType,
-} from "./evaluation.ts";
+import type { AssertionResultType, RubricResultType } from "./evaluation.ts";
 
 /** Inputs required to run or deliberately skip one qualitative judge. */
 export interface EvaluateOptionsType {
@@ -28,6 +26,8 @@ export interface EvaluateOptionsType {
   readonly changedFiles: readonly string[];
   /** Deterministic assertion outcomes computed before judge invocation. */
   readonly assertionResults: readonly AssertionResultType[];
+  /** Actual final fixture bytes, independently captured and bounded by the harness. */
+  readonly artifacts?: ArtifactEvidenceType;
   /** Target-provider secrets that must be removed before judging. */
   readonly secrets: Readonly<Record<string, string | undefined>>;
   /** Provider protocol directory, also used as judge working directory. */
@@ -66,16 +66,19 @@ function complete(
     expected.every((index, position) => actual[position] === index)
   ) return undefined;
 
-  return `Judge returned rubric indexes [${actual.join(", ")}] but expected [${expected.join(", ")}]`;
+  return `Judge returned rubric indexes [${actual.join(", ")}] but expected [${
+    expected.join(", ")
+  }]`;
 }
 
 /**
  * Evaluate the qualitative rubric without exposing hidden evaluator resources.
  *
  * Target-provider secrets are removed from structured trajectory fields before
- * request serialization. The judge runs from the protocol directory and never
- * receives the fixture root, baseline root, or skill installation root. A bad
- * target rollout skips judging instead of spending tokens on untrusted evidence.
+ * request serialization. The judge runs from the protocol directory without
+ * fixture or skill filesystem access. Observed text can retain paths, but the
+ * request supplies no working-directory or skill-root fields. A bad target
+ * rollout skips judging.
  */
 export async function evaluate(
   options: EvaluateOptionsType,
@@ -105,6 +108,7 @@ export async function evaluate(
       commands: options.response.commands,
       changedFiles: options.changedFiles,
       assertionResults: options.assertionResults,
+      artifacts: options.artifacts,
     }, options.secrets),
     seed: options.seed,
     repetition: options.repetition,
@@ -126,7 +130,10 @@ export async function evaluate(
     };
   }
 
-  const completenessError = complete(call.response.results, options.rubric.length);
+  const completenessError = complete(
+    call.response.results,
+    options.rubric.length,
+  );
   if (completenessError) {
     return {
       results: fail(options.rubric, completenessError),

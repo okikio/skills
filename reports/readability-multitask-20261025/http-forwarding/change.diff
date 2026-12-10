@@ -1,0 +1,133 @@
+--- before/utils/http/headers.ts
++++ after/utils/http/headers.ts
+@@ -19,6 +19,8 @@
+  * The `Connection` header can name other fields that apply only to the incoming
+  * connection. This function removes those fields and the fixed connection fields.
+  * It preserves separate `Set-Cookie` values and does not change the input.
++ * `omit` removes additional fields using Headers' case-insensitive matching.
++ * Invalid omission names throw a TypeError without changing the input.
+  * The caller still decides which credentials, cache fields and content metadata
+  * the next connection can receive.
+  *
+@@ -34,12 +36,13 @@
+  * headers.delete('content-encoding');
+  * ```
+  */
+-export function forward(input: Headers): Headers {
++export function forward(input: Headers, options: { readonly omit?: readonly string[] } = {}): Headers {
+ 	const headers = toHeaders(input);
+ 	for (const name of input.get('connection')?.split(',') ?? []) {
+ 		const option = name.trim();
+ 		if (option) headers.delete(option);
+ 	}
+ 	for (const name of hopHeaders) headers.delete(name);
++	for (const name of options.omit ?? []) headers.delete(name);
+ 	return headers;
+ }
+--- before/utils/http/headers.test.ts
++++ after/utils/http/headers.test.ts
+@@ -4,6 +4,77 @@
+ import { forwardHeaders } from '@utils/http/request';
+ 
+ describe('HTTP forwarding headers', () => {
++	it('preserves credentials and representation metadata by default', () => {
++		const source = new Headers({
++			authorization: 'Bearer secret',
++			cookie: 'session=secret',
++			'content-encoding': 'gzip',
++			'content-length': '42',
++		});
++		for (const forwarded of [forward(source), forward(source, {}), forward(source, { omit: [] })]) {
++			expect(forwarded).not.toBe(source);
++			expect([...forwarded]).toEqual([...source]);
++		}
++	});
++
++	it('removes every fixed hop-by-hop field', () => {
++		const names = [
++			'connection', 'proxy-connection', 'keep-alive', 'proxy-authenticate',
++			'proxy-authorization', 'te', 'trailer', 'transfer-encoding', 'upgrade',
++		];
++		const source = new Headers(names.map((name) => [name, 'value']));
++		const before = [...source];
++		expect([...forward(source)]).toEqual([]);
++		expect([...source]).toEqual(before);
++	});
++
++	it('omits caller-selected fields with mixed case and ignores absent names', () => {
++		const source = new Headers({
++			Authorization: 'Bearer secret',
++			Cookie: 'session=secret',
++			'X-Internal': 'private',
++			'content-type': 'application/json',
++			connection: 'X-Hop',
++			'x-hop': 'private',
++			upgrade: 'websocket',
++		});
++		source.append('set-cookie', 'one=1; Path=/');
++		source.append('set-cookie', 'two=2; Path=/');
++		const before = [...source];
++		const omit: readonly string[] = Object.freeze(['aUtHoRiZaTiOn', 'COOKIE', 'x-INTERNAL', 'x-absent']);
++		const forwarded = forward(source, { omit });
++		for (const name of [...omit, 'connection', 'x-hop', 'upgrade']) {
++			expect(forwarded.has(name)).toBe(false);
++		}
++		expect(forwarded.get('content-type')).toBe('application/json');
++		expect(forwarded.getSetCookie()).toEqual(['one=1; Path=/', 'two=2; Path=/']);
++		expect([...source]).toEqual(before);
++		expect(source.getSetCookie()).toEqual(['one=1; Path=/', 'two=2; Path=/']);
++	});
++
++	it('omits all Set-Cookie values only when explicitly selected', () => {
++		const source = new Headers({ cookie: 'session=secret' });
++		source.append('set-cookie', 'one=1; Path=/');
++		source.append('set-cookie', 'two=2; Path=/');
++		const forwarded = forward(source, { omit: ['sEt-CoOkIe'] });
++		expect(forwarded.getSetCookie()).toEqual([]);
++		expect(forwarded.has('set-cookie')).toBe(false);
++		expect(forwarded.get('cookie')).toBe('session=secret');
++		expect(source.getSetCookie()).toEqual(['one=1; Path=/', 'two=2; Path=/']);
++	});
++
++	for (const name of ['', 'bad name', 'bad:name', 'bad\r\nname', 'é']) {
++		it(`rejects invalid omission name ${JSON.stringify(name)} without mutating the source`, () => {
++			const source = new Headers({ authorization: 'Bearer secret', connection: 'x-hop', 'x-hop': 'private' });
++			source.append('set-cookie', 'one=1; Path=/');
++			source.append('set-cookie', 'two=2; Path=/');
++			const before = [...source];
++			expect(() => forward(source, { omit: ['authorization', name] })).toThrow(TypeError);
++			expect([...source]).toEqual(before);
++			expect(source.getSetCookie()).toEqual(['one=1; Path=/', 'two=2; Path=/']);
++		});
++	}
++
+ 	it('removes Connection options and preserves separate cookies', () => {
+ 		const source = new Headers({
+ 			connection: 'keep-alive, X-Private-Hop, x-second-hop',
+--- before/utils/http/README.md
++++ after/utils/http/README.md
+@@ -52,13 +52,20 @@
+ const upstream = client.create({ origin: 'https://owner.example', timeoutMs: 30_000 });
+ export async function download(incoming: Request): Promise<Response> {
+   const result = await upstream.stream({ method: 'GET', path: '/download', signal: incoming.signal });
+-  const forwarded = headers.forward(result.headers);
+-  forwarded.delete('set-cookie');
+-  forwarded.delete('content-length');
+-  forwarded.delete('content-encoding');
++  const forwarded = headers.forward(result.headers, {
++    omit: ['set-cookie', 'content-length', 'content-encoding'],
++  });
+   return new Response(result.body, { status: result.status, headers: forwarded });
+ }
+ ```
++
++Gateways can also strip request credentials with
++`headers.forward(incoming.headers, { omit: ['authorization', 'cookie'] })`.
++Omission names match case-insensitively; absent fields have no effect. Invalid
++header names throw a `TypeError` without changing the source. With no `omit`
++option, credentials and separate `Set-Cookie` values are preserved unless named
++by `Connection`. Every call returns a new `Headers` collection and removes the
++fixed hop-by-hop fields and fields named by `Connection`.
+ 
+ Choose the client method by the response lifetime. `request(input, read)` keeps
+ the timeout active while the supplied decoder reads and validates a finite body.

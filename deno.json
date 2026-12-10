@@ -6,7 +6,9 @@
   },
   "fmt": {
     "exclude": [
-      "**/*.md"
+      "**/*.md",
+      "evals/fixtures/solid-mental-model/vendor/",
+      "evals/fixtures/utility-remediation-*/"
     ],
     "lineWidth": 80,
     "semiColons": true,
@@ -17,11 +19,15 @@
       "tags": [
         "recommended"
       ]
-    }
+    },
+    "exclude": [
+      "evals/fixtures/solid-mental-model/vendor/",
+      "evals/fixtures/utility-remediation-*/"
+    ]
   },
   "tasks": {
     "check": "deno fmt --check && deno lint && deno check scripts/*.ts src/*.ts tests/*.ts",
-    "test": "deno test --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR tests/",
+    "test": "deno test --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET tests/",
     "validate": "deno run --allow-read scripts/validate.ts",
     "sources:verify": "deno run --allow-read --allow-run=unzip scripts/verify_sources.ts",
     "skillopt:export": "deno run --allow-read --allow-write scripts/export_skillopt.ts",
@@ -29,6 +35,8 @@
     "skillopt:matrix": "deno run --allow-read --allow-write --allow-run scripts/validate_skillopt_matrix.ts",
     "skillopt:report": "deno run --allow-read --allow-write scripts/report_skillopt.ts",
     "skillopt:gate": "deno run --allow-read scripts/gate_skillopt.ts",
-    "skillopt:rollout": "deno run --allow-read --allow-write --allow-run --allow-env scripts/rollout_skillopt.ts"
+    "skillopt:rollout": "deno run --allow-read --allow-write --allow-run --allow-env scripts/rollout_skillopt.ts",
+    "guides:sync": "deno run --allow-read --allow-write scripts/sync_guides.ts",
+    "skillopt:behavior": "deno run --allow-read --allow-write --allow-run --allow-env scripts/run_behavioral.ts"
   }
 }

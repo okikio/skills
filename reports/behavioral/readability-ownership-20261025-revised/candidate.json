@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 5,
+  "phase": "evaluate",
+  "reportId": "672bf22c-2275-4a31-af23-526c802ed1e6",
+  "createdAt": "2026-10-25T17:36:13.005Z",
+  "gitRevision": "babc13dc0a876e8379c5e409ad05d15f4becd85b+working-tree",
+  "benchmarkId": "readability-ownership-20261025",
+  "optimizationUnit": "root-router",
+  "targetSkill": "deliver-software",
+  "targetSkillRevision": "045b0e1827f4d46a9379b4fa59678198461e3a919d044a332daa56181061adfb",
+  "modelId": "codex-target",
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "modelVersion": "unreported",
+  "adapterVersion": "codex-native-6",
+  "judgeModelId": "codex-judge",
+  "judgeHost": "codex",
+  "judgeModel": "gpt-6-astra",
+  "judgeModelVersion": "unreported",
+  "judgeAdapterVersion": "codex-native-6",
+  "variantRole": "candidate",
+  "variantId": "readability-ownership-20261025-candidate",
+  "installedSkills": [
+    "deliver-software"
+  ],
+  "installedSkillRevisions": {
+    "deliver-software": "045b0e1827f4d46a9379b4fa59678198461e3a919d044a332daa56181061adfb"
+  },
+  "caseSetDigest": "3487c6ab8187bde8e3c6ea70e5ca27ba00e0826a7fa4630a7669e1f13e4de82c",
+  "caseIds": [
+    "readability-deliver-software-valid-unseen-20261025"
+  ],
+  "runKeys": [
+    {
+      "seed": 11,
+      "repetition": 0
+    },
+    {
+      "seed": 23,
+      "repetition": 1
+    },
+    {
+      "seed": 47,
+      "repetition": 2
+    }
+  ],
+  "runCount": 3,
+  "metrics": {
+    "taskSuccess": {
+      "value": 0.3333333333333333,
+      "samples": 3
+    },
+    "invalidRun": {
+      "value": 0,
+      "samples": 3
+    },
+    "validUnseen": {
+      "value": 0.8571428571428572,
+      "samples": 3
+    },
+    "activation": {
+      "precision": 1,
+      "recall": 1,
+      "truePositive": 3,
+      "falsePositive": 0,
+      "falseNegative": 0
+    },
+    "references": {
+      "precision": 0.6,
+      "recall": 0.75,
+      "truePositive": 9,
+      "falsePositive": 6,
+      "falseNegative": 3,
+      "supportingRead": 0
+    }
+  },
+  "cost": {
+    "targetDurationMs": {
+      "value": 38708.60890300001,
+      "samples": 3
+    },
+    "judgeDurationMs": {
+      "value": 20025.589583333334,
+      "samples": 3
+    },
+    "toolCalls": {
+      "value": 8.333333333333334,
+      "samples": 3
+    },
+    "commands": {
+      "value": 8.333333333333334,
+      "samples": 3
+    },
+    "outputCharacters": {
+      "value": 2496,
+      "samples": 3
+    },
+    "inputTokens": {
+      "value": 138189,
+      "samples": 3
+    },
+    "outputTokens": {
+      "value": 1383.3333333333333,
+      "samples": 3
+    },
+    "judgeInputTokens": {
+      "value": 20301,
+      "samples": 3
+    },
+    "judgeOutputTokens": {
+      "value": 471,
+      "samples": 3
+    },
+    "changedFiles": {
+      "value": 0,
+      "samples": 3
+    },
+    "addedLines": {
+      "value": 0,
+      "samples": 3
+    },
+    "deletedLines": {
+      "value": 0,
+      "samples": 3
+    },
+    "targetSkillBytes": 562612
+  }
+}

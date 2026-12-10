@@ -25,6 +25,14 @@ This distinction matters because clear software documentation sometimes needs
 ordinary English to explain architecture, tradeoffs, and unfamiliar concepts
 without becoming mechanical or losing necessary nuance.
 
+Authority when composed with skills
+------------------------------------
+
+The installed delivery skill's base reference is the compact current engineering
+baseline. This handbook provides selected writing depth; its historical examples
+and formatting preferences do not override newer repository instructions or the
+configured tool. Preserve current API names and the complete technical meaning.
+
 Purpose
 -------
 

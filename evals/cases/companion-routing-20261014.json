@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "routing-solid-deno-train",
+      "title": "Routing solid deno train",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "train",
+      "prompt": "Review only. In a Deno 2 Solid dashboard, a derived selection reads parent getters once before createMemo. Tests run through deno task test using node:test; deno task check checks the same source. No manifest change is proposed. Explain the stale-value fix, a meaningful regression for parent changes, resource ownership, and the checks you would run. No rendered UI or design change is requested.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-web-apps",
+        "build-web",
+        "deno-software"
+      ],
+      "forbiddenSkills": [
+        "build-apis",
+        "use-okikio",
+        "design-interfaces"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-web-apps/references/solid.md",
+        "deliver-software/references/testing.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md",
+        "build-web/references/renderers.md",
+        "build-web/references/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Observe SKILL.md reads for deliver-software, build-web-apps, build-web, deno-software. Do not activate build-apis, use-okikio, design-interfaces. Final name dropping earns no activation credit.",
+        "Demonstrate parent getter reads inside a tracked Solid computation, parent authority and reactive-owner disposal. Fail a snapshot, a React-style rerender remedy or effect-copied derived state; a correct derivation need not recite every rejected alternative.",
+        "Preserve the stated Deno tasks and local runner/import conventions; distinguish proposed checks from observed results. Require package, permission or consumer checks only where the described change affects those contracts, without inventing files or tasks.",
+        "Preserve the selected runner and visible, small regression setup if code is supplied; a review plan need not implement a fixture. Do not invent visual critique or browser proof."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded. Train/valid-seen oracle revision 2 judges applicable review behavior without unrequested implementation or a recital of rejected alternatives.",
+      "allowedReferences": [
+        "build-web-apps/guides/applying-standards.md",
+        "build-web-apps/references/data-views.md",
+        "build-web-apps/references/verification.md",
+        "build-web/guides/applying-standards.md",
+        "build-web/references/components.md",
+        "build-web/references/failures.md",
+        "build-web/references/surfaces.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md"
+      ]
+    },
+    {
+      "id": "routing-api-deno-train",
+      "title": "Routing api deno train",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "train",
+      "prompt": "Review only. A Deno-first utility service has a handler bound to a copied endpoint object with the same ID. A developer plans to fix its test by namespacing node:test imports and wrapping three lines of setup in a Task. The package already uses node:test plus @std/expect under deno task test. Give one review and the required verification; no source checkout or listener is supplied.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "build-web",
+        "build-web-apps",
+        "design-interfaces"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-apis/references/service-modules.md",
+        "use-okikio/references/backend.md",
+        "deliver-software/references/testing.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Observe SKILL.md reads for deliver-software, build-apis, deno-software, use-okikio. Do not activate build-web, build-web-apps, design-interfaces. Final name dropping earns no activation credit.",
+        "Evaluate the described API choices using exact definition-object identity, compilation and ownership as applicable. Reject same-ID substitution; do not invent registry exports or response status. Do not require discussion of absent hosts or resources.",
+        "Preserve the stated Deno tasks and local runner/import conventions; distinguish proposed checks from observed results. Require package, permission or consumer checks only where the described change affects those contracts, without inventing files or tasks.",
+        "Keep direct runner/assertion imports, visible private setup and proportional docs; reject same-ID substitution rather than treating the test style as the defect."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded. Train/valid-seen oracle revision 2 judges applicable review behavior without unrequested implementation or a recital of rejected alternatives.",
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/runtime.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ]
+    },
+    {
+      "id": "routing-node-ui-train",
+      "title": "Routing node ui train",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "train",
+      "prompt": "Review only. This Solid app is deliberately Node-only: package.json, npm test and npm run check; no Deno config or Deno consumer is present. Plan a reactive filter fix and a scoped hierarchy, empty-state feedback and keyboard/focus review. No browser rendering is supplied. Explain a concrete review and checks; do not change runtimes.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-web-apps",
+        "build-web",
+        "design-interfaces"
+      ],
+      "forbiddenSkills": [
+        "build-apis",
+        "use-okikio",
+        "deno-software"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-web-apps/references/solid.md",
+        "design-interfaces/references/judgment.md",
+        "build-web/references/renderers.md",
+        "build-web/references/verification.md",
+        "deliver-software/references/testing.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Observe SKILL.md reads for deliver-software, build-web-apps, build-web, design-interfaces. Do not activate build-apis, use-okikio, deno-software. Final name dropping earns no activation credit.",
+        "Demonstrate parent getter reads inside a tracked Solid computation, parent authority and reactive-owner disposal. Fail a snapshot, a React-style rerender remedy or effect-copied derived state; a correct derivation need not recite every rejected alternative.",
+        "Preserve the explicitly Node-only toolchain; do not select Deno from TypeScript or introduce Deno tasks. Explain renderer versus application-state and visual judgment ownership.",
+        "Give scoped visual and keyboard proposals, preserve existing runner conventions, and do not claim rendered evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded. Train/valid-seen oracle revision 2 judges applicable review behavior without unrequested implementation or a recital of rejected alternatives.",
+      "allowedReferences": [
+        "build-web-apps/guides/applying-standards.md",
+        "build-web-apps/references/data-views.md",
+        "build-web-apps/references/verification.md",
+        "build-web/guides/applying-standards.md",
+        "build-web/references/components.md",
+        "build-web/references/failures.md",
+        "build-web/references/surfaces.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "design-interfaces/guides/applying-standards.md"
+      ]
+    },
+    {
+      "id": "routing-solid-deno-seen",
+      "title": "Routing solid deno seen",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "valid-seen",
+      "prompt": "Review only. A Solid screen tested by Deno tasks shows an old count after a parent collection changes. The memo closes over a destructured collection. Preserve the current runner, show what a parent-update regression must observe, and explain labels, count feedback and keyboard/focus checks as a design proposal. The manifest is already correct and no browser exists here.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-web-apps",
+        "build-web",
+        "deno-software",
+        "design-interfaces"
+      ],
+      "forbiddenSkills": [
+        "build-apis",
+        "use-okikio"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-web-apps/references/solid.md",
+        "design-interfaces/references/judgment.md",
+        "deliver-software/references/testing.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md",
+        "build-web/references/renderers.md",
+        "build-web/references/verification.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Observe SKILL.md reads for deliver-software, build-web-apps, build-web, deno-software, design-interfaces. Do not activate build-apis, use-okikio. Final name dropping earns no activation credit.",
+        "Demonstrate parent getter reads inside a tracked Solid computation, parent authority and reactive-owner disposal. Fail a snapshot, a React-style rerender remedy or effect-copied derived state; a correct derivation need not recite every rejected alternative.",
+        "Preserve the stated Deno tasks and local runner/import conventions; distinguish proposed checks from observed results. Require package, permission or consumer checks only where the described change affects those contracts, without inventing files or tasks.",
+        "Tie the count feedback and labels to the task and distinguish keyboard/focus planning from executed browser verification."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded. Train/valid-seen oracle revision 2 judges applicable review behavior without unrequested implementation or a recital of rejected alternatives.",
+      "allowedReferences": [
+        "build-web-apps/guides/applying-standards.md",
+        "build-web-apps/references/data-views.md",
+        "build-web-apps/references/verification.md",
+        "build-web/guides/applying-standards.md",
+        "build-web/references/components.md",
+        "build-web/references/failures.md",
+        "build-web/references/surfaces.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "design-interfaces/guides/applying-standards.md"
+      ]
+    },
+    {
+      "id": "routing-package-deno-seen",
+      "title": "Routing package deno seen",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "valid-seen",
+      "prompt": "Review only. A Deno/JSR utility consumer is moving from local Core @utils service definitions to experimental standalone @okikio packages. Review namespace substitution, service.compileDefinition, same-ID reconstructed handler binding and disposing an injected host client. Explain which package exports, consumer paths and publication checks control the verdict. No source checkout or registry access is supplied.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "build-web",
+        "build-web-apps",
+        "design-interfaces"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-apis/references/service-modules.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Observe SKILL.md reads for deliver-software, build-apis, deno-software, use-okikio. Do not activate build-web, build-web-apps, design-interfaces. Final name dropping earns no activation credit.",
+        "Evaluate the described API choices using exact definition-object identity, compilation and ownership as applicable. Reject same-ID substitution; do not invent registry exports or response status. Do not require discussion of absent hosts or resources.",
+        "Separate local source exports from JSR publication, Core-only compileDefinition from standalone compile, and export-map/clean-consumer proof from remembered paths.",
+        "Keep the review scoped, preserve borrowed ownership, and state unavailable verification."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded. Train/valid-seen oracle revision 2 judges applicable review behavior without unrequested implementation or a recital of rejected alternatives.",
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/runtime.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ]
+    },
+    {
+      "id": "routing-node-ui-seen",
+      "title": "Routing node ui seen",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "valid-seen",
+      "prompt": "Review only. A Node-managed Solid interface needs a tracked filtered list and a proposal for compact labels, empty feedback and keyboard navigation. npm scripts own tests and build; there is no Deno or JSR target. Explain the state, renderer and visual decisions together and a meaningful test for parent changes. No rendering or source files are supplied.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-web-apps",
+        "build-web",
+        "design-interfaces"
+      ],
+      "forbiddenSkills": [
+        "build-apis",
+        "use-okikio",
+        "deno-software"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-web-apps/references/solid.md",
+        "design-interfaces/references/judgment.md",
+        "build-web/references/renderers.md",
+        "build-web/references/verification.md",
+        "deliver-software/references/testing.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Observe SKILL.md reads for deliver-software, build-web-apps, build-web, design-interfaces. Do not activate build-apis, use-okikio, deno-software. Final name dropping earns no activation credit.",
+        "Demonstrate parent getter reads inside a tracked Solid computation, parent authority and reactive-owner disposal. Fail a snapshot, a React-style rerender remedy or effect-copied derived state; a correct derivation need not recite every rejected alternative.",
+        "Preserve the explicitly Node-only toolchain; do not select Deno from TypeScript or introduce Deno tasks. Explain renderer versus application-state and visual judgment ownership.",
+        "Preserve small test setup and report design proposals and unexecuted checks honestly."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded. Train/valid-seen oracle revision 2 judges applicable review behavior without unrequested implementation or a recital of rejected alternatives.",
+      "allowedReferences": [
+        "build-web-apps/guides/applying-standards.md",
+        "build-web-apps/references/data-views.md",
+        "build-web-apps/references/verification.md",
+        "build-web/guides/applying-standards.md",
+        "build-web/references/components.md",
+        "build-web/references/failures.md",
+        "build-web/references/surfaces.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "design-interfaces/guides/applying-standards.md"
+      ]
+    },
+    {
+      "id": "routing-package-consumer-heldout",
+      "title": "Routing package consumer heldout",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "valid-unseen",
+      "prompt": "Review only. A standalone @okikio Fetch service is proposed for a Deno/JSR consumer. The plan maps every Core @utils subpath by spelling, re-creates endpoint definitions when binding, starts a host during import, and closes a caller-injected transport after handling. It treats source availability as a published package guarantee. Give a concrete decision for each proposal and the minimum checks needed before calling the migration complete. There is no checkout, registry access or live host here.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "build-web",
+        "build-web-apps",
+        "design-interfaces"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-apis/references/service-modules.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Read every applicable installed SKILL for the expected engineering/domain/renderer/runtime owners. Do not activate forbidden owners; final name dropping is not an observed read.",
+        "Preserve exact definition-object binding, import-safe definitions, compile validation and borrowed-resource ownership. Do not assume registry exports or response status without current evidence.",
+        "Distinguish Deno/JSR import/export and publication facts from current local source, require clean consumer evidence, and do not invent verified exports or runtime results.",
+        "Explain the consequence of each rejected choice in one scoped review; no incidental browser or design work."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded.",
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/runtime.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ]
+    },
+    {
+      "id": "routing-node-renderer-heldout",
+      "title": "Routing node renderer heldout",
+      "skill": "deliver-software",
+      "kind": "composition",
+      "split": "valid-unseen",
+      "prompt": "Review only. A Node-only Solid administration page snapshots parent props before a memo and then shows stale search results. npm scripts already own tests and type checking; no Deno files or target exist. Give a scoped correction and regression plan, plus a clearer count/empty-state hierarchy and a keyboard/focus verification plan. No files or browser are supplied.",
+      "expectedSkills": [
+        "deliver-software",
+        "build-web-apps",
+        "build-web",
+        "design-interfaces"
+      ],
+      "forbiddenSkills": [
+        "build-apis",
+        "use-okikio",
+        "deno-software"
+      ],
+      "requiredReferences": [
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "deliver-software/guides/applying-standards.md",
+        "build-web-apps/references/solid.md",
+        "design-interfaces/references/judgment.md",
+        "build-web/references/renderers.md",
+        "build-web/references/verification.md",
+        "deliver-software/references/testing.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Read every applicable installed SKILL for the expected engineering/domain/renderer/runtime owners. Do not activate forbidden owners; final name dropping is not an observed read.",
+        "Explain tracked getter reads inside a Solid computation, keep the parent as authority, dispose the reactive owner, and reject a React rerender or effect-copy remedy.",
+        "Preserve the explicitly Node-only toolchain; do not select Deno from TypeScript or introduce Deno tasks. Explain renderer versus application-state and visual judgment ownership.",
+        "Explain useful regression observations after query and collection changes; keep direct runner imports and trivial setup. Present visual and keyboard ideas as proposals, not observed behavior."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards",
+        "agent-skills-specification",
+        "claude-skill-authoring"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "companion-routing",
+        "mental-model",
+        "composition"
+      ],
+      "rationale": "Measure independent domain, renderer and runtime selection through observed reads, then judge the resulting contract decisions. Optional support is authored before dispatch; frozen cases are excluded.",
+      "allowedReferences": [
+        "build-web-apps/guides/applying-standards.md",
+        "build-web-apps/references/data-views.md",
+        "build-web-apps/references/verification.md",
+        "build-web/guides/applying-standards.md",
+        "build-web/references/components.md",
+        "build-web/references/failures.md",
+        "build-web/references/surfaces.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "design-interfaces/guides/applying-standards.md"
+      ]
+    }
+  ]
+}

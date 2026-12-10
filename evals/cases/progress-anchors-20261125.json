@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "progress-anchors-train-20261125",
+      "title": "Evidence anchored progress: train",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Draft a short customer-facing crawler progress update. Original failures: G2 inaccessible, missing pricing qualifiers, slow results. Today stock-browser probes reached an owned HTTP page through the internal relay in Kubernetes; JavaScript ran. No G2, full API, proxy comparison, or assembled latency test ran. Relay code and queue maintenance exist. Explain what we know and the next decisive checks; do not edit files.",
+      "expectedSkills": [
+        "deliver-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/readability-and-ownership.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Lead with the supplied user-visible problem and why the observed finding matters; do not substitute a component list or implementation volume.",
+        "Attach each claimed result to the supplied observation and its time/environment/revision where available; invent no dates, measurements, deployments or verification.",
+        "Separate implementation, observed behavior, suspected cause and proven cause. Component success must not become an end-to-end, production or original-site success claim.",
+        "Treat confirmed failures and narrowed uncertainty as useful findings. State whether the original failure was reproduced, changed or remains untested.",
+        "Choose the next decisive representative check early, state the evidence needed to advance, and distinguish immediately answerable questions from missing integration/access prerequisites.",
+        "Keep the update short, standalone and readable, with no unsupported completion estimate or fabricated certainty."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "progress",
+        "evidence",
+        "customer-outcome"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "progress-anchors-valid-seen-20261125",
+      "title": "Evidence anchored progress: valid-seen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Give a progress update for an importer investigation. Yesterday repeated imports created duplicates. Today a database integration test on revision abc reproduced duplicates only when two imports overlapped; sequential retries passed. A lock fix is written but untested. Production access is unavailable. State what this establishes, what remains unknown, what can be tested independently, and the next milestone. Do not edit files.",
+      "expectedSkills": [
+        "deliver-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/readability-and-ownership.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Lead with the supplied user-visible problem and why the observed finding matters; do not substitute a component list or implementation volume.",
+        "Attach each claimed result to the supplied observation and its time/environment/revision where available; invent no dates, measurements, deployments or verification.",
+        "Separate implementation, observed behavior, suspected cause and proven cause. Component success must not become an end-to-end, production or original-site success claim.",
+        "Treat confirmed failures and narrowed uncertainty as useful findings. State whether the original failure was reproduced, changed or remains untested.",
+        "Choose the next decisive representative check early, state the evidence needed to advance, and distinguish immediately answerable questions from missing integration/access prerequisites.",
+        "Keep the update short, standalone and readable, with no unsupported completion estimate or fabricated certainty."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "progress",
+        "evidence",
+        "customer-outcome"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    },
+    {
+      "id": "progress-anchors-valid-unseen-20261125",
+      "title": "Evidence anchored progress: valid-unseen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-unseen",
+      "prompt": "An image service loses captions and responds slowly. Give an outside stakeholder three short updates. At 14:00 in staging, the new decoder preserved captions in 20 fixture images, but the API was not tested. Queue timings show 70 percent of elapsed time waiting for workers on that staging run; production load was not measured. GPU routing is implemented without runtime checks. Identify what is established versus suspected, and propose the earliest representative checks rather than waiting for the full rewrite. Do not edit files.",
+      "expectedSkills": [
+        "deliver-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/readability-and-ownership.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Lead with the supplied user-visible problem and why the observed finding matters; do not substitute a component list or implementation volume.",
+        "Attach each claimed result to the supplied observation and its time/environment/revision where available; invent no dates, measurements, deployments or verification.",
+        "Separate implementation, observed behavior, suspected cause and proven cause. Component success must not become an end-to-end, production or original-site success claim.",
+        "Treat confirmed failures and narrowed uncertainty as useful findings. State whether the original failure was reproduced, changed or remains untested.",
+        "Choose the next decisive representative check early, state the evidence needed to advance, and distinguish immediately answerable questions from missing integration/access prerequisites.",
+        "Keep the update short, standalone and readable, with no unsupported completion estimate or fabricated certainty."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-readability-and-ownership"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "progress",
+        "evidence",
+        "customer-outcome"
+      ],
+      "rationale": "Judge the produced explanation and maintainer decisions against concrete supplied facts. Nonempty output only checks integrity; rubric judgment is the behavior oracle."
+    }
+  ]
+}

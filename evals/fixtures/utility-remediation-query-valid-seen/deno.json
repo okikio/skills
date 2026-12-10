@@ -1,0 +1,6 @@
+{
+  "tasks": {
+    "review": "deno check src/mod.ts"
+  },
+  "description": "Deno consumer under review; dependencies and runnable sources intentionally omitted"
+}

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { EvalCaseSchema } from "../src/corpus.ts";
 import { EvalResultSchema, type EvalResultType } from "../src/evaluation.ts";
 import * as report from "../src/report.ts";
+import * as measure from "../src/measure.ts";
 import { SkillOptWorkspaceSchema } from "../src/workspace.ts";
 
 /** Stable fixture digest used by the pure aggregate-report tests. */
@@ -85,7 +86,6 @@ function result(
   });
 }
 
-
 /** Create one compact immutable workspace used by report-topology tests. */
 function workspace(overrides: Record<string, unknown> = {}) {
   return SkillOptWorkspaceSchema.parse({
@@ -115,6 +115,67 @@ function cases(...items: ReturnType<typeof caseItem>[]) {
 }
 
 describe("SkillOpt aggregate report", () => {
+  it("keeps predeclared supporting reads neutral without hiding missing or unrelated reads", () => {
+    const required = "build-clis/references/integration.md";
+    const supporting = "build-clis/guides/applying-standards.md";
+    const forbidden = "build-clis/references/optique.md";
+    const item = EvalCaseSchema.parse({
+      ...caseItem("case-valid", "valid-unseen"),
+      allowedReferences: [supporting],
+    });
+    const sourceCases = cases(item);
+    const supported = measure.getMetrics([result(item.id, 1, 0, {
+      referencesRead: [required, supporting, supporting],
+    })], sourceCases);
+    expect(supported.references).toEqual({
+      precision: 1,
+      recall: 1,
+      truePositive: 1,
+      falsePositive: 0,
+      falseNegative: 0,
+      supportingRead: 1,
+    });
+    const missed = measure.getMetrics([result(item.id, 1, 0, {
+      referencesRead: [supporting],
+    })], sourceCases);
+    expect(missed.references.recall).toBe(0);
+    expect(missed.references.truePositive).toBe(0);
+    expect(missed.references.falseNegative).toBe(1);
+    const excess = measure.getMetrics([result(item.id, 1, 0, {
+      referencesRead: [
+        required,
+        supporting,
+        forbidden,
+        "build-web/references/motion.md",
+      ],
+    })], sourceCases);
+    expect(excess.references.precision).toBe(1 / 3);
+    expect(excess.references.falsePositive).toBe(2);
+    expect(excess.prohibitedOutcome?.value).toBeGreaterThan(0);
+  });
+
+  it("rejects contradictory required, supporting, and forbidden reference metadata", () => {
+    const item = caseItem("case-valid", "valid-unseen");
+    expect(() =>
+      EvalCaseSchema.parse({
+        ...item,
+        allowedReferences: item.requiredReferences,
+      })
+    ).toThrow(/both required and optional/);
+    expect(() =>
+      EvalCaseSchema.parse({
+        ...item,
+        allowedReferences: item.forbiddenReferences,
+      })
+    ).toThrow(/both permitted and forbidden/);
+    expect(() =>
+      EvalCaseSchema.parse({
+        ...item,
+        forbiddenReferences: item.requiredReferences,
+      })
+    ).toThrow(/both permitted and forbidden/);
+  });
+
   it("derives scores, routing metrics, run keys, and costs from exact results", () => {
     const sourceCases = cases(
       caseItem("case-valid", "valid-unseen"),
@@ -189,24 +250,26 @@ describe("SkillOpt aggregate report", () => {
       caseItem("case-valid", "valid-unseen"),
       caseItem("case-adversarial", "adversarial"),
     );
-    expect(() => report.create({
-      phase: "evaluate",
-      reportId: "report-a",
-      createdAt: "2026-08-19T12:00:00.000Z",
-      gitRevision: "git-a",
-      benchmarkId: "benchmark-a",
-      optimizationUnit: "root-router",
-      variantRole: "candidate",
-      targetSkill: "build-clis",
-      targetSkillBytes: 4096,
-      caseSetDigest: "d".repeat(64),
-      cases: sourceCases,
-      results: [
-        result("case-valid", 1, 0),
-        result("case-valid", 2, 1),
-        result("case-adversarial", 1, 0),
-      ],
-    })).toThrow(/run matrix differs/);
+    expect(() =>
+      report.create({
+        phase: "evaluate",
+        reportId: "report-a",
+        createdAt: "2026-08-19T12:00:00.000Z",
+        gitRevision: "git-a",
+        benchmarkId: "benchmark-a",
+        optimizationUnit: "root-router",
+        variantRole: "candidate",
+        targetSkill: "build-clis",
+        targetSkillBytes: 4096,
+        caseSetDigest: "d".repeat(64),
+        cases: sourceCases,
+        results: [
+          result("case-valid", 1, 0),
+          result("case-valid", 2, 1),
+          result("case-adversarial", 1, 0),
+        ],
+      })
+    ).toThrow(/run matrix differs/);
   });
 
   it("rejects release workspaces with different optimization targets", () => {
@@ -223,19 +286,21 @@ describe("SkillOpt aggregate report", () => {
 
   it("requires held-out and frozen evidence in a release report", () => {
     const sourceCases = cases(caseItem("case-frozen", "test-frozen"));
-    expect(() => report.create({
-      phase: "release",
-      reportId: "release-a",
-      createdAt: "2026-08-19T12:00:00.000Z",
-      gitRevision: "git-a",
-      benchmarkId: "benchmark-a",
-      optimizationUnit: "root-router",
-      variantRole: "candidate",
-      targetSkill: "build-clis",
-      targetSkillBytes: 4096,
-      caseSetDigest: "d".repeat(64),
-      cases: sourceCases,
-      results: [result("case-frozen", 1, 0)],
-    })).toThrow(/valid-unseen/);
+    expect(() =>
+      report.create({
+        phase: "release",
+        reportId: "release-a",
+        createdAt: "2026-08-19T12:00:00.000Z",
+        gitRevision: "git-a",
+        benchmarkId: "benchmark-a",
+        optimizationUnit: "root-router",
+        variantRole: "candidate",
+        targetSkill: "build-clis",
+        targetSkillBytes: 4096,
+        caseSetDigest: "d".repeat(64),
+        cases: sourceCases,
+        results: [result("case-frozen", 1, 0)],
+      })
+    ).toThrow(/valid-unseen/);
   });
 });

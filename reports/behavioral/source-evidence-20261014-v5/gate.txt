@@ -1,0 +1,39 @@
+{
+  "benchmarkValid": true,
+  "accepted": false,
+  "primaryDelta": 0.5,
+  "unseenDelta": 0.4,
+  "regressions": [
+    "references.precision:lower"
+  ],
+  "efficient": true,
+  "sizeComparable": false,
+  "pairing": {
+    "phase": true,
+    "benchmarkId": true,
+    "optimizationUnit": true,
+    "targetReference": true,
+    "targetSkill": true,
+    "modelId": true,
+    "host": true,
+    "model": true,
+    "modelVersion": true,
+    "adapterVersion": true,
+    "judgeModelId": true,
+    "judgeHost": true,
+    "judgeModel": true,
+    "judgeModelVersion": true,
+    "judgeAdapterVersion": true,
+    "gitRevision": true,
+    "companionSkills": true,
+    "companionRevisions": true,
+    "caseSetDigest": true,
+    "caseIds": true,
+    "runKeys": true,
+    "runCount": true,
+    "taskSamples": true,
+    "invalidRunSamples": true,
+    "validUnseenSamples": true,
+    "metricFamilies": true
+  }
+}

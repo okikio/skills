@@ -1,0 +1,58 @@
+--- a/filter.test.ts
++++ b/filter.test.ts
+@@ -1,10 +1,41 @@
+ import { describe, it } from "node:test";
+ import { deepStrictEqual } from "node:assert/strict";
+ // @deno-types="./vendor/types/index.d.ts"
+-import { createRoot } from "./vendor/solid.js";
++import { createRoot, createSignal } from "./vendor/solid.js";
+ import * as filter from "./filter.ts";
+ 
+ describe("filter", () => {
++  it("updates rows when parent query and items change", () => {
++    createRoot((dispose) => {
++      try {
++        const [items, setItems] = createSignal(["alpha", "beta"]);
++        const [query, setQuery] = createSignal("alpha");
++        const rows = filter.createFilter({
++          get items() {
++            return items();
++          },
++          get query() {
++            return query();
++          },
++        });
++
++        deepStrictEqual(rows(), ["alpha"]);
++        setQuery("beta");
++        deepStrictEqual(rows(), ["beta"]);
++        setItems(["beta-2", "gamma"]);
++        deepStrictEqual(rows(), ["beta-2"]);
++        setQuery("missing");
++        deepStrictEqual(rows(), []);
++        setQuery("");
++        deepStrictEqual(rows(), ["beta-2", "gamma"]);
++        setItems([]);
++        deepStrictEqual(rows(), []);
++      } finally {
++        dispose();
++      }
++    });
++  });
++
+   it("shows matching initial rows", () => {
+     createRoot((dispose) => {
+       try {
+--- a/filter.ts
++++ b/filter.ts
+@@ -8,6 +8,8 @@
+ 
+ /** Return visible rows for the current parent-provided state. */
+ export function createFilter(props: FilterPropsType): () => readonly string[] {
+-  const { items, query } = props;
+-  return createMemo(() => items.filter((item) => item.includes(query)));
++  return createMemo(() => {
++    const { items, query } = props;
++    return items.filter((item) => item.includes(query));
++  });
+ }

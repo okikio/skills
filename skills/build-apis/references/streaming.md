@@ -1,5 +1,15 @@
 # SSE and streaming API contracts
 
+## Current utility scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts and read the
+service reference for definitions, compilation, and Fetch runtime ownership.
+The rules below apply to the selected implementation, not a required app layout.
+Hono validation examples apply only to a Hono-owned validation path; compiled
+services supply validated `input` and their own rejection contract. Historical
+sources establish their dated observations, not current exports or defects.
+
+
 ## Contents
 
 - [When SSE fits](#when-sse-fits)

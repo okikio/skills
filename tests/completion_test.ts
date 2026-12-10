@@ -4,8 +4,8 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   CapabilityRegistrySchema,
-  type EvalCaseType,
   EvalCaseFileSchema,
+  type EvalCaseType,
   SourceRegistrySchema,
 } from "../src/corpus.ts";
 import { walkFiles } from "../src/files.ts";
@@ -13,23 +13,25 @@ import { walkFiles } from "../src/files.ts";
 /** Repository root used to compare skill references with the evaluation ledger. */
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** Return every shipped reference as `<skill>/references/<path>.md`. */
+/** Return every shipped operational reference and portable guide copy. */
 async function getReferences(): Promise<string[]> {
   const references: string[] = [];
   for await (const skill of Deno.readDir(join(root, "skills"))) {
     if (!skill.isDirectory) continue;
-    const directory = join(root, "skills", skill.name, "references");
-    try {
-      for await (const path of walkFiles(directory)) {
-        if (!path.endsWith(".md")) continue;
-        const reference = relative(
-          join(root, "skills", skill.name),
-          path,
-        );
-        references.push(`${skill.name}/${reference}`);
+    for (const folder of ["references", "guides"]) {
+      const directory = join(root, "skills", skill.name, folder);
+      try {
+        for await (const path of walkFiles(directory)) {
+          if (!path.endsWith(".md")) continue;
+          const reference = relative(
+            join(root, "skills", skill.name),
+            path,
+          );
+          references.push(`${skill.name}/${reference}`);
+        }
+      } catch (error) {
+        if (!(error instanceof Deno.errors.NotFound)) throw error;
       }
-    } catch (error) {
-      if (!(error instanceof Deno.errors.NotFound)) throw error;
     }
   }
   return references.sort();
@@ -70,19 +72,20 @@ describe("skill completion contract", () => {
     expect(await getReferences()).toEqual([...mapped].sort());
     expect(
       capabilities.capabilities.every((capability) =>
-        capability.sourceIds.every((source) => knownSources.has(source))
+        capability.sourceIds.every((source) =>
+          knownSources.has(source.split(":")[0])
+        )
       ),
     ).toBe(true);
   });
 
-  it("gives every capability train, seen, and held-out evidence", async () => {
+  it("gives every routed resource train, seen, and held-out evidence", async () => {
     const capabilities = CapabilityRegistrySchema.parse(
       JSON.parse(
         await Deno.readTextFile(join(root, "evals", "capabilities.json")),
       ),
     );
     const cases = await getCases();
-    const casesById = new Map(cases.map((item) => [item.id, item]));
     const heldOut = new Set([
       "valid-unseen",
       "transfer",
@@ -92,7 +95,11 @@ describe("skill completion contract", () => {
 
     for (const capability of capabilities.capabilities) {
       const splits = new Set<EvalCaseType["split"] | undefined>(
-        capability.evalIds.map((id) => casesById.get(id)?.split),
+        cases.filter((item) =>
+          item.requiredReferences.includes(
+            `${capability.skill}/${capability.reference}`,
+          )
+        ).map((item) => item.split),
       );
       expect(splits.has("train"), capability.id).toBe(true);
       expect(splits.has("valid-seen"), capability.id).toBe(true);

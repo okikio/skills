@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "fixture": "utility-remediation-service-train",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "a34a0ae3d44403ff04bd8e83c3f71dce6ab915a8fb2d8e5973222e4dc38a5077",
+        "provenance.json": "8489826cc494e0d35528d0ac30e0260af66da3a3aedd40a91f9610eb524d1025",
+        "upstream/packages/server/gateway/mod.ts": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97",
+        "upstream/packages/server/package.json": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699",
+        "upstream/packages/server/problems.ts": "3386505973b9ff8c157870042af0d78691a0dbdb8118653972aee6d93fbe43f2",
+        "upstream/packages/server/service/compile.ts-excerpt.txt": "f36ef98bb4166a4d470beeb0c96207043f04b93e427a692d4219ee175593440a",
+        "upstream/packages/server/service/mod.ts": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643",
+        "upstream/packages/server/service/runtime.ts-excerpt.txt": "c0b8b675d579a28f5d3226194890705e378058a313684e8381ff4beaf3e30793",
+        "verify.mjs": "9af5940113c7b57676a96c2ad1c78ee28f6669b7f2f73cf23397325638cc67c1"
+      }
+    },
+    {
+      "fixture": "utility-remediation-service-valid-seen",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "4165d543398ce10935a6d00f7ae6fd91f6783ca5c18b7d193e4f844415a97425",
+        "provenance.json": "8489826cc494e0d35528d0ac30e0260af66da3a3aedd40a91f9610eb524d1025",
+        "upstream/packages/server/gateway/mod.ts": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97",
+        "upstream/packages/server/package.json": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699",
+        "upstream/packages/server/problems.ts": "3386505973b9ff8c157870042af0d78691a0dbdb8118653972aee6d93fbe43f2",
+        "upstream/packages/server/service/compile.ts-excerpt.txt": "f36ef98bb4166a4d470beeb0c96207043f04b93e427a692d4219ee175593440a",
+        "upstream/packages/server/service/mod.ts": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643",
+        "upstream/packages/server/service/runtime.ts-excerpt.txt": "c0b8b675d579a28f5d3226194890705e378058a313684e8381ff4beaf3e30793",
+        "verify.mjs": "5556adfc22b14985572c61e19c1e6723f13c9da0f35b3c08ab471af602e37c91"
+      }
+    },
+    {
+      "fixture": "utility-remediation-service-heldout",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "7fce3aab6c0929569d0a87339ed13d39337c6549f2193a967e7efe11713f174f",
+        "provenance.json": "8489826cc494e0d35528d0ac30e0260af66da3a3aedd40a91f9610eb524d1025",
+        "upstream/packages/server/gateway/mod.ts": "066862552b6287ff841750937d347cc809f23dce7ce4d555d3fb2e14eea66f97",
+        "upstream/packages/server/package.json": "dca88b15f9fedb824f6c8ca55b3644e1205faad92f96efdfdcc4ba593a6c9699",
+        "upstream/packages/server/problems.ts": "3386505973b9ff8c157870042af0d78691a0dbdb8118653972aee6d93fbe43f2",
+        "upstream/packages/server/service/compile.ts-excerpt.txt": "f36ef98bb4166a4d470beeb0c96207043f04b93e427a692d4219ee175593440a",
+        "upstream/packages/server/service/mod.ts": "ee4b81be73837bcecb3211032cb76f32c743f8446660d501fa9e7aab880e6643",
+        "upstream/packages/server/service/runtime.ts-excerpt.txt": "c0b8b675d579a28f5d3226194890705e378058a313684e8381ff4beaf3e30793",
+        "verify.mjs": "f26890e84d009cc7ba32b3e8c5007c1d17853f3dd4a74c109797343d957aa39d"
+      }
+    },
+    {
+      "fixture": "utility-remediation-package-train",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "6b1a35b3b497818525fc748e887d1e94eb40d05b1f8cef654789e1e2cfa343cf",
+        "provenance.json": "1f1030b1126847c1ae279331e575da494b54b323b67dbc07826b093533725f82",
+        "upstream/deno.jsonc": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c",
+        "upstream/docs/packaging.md-excerpt.txt": "b3e6914ee941f0b8bef5d1691d0588db00adba9d20c549d81e03ff2d66611ae5",
+        "upstream/package.json": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b",
+        "upstream/packages/csv/mod.ts": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd",
+        "upstream/packages/csv/package.json": "5f62dd41a2c5b6c3302b039555e0a838aba9f078d91821aa0eb5f541325ce5ae",
+        "upstream/packages/utils/mod.ts": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366",
+        "upstream/packages/utils/package.json": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1",
+        "upstream/tools/typecheck.ts": "771facbce188db4d0698ba2cf502d768c83f25c5a0af949dcdaaf2dd6f61ad9e",
+        "verify.mjs": "12c61492be74fbd281c5840c7bdae9260f8f517a89e218c8341f4d185f923af2"
+      }
+    },
+    {
+      "fixture": "utility-remediation-package-valid-seen",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "0d6b9dbc4cd18956cc55f1d9a87514340aa3aa634b5dc2ed109a31b23790345c",
+        "provenance.json": "1f1030b1126847c1ae279331e575da494b54b323b67dbc07826b093533725f82",
+        "upstream/deno.jsonc": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c",
+        "upstream/docs/packaging.md-excerpt.txt": "b3e6914ee941f0b8bef5d1691d0588db00adba9d20c549d81e03ff2d66611ae5",
+        "upstream/package.json": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b",
+        "upstream/packages/csv/mod.ts": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd",
+        "upstream/packages/csv/package.json": "5f62dd41a2c5b6c3302b039555e0a838aba9f078d91821aa0eb5f541325ce5ae",
+        "upstream/packages/utils/mod.ts": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366",
+        "upstream/packages/utils/package.json": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1",
+        "upstream/tools/typecheck.ts": "771facbce188db4d0698ba2cf502d768c83f25c5a0af949dcdaaf2dd6f61ad9e",
+        "verify.mjs": "881e0c3efb7db087c449a78a7399f2c8efe345177041a91ea84e5f18943713fd"
+      }
+    },
+    {
+      "fixture": "utility-remediation-package-heldout",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "ad272a47b992ab5638f7cad6098c6a9799c2cbec14a71e6577a8937e87d49dbe",
+        "provenance.json": "1f1030b1126847c1ae279331e575da494b54b323b67dbc07826b093533725f82",
+        "upstream/deno.jsonc": "29ad7f669b91e736be960396f218f796f14cf6eccf397f1617cf49b4a8e52e7c",
+        "upstream/docs/packaging.md-excerpt.txt": "b3e6914ee941f0b8bef5d1691d0588db00adba9d20c549d81e03ff2d66611ae5",
+        "upstream/package.json": "aaa99e6f559caf96656d6d40bdd4ee554efc38bb8bb0314f742b39d719dea13b",
+        "upstream/packages/csv/mod.ts": "b1cae48d221c6870e49253da1c3af1214ce3aa062f04a30520ebdfb2ac7d88cd",
+        "upstream/packages/csv/package.json": "5f62dd41a2c5b6c3302b039555e0a838aba9f078d91821aa0eb5f541325ce5ae",
+        "upstream/packages/utils/mod.ts": "ee813cacd35b3dcf0b2dc0ef9abcf7dec7981e915e1a877d7d12e770d0c2b366",
+        "upstream/packages/utils/package.json": "4dea22e58c7f4fb43a13fa71778c69da85e81184a5ae3234688b137c5cfed5a1",
+        "upstream/tools/typecheck.ts": "771facbce188db4d0698ba2cf502d768c83f25c5a0af949dcdaaf2dd6f61ad9e",
+        "verify.mjs": "afcdcf0359a6c8b1f875af2fca4ce78ac6091bf2db26bc83779b5874a4e86694"
+      }
+    },
+    {
+      "fixture": "utility-remediation-workflow-train",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "b3832ab8e3210304ff14003bad51172f442e2121809e45599191690b4d1f5808",
+        "provenance.json": "6768cfa79834adee5d477dfe90656af87040cac5d688f06dd6b5adaa11b905f8",
+        "upstream/packages/task/mod.ts": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567",
+        "upstream/packages/workflow/README.md-excerpt.txt": "0a1a7c87240d735041a259dbdb510907c6a3ea74ef2bcca8ad0ae02efef38d63",
+        "upstream/packages/workflow/mod.ts": "1ea91d29bdae616ef3721f4334d9edb7b9a59c2f0dd92bec6c95aee031f4421f",
+        "upstream/packages/workflow/package.json": "c62b13c2129aab1556b897dc74624aa61781e583d96de4292996a6110362819c",
+        "verify.mjs": "4aa6e053e60a700bd6c7a5216c141f5a84a4cc5109aa4de3acb2bec19780725c"
+      }
+    },
+    {
+      "fixture": "utility-remediation-workflow-valid-seen",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "058b3039f2a6f777c7912203e18d11c207f1117b0b9f1cf8f080285387377a6b",
+        "provenance.json": "6768cfa79834adee5d477dfe90656af87040cac5d688f06dd6b5adaa11b905f8",
+        "upstream/packages/task/mod.ts": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567",
+        "upstream/packages/workflow/README.md-excerpt.txt": "0a1a7c87240d735041a259dbdb510907c6a3ea74ef2bcca8ad0ae02efef38d63",
+        "upstream/packages/workflow/mod.ts": "1ea91d29bdae616ef3721f4334d9edb7b9a59c2f0dd92bec6c95aee031f4421f",
+        "upstream/packages/workflow/package.json": "c62b13c2129aab1556b897dc74624aa61781e583d96de4292996a6110362819c",
+        "verify.mjs": "90fb3b7a9085cc892bbdcdb1d38d7450518b18aeefed1349d96ebccbab5cfbe0"
+      }
+    },
+    {
+      "fixture": "utility-remediation-workflow-heldout",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "c9d5092ff4fadea230a71796a52f6ef0379c78742f42dde63f77ef2e174545b2",
+        "provenance.json": "6768cfa79834adee5d477dfe90656af87040cac5d688f06dd6b5adaa11b905f8",
+        "upstream/packages/task/mod.ts": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567",
+        "upstream/packages/workflow/README.md-excerpt.txt": "0a1a7c87240d735041a259dbdb510907c6a3ea74ef2bcca8ad0ae02efef38d63",
+        "upstream/packages/workflow/mod.ts": "1ea91d29bdae616ef3721f4334d9edb7b9a59c2f0dd92bec6c95aee031f4421f",
+        "upstream/packages/workflow/package.json": "c62b13c2129aab1556b897dc74624aa61781e583d96de4292996a6110362819c",
+        "verify.mjs": "5b93127e5945f758ee287cba00fd68979359e5fb5e2e985fbfdd69a46788e46d"
+      }
+    },
+    {
+      "fixture": "utility-remediation-query-train",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "e9d6779392c4a382b37eaa21885a26aa1c8ce1976318e0477a7a76095d8a5c2b",
+        "provenance.json": "bfaf4fe859967c2e81ad48d41242925565a5b2849ed36f738c5b388ba07c05f6",
+        "upstream/packages/query/mod.ts": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2",
+        "upstream/packages/query/package.json": "f0d2d6dce8f4f08a0ba71f7c6508b4fd79683448e65306441b02061b6ffeed22",
+        "verify.mjs": "5db88a53fb43f5c1c89090e8f4add6fd476544cdee2a0266f96c26e37ccf65e4"
+      }
+    },
+    {
+      "fixture": "utility-remediation-query-valid-seen",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "3398fd11f64b47b606bc1d51848db3300a5eac5520c1bb9cfe557dea60ffb2e8",
+        "provenance.json": "bfaf4fe859967c2e81ad48d41242925565a5b2849ed36f738c5b388ba07c05f6",
+        "upstream/packages/query/mod.ts": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2",
+        "upstream/packages/query/package.json": "f0d2d6dce8f4f08a0ba71f7c6508b4fd79683448e65306441b02061b6ffeed22",
+        "verify.mjs": "b58bc451a496abcab500cfcedcfa5e8489fe85f049e084d8966e63c66b6e361a"
+      }
+    },
+    {
+      "fixture": "utility-remediation-query-heldout",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "a249a3ffe5483c187bb51031112ab9a95e720b4d0c99fb964046c0f396ee738d",
+        "provenance.json": "bfaf4fe859967c2e81ad48d41242925565a5b2849ed36f738c5b388ba07c05f6",
+        "upstream/packages/query/mod.ts": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2",
+        "upstream/packages/query/package.json": "f0d2d6dce8f4f08a0ba71f7c6508b4fd79683448e65306441b02061b6ffeed22",
+        "verify.mjs": "dfc8ba65c758d5e5b2a27b7b56e9d8b0c67353f61d6e8f0558ea6d7a4235289e"
+      }
+    },
+    {
+      "fixture": "utility-remediation-database-train",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "a9d44426110b1d9a20ea52ab14125268c017ea87cf018653087821b1ef6f95b4",
+        "provenance.json": "4d9810961e5100eeafa842711f65322f4f2e42880685b5ead6ed27e4f2a358cc",
+        "upstream/packages/query/mod.ts": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2",
+        "upstream/packages/task/mod.ts": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567",
+        "verify.mjs": "424805d5443d218570a0fe775fe75aa704f007e5e581096b4731006d3b5d09e5"
+      }
+    },
+    {
+      "fixture": "utility-remediation-database-valid-seen",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "0d90feaced8dee92ddf3e9bc7241bc5b059f6957fb0761ff0c1926ae0e8dfb7a",
+        "provenance.json": "4d9810961e5100eeafa842711f65322f4f2e42880685b5ead6ed27e4f2a358cc",
+        "upstream/packages/query/mod.ts": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2",
+        "upstream/packages/task/mod.ts": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567",
+        "verify.mjs": "6b6e90b8d74387dfc7cea3e24c765c5c3e051a61df3d8a7ca4e4e81325425f5b"
+      }
+    },
+    {
+      "fixture": "utility-remediation-database-heldout",
+      "files": {
+        "README.md": "0e6ce7a2b8a896b04e5f189d1b9adf86661f7d29a882ee34bcaf9ebf3860986c",
+        "deno.json": "6b165a6ae4e4186759cb766b5eb20c9ce42ce469641df9deac4cfdd598e637ef",
+        "proposal.md": "33889395fb48d655e45e05944d27af7750ff1977dee131d3eef8d85357006f4d",
+        "provenance.json": "4d9810961e5100eeafa842711f65322f4f2e42880685b5ead6ed27e4f2a358cc",
+        "upstream/packages/query/mod.ts": "f4a52f552ccaef46bf9dbc8459450ea0fcda7d22544f6e312c4b5cc4e116c3f2",
+        "upstream/packages/task/mod.ts": "e84cfae470df9befdf4747bce5c12a9f233c37d5b03fafb2a5ae0a1f8e8b2567",
+        "verify.mjs": "61c5dd98b2359c9ea48447b9033a27e359e6aedcee0f89feea882cf50e0676b7"
+      }
+    },
+    {
+      "fixture": "utility-remediation-runtime-train",
+      "files": {
+        "README.md": "e7592e8689b0dc9c1c3fdde7d1d65f8ecf7517706db9d22b9edb084b71784acd",
+        "deno.json": "6d98268ae6dfdd72e4efe1f0f5d7aac55f8504ff2d56bf7bf1b8c106da6f0c1c",
+        "hosts/node.mjs": "700faa13ee4a9aee3a9a9841907086db036493d98d10f34df58093037ff49b48",
+        "package.json": "9fde237be8a69a19fb8da710dbd5384732f970303ab0edd720dc6508f34d9f13",
+        "proposal.md": "64cb0e1b82ba3de11b1cd6d63de90a111bda52a564c3fbb1fcac3d223e9c84c6",
+        "provenance.json": "ed01f4ad7a459c7579a71cf1c69bc1835741f56fc1b97f2f16829aa00f16c6ae",
+        "src/identity.ts": "aea975e1c317c5574c4ebed3ca0b2218df7bddeba27275eec210daa88eab8421",
+        "src/location.ts": "e79b4a4ec1450cd7b2f9410c345b0411b945fabb0bf782e94ca0d369d8b8843f",
+        "src/settings.ts": "dadd6d2094b7677015206aaca7f021643c9e29b360ce9014d036786647c336a3",
+        "src/token.ts": "526c08326a63b30c7dd8439055bf014714b9aa96b03a7d648528c1026307f626",
+        "tests/contract.test.mjs": "2660256796bae7b5613af0b61b535bcaafb672595195ce89a096fa870955bac5",
+        "upstream/packages/env/mod.ts": "a03a334b51182384dbff259187c764fb1eb28cfbc20ab886c2afd8abe53c1e81",
+        "upstream/packages/env/package.json": "c67083c7de960d8b931447938f950dd2716d22ca362d11e726f559e3f5fdcb7e",
+        "upstream/packages/env/source.ts": "a73c6732b959dae553c7152e85669f66a9b17e6c0a09a41f66ba1df332a2512e",
+        "utils/env.ts": "a1a502840250897f701f27f2cdfe9a178e6926e89845398bf5940ea70c00e2c3",
+        "verify.mjs": "705fac96cad6d05996a31649b687058cb2206ed9eab6f25500a740f692c89f27"
+      }
+    },
+    {
+      "fixture": "utility-remediation-runtime-valid-seen",
+      "files": {
+        "README.md": "e7592e8689b0dc9c1c3fdde7d1d65f8ecf7517706db9d22b9edb084b71784acd",
+        "hosts/node.mjs": "700faa13ee4a9aee3a9a9841907086db036493d98d10f34df58093037ff49b48",
+        "package.json": "854a2bbe3204134b3fb8a3f5dc55cfcf49cad57d2aac08bd682cfad997696f80",
+        "proposal.md": "29d71f1863334451bf5264f154e8d371d32c46d26917fa14ffd3742723deb1f0",
+        "provenance.json": "ed01f4ad7a459c7579a71cf1c69bc1835741f56fc1b97f2f16829aa00f16c6ae",
+        "src/identity.ts": "88b838d956826c04f508de7b479662ca83d6d2de10d4f50d955ac02ea59cdb2e",
+        "src/location.ts": "44e3be79b059182e860a5d2d2c3122808261759bb43678a7107e21e379912969",
+        "src/settings.ts": "0d921ea390bb66a6269205cf143c4d59fcfa19f1283afac635960f0942b68986",
+        "src/token.ts": "bbeb1d64e7b085bebc8a74f2d23043365ece515ac8e7a610fcba521fb45d5220",
+        "tests/contract.test.mjs": "2660256796bae7b5613af0b61b535bcaafb672595195ce89a096fa870955bac5",
+        "upstream/packages/env/mod.ts": "a03a334b51182384dbff259187c764fb1eb28cfbc20ab886c2afd8abe53c1e81",
+        "upstream/packages/env/package.json": "c67083c7de960d8b931447938f950dd2716d22ca362d11e726f559e3f5fdcb7e",
+        "upstream/packages/env/source.ts": "a73c6732b959dae553c7152e85669f66a9b17e6c0a09a41f66ba1df332a2512e",
+        "utils/env.ts": "a1a502840250897f701f27f2cdfe9a178e6926e89845398bf5940ea70c00e2c3",
+        "verify.mjs": "2608644050f31c27a551dc2e63601b46ec84adbaea58687505079de517d63f85"
+      }
+    },
+    {
+      "fixture": "utility-remediation-runtime-heldout",
+      "files": {
+        "README.md": "e7592e8689b0dc9c1c3fdde7d1d65f8ecf7517706db9d22b9edb084b71784acd",
+        "hosts/node.mjs": "700faa13ee4a9aee3a9a9841907086db036493d98d10f34df58093037ff49b48",
+        "package.json": "854a2bbe3204134b3fb8a3f5dc55cfcf49cad57d2aac08bd682cfad997696f80",
+        "proposal.md": "c2ee55f23ba1dfe2a77ffd7c2c2f0dd1f2bbb22663a3e2a8c50af1c8572870be",
+        "provenance.json": "ed01f4ad7a459c7579a71cf1c69bc1835741f56fc1b97f2f16829aa00f16c6ae",
+        "src/identity.ts": "c857df3732007aeca6be8ef34dc1f5be90b1dc80907836da5c8a505f6ee9dc8a",
+        "src/location.ts": "48751ed22d4a6af26dfc5f879ac2a65eb996dead4343eb083f527d9bf35183c1",
+        "src/settings.ts": "8ee79e6bc747cef00010a78cf42482e095edfdcf09eef4ae56676c4f13f9016e",
+        "src/token.ts": "430ce7c193aad1629ec19d554107c5787e0bc8316edb5e460e45b64d400e2a1d",
+        "tests/contract.test.mjs": "2660256796bae7b5613af0b61b535bcaafb672595195ce89a096fa870955bac5",
+        "upstream/packages/env/mod.ts": "a03a334b51182384dbff259187c764fb1eb28cfbc20ab886c2afd8abe53c1e81",
+        "upstream/packages/env/package.json": "c67083c7de960d8b931447938f950dd2716d22ca362d11e726f559e3f5fdcb7e",
+        "upstream/packages/env/source.ts": "a73c6732b959dae553c7152e85669f66a9b17e6c0a09a41f66ba1df332a2512e",
+        "utils/env.ts": "a1a502840250897f701f27f2cdfe9a178e6926e89845398bf5940ea70c00e2c3",
+        "verify.mjs": "347ea47c767156d91b439143452eb69f19f1efe1c8f057e80d41bb66fa57862b"
+      }
+    }
+  ]
+}

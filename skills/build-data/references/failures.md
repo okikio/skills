@@ -1,5 +1,15 @@
 # Data-system failure diagnosis and recovery
 
+## Snapshot scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+local Task control, recorded workflow instructions, and durable external
+execution have distinct owners and guarantees. Inspect the selected package and
+adapter; apply transaction, authorization, and recovery criteria to the actual
+claim. Dated application observations do not establish current package defects,
+public exports, required folder layouts, or a need for a workflow engine.
+
+
 Use this reference when a data system is wrong, stale, incomplete, slow, leaking scope, or unrecoverable. Diagnose the violated owner/commit contract before adding retries or another abstraction. A green typecheck or completed process is not evidence that data committed correctly.
 
 ## Contents

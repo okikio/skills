@@ -1,5 +1,15 @@
 # Workers, queues, schedules, waits, and flow control
 
+## Snapshot scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts. Query parsing,
+local Task control, recorded workflow instructions, and durable external
+execution have distinct owners and guarantees. Inspect the selected package and
+adapter; apply transaction, authorization, and recovery criteria to the actual
+claim. Dated application observations do not establish current package defects,
+public exports, required folder layouts, or a need for a workflow engine.
+
+
 ## Contents
 
 - [Worker process contract](#worker-process-contract)

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "guides": [
+    {
+      "file": "applying-standards.md",
+      "sourceId": "guide-applying-standards",
+      "uses": [
+        {
+          "skill": "build-apis",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-clis",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-data",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-devtools",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-libraries",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-sites",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-web",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-web-apps",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "build-workflows",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "deliver-software",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "deno-software",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "design-interfaces",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "explore-ecosystems",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        },
+        {
+          "skill": "use-okikio",
+          "when": "At task selection, to compose affected owners and apply conventions by purpose."
+        }
+      ]
+    },
+    {
+      "file": "cli-guidelines-audit-and-expansion.md",
+      "sourceId": "guide-cli-guidelines-audit-and-expansion",
+      "uses": [
+        {
+          "skill": "build-clis",
+          "when": "For a CLI product audit spanning language, human/automation behavior, and installed artifacts."
+        }
+      ]
+    },
+    {
+      "file": "code-formatting-guide.md",
+      "sourceId": "guide-code-formatting-guide",
+      "uses": [
+        {
+          "skill": "deliver-software",
+          "when": "When local code layout needs a judgment beyond the configured formatter."
+        }
+      ]
+    },
+    {
+      "file": "engineering-standards.md",
+      "sourceId": "guide-engineering-standards",
+      "uses": [
+        {
+          "skill": "build-clis",
+          "when": "For detailed engineering conventions when the delivery skill is absent."
+        },
+        {
+          "skill": "build-libraries",
+          "when": "For detailed engineering conventions when the delivery skill is absent."
+        },
+        {
+          "skill": "deliver-software",
+          "when": "For detailed standards rationale beyond the compact base and standards references."
+        },
+        {
+          "skill": "design-interfaces",
+          "when": "For deeper code/documentation conventions when implementation lacks the delivery owner."
+        }
+      ]
+    },
+    {
+      "file": "how-to-justify-decisions-properly.md",
+      "sourceId": "guide-how-to-justify-decisions-properly",
+      "uses": [
+        {
+          "skill": "deliver-software",
+          "when": "When a material design decision needs alternatives, costs, assumptions, and defeaters."
+        }
+      ]
+    },
+    {
+      "file": "library-first-architecture-guidebook.md",
+      "sourceId": "guide-library-first-architecture-guidebook",
+      "uses": [
+        {
+          "skill": "build-libraries",
+          "when": "For deep consumer-first composition, data shape, ownership, selective adoption, or recovery design."
+        }
+      ]
+    },
+    {
+      "file": "naming-and-folder-structure-guide.md",
+      "sourceId": "guide-naming-and-folder-structure-guide",
+      "uses": [
+        {
+          "skill": "deliver-software",
+          "when": "When API naming or folder ownership remains ambiguous after inspecting consumers."
+        }
+      ]
+    },
+    {
+      "file": "prd-guide.md",
+      "sourceId": "guide-prd-guide",
+      "uses": [
+        {
+          "skill": "deliver-software",
+          "when": "When product scope, audience, non-goals, or success needs a durable specification."
+        },
+        {
+          "skill": "design-interfaces",
+          "when": "When user problem, audience, product scope, or success needs a specification."
+        }
+      ]
+    },
+    {
+      "file": "writing-technical-docs-in-plain-english-handbook.md",
+      "sourceId": "guide-writing-technical-docs-in-plain-english-handbook",
+      "uses": [
+        {
+          "skill": "deliver-software",
+          "when": "For substantial document structure, first-reader product and system context in PRs, or the controlled STE mode only when explicitly selected."
+        }
+      ]
+    },
+    {
+      "file": "readability-and-ownership.md",
+      "sourceId": "guide-readability-and-ownership",
+      "uses": [
+        {
+          "skill": "deliver-software",
+          "when": "When planning or reviewing substantial work for reader comprehension, maintenance, sharing, and connected customer, user, and system flows."
+        }
+      ]
+    }
+  ]
+}

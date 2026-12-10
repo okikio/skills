@@ -1,0 +1,24 @@
+{
+  "inspectedDate": "2026-10-14",
+  "repository": "/Users/okikio/Other/Code/utils",
+  "files": [
+    {
+      "path": "upstream/packages/env/source.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/env/source.ts",
+      "sourceSha256": "a73c6732b959dae553c7152e85669f66a9b17e6c0a09a41f66ba1df332a2512e",
+      "sha256": "a73c6732b959dae553c7152e85669f66a9b17e6c0a09a41f66ba1df332a2512e"
+    },
+    {
+      "path": "upstream/packages/env/mod.ts",
+      "source": "/Users/okikio/Other/Code/utils/packages/env/mod.ts",
+      "sourceSha256": "a03a334b51182384dbff259187c764fb1eb28cfbc20ab886c2afd8abe53c1e81",
+      "sha256": "a03a334b51182384dbff259187c764fb1eb28cfbc20ab886c2afd8abe53c1e81"
+    },
+    {
+      "path": "upstream/packages/env/package.json",
+      "source": "/Users/okikio/Other/Code/utils/packages/env/package.json",
+      "sourceSha256": "c67083c7de960d8b931447938f950dd2716d22ca362d11e726f559e3f5fdcb7e",
+      "sha256": "c67083c7de960d8b931447938f950dd2716d22ca362d11e726f559e3f5fdcb7e"
+    }
+  ]
+}

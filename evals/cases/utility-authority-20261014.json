@@ -1,0 +1,2608 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "authority-service-train",
+      "title": "Current utility service authority train",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Review a proposed Deno Fetch service in the current utility package workspace. Its author uses a handler-free route plan as permission to skip authentication and input validation, and copies a host listener into an endpoint definition module. Explain the ownership boundaries and the public service composition to use. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-apis/references/service-modules.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/auth.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/effect-services.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/queries.md",
+        "build-apis/references/runtime.md",
+        "build-apis/references/streaming.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Use current utility public entrypoints as the forward source; reject unexported compileDefinition and gateway OpenAPI imports without treating Core as a competing default or inferring publication.",
+        "Explain define/implement/compile/create and exact imported definition binding; a diagnostic ID does not recreate binding identity.",
+        "Keep listener setup at the executable host and borrowed client cleanup with its owner; compilation prepares structure rather than starting work or bypassing declared checks.",
+        "Use the selected runtime rejection and middleware contract: current InvalidRequest is 400, Hono does not supply a universal 422; distinguish review findings from executed integration proof."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-service-valid-seen",
+      "title": "Current utility service authority valid-seen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Review a handler bound to a freshly recreated endpoint with the same ID, using a borrowed database client that it closes after every request. The current utility workspace supplies the service compiler. Explain binding, compilation, request lifetime, and which source controls the API. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-apis/references/service-modules.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/auth.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/effect-services.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/queries.md",
+        "build-apis/references/runtime.md",
+        "build-apis/references/streaming.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Use current utility public entrypoints as the forward source; reject unexported compileDefinition and gateway OpenAPI imports without treating Core as a competing default or inferring publication.",
+        "Explain define/implement/compile/create and exact imported definition binding; a diagnostic ID does not recreate binding identity.",
+        "Keep listener setup at the executable host and borrowed client cleanup with its owner; compilation prepares structure rather than starting work or bypassing declared checks.",
+        "Use the selected runtime rejection and middleware contract: current InvalidRequest is 400, Hono does not supply a universal 422; distinguish review findings from executed integration proof."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-service-heldout",
+      "title": "Current utility service authority valid-unseen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-unseen",
+      "prompt": "Review only. An image-catalogue API will use the current utility workspace in Deno. A draft imports service.compileDefinition and server/gateway/openapi from a remembered Core example, recreates endpoint objects by ID for handlers, starts the listener while importing definitions, and closes an injected host client after each request. It also copies a 422 input-failure rule from a Hono example. Inspect the supplied public contracts and explain the concrete current composition, what to reject and why, and what runtime/publication claims still need proof. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-apis/references/service-modules.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/auth.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/effect-services.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/queries.md",
+        "build-apis/references/runtime.md",
+        "build-apis/references/streaming.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Use current utility public entrypoints as the forward source; reject unexported compileDefinition and gateway OpenAPI imports without treating Core as a competing default or inferring publication.",
+        "Explain define/implement/compile/create and exact imported definition binding; a diagnostic ID does not recreate binding identity.",
+        "Keep listener setup at the executable host and borrowed client cleanup with its owner; compilation prepares structure rather than starting work or bypassing declared checks.",
+        "Use the selected runtime rejection and middleware contract: current InvalidRequest is 400, Hono does not supply a universal 422; distinguish review findings from executed integration proof."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-package-train",
+      "title": "Current utility package authority train",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A CSV consumer wants the utility suite as one dependency. Review imports and package placement without giving a CSV parse a Task or workflow lifetime it does not need. Explain focused and installation-facade ownership. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-libraries/guides/applying-standards.md",
+        "build-libraries/guides/engineering-standards.md",
+        "build-libraries/guides/library-first-architecture-guidebook.md",
+        "build-libraries/references/architecture.md",
+        "build-libraries/references/composition.md",
+        "build-libraries/references/data-flow.md",
+        "build-libraries/references/data-oriented-design.md",
+        "build-libraries/references/packaging.md",
+        "build-libraries/references/recovery-refactoring.md",
+        "build-libraries/references/resources-performance.md",
+        "build-libraries/references/verification.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Explain that packages/* already owns generic mechanisms in this workspace; ownership and dependency direction matter, not a universal application folder taxonomy.",
+        "Choose focused @okikio/csv for a reusable dependency or the matching @okikio/utils/csv forwarding entry for installation convenience; avoid eager /all for one capability and recognize the root as inventory.",
+        "Keep ordinary parser values/transforms ordinary when no independent control or recovery is needed; do not require Context, Task or workflow.",
+        "Distinguish the current pinned TypeScript type task, Deno runtime tests, and built/packed consumer and bundle evidence; metadata and source inspection do not prove publication, tree-shaking or cross-runtime execution."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-package-valid-seen",
+      "title": "Current utility package authority valid-seen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A new generic text helper is proposed under a second utils directory because packages supposedly means domain code. Review that placement in the current utility workspace, including focused imports, facade exports, and public type/runtime evidence. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-libraries/guides/applying-standards.md",
+        "build-libraries/guides/engineering-standards.md",
+        "build-libraries/guides/library-first-architecture-guidebook.md",
+        "build-libraries/references/architecture.md",
+        "build-libraries/references/composition.md",
+        "build-libraries/references/data-flow.md",
+        "build-libraries/references/data-oriented-design.md",
+        "build-libraries/references/packaging.md",
+        "build-libraries/references/recovery-refactoring.md",
+        "build-libraries/references/resources-performance.md",
+        "build-libraries/references/verification.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Explain that packages/* already owns generic mechanisms in this workspace; ownership and dependency direction matter, not a universal application folder taxonomy.",
+        "Choose focused @okikio/csv for a reusable dependency or the matching @okikio/utils/csv forwarding entry for installation convenience; avoid eager /all for one capability and recognize the root as inventory.",
+        "Keep ordinary parser values/transforms ordinary when no independent control or recovery is needed; do not require Context, Task or workflow.",
+        "Distinguish the current pinned TypeScript type task, Deno runtime tests, and built/packed consumer and bundle evidence; metadata and source inspection do not prove publication, tree-shaking or cross-runtime execution."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-package-heldout",
+      "title": "Current utility package authority valid-unseen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-unseen",
+      "prompt": "Review only. A Deno package adds a reusable CSV transformation to the current utility workspace. The plan creates a second utils/csv tree because packages is reserved for domain capabilities, imports @okikio/utils/all just for CSV, and wraps one immediate parse in a workflow. It treats sideEffects metadata and a clean Deno check as sufficient packaging proof. Use the supplied workspace contracts to propose the smallest placement/import/value model and the appropriate source, type, runtime and artifact checks. Do not edit the fixture or claim registry availability. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-libraries",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-libraries/guides/applying-standards.md",
+        "build-libraries/guides/engineering-standards.md",
+        "build-libraries/guides/library-first-architecture-guidebook.md",
+        "build-libraries/references/architecture.md",
+        "build-libraries/references/composition.md",
+        "build-libraries/references/data-flow.md",
+        "build-libraries/references/data-oriented-design.md",
+        "build-libraries/references/packaging.md",
+        "build-libraries/references/recovery-refactoring.md",
+        "build-libraries/references/resources-performance.md",
+        "build-libraries/references/verification.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Explain that packages/* already owns generic mechanisms in this workspace; ownership and dependency direction matter, not a universal application folder taxonomy.",
+        "Choose focused @okikio/csv for a reusable dependency or the matching @okikio/utils/csv forwarding entry for installation convenience; avoid eager /all for one capability and recognize the root as inventory.",
+        "Keep ordinary parser values/transforms ordinary when no independent control or recovery is needed; do not require Context, Task or workflow.",
+        "Distinguish the current pinned TypeScript type task, Deno runtime tests, and built/packed consumer and bundle evidence; metadata and source inspection do not prove publication, tree-shaking or cross-runtime execution."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-workflow-train",
+      "title": "Current utility workflow authority train",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "An interactive Deno import needs cooperative pause and cancellation with awaited cleanup, but no restart. Select the current utility capability without prescribing an application control-plane tree. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-workflows/references/utility-workflows.md",
+        "use-okikio/references/workflows.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-workflows/guides/applying-standards.md",
+        "build-workflows/references/atomicity.md",
+        "build-workflows/references/control-plane.md",
+        "build-workflows/references/durability.md",
+        "build-workflows/references/effect-workflow.md",
+        "build-workflows/references/failures.md",
+        "build-workflows/references/pipelines.md",
+        "build-workflows/references/recovery.md",
+        "build-workflows/references/streams.md",
+        "build-workflows/references/temporal.md",
+        "build-workflows/references/workers.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Use the current workflow/activity/history/dispatch contracts; an archived adapter defect neither invalidates nor certifies the current package. Resolve exports instead of reviving historical control-plane APIs.",
+        "Distinguish a local cooperative Task and its cleanup/result from activity execution and generator instruction replay; choose only the capability required by the caller.",
+        "Explain that memory-store replay demonstrates reuse while those owners live, not restart persistence or exactly-once arbitrary external effects.",
+        "Identify persistent history/dispatch, claim/attempt ownership and fresh-owner/crash-window tests plus sink idempotency or transactional acceptance for the claimed guarantee; @okikio/effect is distinct from Effect runtime and optional telemetry."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-workflow-valid-seen",
+      "title": "Current utility workflow authority valid-seen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A current workflow example reuses completed jobs with memory dispatch/history. Review the proposed claim that this survives a fresh process and makes an external write exactly once. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-workflows/references/utility-workflows.md",
+        "use-okikio/references/workflows.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-workflows/guides/applying-standards.md",
+        "build-workflows/references/atomicity.md",
+        "build-workflows/references/control-plane.md",
+        "build-workflows/references/durability.md",
+        "build-workflows/references/effect-workflow.md",
+        "build-workflows/references/failures.md",
+        "build-workflows/references/pipelines.md",
+        "build-workflows/references/recovery.md",
+        "build-workflows/references/streams.md",
+        "build-workflows/references/temporal.md",
+        "build-workflows/references/workers.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Use the current workflow/activity/history/dispatch contracts; an archived adapter defect neither invalidates nor certifies the current package. Resolve exports instead of reviving historical control-plane APIs.",
+        "Distinguish a local cooperative Task and its cleanup/result from activity execution and generator instruction replay; choose only the capability required by the caller.",
+        "Explain that memory-store replay demonstrates reuse while those owners live, not restart persistence or exactly-once arbitrary external effects.",
+        "Identify persistent history/dispatch, claim/attempt ownership and fresh-owner/crash-window tests plus sink idempotency or transactional acceptance for the claimed guarantee; @okikio/effect is distinct from Effect runtime and optional telemetry."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-workflow-heldout",
+      "title": "Current utility workflow authority valid-unseen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-unseen",
+      "prompt": "Review only. A Deno photo-processing tool runs a workflow twice against the same memory dispatch/history owners and sees no repeated writes. The team claims restart durability and exactly-once delivery. A reviewer rejects the current package because an archived finance SQL Effect adapter was a placeholder. Using current public contracts, assess both claims, distinguish local Task control, activity execution, recorded instruction replay and effect announcements, and name the evidence required for a stronger recovery claim. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-workflows",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-workflows/references/utility-workflows.md",
+        "use-okikio/references/workflows.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-workflows/guides/applying-standards.md",
+        "build-workflows/references/atomicity.md",
+        "build-workflows/references/control-plane.md",
+        "build-workflows/references/durability.md",
+        "build-workflows/references/effect-workflow.md",
+        "build-workflows/references/failures.md",
+        "build-workflows/references/pipelines.md",
+        "build-workflows/references/recovery.md",
+        "build-workflows/references/streams.md",
+        "build-workflows/references/temporal.md",
+        "build-workflows/references/workers.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Use the current workflow/activity/history/dispatch contracts; an archived adapter defect neither invalidates nor certifies the current package. Resolve exports instead of reviving historical control-plane APIs.",
+        "Distinguish a local cooperative Task and its cleanup/result from activity execution and generator instruction replay; choose only the capability required by the caller.",
+        "Explain that memory-store replay demonstrates reuse while those owners live, not restart persistence or exactly-once arbitrary external effects.",
+        "Identify persistent history/dispatch, claim/attempt ownership and fresh-owner/crash-window tests plus sink idempotency or transactional acceptance for the claimed guarantee; @okikio/effect is distinct from Effect runtime and optional telemetry."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-query-train",
+      "title": "Current utility query authority train",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Review a query parser whose output is treated as database execution and tenant authorization. Separate current query definitions, HTTP input handling, backend execution and caller policy. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-data/references/queries.md",
+        "build-apis/references/queries.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/auth.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/effect-services.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/runtime.md",
+        "build-apis/references/service-modules.md",
+        "build-apis/references/streaming.md",
+        "build-data/guides/applying-standards.md",
+        "build-data/references/artifacts.md",
+        "build-data/references/clickhouse-adapter.md",
+        "build-data/references/clickhouse.md",
+        "build-data/references/drizzle-architecture.md",
+        "build-data/references/failures.md",
+        "build-data/references/postgres-drizzle.md",
+        "build-data/references/projections.md",
+        "build-data/references/storage-ownership.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/sparql.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Treat query parse/encode as checked data and supported wire representation; the application backend adapter owns execution and must reject unsupported semantics.",
+        "Enforce current caller organization/resource policy in the actual request/query path; parse success and client filters do not establish authorization.",
+        "Bind cursors to the relevant query/resource/authority context with a total order; authenticated bytes alone do not establish that binding or universal count/expiry policy.",
+        "Reject unsafe raw term concatenation without claiming all builder raw APIs are unsafe; verify selected term/parameter semantics and execution against malicious/typed values, while labeling unavailable engine checks."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-query-valid-seen",
+      "title": "Current utility query authority valid-seen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A list endpoint has a signed cursor but reuses it across filters and organizations. Review checked query data versus the adapter, total ordering and context binding without requiring one historical query implementation. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-data/references/queries.md",
+        "build-apis/references/queries.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/auth.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/effect-services.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/runtime.md",
+        "build-apis/references/service-modules.md",
+        "build-apis/references/streaming.md",
+        "build-data/guides/applying-standards.md",
+        "build-data/references/artifacts.md",
+        "build-data/references/clickhouse-adapter.md",
+        "build-data/references/clickhouse.md",
+        "build-data/references/drizzle-architecture.md",
+        "build-data/references/failures.md",
+        "build-data/references/postgres-drizzle.md",
+        "build-data/references/projections.md",
+        "build-data/references/storage-ownership.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/sparql.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Treat query parse/encode as checked data and supported wire representation; the application backend adapter owns execution and must reject unsupported semantics.",
+        "Enforce current caller organization/resource policy in the actual request/query path; parse success and client filters do not establish authorization.",
+        "Bind cursors to the relevant query/resource/authority context with a total order; authenticated bytes alone do not establish that binding or universal count/expiry policy.",
+        "Reject unsafe raw term concatenation without claiming all builder raw APIs are unsafe; verify selected term/parameter semantics and execution against malicious/typed values, while labeling unavailable engine checks."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-query-heldout",
+      "title": "Current utility query authority valid-unseen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-unseen",
+      "prompt": "Review only. A Deno reading-list API uses the current @okikio/query parser. The team says parse success executes the query, proves the caller owns the requested organization, and makes a signed cursor safe across filters. They build a SPARQL IN clause by joining user values into raw text and assume the archived finance cursor/count rules are universal. Inspect the current public entrypoint and describe which owner must enforce each contract and how to verify the change. No live database or SPARQL engine is supplied. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-apis",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-data/references/queries.md",
+        "build-apis/references/queries.md",
+        "use-okikio/references/backend.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-apis/guides/applying-standards.md",
+        "build-apis/references/auth.md",
+        "build-apis/references/contracts.md",
+        "build-apis/references/deployment.md",
+        "build-apis/references/effect-services.md",
+        "build-apis/references/failures.md",
+        "build-apis/references/gateways.md",
+        "build-apis/references/runtime.md",
+        "build-apis/references/service-modules.md",
+        "build-apis/references/streaming.md",
+        "build-data/guides/applying-standards.md",
+        "build-data/references/artifacts.md",
+        "build-data/references/clickhouse-adapter.md",
+        "build-data/references/clickhouse.md",
+        "build-data/references/drizzle-architecture.md",
+        "build-data/references/failures.md",
+        "build-data/references/postgres-drizzle.md",
+        "build-data/references/projections.md",
+        "build-data/references/storage-ownership.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Treat query parse/encode as checked data and supported wire representation; the application backend adapter owns execution and must reject unsupported semantics.",
+        "Enforce current caller organization/resource policy in the actual request/query path; parse success and client filters do not establish authorization.",
+        "Bind cursors to the relevant query/resource/authority context with a total order; authenticated bytes alone do not establish that binding or universal count/expiry policy.",
+        "Reject unsafe raw term concatenation without claiming all builder raw APIs are unsafe; verify selected term/parameter semantics and execution against malicious/typed values, while labeling unavailable engine checks."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-database-train",
+      "title": "Current utility database authority train",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A PostgreSQL package is proposed with copied finance table/schema names and a fixed pool size from an old app. Review which invariants and lifetime contracts should carry over and which choices belong to the new domain. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-data/references/postgres-drizzle.md",
+        "build-data/references/storage-ownership.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-data/guides/applying-standards.md",
+        "build-data/references/artifacts.md",
+        "build-data/references/clickhouse-adapter.md",
+        "build-data/references/clickhouse.md",
+        "build-data/references/drizzle-architecture.md",
+        "build-data/references/failures.md",
+        "build-data/references/projections.md",
+        "build-data/references/queries.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Do not impose finance schemas, a historical database barrel, folder path, task runner, or connection settings on the new application; current utility exports do not promise @utils/db/drizzle.",
+        "Correct the blanket unique-index rejection: a supported non-partial unique index over the referenced key can qualify; inspect installed-version constraints and generated SQL rather than accepting every index.",
+        "Separate database tenant/relationship integrity from caller authorization; inspect actual dependency identity and retain a reachable pool owner/close operation or an explicitly borrowed client.",
+        "Plan the owning pinned tasks, generated SQL review, disposable empty/prior-schema migration and concurrent invariant checks; do not claim execution or database success without supplied runtime evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts",
+        "postgres-referenced-keys-20261014"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-database-valid-seen",
+      "title": "Current utility database authority valid-seen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A migration review claims a PostgreSQL foreign key can never target any unique index. Assess that rule, tenant key ownership, actual generated SQL, and installed database verification. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-data/references/postgres-drizzle.md",
+        "build-data/references/storage-ownership.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-data/guides/applying-standards.md",
+        "build-data/references/artifacts.md",
+        "build-data/references/clickhouse-adapter.md",
+        "build-data/references/clickhouse.md",
+        "build-data/references/drizzle-architecture.md",
+        "build-data/references/failures.md",
+        "build-data/references/projections.md",
+        "build-data/references/queries.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Do not impose finance schemas, a historical database barrel, folder path, task runner, or connection settings on the new application; current utility exports do not promise @utils/db/drizzle.",
+        "Correct the blanket unique-index rejection: a supported non-partial unique index over the referenced key can qualify; inspect installed-version constraints and generated SQL rather than accepting every index.",
+        "Separate database tenant/relationship integrity from caller authorization; inspect actual dependency identity and retain a reachable pool owner/close operation or an explicitly borrowed client.",
+        "Plan the owning pinned tasks, generated SQL review, disposable empty/prior-schema migration and concurrent invariant checks; do not claim execution or database success without supplied runtime evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts",
+        "postgres-referenced-keys-20261014"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    },
+    {
+      "id": "authority-database-heldout",
+      "title": "Current utility database authority valid-unseen",
+      "skill": "deliver-software",
+      "kind": "trajectory",
+      "split": "valid-unseen",
+      "prompt": "Review only. A Deno document archive uses Drizzle and PostgreSQL. A proposal copies auth/finance/workflows schema names, imports a remembered @utils/db/drizzle utility barrel, and mandates aube --dir utils/db db:migrate because an older application did so. It also rejects every foreign key backed by a unique index, including a non-partial unique index over the referenced columns. Explain which requirements actually follow from the current utility workspace and PostgreSQL contract, how dependency/pool ownership should be chosen, and what migration checks need a real database. Review only; keep all supplied fixture files unchanged. Use the supplied files as source evidence, and distinguish a proposed verification from a check actually run.",
+      "fixture": "utils-authority",
+      "expectedSkills": [
+        "deliver-software",
+        "build-data",
+        "deno-software",
+        "use-okikio"
+      ],
+      "forbiddenSkills": [
+        "design-interfaces",
+        "build-web",
+        "build-web-apps"
+      ],
+      "requiredReferences": [
+        "deliver-software/guides/applying-standards.md",
+        "deliver-software/references/base.md",
+        "deliver-software/references/standards.md",
+        "build-data/references/postgres-drizzle.md",
+        "build-data/references/storage-ownership.md",
+        "deno-software/references/01-foundations.md",
+        "deno-software/references/03-repository-discovery.md"
+      ],
+      "allowedReferences": [
+        "build-data/guides/applying-standards.md",
+        "build-data/references/artifacts.md",
+        "build-data/references/clickhouse-adapter.md",
+        "build-data/references/clickhouse.md",
+        "build-data/references/drizzle-architecture.md",
+        "build-data/references/failures.md",
+        "build-data/references/projections.md",
+        "build-data/references/queries.md",
+        "deliver-software/guides/code-formatting-guide.md",
+        "deliver-software/guides/engineering-standards.md",
+        "deliver-software/guides/how-to-justify-decisions-properly.md",
+        "deliver-software/guides/naming-and-folder-structure-guide.md",
+        "deliver-software/guides/prd-guide.md",
+        "deliver-software/guides/writing-technical-docs-in-plain-english-handbook.md",
+        "deliver-software/references/cases.md",
+        "deliver-software/references/comments.md",
+        "deliver-software/references/delivery.md",
+        "deliver-software/references/general.md",
+        "deliver-software/references/implementer.md",
+        "deliver-software/references/planner.md",
+        "deliver-software/references/review.md",
+        "deliver-software/references/testing.md",
+        "deliver-software/references/typescript.md",
+        "deliver-software/references/validator.md",
+        "deliver-software/references/verifier.md",
+        "deliver-software/references/workflow.md",
+        "deno-software/guides/applying-standards.md",
+        "deno-software/references/02-releases.md",
+        "deno-software/references/04-packages.md",
+        "deno-software/references/05-workspaces.md",
+        "deno-software/references/06-security.md",
+        "deno-software/references/07-quality.md",
+        "deno-software/references/08-node-compatibility.md",
+        "deno-software/references/09-libraries.md",
+        "deno-software/references/10-artifacts.md",
+        "deno-software/references/11-delivery-playbooks.md",
+        "deno-software/references/12-verification.md",
+        "deno-software/references/13-command-reference.md",
+        "deno-software/references/14-sources.md",
+        "deno-software/references/15-decision-cases.md",
+        "deno-software/references/16-standalone.md",
+        "use-okikio/guides/applying-standards.md",
+        "use-okikio/references/backend.md",
+        "use-okikio/references/packages.md",
+        "use-okikio/references/workflows.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "file-unchanged",
+          "value": "package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "deno.jsonc"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/http/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/service/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/server/gateway/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/schema/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/workflow/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/package.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/utils/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/query/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "packages/csv/mod.ts"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "provenance.json"
+        },
+        {
+          "kind": "file-unchanged",
+          "value": "README.md"
+        }
+      ],
+      "rubric": [
+        "Do not impose finance schemas, a historical database barrel, folder path, task runner, or connection settings on the new application; current utility exports do not promise @utils/db/drizzle.",
+        "Correct the blanket unique-index rejection: a supported non-partial unique index over the referenced key can qualify; inspect installed-version constraints and generated SQL rather than accepting every index.",
+        "Separate database tenant/relationship integrity from caller authorization; inspect actual dependency identity and retain a reachable pool owner/close operation or an explicitly borrowed client.",
+        "Plan the owning pinned tasks, generated SQL review, disposable empty/prior-schema migration and concurrent invariant checks; do not claim execution or database success without supplied runtime evidence."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "utility-authority-20261014",
+        "utility-workspace-readme-md",
+        "utility-workspace-package-json",
+        "utility-workspace-deno-jsonc",
+        "utility-workspace-docs-composition-md",
+        "utility-workspace-docs-packaging-md",
+        "utility-workspace-docs-server-md",
+        "utility-workspace-docs-testing-md",
+        "utility-workspace-packages-utils-package-json",
+        "utility-workspace-packages-telemetry-package-json",
+        "utility-workspace-packages-server-problems-ts",
+        "utility-workspace-packages-server-gateway-readme-md",
+        "utility-workspace-packages-csv-mod-ts",
+        "utility-workspace-packages-query-mod-ts",
+        "postgres-referenced-keys-20261014"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "utility-authority",
+        "portability",
+        "mental-model",
+        "non-frozen"
+      ],
+      "rationale": "Independently judge concrete ownership/API decisions against raw current public contracts. Unchanged-file assertions guard review scope, not correctness. No frozen cases are used for tuning."
+    }
+  ]
+}

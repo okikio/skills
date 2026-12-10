@@ -3,13 +3,25 @@
 > **Current cross-project rule:** read `engineering-standards.md` first. This guide remains the detailed naming and placement reference. The current standard owns cross-project `Schema`/`Type`, `get`/`read`, `ctx`, `utils/`, `packages/`, `registry/`, and executable-composition rules.
 
 
+## Applying the examples
+
+Judge a convention by the reader contract it protects. Namespace-oriented
+runtime operations do not require namespace imports for test runners, assertions,
+schemas, or types. Keep protocol-required spellings exact. Preserve local
+formatting and visible test scenarios; do not create public API documentation or
+schemas for trivial private fixtures just to reproduce an example's shape.
+
 ## Purpose
 
 This guide defines how Kaiju symbols, files, folders, packages, and executable entry points should be named and organized.
 
 The objective is to make the codebase readable without prior context. Names should reveal what a value represents, what an operation does, which runtime resource owns it, and where an implementation belongs.
 
-This guide applies across `utils/`, `packages/`, `registry/`, and `clis/`.
+This guide separates generic mechanisms, concrete capabilities, declarative
+definitions, and executable composition. `utils/`, `packages/`, `registry/`, and
+`clis/` are an illustrative application layout. The current `okikio/utils`
+workspace puts generic mechanisms under `packages/*`; follow its actual public
+ownership and dependency graph rather than recreating this directory taxonomy.
 
 ## Core principle
 
@@ -918,7 +930,7 @@ Technical groupings such as `schemas.ts` or `types.ts` remain useful inside a fo
 
 ## Root architecture
 
-Kaiju follows a library-first dependency direction:
+The following Kaiju application layout illustrates a library-first dependency direction:
 
 ```text
 clis/
@@ -943,7 +955,7 @@ Dependencies should point toward more foundational layers. Generic code must not
 
 ## `utils/`
 
-`utils/` contains reusable primitives that do not know about Kaiju-specific products, vendors, storage systems, or crawl domains.
+In this application layout, `utils/` contains reusable primitives that do not know about the product or its domain. The utility repository packages these same ownership roles under `packages/*`.
 
 Appropriate examples:
 
@@ -987,13 +999,13 @@ Those belong in `packages/`.
 
 ### Utility naming test
 
-A module belongs in `utils/` when its public API can be described accurately without mentioning Kaiju, a vendor, a database, a browser engine, or a specific business domain.
+A generic mechanism can be described accurately without the current product or a specific business domain. In the illustrated application layout it belongs in `utils/`; in the utility workspace it is a focused package under `packages/*`.
 
-If removing the domain name makes the API vague or misleading, the module probably belongs in `packages/`.
+If removing the domain name makes the API vague or misleading, preserve that domain in the capability's name and contract. Its directory follows the target repository's model.
 
 ## `packages/`
 
-`packages/` contains concrete capabilities and domain implementations that can be used independently from a CLI.
+In the illustrated application layout, `packages/` contains concrete capabilities and domain implementations usable independently from a CLI. This is not a restriction on a generic library workspace's `packages/*` directory.
 
 Appropriate examples:
 
@@ -1129,7 +1141,7 @@ Do not implement the browser capture, archive writer, queue, extractor, or detec
 
 ## Dependency rules
 
-The expected dependency direction is:
+For the illustrated application layout, the expected dependency direction is:
 
 ```text
 clis → packages → utils
@@ -1139,7 +1151,7 @@ clis → packages → utils
 
 The exact relationship with `registry/` depends on the definition being consumed, but registries should remain declarative and foundational rather than importing executable orchestration.
 
-Prohibited dependency directions include:
+Within that layout, prohibited dependency directions include:
 
 ```text
 utils → packages

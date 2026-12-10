@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "solid-runtime-proof-20261014",
+  "targetSkill": "deliver-software",
+  "companions": [
+    "build-apis",
+    "deno-software",
+    "use-okikio",
+    "build-web",
+    "build-web-apps",
+    "design-interfaces"
+  ],
+  "evaluateCases": [
+    "behavior-solid-reactive-filter"
+  ],
+  "releaseCases": [],
+  "seeds": [
+    11,
+    29,
+    47
+  ]
+}

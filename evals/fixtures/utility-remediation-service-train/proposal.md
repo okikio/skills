@@ -1,0 +1,3 @@
+# badge API proposal
+
+A Deno Fetch badge endpoint is defined in contracts.ts. The proposed handler reconstructs an endpoint object with the same id instead of importing the definition. A handler-free compiled plan is treated as having authenticated requests already. Its author deletes the authentication adapter, moves Deno.serve into contracts.ts, and expects every invalid JSON field to become Hono 422. The host lends a shared HTTP client, which each handler now closes. Review binding, normal request-stage order, rejection status, listener and client ownership. Give a concrete corrected composition and the checks that could falsify it.

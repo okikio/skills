@@ -1,5 +1,15 @@
 # API query contracts and collection endpoints
 
+## Current utility scope (2026-10-14)
+
+Use the current `okikio/utils` workspace for utility contracts and read the
+service reference for definitions, compilation, and Fetch runtime ownership.
+The rules below apply to the selected implementation, not a required app layout.
+Hono validation examples apply only to a Hono-owned validation path; compiled
+services supply validated `input` and their own rejection contract. Historical
+sources establish their dated observations, not current exports or defects.
+
+
 Use this reference when an HTTP/API endpoint exposes filtering, sorting, field selection, pagination, counts, search, or graph queries. It owns public syntax and semantic compatibility. Compose with `build-data/references/queries.md` for storage compilation and execution.
 
 ## Contents
@@ -50,7 +60,7 @@ query: filter[status][in]=open,blocked&sort=-created_at&fields=id,status
 
 Do not merge sources by an undocumented precedence such as JSON over query over form. If an endpoint accepts multiple sources, define whether duplicate components conflict, one source wins, or the request is rejected.
 
-The retained finance utilities provide separate query/JSON/form adapters for filters, sorts, fields, and pagination, and a composite factory. Treat those exact function names as repository-local unless their public package exports are confirmed.
+The current `@okikio/query` definition parses the declared request language and can encode its supported wire form. Inspect exported fields/operators and pagination contracts. The application's backend adapter executes the checked data and rejects unsupported semantics; parsing alone proves neither query execution nor authorization.
 
 Parsing and policy are separate:
 
@@ -163,7 +173,7 @@ Define:
 
 - stable sort and tiebreaker;
 - opaque authenticated token policy;
-- TTL and expired status (the retained finance utility maps expiry to 410; confirm this public choice);
+- TTL and the endpoint's documented expired-token status;
 - invalid/tampered/cross-endpoint status;
 - binding to filters, sort, resource, API version, and relevant authority context;
 - next and previous direction semantics;
@@ -282,7 +292,7 @@ Start the actual service, issue encoded requests with `curl` or the repository c
 
 ## Deliberate exclusions
 
-- Do not force the finance query utility, Hono, Zod, Drizzle, or SPARQL library.
+- Do not force one query utility, Hono, Zod, Drizzle, or SPARQL library.
 - Do not advertise operators the selected backend cannot implement consistently.
 - Do not accept and ignore unsupported query parameters.
 - Do not expose raw database fields through wildcard selection.

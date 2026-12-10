@@ -14,7 +14,7 @@ function metric(value = 0.8, samples = 3) {
 /** Build one normalized aggregate report fixture for gate tests. */
 function report(overrides: Record<string, unknown> = {}) {
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     phase: "release",
     reportId: "report-baseline",
     createdAt: "2026-07-13T00:00:00.000Z",
@@ -63,6 +63,7 @@ function report(overrides: Record<string, unknown> = {}) {
         falseNegative: 2,
       },
       references: {
+        supportingRead: 0,
         precision: 0.8,
         recall: 0.8,
         truePositive: 8,
@@ -128,8 +129,30 @@ async function runGate(
 }
 
 describe("SkillOpt aggregate gate", () => {
+  it("rejects an old reference-metric definition instead of silently comparing it", async () => {
+    const directory = await Deno.makeTempDir({
+      prefix: "skillopt-gate-metric-",
+    });
+    try {
+      const result = await runGate(
+        directory,
+        candidateReport(),
+        report({ schemaVersion: 4 }),
+      );
+      expect(result.success).toBe(false);
+      expect(new TextDecoder().decode(result.stderr)).toContain(
+        "schemaVersion",
+      );
+    } finally {
+      await Deno.remove(directory, { recursive: true });
+    }
+  });
+
   it("rejects a task regression despite unseen improvement", async () => {
-    const directory = await Deno.makeTempDir({ dir: root, prefix: ".gate-test-" });
+    const directory = await Deno.makeTempDir({
+      dir: root,
+      prefix: ".gate-test-",
+    });
     try {
       const output = await runGate(
         directory,
@@ -149,7 +172,10 @@ describe("SkillOpt aggregate gate", () => {
   });
 
   it("accepts a paired non-regressing strict improvement", async () => {
-    const directory = await Deno.makeTempDir({ dir: root, prefix: ".gate-test-" });
+    const directory = await Deno.makeTempDir({
+      dir: root,
+      prefix: ".gate-test-",
+    });
     try {
       const output = await runGate(
         directory,
@@ -167,7 +193,10 @@ describe("SkillOpt aggregate gate", () => {
   });
 
   it("rejects reports built for different optimization targets", async () => {
-    const directory = await Deno.makeTempDir({ dir: root, prefix: ".gate-test-" });
+    const directory = await Deno.makeTempDir({
+      dir: root,
+      prefix: ".gate-test-",
+    });
     try {
       const baseline = report({
         optimizationUnit: "reference",
@@ -179,42 +208,57 @@ describe("SkillOpt aggregate gate", () => {
       });
       const output = await runGate(directory, candidate, baseline);
       expect(output.code).not.toBe(0);
-      expect(new TextDecoder().decode(output.stderr)).toMatch(/targetReference/);
+      expect(new TextDecoder().decode(output.stderr)).toMatch(
+        /targetReference/,
+      );
     } finally {
       await Deno.remove(directory, { recursive: true });
     }
   });
 
   it("rejects reports graded by different judge versions", async () => {
-    const directory = await Deno.makeTempDir({ dir: root, prefix: ".gate-test-" });
+    const directory = await Deno.makeTempDir({
+      dir: root,
+      prefix: ".gate-test-",
+    });
     try {
       const output = await runGate(
         directory,
         candidateReport({ judgeModelVersion: "2" }),
       );
       expect(output.code).not.toBe(0);
-      expect(new TextDecoder().decode(output.stderr)).toMatch(/judgeModelVersion/);
+      expect(new TextDecoder().decode(output.stderr)).toMatch(
+        /judgeModelVersion/,
+      );
     } finally {
       await Deno.remove(directory, { recursive: true });
     }
   });
 
   it("rejects self-labelled variant comparisons", async () => {
-    const directory = await Deno.makeTempDir({ dir: root, prefix: ".gate-test-" });
+    const directory = await Deno.makeTempDir({
+      dir: root,
+      prefix: ".gate-test-",
+    });
     try {
       const output = await runGate(
         directory,
         candidateReport({ variantId: "baseline" }),
       );
       expect(output.code).not.toBe(0);
-      expect(new TextDecoder().decode(output.stderr)).toMatch(/distinct variantId/);
+      expect(new TextDecoder().decode(output.stderr)).toMatch(
+        /distinct variantId/,
+      );
     } finally {
       await Deno.remove(directory, { recursive: true });
     }
   });
 
   it("accepts a no-skill baseline without pretending skill size is comparable", async () => {
-    const directory = await Deno.makeTempDir({ dir: root, prefix: ".gate-test-" });
+    const directory = await Deno.makeTempDir({
+      dir: root,
+      prefix: ".gate-test-",
+    });
     try {
       const baseline = report({
         targetSkillRevision: null,
