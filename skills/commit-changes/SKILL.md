@@ -5,12 +5,8 @@ description: Group authorized worktree changes into coherent commits and write s
 
 # Commit changes
 
-Read [software quality](../../guides/software-quality.md) before starting.
-Comments, documentation, names, imports and verification apply to this work even
-when no companion skill is selected. Follow the linked decision owners when
-their contracts are in scope, and recover any truncated required read. Keep one
-plan and verdict with the domain and runtime owners; stop expanding references
-when the applicable rules and source behavior are understood.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+for relevant decisions. Keep one plan and completion verdict across skills.
 
 Read the applicable sections of [commit guidance](references/commits.md) before staging or writing messages. Inspect status, staged changes, unpushed history and source hunks, not only a previous summary. Preserve user-owned staged and unstaged edits. Group by one behavior, contract or capability in dependency order; file boundaries are not commit boundaries.
 

@@ -1,6 +1,11 @@
 # From a question to a verified result
 
-The playbook sequences the work. The handbook explains the choices, and the selected skills carry out the engineering. Keep one task record and one evolving plan so a changed assumption updates the work that depends on it.
+The playbook offers strategies, not a mandatory sequence. Select the useful
+next action from the current evidence. The handbook explains the choices, and
+the selected skills carry out the engineering. Use one evolving plan, scaled
+to scope, with the [three planning levels](../guides/product/planning.md).
+A local correction may need only a short outcome and a check. Investigation,
+implementation and verification can overlap when their inputs are independent.
 
 ## Establish the next useful step
 

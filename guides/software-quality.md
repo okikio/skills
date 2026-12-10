@@ -1,8 +1,8 @@
 # Software quality is part of the selected capability
 
-The [required startup contract](../handbook/start/required.md) routes the
-handbook and the selected project profile into every engineering task. Read it
-once, then load the decision-specific sources below before making those choices.
+The [engineering contract](../handbook/start/required.md) states the shared
+requirements. Installed root instructions already include it. Use this guide
+for decision-specific detail, rather than as a second mandatory startup read.
 
 A code review includes its comments and docs. A benchmark must still be correct.
 An auth change needs meaningful names and import-safe ownership. These duties
@@ -12,8 +12,8 @@ installs this pack.
 
 ## Establish the product question and first probe
 
-Read the [anchor-based product method](product/README.md) once per task. Before
-substantial solution implementation, identify the customer outcome, decision,
+Use the [anchor-based product method](product/README.md) when investigation or
+planning would benefit from it. Before substantial solution implementation, identify the customer outcome, decision,
 consequential unknowns, existing evidence, and smallest useful probe. Extract
 questions from the request and investigate missing technical details. Ask only
 when an unresolved human decision would materially change the target. Narrow
@@ -114,8 +114,7 @@ endpoint or executor.
 | Review and completion | Trace the changed contract with [review](../references/review.md), bind claims to evidence with [validation](../references/validator.md), and preserve a recoverable [delivery](../references/delivery.md). Read the applicable detail before declaring completion. |
 | Readability and handoff | Read [readability and ownership](readability-and-ownership.md) for substantial work. Explain outcome, user steps, owners, state/failure/recovery, and usable verification. Inspect the actual artifact as a first reader, repair essential gaps, and report a concrete support mechanism or finding with limits. Checks do not prove human comprehension. |
 
-Read this contract once per task, then applicable detail before making its
-judgments. Before naming or formatting decisions, read the relevant sections of
+Consult applicable detail before making the decision it governs. Before naming or formatting decisions, read the relevant sections of
 [engineering standards](engineering-standards.md), then the decision-specific
 naming/formatting guide. This is a section-based prerequisite, not a whole-book
 reading requirement. Budget the entire tool response, including merged/parallel outputs.
@@ -166,3 +165,17 @@ Run focused evidence then affected full gates. Inspect the exact built artifact
 for artifact claims. Before running stateful work, identify target, credentials,
 consequences and cleanup; never borrow ambient production state. Report unrun
 or blocked checks honestly, without inventing a guarantee or another toolchain.
+
+## Engineer for the maintainer, not the agent
+
+The human remains the owner when agent tooling is unavailable. Prefer concrete
+operations and examples that expose the real lifecycle over a generic abstraction.
+Before adding an abstraction, identify its actual consumers and the duplicated
+behavior it removes. Before retaining an old path, identify the active consumer
+or migration requirement that justifies it. Deleting unused code, configuration,
+exports, stale docs and redundant tests is a valid engineering outcome. Verify
+consumer cutover and preserve deliberately supported behavior, data and audit
+history. Never equate lines written with progress. Record consequential design
+tradeoffs in the existing ADR system, with alternatives, rationale, consequence
+and evidence. The reader should be able to audit and maintain the result without
+private chat history.

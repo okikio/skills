@@ -50,18 +50,10 @@ Prefer evidence of reuse checks before approving hand-rolled solutions.
 
 ## Tool priority
 
-Prefer workspace read, search, symbol, and edit tools first.
-
-Use the terminal mainly for:
-
-- verification
-- tests
-- benchmarks
-- typechecks
-- lint
-- running scripts
-
-Do not default to terminal-driven exploration when workspace tools can do the job more directly.
+Choose the available tool that gives reliable evidence efficiently. Use Git for
+ancestry, AST tools for code structure and native workspace search for focused
+lookups. A terminal or general-purpose script is appropriate when it resolves
+the question better. Keep tool permissions and external effects within scope.
 
 ## Script policy
 
@@ -94,20 +86,11 @@ Verification is about the real deliverable actually working.
 
 Plan completion is separate from deliverable completion.
 
-A task is not fully done unless you complete both checklists in order.
-
-1. Deliverable checklist
-
-- zero TypeScript issues in the changed surface
-- no deprecated APIs left behind
-- no stale Zod usage when current APIs should be used
-- schemas treated as the source of truth when they define the contract
-- the real deliverable is complete and verified
-
-2. Plan checklist
-
-- all intended deliverables were identified, tracked, and reviewed against the original goals, requirements, and intent
-- the full plan coverage is complete and reviewed
+Establish every applicable acceptance criterion and reconcile the requested plan
+with the actual result. TypeScript and schema checks apply when those contracts
+are involved, not to unrelated languages. One observation may satisfy multiple
+criteria; repeat it only when its inputs change or it leaves a material gap.
+Use the three planning levels in the [planning guide](../../../guides/product/planning.md).
 
 Do not stop at tests, benchmarks, or lint when the real deliverable can be run directly.
 

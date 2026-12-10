@@ -1,6 +1,6 @@
 ---
 name: deno-software
-description: Apply Deno 2 runtime, toolchain, test, package, and permission contracts alongside the affected domain skill, including ordinary code changes run or tested with Deno without manifest edits. Use for Deno repositories, deno.json or deno.jsonc, Deno workspaces, JSR packages, Node projects adopting Deno, CLIs, servers, libraries, scripts, compiled binaries, desktop apps, migrations, refactors, reviews, debugging, testing, benchmarking, publishing, CI, security, permissions, dependency management, and architecture decisions. Inspects the repository first, chooses the correct Deno/package mode, implements the whole change, removes obsolete paths, and validates behavior with current Deno tooling.
+description: Apply Deno 2 runtime and toolchain contracts when execution, workspace resolution, packaging, permissions, native tasks, tests, CI or supported hosts materially affect the task. Ordinary TypeScript changes use the domain capability unless a Deno-specific decision is involved.
 license: MIT
 metadata:
   author: Okiki Ojo
@@ -14,8 +14,8 @@ metadata:
 
 ## Read the applicable contracts
 
-Read this entrypoint, [software quality](../../guides/software-quality.md), and
-[applying standards](../../guides/applying-standards.md) before domain work.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+and [applying standards](../../guides/applying-standards.md) for affected decisions.
 Comments, documentation, naming, imports, readability, and correctness apply
 without a separate companion selection. Read required references and the detailed
 rules for each decision in scope; recover truncated reads and report material

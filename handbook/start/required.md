@@ -1,71 +1,48 @@
-# Start every engineering task from the same contract
+# Engineering contract
 
-Read this page and the [shared quality contract](../../guides/software-quality.md)
-at the start of an engineering task. Follow the [capability router](../../START.md)
-to the selected skill, then read the detail required by the decisions below.
-The current user request and target repository's instructions control scope.
-These are personal engineering methods that can be applied to any project.
+Deliver the requested result for its human maintainer. Establish the actual
+revision, scope, existing work and relevant connected systems before changing
+code. Preserve authorized project decisions and resolve material uncertainty
+with current source and direct evidence.
 
-## Keep these invariants throughout the task
+- Reuse the selected project's existing utilities, packages and public APIs.
+  Trace consumers and connected systems before inventing or replacing a contract.
+- Use declared workspace or package exports between package owners; relative
+  imports within one owner are valid. Keep files cohesive, normally within
+  300–500 lines, and package folder depth within the configured limit.
+- Write concrete names, useful public TSDoc and important internal and field
+  comments. Explain behavior, ownership, defaults, failure and cleanup. Prefer
+  interoperable serialized contracts and derive types from executable schemas.
+- Remove obsolete code after migrating its actual consumers, tests, exports,
+  config, persisted data and docs. Do not preserve compatibility without a need.
+- Scale planning to scope. For substantial work, maintain a stable system plan,
+  a workstream plan and replaceable, precise task plans. Keep decisions in ADRs.
+- Use native tasks, parallel independent work and verified cache reuse. Honor
+  project checks and cost limits. Use native GitHub PR stacks when selected;
+  aim for coherent 15–20-file review units, not quotas. Keep formatting separate.
+- Use the authorized credentials and tools for the selected destination. Reuse
+  established authorization; report actual access failures without exposing secrets.
+- Prove required behavior using tests, types, builds, inspected artifacts and
+  real consumers as applicable. Reuse valid evidence; report failures and unrun
+  checks. Preserve recoverable source and never claim unsupported completion.
 
-- Establish the intended result, actual source revision and existing work before
-  editing. Compare divergent sources by ancestry and intent. A recent upload or
-  remembered example does not establish the current implementation.
-- Investigate consequential unknowns with current primary evidence and the
-  smallest useful direct probe. State assumptions and preserve failed evidence.
-  Continue authorized work when existing evidence already supports the next step.
-- Give each rule, state class and resource one clear owner. Trace consumers,
-  error paths, cancellation and disposal before changing a contract. Reuse the
-  selected project's existing capability when it satisfies the requirement.
-- Import across package owners through declared workspace, package or subpath
-  exports. Relative imports within one owner remain appropriate. Do not reach
-  through another package's private source to avoid declaring its dependency.
-- Keep files cohesive and normally within 300–500 lines; smaller files are
-  useful when their purpose is clear. More than 500 lines needs a rare, specific
-  readability reason. Split by ownership and topic, keeping examples intact.
-- Keep work understandable through concrete names, useful TSDoc, important field
-  and internal-invariant comments, examples, tests and explanations. Executable
-  schemas own validated data types; ordinary local values do not need new schemas.
-- Complete consumer cutovers, including exports, test and benchmark names,
-  discovery, configuration, generated files, documentation and decision records.
-  Keep formatting-only work separate from behavior changes.
-- Prefer coherent PRs of about 15–20 changed files. Do not pad a small change or
-  break one safe migration into tiny dependent PRs. Explain a larger coherent
-  batch through its behavior, ownership and review sequence.
-- Use the project's existing test runner. Where Vitest is selected, verify the
-  installed major and Vitest 5 Browser Mode capabilities before adding separate
-  browser infrastructure. A DOM simulation does not prove browser behavior.
-- Verify the claimed behavior through the relevant runtime, artifact or user
-  action. Record passed, failed, blocked and unrun checks accurately. Preserve a
-  recoverable result and report what remains before claiming completion.
+## Find the contract for the next decision
 
-## Load the detail for the decision
+Use the [capability router](../../START.md) and [shared quality contract](../../guides/software-quality.md)
+for the relevant decision, not as an additional startup reading checklist.
+Use the [playbook](../playbook.md) for execution strategies, the
+[product method](../../guides/product/README.md) for planning and experiments,
+and the [project contract](../profiles/project.md) to identify connected systems.
+The [structure guide](../../guides/naming-and-folder-structure-guide.md),
+[engineering standards](../../guides/engineering-standards.md),
+[comments](../../references/comments.md), [documentation](../../references/docs.md),
+[testing](../../references/testing.md), [benchmarking](../../references/benchmarks.md),
+[utility selection](../../skills/use-utils/references/projects.md),
+[PR preparation](../../skills/prepare-pull-requests/SKILL.md) and
+[evidence and completion](evidence.md) own the detailed contracts. Load detail
+when it can affect a decision; do not repeat reads or verification without new inputs.
 
-| Decision | Required owner |
-| --- | --- |
-| Scope, questions, experiments and task sequence | [Product method](../../guides/product/README.md), [playbook](../playbook.md) |
-| Names, files, cohesive modules and complete renames | [Structure guide](../../guides/naming-and-folder-structure-guide.md), [refactoring](../../skills/refactor-code/SKILL.md) |
-| State, composition, schemas, lifetimes and dependencies | [Engineering standards](../../guides/engineering-standards.md), then the selected domain/runtime skill |
-| Comments, TSDoc, fields, documents and ADRs | [Comments](../../references/comments.md), [documentation](../../references/docs.md), [writing guide](../../guides/writing-technical-docs-in-plain-english-handbook.md) |
-| Tests, benchmarks, builds and native commands | [Testing](../../references/testing.md), [benchmarking](../../references/benchmarks.md), [native tools](../engineering/native-tools.md) |
-| Utility reuse and package identity | [Project utility selection](../../skills/use-utils/references/projects.md) |
-| Commits, PR stacks, publication and recovery | [Commit changes](../../skills/commit-changes/SKILL.md), [PR preparation](../../skills/prepare-pull-requests/SKILL.md), [handoff](../engineering/handoff.md) |
-| Installation, discovery or guidance changes | [Adoption](../adoption.md), [instruction routing](agents-fragment.md), [instruction checks](../engineering/instructions.md) |
-
-Read a source before making the decision it governs. A resource index helps find
-that source; it does not replace its rules. Recheck affected owners after
-discovery reveals a new contract, while retaining one plan and one verdict.
-Avoid loading unrelated guides merely to increase the reading count.
-
-## Bind project choices without changing the shared method
-
-Use the [generic profile](../profiles/generic.md) for the method and record actual
-tools, hosts, utility source and acceptance evidence in the existing
-[project contract](../profiles/project.md). Apply the [Kaiju profile](../profiles/kaiju.md)
-only to Kaiju work. Personal utilities and Kaiju utilities are distinct sources;
-similar package names do not establish compatibility or publication.
-
-An installed rule can require an action. A deterministic check can reject a
-broken link, missing resource or invalid artifact. Neither proves that a model
-used the right judgment. Inspect representative task behavior and the actual
-output as described in [evidence and completion](evidence.md).
+Apply the [generic profile](../profiles/generic.md) unless the project selects
+[Kaiju](../profiles/kaiju.md). Keep project bindings outside shared guidance.
+The [adoption](../adoption.md) and [instruction checks](../engineering/instructions.md)
+explain executable enforcement and how to measure model behavior.

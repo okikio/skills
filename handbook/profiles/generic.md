@@ -26,3 +26,18 @@ that a compatible published artifact exists.
 Require truthful support claims. If a project promises browser or Wasm behavior, verify the required operation there. If it does not, assess portability as a design choice rather than silently adding a new delivery gate.
 
 Use early experiments when they can change a decision. Scale records and checks to risk and uncertainty. A working cadence can be chosen locally; elapsed time alone does not establish evidence quality.
+
+## Personal engineering defaults
+
+For personal work, investigate `okikio/utils` and the relevant public library
+repositories, including observables, transferables, the Astro adapter and this
+skills repository. Use actual exports and versions; similar Kaiju libraries
+are separately maintained, periodically synchronized projects, not aliases.
+Prefer Deno 2 and strict ESM TypeScript for new compatible work. Prefer Optique
+for CLIs and LogTape for logging when their current contracts fit. For browser
+UI use the installed Vitest major and its actual Browser Mode support; Vitest 5
+is the preferred UI exception where supported. Rust and data-oriented design
+are choices for concrete data layout, runtime and performance requirements.
+Use native tools, existing project constraints and evidence to decide exceptions.
+Keep the chosen defaults and reasoned departures in the project record or ADR.
+These are fallback preferences, not a reason to migrate a functioning project.

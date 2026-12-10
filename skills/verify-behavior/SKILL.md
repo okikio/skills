@@ -5,12 +5,8 @@ description: Validate a changed contract and execute the real CLI, artifact, pac
 
 # Verify behavior
 
-Read [software quality](../../guides/software-quality.md) before starting.
-Comments, documentation, names, imports and verification apply to this work even
-when no companion skill is selected. Follow the linked decision owners when
-their contracts are in scope, and recover any truncated required read. Keep one
-plan and verdict with the domain and runtime owners; stop expanding references
-when the applicable rules and source behavior are understood.
+Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
+for relevant decisions. Keep one plan and completion verdict across skills.
 
 Read [validation](../../references/validator.md) for internal contracts and [verification](references/verifier.md) for the real consumer workflow. Read [delivery evidence](../../references/delivery.md) for multi-surface reconciliation. Keep those proof levels separate: a green type check or source test cannot establish an unrun built artifact or native runtime.
 
