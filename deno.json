@@ -1,7 +1,7 @@
 {
   "lock": true,
   "imports": {
-    "zod": "npm:zod@^4.1.12",
+    "zod": "npm:zod@^4.6.6",
     "@std/expect": "jsr:@std/expect@^1.0.20",
     "mdast-util-from-markdown": "npm:mdast-util-from-markdown@2.1.0",
     "mdast-util-to-markdown": "npm:mdast-util-to-markdown@2.2.4",

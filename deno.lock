@@ -11,7 +11,7 @@
     "npm:mdast-util-to-markdown@2.2.4": "2.2.4",
     "npm:typescript@6.0.3": "6.0.3",
     "npm:yaml@2.9.1": "2.9.1",
-    "npm:zod@^4.1.12": "4.4.3"
+    "npm:zod@^4.6.6": "4.6.7"
   },
   "jsr": {
     "@std/assert@1.0.19": {
@@ -345,8 +345,8 @@
       "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
       "bin": true
     },
-    "zod@4.4.3": {
-      "integrity": "sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ=="
+    "zod@4.6.7": {
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="
     },
     "zwitch@2.0.4": {
       "integrity": "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A=="
@@ -360,7 +360,7 @@
       "npm:mdast-util-to-markdown@2.2.4",
       "npm:typescript@6.0.3",
       "npm:yaml@2.9.1",
-      "npm:zod@^4.1.12"
+      "npm:zod@^4.6.6"
     ]
   }
 }
