@@ -1,0 +1,17 @@
+{
+  "name": "okikio-skills",
+  "plugins": [
+    {
+      "name": "okikio-guidance",
+      "source": {
+        "source": "local",
+        "path": "./plugins/okikio-guidance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "personal": [
+    {
+      "repository": "okikio/skills",
+      "contracts": ["engineering guidance", "installation and validation"]
+    },
+    {
+      "repository": "okikio/utils",
+      "contracts": ["shared TypeScript operations", "public package exports"]
+    },
+    {
+      "repository": "okikio/observables",
+      "contracts": ["reactive streams"]
+    },
+    {
+      "repository": "okikio/transferables",
+      "contracts": ["transfer list discovery for structured data"]
+    },
+    {
+      "repository": "okikio/astro-auto-adapter",
+      "contracts": ["Astro adapter selection"]
+    }
+  ],
+  "kaiju": [
+    {
+      "repository": "Kaiju-Ind/GitHub",
+      "contracts": [
+        "shared workflows and checks",
+        "development tooling",
+        "package publishing and releases"
+      ]
+    },
+    {
+      "repository": "Kaiju-Ind/Utils",
+      "contracts": ["shared TypeScript operations", "public package exports"]
+    },
+    {
+      "repository": "Kaiju-Ind/Core",
+      "contracts": ["customer identity", "workspace management", "integrations"]
+    },
+    {
+      "repository": "Kaiju-Ind/Billing",
+      "contracts": ["commercial offers", "checkout", "ledger"]
+    },
+    {
+      "repository": "Kaiju-Ind/Intelligence",
+      "contracts": ["company research and supporting evidence"]
+    },
+    {
+      "repository": "Kaiju-Ind/Signals",
+      "contracts": ["matching rules", "buying activity"]
+    },
+    {
+      "repository": "Kaiju-Ind/Crawl",
+      "contracts": ["page acquisition and extraction"]
+    },
+    {
+      "repository": "Kaiju-Ind/Infrastructure",
+      "contracts": ["shared cluster", "connectivity", "storage"]
+    }
+  ]
+}

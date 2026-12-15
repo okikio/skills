@@ -1,0 +1,19 @@
+{
+  "name": "okikio-skills",
+  "owner": {
+    "name": "okikio"
+  },
+  "description": "Engineering, design and delivery skills generated from reviewed source.",
+  "plugins": [
+    {
+      "name": "okikio-guidance",
+      "version": "0.0.0-dev.31.g36f9755f70f0",
+      "description": "Portable engineering, design and delivery guidance.",
+      "author": {
+        "name": "okikio"
+      },
+      "license": "MIT",
+      "source": "./plugins/okikio-guidance"
+    }
+  ]
+}

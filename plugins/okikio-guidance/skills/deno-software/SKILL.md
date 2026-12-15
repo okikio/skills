@@ -1,0 +1,201 @@
+---
+name: deno-software
+description: Apply Deno 2 runtime and toolchain contracts when execution, workspace resolution, packaging, permissions, native tasks, tests, CI or supported hosts materially affect the task. Ordinary TypeScript changes use the domain capability unless a Deno-specific decision is involved.
+license: MIT
+metadata:
+  author: Okiki Ojo
+  based_on: "denoland/skills; original okikio/skills delivery guidance"
+  knowledge_baseline: Deno 2.0 through 2.9
+  version: "2.2.0"
+  last_reviewed: "2026-08-19"
+---
+
+# Deno Software
+
+Use [software quality](references/shared/guides/software-quality.md) for shared obligations
+and [applying standards](references/shared/guides/applying-standards.md) to find the owners
+of decisions that cross domains.
+
+Use this skill for Deno runtime, permission, resolution, packaging and toolchain
+decisions. A read-only review of a worker's permission set belongs here. A
+wording fix in its README usually needs only the writing guidance. For a
+standalone implementation without the shared delivery guidance, use
+[the standalone fallback](references/16-standalone.md).
+
+## Choose a reference by decision
+
+For ambiguous or high-risk decisions, read
+[decision cases](references/15-decision-cases.md).
+
+Use the foundations and discovery references for runtime or repository questions
+that the existing evidence leaves open. Consult release history for changed
+behavior, availability or migration timing. Reuse the current investigation.
+
+| Task                                    | Required references                                                 |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| Deno runtime and repository decisions           | `01-foundations.md`, `03-repository-discovery.md`                   |
+| Versions, stability, recent features    | `02-releases.md`                                                      |
+| Dependencies, manifests, imports, TS    | `04-packages.md`                                                    |
+| Workspaces or monorepos                 | `05-workspaces.md`                                                  |
+| Permissions, secrets, subprocesses      | `06-security.md`                                                    |
+| Tests, CI, coverage, benchmarks         | `07-quality.md`                                                     |
+| Node migration or npm compatibility     | `08-node-compatibility.md`                                          |
+| Libraries, private packages, publishing | `09-libraries.md`                                                   |
+| CLI, server, bundle, compile, desktop   | `10-artifacts.md`                                                   |
+| Refactors, reviews, debugging           | `11-delivery-playbooks.md`                                          |
+| Final verification                      | `12-verification.md`                                                |
+| Ambiguous classification or edge case   | `15-decision-cases.md`                                              |
+| Standalone implementation lifecycle | `16-standalone.md`                                           |
+
+Use `references/13-command-reference.md` to confirm command intent. Use current
+official documentation when a command, option, API, stability status, or
+platform guarantee could have changed.
+
+### Complete reference index
+
+The table above is the loading guide. These links make every shipped reference an
+explicit part of the skill contract and allow validation/evaluation tooling to
+trace it directly:
+
+- [Foundations](references/01-foundations.md)
+- [Release history and version-sensitive behavior](references/02-releases.md)
+- [Repository discovery](references/03-repository-discovery.md)
+- [Packages and dependency ownership](references/04-packages.md)
+- [Workspaces](references/05-workspaces.md)
+- [Security and permissions](references/06-security.md)
+- [Quality, tests, CI, and benchmarks](references/07-quality.md)
+- [Node and npm compatibility](references/08-node-compatibility.md)
+- [Libraries and publishing](references/09-libraries.md)
+- [Artifacts](references/10-artifacts.md)
+- [Delivery playbooks](references/11-delivery-playbooks.md)
+- [Verification](references/12-verification.md)
+- [Command reference](references/13-command-reference.md)
+- [Source policy](references/14-sources.md)
+- [Decision cases](references/15-decision-cases.md)
+- [Standalone lifecycle fallback](references/16-standalone.md)
+
+### Reference-loading discipline
+
+Before opening a reference, state the concrete decision it must resolve. Stop
+loading references when the inspected repository evidence and current primary
+sources answer that decision. Do not load release history, publishing,
+artifacts, security, or workspace guidance merely because the repository uses
+Deno.
+
+When two references overlap, use the domain reference for the contract and the
+verification reference only for proof. For example, use workspaces to decide
+configuration ownership, then verification to prove the resulting workspace.
+
+## Activation
+
+Select by the consumer's execution/test contract, including read-only reviews.
+Do not skip this skill because no manifest will change or no command will run.
+An incidental rejected Deno example does not establish a Deno consumer.
+
+Use this skill when at least one condition is true:
+
+- the repository contains `deno.json`, `deno.jsonc`, or a Deno lockfile;
+- the task requires Deno, JSR, Fresh, Deno Deploy, `Deno.*`, `deno task`,
+  `deno compile`, `deno bundle`, `deno desktop`, or Deno permissions;
+- a package.json project is being run, tested, migrated, or managed with Deno;
+- the work creates, changes, reviews, debugs, tests, benchmarks, publishes,
+  compiles, or ships Deno software.
+
+Do not introduce Deno into unrelated work merely because TypeScript is present.
+
+## High-risk Deno contract surfaces
+
+For any task touching one of these areas, do not answer from memory or generic
+Node.js conventions. Read the relevant reference and verify current official
+documentation:
+
+- workspace member discovery, inheritance, and root-only options;
+- ownership between `deno.json(c)` and `package.json`;
+- `imports`, `scopes`, Deno `exports`, and npm conditional exports;
+- `workspace:` and `catalog:` protocol placement;
+- tsconfig discovery, precedence, and supported compiler options;
+- Deno `publish: false` versus npm `private: true`;
+- JSR versus npm dependency and publication decisions;
+- named permission sets, allow/deny/ignore semantics, and artifact permissions;
+- private npm registry authentication and CI reproducibility.
+
+These surfaces are common sources of plausible but incorrect AI-generated
+configuration. Include a source-of-truth and validation step in the proposed
+change.
+
+## Non-negotiable behavior
+
+1. **Inspect before recommending.** Read the repository's manifests, tasks,
+   exports, tests, CI, and connected subsystem contracts before choosing a
+   design.
+2. **Do not invent.** Never assume files, task names, exports, APIs, flags,
+   configuration fields, package behavior, or deployment capabilities.
+3. **Choose the package mode explicitly.** Classify the project as Deno-native,
+   package.json-first, or hybrid before editing dependencies.
+4. **Investigate the dependency ecosystem.** For a material dependency, inspect
+   the owning workspace or organization, sibling packages, official adapters,
+   registry metadata, exports, consumers, and version lines. Treat
+   monorepo/ecosystem status as a hypothesis to verify, not a fact or a reason to
+   install every sibling. Use `explore-ecosystems` as the evidence owner when it
+   is available.
+5. **Respect the requested compatibility posture.** Existing package.json, npm
+   packages, Node APIs, and foreign lockfiles are valid inputs. Do not rewrite
+   them for ideological purity. When the project is pre-release or the user asks
+   for replacement rather than compatibility, migrate current consumers and
+   remove obsolete aliases/shims instead of preserving them by default.
+6. **Prefer complete changes.** Remove obsolete implementations, exports, tasks,
+   docs, tests, dependencies, and compatibility shims made unnecessary by the
+   completed change.
+7. **Separate formatting-only changes.** Do not bundle unrelated formatter churn
+   with behavioral, structural, dependency, naming, or refactoring work.
+8. **Use evidence for claims.** Run the relevant commands. Never report a check
+   as passing unless it actually passed.
+9. **State stability and version requirements.** Experimental or unstable
+   surfaces require explicit isolation, version pinning, and fallback planning.
+10. **Use least privilege.** Permissions are part of the application contract,
+   not incidental CLI flags.
+11. **Keep runtime and data contracts aligned.** For external, persisted,
+    configuration, or cross-process project data, prefer Zod v4 schemas/codecs
+    as the source of truth and infer TypeScript types. End schema constants in
+    `Schema`; project-owned schema-derived data types normally end in `Type`;
+    behavior interfaces/classes keep their concrete domain noun.
+12. **Run the repository's real task authority.** When mise owns tasks/CI, use
+    the mise tasks. For Deno-first projects that select these tools, preserve `node:test` plus
+    `@std/expect` where selected and still run Deno-specific runtime, permission,
+    package, build, and clean-consumer checks that the changed surface requires.
+
+
+## Output quality contract
+
+A successful response or implementation makes clear:
+
+- what the repository currently does;
+- what must change and why;
+- why the chosen Deno capability is appropriate now;
+- what tradeoffs were rejected;
+- how the implementation is structured;
+- how correctness, compatibility, security, and operability were verified;
+- what old code or configuration was removed.
+
+A response that only recommends `deno fmt`, `deno lint`, and `deno test` is not
+sufficient.
+
+## Project procedures
+
+When the project adopts this playbook, use its procedure and evidence gates: [Engineering and CI](references/shared/handbook/engineering/README.md), [Task prompts](references/shared/handbook/tasks/README.md).
+
+## Resource navigation
+
+The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
+locate a decision-specific resource; it is not a reading checklist.
+
+## Optional companion skills
+
+Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.
+
+- `plan-changes`
+- `prepare-pull-requests`
+- `rust-software`
+- `test-code`
+- `use-okikio`
+- `use-utils`

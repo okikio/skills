@@ -1,0 +1,1818 @@
+{
+  "schemaVersion": 1,
+  "skill": "build-web",
+  "sourceRef": "36f9755f70f081a9e9dd044808535a5189324c34",
+  "companions": [
+    "accessibility",
+    "build-web-apps",
+    "design-interfaces",
+    "plan-changes",
+    "prepare-pull-requests",
+    "rust-software",
+    "test-code",
+    "use-okikio",
+    "use-utils"
+  ],
+  "files": [
+    {
+      "source": "skills/build-web/agents/openai.yaml",
+      "path": "agents/openai.yaml",
+      "sourceDigest": "1a251708b7c8207fb1990815ae126994d589bfabb0f0daa04de2dc532639562f",
+      "digest": "1a251708b7c8207fb1990815ae126994d589bfabb0f0daa04de2dc532639562f"
+    },
+    {
+      "source": "skills/build-web/assets/oxlint-ux.json",
+      "path": "assets/oxlint-ux.json",
+      "sourceDigest": "d1cf4a19d5216ebb4436cc1b249256852d9f86a8ba83ffcd8eab08fef0df489f",
+      "digest": "d1cf4a19d5216ebb4436cc1b249256852d9f86a8ba83ffcd8eab08fef0df489f"
+    },
+    {
+      "source": "skills/build-web/references/assets.md",
+      "path": "references/assets.md",
+      "sourceDigest": "5bcdd48e676b6c22d7a14dcd4faf5ee21bf255f9f8b39cd03d4164d7fc6e7495",
+      "digest": "5bcdd48e676b6c22d7a14dcd4faf5ee21bf255f9f8b39cd03d4164d7fc6e7495"
+    },
+    {
+      "source": "skills/build-web/references/components.md",
+      "path": "references/components.md",
+      "sourceDigest": "aa26ad3391333ea6ccb1a948b7c0a3aaaf581208b5921ba22835fc8fc89eca57",
+      "digest": "aa26ad3391333ea6ccb1a948b7c0a3aaaf581208b5921ba22835fc8fc89eca57"
+    },
+    {
+      "source": "skills/build-web/references/failures.md",
+      "path": "references/failures.md",
+      "sourceDigest": "9e41f41ff2d44ee8471c898caa0e9a26f1e3a8753f53476dbb3634225dba39b1",
+      "digest": "9e41f41ff2d44ee8471c898caa0e9a26f1e3a8753f53476dbb3634225dba39b1"
+    },
+    {
+      "source": "skills/build-web/references/motion.md",
+      "path": "references/motion.md",
+      "sourceDigest": "6cdf1492b31555e307ca690d8dea3845e1e2384d328a97bf06534294590e75e1",
+      "digest": "3a2dbafe397db417603c0b0eb3a9d64e7cde2b08fcba883cfd3e348ca009f3fb"
+    },
+    {
+      "source": "skills/build-web/references/platform-research.md",
+      "path": "references/platform-research.md",
+      "sourceDigest": "a3e03776f3c0b8869b1f69c57007c641359643e5f96b4da2def10412a67242af",
+      "digest": "a3e03776f3c0b8869b1f69c57007c641359643e5f96b4da2def10412a67242af"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/astro.md",
+      "path": "references/prior-delivery/astro.md",
+      "sourceDigest": "9331ad88971e6034937b67201e2f48f30ee24cb783ad78c300a3c3c8219bc674",
+      "digest": "9331ad88971e6034937b67201e2f48f30ee24cb783ad78c300a3c3c8219bc674"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/composition.md",
+      "path": "references/prior-delivery/composition.md",
+      "sourceDigest": "50552e8f0ce68ae0018a5e0836b37faa0e8973cb8f04f82c66ff184d9e67a21a",
+      "digest": "a40094b8c01d6202197e298f9fccadad8e0637150c329eb5a83043a6b2f0adad"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/composition/astro.md",
+      "path": "references/prior-delivery/composition/astro.md",
+      "sourceDigest": "0f7eabbf139f6be01a20b89c673f6a1fb247941eb56307c3a407409fad0412ca",
+      "digest": "ca3e16282f43eb9cfa9dee1f7ec338ad851ee5d465c26cb546e45b5e642ff87b"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/composition/model.md",
+      "path": "references/prior-delivery/composition/model.md",
+      "sourceDigest": "3f6006ba833a01f345e33eb39983ffdee4e405ec9c70deaaa64c77e5776ef975",
+      "digest": "4d96e0be80d0ce6dc14f35f208a95065ab7af449db3f965beedd355d9409aa0b"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/composition/react.md",
+      "path": "references/prior-delivery/composition/react.md",
+      "sourceDigest": "e175dfed6567a51ca3ce8d5a92fa1f57ef5d89ba19a319b2d20487045bd75484",
+      "digest": "a9917178c6d00221b703f72c47bb3e59a4822003e5b107174b9d27f80cc2d9be"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/composition/solid.md",
+      "path": "references/prior-delivery/composition/solid.md",
+      "sourceDigest": "60200c9f8424093db868894d7725bb47ecfbe25d3e869fa01e092d81f3bb6fbc",
+      "digest": "f604e7c464060de3237533ddfde8b984c74f0ff84052dc90aa8f2327cc6af9f3"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/react.md",
+      "path": "references/prior-delivery/react.md",
+      "sourceDigest": "be6b9002e4a509606ee7dce13959a537bb43d047f56e1c4f8c8de1e5f9dc9035",
+      "digest": "46f6c7a8d30c71a539adb57a8006aabc76c6490d43efc9cacea4aa1d16ac57ce"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/react/components.md",
+      "path": "references/prior-delivery/react/components.md",
+      "sourceDigest": "b56498aad348ec199d018449cadab1dbf0a3453fb049de6c56b6b38a264d96fc",
+      "digest": "a8d0ff06c0424fec384da31ae8824a59ddfffc33728341cf15edc27958d04b19"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/react/lifecycle.md",
+      "path": "references/prior-delivery/react/lifecycle.md",
+      "sourceDigest": "1e5858f51bce4ef18cec44d28d1a9cc3f5098fd6aef19b26dc9734cdc6e99bfb",
+      "digest": "2109083af76d0a09694aba2019d7b1e013a5dda8f3dda95c1b4b0a54598f37db"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/react/state.md",
+      "path": "references/prior-delivery/react/state.md",
+      "sourceDigest": "b1c12d2b881542104946400fd9a793925a1a38c24fe9f1b2845af0f4c861ca01",
+      "digest": "0981f419a8415f431d28949198ed05aa6eebb4e47771065ae5aa0073e712aa35"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/solid.md",
+      "path": "references/prior-delivery/solid.md",
+      "sourceDigest": "b32c7b8c3caa84037d31170cc787d33fec1351a373a53cce0c360581b2bab83a",
+      "digest": "0eba8b64a79bbd5e62ccd5a1e33215713cb053c6a023c5744672facf272caa08"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/web.md",
+      "path": "references/prior-delivery/web.md",
+      "sourceDigest": "1337ee013b4f05881b987bc27cfff3040b77d583e1f275ae381ae56d4d6ccd3b",
+      "digest": "ee8d7897a265ebffac6f9c4f9b725aa8d81f213fc809e8dd290a7c7f5db8d58d"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/web/presentation.md",
+      "path": "references/prior-delivery/web/presentation.md",
+      "sourceDigest": "a4948320554ad2e8fd02c9f151106417afec49ca739f156985c49a7f5e9b7cfd",
+      "digest": "c629bf3cf48f95f872f0904b56fa052ce50f71ca053b3d6a74071770230627e0"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/web/state.md",
+      "path": "references/prior-delivery/web/state.md",
+      "sourceDigest": "a06ccf54ec85935412e4104914a90f0b8868b591799ac3586ba6c53dac0ca13a",
+      "digest": "b9575853713fcbbe322665a2d9cf03a023500c057ced429e02f30cde43c123d5"
+    },
+    {
+      "source": "skills/build-web/references/prior-delivery/web/structure.md",
+      "path": "references/prior-delivery/web/structure.md",
+      "sourceDigest": "99364c5da1e7831bdb7c3dc93081827db04217de022b5e533945703e9ae3308d",
+      "digest": "6cd87bac6d464e2b15c30d1f24e7f71aa94011100c03cabb2f0131ae326713a4"
+    },
+    {
+      "source": "skills/build-web/references/react-patterns.md",
+      "path": "references/react-patterns.md",
+      "sourceDigest": "caa90432894a51a08ec22602b331d8bfbdf98af537b090b92cb941bbd1e49a71",
+      "digest": "caa90432894a51a08ec22602b331d8bfbdf98af537b090b92cb941bbd1e49a71"
+    },
+    {
+      "source": "skills/build-web/references/renderers.md",
+      "path": "references/renderers.md",
+      "sourceDigest": "a8a59917d082cc2ce02818309cc9d18255f26a9cf105df82ac4936616fc0268a",
+      "digest": "a8a59917d082cc2ce02818309cc9d18255f26a9cf105df82ac4936616fc0268a"
+    },
+    {
+      "source": "skills/build-web/references/resources.md",
+      "path": "references/resources.md",
+      "sourceDigest": "29425a6843c99558d4d94040d6a587794e5848604752441df849d787e3e77f7c",
+      "digest": "29425a6843c99558d4d94040d6a587794e5848604752441df849d787e3e77f7c"
+    },
+    {
+      "source": "skills/build-web/references/security.md",
+      "path": "references/security.md",
+      "sourceDigest": "8b1835564c39e9634d7aaf43bc11576da65e42eacbce39d3305d96b88f61f450",
+      "digest": "8b1835564c39e9634d7aaf43bc11576da65e42eacbce39d3305d96b88f61f450"
+    },
+    {
+      "source": "GUIDANCE.md",
+      "path": "references/shared/GUIDANCE.md",
+      "sourceDigest": "b6608dea40c96f70b67b293f4df5c08f67f0082555521854b0fedf2a088f7e57",
+      "digest": "c650814a0b42f3ffd073cea2c841d5c66346514020f17b53c5e5f94e62e41ed2"
+    },
+    {
+      "source": "guides/applying-standards.md",
+      "path": "references/shared/guides/applying-standards.md",
+      "sourceDigest": "88d0173f6ff31e347b52d7499f3f3bdbb29a8b1149a9bbc042e1660790513b6f",
+      "digest": "88d0173f6ff31e347b52d7499f3f3bdbb29a8b1149a9bbc042e1660790513b6f"
+    },
+    {
+      "source": "guides/architecture/applications.md",
+      "path": "references/shared/guides/architecture/applications.md",
+      "sourceDigest": "504d748fe8a271a212429c1b3e9d87c5fe0d580b71aa7a623cfbd7be7e97957e",
+      "digest": "504d748fe8a271a212429c1b3e9d87c5fe0d580b71aa7a623cfbd7be7e97957e"
+    },
+    {
+      "source": "guides/architecture/composition.md",
+      "path": "references/shared/guides/architecture/composition.md",
+      "sourceDigest": "5724554b0924733fc34ffae59f00022bb91c3039ff7d079d1848c55079789062",
+      "digest": "5724554b0924733fc34ffae59f00022bb91c3039ff7d079d1848c55079789062"
+    },
+    {
+      "source": "guides/architecture/data.md",
+      "path": "references/shared/guides/architecture/data.md",
+      "sourceDigest": "d09b73b4ce60d1c24c2ff457b7ce534549dc80be017b3b779e1eacb533532ceb",
+      "digest": "d09b73b4ce60d1c24c2ff457b7ce534549dc80be017b3b779e1eacb533532ceb"
+    },
+    {
+      "source": "guides/architecture/lifetime.md",
+      "path": "references/shared/guides/architecture/lifetime.md",
+      "sourceDigest": "fb3792ff3fe3ccadea9e9c25303e1fa813dd48ee8c6c7c70158fd98d6e8c9c9c",
+      "digest": "fb3792ff3fe3ccadea9e9c25303e1fa813dd48ee8c6c7c70158fd98d6e8c9c9c"
+    },
+    {
+      "source": "guides/architecture/migration.md",
+      "path": "references/shared/guides/architecture/migration.md",
+      "sourceDigest": "d8108c2f636aba4ce4ea21b9df8c0f7ed56acd1c734b120979abee4a7275a266",
+      "digest": "d8108c2f636aba4ce4ea21b9df8c0f7ed56acd1c734b120979abee4a7275a266"
+    },
+    {
+      "source": "guides/architecture/model.md",
+      "path": "references/shared/guides/architecture/model.md",
+      "sourceDigest": "e07d58f9e23cd4a685c6b3e5c46f4bde7a0b9f29592514de22d04d2dea79beb1",
+      "digest": "e07d58f9e23cd4a685c6b3e5c46f4bde7a0b9f29592514de22d04d2dea79beb1"
+    },
+    {
+      "source": "guides/architecture/operations.md",
+      "path": "references/shared/guides/architecture/operations.md",
+      "sourceDigest": "368597fefbf0c2539604d9059a98f066d5108a037681ec9e96ca102abf5a1b41",
+      "digest": "368597fefbf0c2539604d9059a98f066d5108a037681ec9e96ca102abf5a1b41"
+    },
+    {
+      "source": "guides/architecture/sources.md",
+      "path": "references/shared/guides/architecture/sources.md",
+      "sourceDigest": "11d5c3c80741c4e7f45335779a2ad98bba4a754b966a56d8d0b7fc1ea9ff8361",
+      "digest": "11d5c3c80741c4e7f45335779a2ad98bba4a754b966a56d8d0b7fc1ea9ff8361"
+    },
+    {
+      "source": "guides/code-formatting-guide.md",
+      "path": "references/shared/guides/code-formatting-guide.md",
+      "sourceDigest": "129914f866ac0ec45d4ff98e84e28d9b2ef46f27c6da47727b8a4e4085d107aa",
+      "digest": "129914f866ac0ec45d4ff98e84e28d9b2ef46f27c6da47727b8a4e4085d107aa"
+    },
+    {
+      "source": "guides/engineering-standards.md",
+      "path": "references/shared/guides/engineering-standards.md",
+      "sourceDigest": "9659c4834f35f3a1cddf51d93b33bb849ca1e9ed7d9bb9b0e37f4e2f83ebe00b",
+      "digest": "9659c4834f35f3a1cddf51d93b33bb849ca1e9ed7d9bb9b0e37f4e2f83ebe00b"
+    },
+    {
+      "source": "guides/engineering/contracts.md",
+      "path": "references/shared/guides/engineering/contracts.md",
+      "sourceDigest": "f0657ee261bfed051013648a6db3c587563e3819202a3d776bf258a2043a86ac",
+      "digest": "f0657ee261bfed051013648a6db3c587563e3819202a3d776bf258a2043a86ac"
+    },
+    {
+      "source": "guides/engineering/documentation.md",
+      "path": "references/shared/guides/engineering/documentation.md",
+      "sourceDigest": "dd108aa769f25ff015690be9cb790e92cc5b2a5a83ebd4b30b25d510ae6e3e01",
+      "digest": "dd108aa769f25ff015690be9cb790e92cc5b2a5a83ebd4b30b25d510ae6e3e01"
+    },
+    {
+      "source": "guides/engineering/integrations.md",
+      "path": "references/shared/guides/engineering/integrations.md",
+      "sourceDigest": "2a3ac87e98f06dfb81931019af3bbf876e8d1721433c8f0029232ef27f1c12c7",
+      "digest": "2a3ac87e98f06dfb81931019af3bbf876e8d1721433c8f0029232ef27f1c12c7"
+    },
+    {
+      "source": "guides/engineering/ownership.md",
+      "path": "references/shared/guides/engineering/ownership.md",
+      "sourceDigest": "5ced8b2fc4e5dac6e900e5625423fe5a90ac0a0c8dde2e7a3429291128f6508e",
+      "digest": "5ced8b2fc4e5dac6e900e5625423fe5a90ac0a0c8dde2e7a3429291128f6508e"
+    },
+    {
+      "source": "guides/engineering/review.md",
+      "path": "references/shared/guides/engineering/review.md",
+      "sourceDigest": "ac55fd29599a0e205d9b498c5642cdd28e7e2fb9ba54ac2b075e6d9baf4d34f4",
+      "digest": "ac55fd29599a0e205d9b498c5642cdd28e7e2fb9ba54ac2b075e6d9baf4d34f4"
+    },
+    {
+      "source": "guides/engineering/verification.md",
+      "path": "references/shared/guides/engineering/verification.md",
+      "sourceDigest": "8ad8f18a0bb761185e82f5abff41a022912070ce6e45c2cf370a82625b74c8df",
+      "digest": "f95730aa00bc0b3aaa27fbd43ed83bc74784fa71e0a746eeae51db9c79bbc861"
+    },
+    {
+      "source": "guides/formatting/expressions.md",
+      "path": "references/shared/guides/formatting/expressions.md",
+      "sourceDigest": "929a5b7cc98307bc57b7652a120115a3be9a61adb654839973c2760505af28e4",
+      "digest": "929a5b7cc98307bc57b7652a120115a3be9a61adb654839973c2760505af28e4"
+    },
+    {
+      "source": "guides/formatting/structure.md",
+      "path": "references/shared/guides/formatting/structure.md",
+      "sourceDigest": "ab2baee85efde213254381cad8e05fb3f16bfdb60d9f690727f3be68bcac8aa5",
+      "digest": "ab2baee85efde213254381cad8e05fb3f16bfdb60d9f690727f3be68bcac8aa5"
+    },
+    {
+      "source": "guides/library-first-architecture-guidebook.md",
+      "path": "references/shared/guides/library-first-architecture-guidebook.md",
+      "sourceDigest": "943c0e507ead92a80cacdead0550ea10d1a4b4f259744f649f6367579e9356fd",
+      "digest": "943c0e507ead92a80cacdead0550ea10d1a4b4f259744f649f6367579e9356fd"
+    },
+    {
+      "source": "guides/naming-and-folder-structure-guide.md",
+      "path": "references/shared/guides/naming-and-folder-structure-guide.md",
+      "sourceDigest": "646982125c05294a425085e502f740ee00b122410222d01bf16c800dbff0e7c1",
+      "digest": "646982125c05294a425085e502f740ee00b122410222d01bf16c800dbff0e7c1"
+    },
+    {
+      "source": "guides/naming/contracts.md",
+      "path": "references/shared/guides/naming/contracts.md",
+      "sourceDigest": "90877042d53bb594332fca6584a1d335e0d005bccdff2d776fff3ffe25b02af9",
+      "digest": "90877042d53bb594332fca6584a1d335e0d005bccdff2d776fff3ffe25b02af9"
+    },
+    {
+      "source": "guides/naming/exports.md",
+      "path": "references/shared/guides/naming/exports.md",
+      "sourceDigest": "b608d3bb069e8b022555b47d226ed2e437fd6daccdbc6679de31ea7b109ecd56",
+      "digest": "b608d3bb069e8b022555b47d226ed2e437fd6daccdbc6679de31ea7b109ecd56"
+    },
+    {
+      "source": "guides/naming/folders.md",
+      "path": "references/shared/guides/naming/folders.md",
+      "sourceDigest": "251eb7fb442e6f942c24a3434b3c6d5c542a2d1a676b55e6869f7d0497c7b1eb",
+      "digest": "251eb7fb442e6f942c24a3434b3c6d5c542a2d1a676b55e6869f7d0497c7b1eb"
+    },
+    {
+      "source": "guides/naming/modules.md",
+      "path": "references/shared/guides/naming/modules.md",
+      "sourceDigest": "c2950d1fbbf681a2b44abe3968156dc1a2bfc444de5af0f16f59a98113326023",
+      "digest": "c2950d1fbbf681a2b44abe3968156dc1a2bfc444de5af0f16f59a98113326023"
+    },
+    {
+      "source": "guides/naming/names.md",
+      "path": "references/shared/guides/naming/names.md",
+      "sourceDigest": "02115260cfbdcb44ae9a9aab43c5f91813ba6466ad805063ca2a95e0c7abf7cc",
+      "digest": "02115260cfbdcb44ae9a9aab43c5f91813ba6466ad805063ca2a95e0c7abf7cc"
+    },
+    {
+      "source": "guides/product/anchors.md",
+      "path": "references/shared/guides/product/anchors.md",
+      "sourceDigest": "9fe313ee944d4bb2fb2ba7bf4d00d4cddb67146667d6ba585a6606c518ceeab5",
+      "digest": "9fe313ee944d4bb2fb2ba7bf4d00d4cddb67146667d6ba585a6606c518ceeab5"
+    },
+    {
+      "source": "guides/product/examples.md",
+      "path": "references/shared/guides/product/examples.md",
+      "sourceDigest": "a3f600072c71f80296b25b4d6ee6610c8675dcb2de8f925bf78b17fa76a2f28e",
+      "digest": "a3f600072c71f80296b25b4d6ee6610c8675dcb2de8f925bf78b17fa76a2f28e"
+    },
+    {
+      "source": "guides/product/experiments.md",
+      "path": "references/shared/guides/product/experiments.md",
+      "sourceDigest": "63af79afc741b7db372c0ecea13f9a610c1f86495b56c2d9181b2f8a80722a1f",
+      "digest": "63af79afc741b7db372c0ecea13f9a610c1f86495b56c2d9181b2f8a80722a1f"
+    },
+    {
+      "source": "guides/product/metrics.md",
+      "path": "references/shared/guides/product/metrics.md",
+      "sourceDigest": "d29dd7d7f143c3c9a9477a8a62fe236bf16f3de051670baee0bbeb5234d4091b",
+      "digest": "d29dd7d7f143c3c9a9477a8a62fe236bf16f3de051670baee0bbeb5234d4091b"
+    },
+    {
+      "source": "guides/product/planning.md",
+      "path": "references/shared/guides/product/planning.md",
+      "sourceDigest": "38b5b7b652901dba8261286ebf6309937feb6cf08a58ec41c7ae507165cf1195",
+      "digest": "1de520fde0e388442c274026f414f8964e8dd9e429c0db971ff04ed58838e4ca"
+    },
+    {
+      "source": "guides/product/questions.md",
+      "path": "references/shared/guides/product/questions.md",
+      "sourceDigest": "07f7d876e7521db414cbac8a45774135f8a8d780bf67632636b2ec96694ce0ba",
+      "digest": "07f7d876e7521db414cbac8a45774135f8a8d780bf67632636b2ec96694ce0ba"
+    },
+    {
+      "source": "guides/product/README.md",
+      "path": "references/shared/guides/product/README.md",
+      "sourceDigest": "5674895fa8588d94e1457c72487d61cf91586a0b8e48e1c4218d0eee687fdf14",
+      "digest": "5674895fa8588d94e1457c72487d61cf91586a0b8e48e1c4218d0eee687fdf14"
+    },
+    {
+      "source": "guides/product/sources.md",
+      "path": "references/shared/guides/product/sources.md",
+      "sourceDigest": "f381f24f94b0fb50c7b44c355c59257202c630877c3d8767789290361ae57982",
+      "digest": "d5df13e23698ce2c4790cc13d6edab88c9dfff4b33e26ad4d3f0fef7d6f07a1f"
+    },
+    {
+      "source": "guides/product/templates/anchor.md",
+      "path": "references/shared/guides/product/templates/anchor.md",
+      "sourceDigest": "fb4867153a03749d3f4c7bb3514d1dd38184a70a60717556a88606979ffd0ce9",
+      "digest": "fb4867153a03749d3f4c7bb3514d1dd38184a70a60717556a88606979ffd0ce9"
+    },
+    {
+      "source": "guides/product/templates/brief.md",
+      "path": "references/shared/guides/product/templates/brief.md",
+      "sourceDigest": "08fda10c65089c6ca9e1ac7f288ecaee7cfac116ba608c39c2c9f883fce44505",
+      "digest": "08fda10c65089c6ca9e1ac7f288ecaee7cfac116ba608c39c2c9f883fce44505"
+    },
+    {
+      "source": "guides/product/templates/experiment.md",
+      "path": "references/shared/guides/product/templates/experiment.md",
+      "sourceDigest": "a4e65390e15a6e7001a76a4246915f91e9c1503507c29670a92418df8959e55a",
+      "digest": "a4e65390e15a6e7001a76a4246915f91e9c1503507c29670a92418df8959e55a"
+    },
+    {
+      "source": "guides/product/templates/issue.md",
+      "path": "references/shared/guides/product/templates/issue.md",
+      "sourceDigest": "8982868b3389caf00999ce7cf4406bf68f83e0698484c3ae0dc09768f67f6a4c",
+      "digest": "8982868b3389caf00999ce7cf4406bf68f83e0698484c3ae0dc09768f67f6a4c"
+    },
+    {
+      "source": "guides/product/templates/plan.md",
+      "path": "references/shared/guides/product/templates/plan.md",
+      "sourceDigest": "825ffbf09305559bde3506ca7a697c0c6a64e2130649c63e4f366835c8248ccd",
+      "digest": "825ffbf09305559bde3506ca7a697c0c6a64e2130649c63e4f366835c8248ccd"
+    },
+    {
+      "source": "guides/readability-and-ownership.md",
+      "path": "references/shared/guides/readability-and-ownership.md",
+      "sourceDigest": "8c731a1f7b5f441eadf825972afcfeedbf6de5080fada0e3ae42b0a520ab0084",
+      "digest": "8c731a1f7b5f441eadf825972afcfeedbf6de5080fada0e3ae42b0a520ab0084"
+    },
+    {
+      "source": "guides/rust/adoption.md",
+      "path": "references/shared/guides/rust/adoption.md",
+      "sourceDigest": "1560c744393b6fbf24527b00c21ade176b874cb297ba868d322ee780acb4e147",
+      "digest": "6102cc95d9cf06c853d2a7e7d3d9203d9898460e1847539cfa817acf517cebfe"
+    },
+    {
+      "source": "guides/rust/data-oriented-design.md",
+      "path": "references/shared/guides/rust/data-oriented-design.md",
+      "sourceDigest": "9bed20f6a14d0190e6c9615dad2345585bbe35a28369f3162e1a635035d289ef",
+      "digest": "94a73a6a2ddf66a1d517a11bf9567a93fd3dd4cf141a66624a224ff306ff3399"
+    },
+    {
+      "source": "guides/rust/evidence.md",
+      "path": "references/shared/guides/rust/evidence.md",
+      "sourceDigest": "1ef8f0dcd6229117fbccd93da4bd95d7719541d3a425fcdd9234cb98bedef8b8",
+      "digest": "1ef8f0dcd6229117fbccd93da4bd95d7719541d3a425fcdd9234cb98bedef8b8"
+    },
+    {
+      "source": "guides/rust/policy.md",
+      "path": "references/shared/guides/rust/policy.md",
+      "sourceDigest": "67da6911a799c56d0e1f74884945ae37faab68455110902f7167c03c2f3700aa",
+      "digest": "1db9e6a13b121bcb523e777e69387f79dc5cc36aa56f0ca85e700dcca16293b0"
+    },
+    {
+      "source": "guides/rust/README.md",
+      "path": "references/shared/guides/rust/README.md",
+      "sourceDigest": "326258360c6c4f624fa1ae03b9275fd337ebbf5b30435c6aa6280f8dbe7d284e",
+      "digest": "763322ec568502057233d74443df1b8ee8fffb12d68b7bb07db6d81c1511f9bc"
+    },
+    {
+      "source": "guides/software-quality.md",
+      "path": "references/shared/guides/software-quality.md",
+      "sourceDigest": "a4b2fa3ac9fc613b2721e3b4357186c6e0856f3835c9e896d24c742dc399d754",
+      "digest": "5d85f99db8f5938bc515f17b54b5c3fd2ce1f4f111ae48e45ee1a6e032af15dc"
+    },
+    {
+      "source": "guides/writing-technical-docs-in-plain-english-handbook.md",
+      "path": "references/shared/guides/writing-technical-docs-in-plain-english-handbook.md",
+      "sourceDigest": "3a296e425d235c21f08866a0a9d94c7fc11a27e1dc5da424698ed804f4304444",
+      "digest": "3a296e425d235c21f08866a0a9d94c7fc11a27e1dc5da424698ed804f4304444"
+    },
+    {
+      "source": "guides/writing/documents.md",
+      "path": "references/shared/guides/writing/documents.md",
+      "sourceDigest": "cd1db3fa3fcff3e21527a76ce3d55ef3f77a706ef98f50cb8685b41e6148bd04",
+      "digest": "cd1db3fa3fcff3e21527a76ce3d55ef3f77a706ef98f50cb8685b41e6148bd04"
+    },
+    {
+      "source": "guides/writing/markdown.md",
+      "path": "references/shared/guides/writing/markdown.md",
+      "sourceDigest": "39ec6605ab3dc6d1c646255a5d4f5f472de384403e686b424f5eb61c080f85fd",
+      "digest": "39ec6605ab3dc6d1c646255a5d4f5f472de384403e686b424f5eb61c080f85fd"
+    },
+    {
+      "source": "guides/writing/meaning.md",
+      "path": "references/shared/guides/writing/meaning.md",
+      "sourceDigest": "1465c149d406838aa609db4ed066c190a9db60e288a57cd40b4e431dc903fc8f",
+      "digest": "1465c149d406838aa609db4ed066c190a9db60e288a57cd40b4e431dc903fc8f"
+    },
+    {
+      "source": "guides/writing/method.md",
+      "path": "references/shared/guides/writing/method.md",
+      "sourceDigest": "076f9592ee280a2e668f12bdf3e42630dc5539018581ff0137db88c336477b17",
+      "digest": "076f9592ee280a2e668f12bdf3e42630dc5539018581ff0137db88c336477b17"
+    },
+    {
+      "source": "guides/writing/review.md",
+      "path": "references/shared/guides/writing/review.md",
+      "sourceDigest": "c0b75e7739c5b4180250a29973c7c06cd93022b862ed0693988d430db8a96960",
+      "digest": "c0b75e7739c5b4180250a29973c7c06cd93022b862ed0693988d430db8a96960"
+    },
+    {
+      "source": "guides/writing/sentences.md",
+      "path": "references/shared/guides/writing/sentences.md",
+      "sourceDigest": "750b64d0c769da3c2bab40b1389267bf6067a770ca05a709d94f9a6b3f98ac1d",
+      "digest": "750b64d0c769da3c2bab40b1389267bf6067a770ca05a709d94f9a6b3f98ac1d"
+    },
+    {
+      "source": "guides/writing/ste-grammar.md",
+      "path": "references/shared/guides/writing/ste-grammar.md",
+      "sourceDigest": "b85ab710686943c4bc6f00c08ae9f3c0ce673751bc4098dbb0dc6165b7482c4a",
+      "digest": "b85ab710686943c4bc6f00c08ae9f3c0ce673751bc4098dbb0dc6165b7482c4a"
+    },
+    {
+      "source": "guides/writing/ste-review.md",
+      "path": "references/shared/guides/writing/ste-review.md",
+      "sourceDigest": "3aef3f494886f104f4edf24e8ef441cb79991d697a6cfe469d29174d18b1f4ed",
+      "digest": "3aef3f494886f104f4edf24e8ef441cb79991d697a6cfe469d29174d18b1f4ed"
+    },
+    {
+      "source": "guides/writing/ste-vocabulary.md",
+      "path": "references/shared/guides/writing/ste-vocabulary.md",
+      "sourceDigest": "3b921d322ed0616b30b9bcb0dd956df1023d6a2d7441d993b65de4f66fd3b6ab",
+      "digest": "3b921d322ed0616b30b9bcb0dd956df1023d6a2d7441d993b65de4f66fd3b6ab"
+    },
+    {
+      "source": "handbook/adoption.md",
+      "path": "references/shared/handbook/adoption.md",
+      "sourceDigest": "fffcbffc57b3ff88ab104950497492a06e6b3f55ec2229c0f96dcc609556b469",
+      "digest": "0233a15976dbd61f515982948072a00f856af4dd4d289d1332316b43a559f72c"
+    },
+    {
+      "source": "handbook/agents/acceptance.md",
+      "path": "references/shared/handbook/agents/acceptance.md",
+      "sourceDigest": "6da5378b8945da114ed037bc653dc4a1442713bdd5ae40120ed1318b34a838eb",
+      "digest": "6da5378b8945da114ed037bc653dc4a1442713bdd5ae40120ed1318b34a838eb"
+    },
+    {
+      "source": "handbook/agents/access.md",
+      "path": "references/shared/handbook/agents/access.md",
+      "sourceDigest": "fab7a2ca246e8e396b799b8757c841dd5f0206218761808b403b3bcc805fc093",
+      "digest": "fab7a2ca246e8e396b799b8757c841dd5f0206218761808b403b3bcc805fc093"
+    },
+    {
+      "source": "handbook/agents/closure.md",
+      "path": "references/shared/handbook/agents/closure.md",
+      "sourceDigest": "d11a4811e167995281da0e363a455e05dc79a0d4404508e2b55fd6f04d592d29",
+      "digest": "d11a4811e167995281da0e363a455e05dc79a0d4404508e2b55fd6f04d592d29"
+    },
+    {
+      "source": "handbook/agents/milestones.md",
+      "path": "references/shared/handbook/agents/milestones.md",
+      "sourceDigest": "2d881d1a6c4327d032959387baf46b217ca0b4992109f994d66390fd32c09cd3",
+      "digest": "2d881d1a6c4327d032959387baf46b217ca0b4992109f994d66390fd32c09cd3"
+    },
+    {
+      "source": "handbook/agents/README.md",
+      "path": "references/shared/handbook/agents/README.md",
+      "sourceDigest": "ca66b904715b7fe77d1c4db1e078a1fc0268fb5dc53e1fa4f254fe26e752a06c",
+      "digest": "ca66b904715b7fe77d1c4db1e078a1fc0268fb5dc53e1fa4f254fe26e752a06c"
+    },
+    {
+      "source": "handbook/agents/resume.md",
+      "path": "references/shared/handbook/agents/resume.md",
+      "sourceDigest": "a4ee2e815b1465e44924d54613313fe475f16268039941856b23de18fc4d60f3",
+      "digest": "a4ee2e815b1465e44924d54613313fe475f16268039941856b23de18fc4d60f3"
+    },
+    {
+      "source": "handbook/agents/retries.md",
+      "path": "references/shared/handbook/agents/retries.md",
+      "sourceDigest": "69a28a8a5fdffd954b87160cfec6d6619f7811df8c7c947a1c9a785aacf52b85",
+      "digest": "69a28a8a5fdffd954b87160cfec6d6619f7811df8c7c947a1c9a785aacf52b85"
+    },
+    {
+      "source": "handbook/agents/scope.md",
+      "path": "references/shared/handbook/agents/scope.md",
+      "sourceDigest": "93ac15e022391a95171fe2243c05653aa74a8b8e64277bf68de1b584e3c6154a",
+      "digest": "93ac15e022391a95171fe2243c05653aa74a8b8e64277bf68de1b584e3c6154a"
+    },
+    {
+      "source": "handbook/agents/task-record.md",
+      "path": "references/shared/handbook/agents/task-record.md",
+      "sourceDigest": "0d133f3c4189d6d4ea45ad94ff6cd675d8164c5c4546dcf7f5dfbcedccce1917",
+      "digest": "0d133f3c4189d6d4ea45ad94ff6cd675d8164c5c4546dcf7f5dfbcedccce1917"
+    },
+    {
+      "source": "handbook/architecture/candidates.md",
+      "path": "references/shared/handbook/architecture/candidates.md",
+      "sourceDigest": "f69cba4aac5c2887d62ecb76831071c9356692a359e986a137c04b18f2e6aaff",
+      "digest": "f69cba4aac5c2887d62ecb76831071c9356692a359e986a137c04b18f2e6aaff"
+    },
+    {
+      "source": "handbook/architecture/evolution.md",
+      "path": "references/shared/handbook/architecture/evolution.md",
+      "sourceDigest": "bd7cef2c627a21b22fb867967c94ebb2db14d6c73ad7140acbb0821ab93e6be0",
+      "digest": "bd7cef2c627a21b22fb867967c94ebb2db14d6c73ad7140acbb0821ab93e6be0"
+    },
+    {
+      "source": "handbook/architecture/files.md",
+      "path": "references/shared/handbook/architecture/files.md",
+      "sourceDigest": "7cbf28561b4edc0cba9ef0ac0a279e4bc886c3d890907574005f749a33bb07cc",
+      "digest": "7cbf28561b4edc0cba9ef0ac0a279e4bc886c3d890907574005f749a33bb07cc"
+    },
+    {
+      "source": "handbook/architecture/ownership.md",
+      "path": "references/shared/handbook/architecture/ownership.md",
+      "sourceDigest": "b756215ac894d461f54159ca97f6f21705d3e3e182606225ba9d9976c39e6218",
+      "digest": "b756215ac894d461f54159ca97f6f21705d3e3e182606225ba9d9976c39e6218"
+    },
+    {
+      "source": "handbook/architecture/README.md",
+      "path": "references/shared/handbook/architecture/README.md",
+      "sourceDigest": "29eeb1064abb4f6d308c29671944ea6f48f73c732fe362210f9b4a7644fb2c31",
+      "digest": "29eeb1064abb4f6d308c29671944ea6f48f73c732fe362210f9b4a7644fb2c31"
+    },
+    {
+      "source": "handbook/architecture/reuse.md",
+      "path": "references/shared/handbook/architecture/reuse.md",
+      "sourceDigest": "8b855e2471e6ce62c85f24bb2ac527a3cd88e1c6cfd17e977a04933a7f9dfb58",
+      "digest": "981b42c9d039fc48898b21e82e4a88f204add7bb40ae7b81084593ba48450687"
+    },
+    {
+      "source": "handbook/architecture/timing.md",
+      "path": "references/shared/handbook/architecture/timing.md",
+      "sourceDigest": "bf0b434201f48279e6f152a2b3cfc65ec2e25a29f5e9276547531d693101d4b4",
+      "digest": "bf0b434201f48279e6f152a2b3cfc65ec2e25a29f5e9276547531d693101d4b4"
+    },
+    {
+      "source": "handbook/engineering/handoff.md",
+      "path": "references/shared/handbook/engineering/handoff.md",
+      "sourceDigest": "9ef26cfb9203832f07dd6fc644b3db5237a693e423a60e1f5426dc52d0233b3e",
+      "digest": "63b1ae73d6738e5e45d57dbb1771c989dfd89d30d1b1a2c2a1511b0aeb0182b7"
+    },
+    {
+      "source": "handbook/engineering/instructions.md",
+      "path": "references/shared/handbook/engineering/instructions.md",
+      "sourceDigest": "3b5317b8d90d67dfb2522bea61899e4ca66dabd70428c5511f311d83ebc81c48",
+      "digest": "3b5317b8d90d67dfb2522bea61899e4ca66dabd70428c5511f311d83ebc81c48"
+    },
+    {
+      "source": "handbook/engineering/measurements.md",
+      "path": "references/shared/handbook/engineering/measurements.md",
+      "sourceDigest": "341a9749e0414b700dd476521c0263498026743afc6d4c27840f09a03b5e8f02",
+      "digest": "341a9749e0414b700dd476521c0263498026743afc6d4c27840f09a03b5e8f02"
+    },
+    {
+      "source": "handbook/engineering/native-tools.md",
+      "path": "references/shared/handbook/engineering/native-tools.md",
+      "sourceDigest": "3d22f4d10b9985d8f88cd9d95aca30e03c93cc60d9a6ef54f5ca57759a1a2f0b",
+      "digest": "3d22f4d10b9985d8f88cd9d95aca30e03c93cc60d9a6ef54f5ca57759a1a2f0b"
+    },
+    {
+      "source": "handbook/engineering/README.md",
+      "path": "references/shared/handbook/engineering/README.md",
+      "sourceDigest": "d73a0662eca82f33e4c49b4bee644ada14988c92cb724ffa7a7dbbdc5e1bd4f9",
+      "digest": "d73a0662eca82f33e4c49b4bee644ada14988c92cb724ffa7a7dbbdc5e1bd4f9"
+    },
+    {
+      "source": "handbook/engineering/selection-cache.md",
+      "path": "references/shared/handbook/engineering/selection-cache.md",
+      "sourceDigest": "559b90f01b4c5bb26586d54e496c04b9eebdf27d7071016c48409d1ca88a34a9",
+      "digest": "559b90f01b4c5bb26586d54e496c04b9eebdf27d7071016c48409d1ca88a34a9"
+    },
+    {
+      "source": "handbook/engineering/source.md",
+      "path": "references/shared/handbook/engineering/source.md",
+      "sourceDigest": "700969aedc96cf2e9c07d853a0be9e08c330e9cead572c9c083c2435abd09d47",
+      "digest": "700969aedc96cf2e9c07d853a0be9e08c330e9cead572c9c083c2435abd09d47"
+    },
+    {
+      "source": "handbook/engineering/tests.md",
+      "path": "references/shared/handbook/engineering/tests.md",
+      "sourceDigest": "cf4f3213ad1ed5ccd14fb0ef7c0ae58de0baab47fa35de1d305000687d81bf45",
+      "digest": "cf4f3213ad1ed5ccd14fb0ef7c0ae58de0baab47fa35de1d305000687d81bf45"
+    },
+    {
+      "source": "handbook/failures/diagnosis.md",
+      "path": "references/shared/handbook/failures/diagnosis.md",
+      "sourceDigest": "bbd2f961ad17ad41588573b6a255182007ee81be55593a673cb3e78f28472783",
+      "digest": "bbd2f961ad17ad41588573b6a255182007ee81be55593a673cb3e78f28472783"
+    },
+    {
+      "source": "handbook/failures/README.md",
+      "path": "references/shared/handbook/failures/README.md",
+      "sourceDigest": "9ef6a21195aef415e27bfbb65dae7ee13a9a1329374b906619cc62178e95daf7",
+      "digest": "9ef6a21195aef415e27bfbb65dae7ee13a9a1329374b906619cc62178e95daf7"
+    },
+    {
+      "source": "handbook/failures/record.md",
+      "path": "references/shared/handbook/failures/record.md",
+      "sourceDigest": "785421dac1b80e3ce30e0617ea1e6c1d77ee204a3a9199d5e77bda97df006811",
+      "digest": "785421dac1b80e3ce30e0617ea1e6c1d77ee204a3a9199d5e77bda97df006811"
+    },
+    {
+      "source": "handbook/failures/retrospectives/README.md",
+      "path": "references/shared/handbook/failures/retrospectives/README.md",
+      "sourceDigest": "daef3f1f03b3b39ef3c0e85c3a3bc39bd35440f3a13149bf81f0a1b60711b36d",
+      "digest": "daef3f1f03b3b39ef3c0e85c3a3bc39bd35440f3a13149bf81f0a1b60711b36d"
+    },
+    {
+      "source": "handbook/playbook.md",
+      "path": "references/shared/handbook/playbook.md",
+      "sourceDigest": "4051cdea6bb230d409ccca156ffed32a6f9c19c8508ff4cd19a415babcf8d9b1",
+      "digest": "4051cdea6bb230d409ccca156ffed32a6f9c19c8508ff4cd19a415babcf8d9b1"
+    },
+    {
+      "source": "handbook/procedures/intake.md",
+      "path": "references/shared/handbook/procedures/intake.md",
+      "sourceDigest": "00f4acf70f225cb5c2c784e33a587392ecf804b504f5958d65636f74d1dc41c7",
+      "digest": "00f4acf70f225cb5c2c784e33a587392ecf804b504f5958d65636f74d1dc41c7"
+    },
+    {
+      "source": "handbook/procedures/maintenance.md",
+      "path": "references/shared/handbook/procedures/maintenance.md",
+      "sourceDigest": "f41522704aa5b34c7a71b788befd1193e4cecf6ae9432eecc21d71d4396e7667",
+      "digest": "f41522704aa5b34c7a71b788befd1193e4cecf6ae9432eecc21d71d4396e7667"
+    },
+    {
+      "source": "handbook/procedures/preview.md",
+      "path": "references/shared/handbook/procedures/preview.md",
+      "sourceDigest": "11a9c81998836cf8ec23de2daac81f86aabfb0a57a72bd6848c8c8766aa303fc",
+      "digest": "11a9c81998836cf8ec23de2daac81f86aabfb0a57a72bd6848c8c8766aa303fc"
+    },
+    {
+      "source": "handbook/procedures/promotion.md",
+      "path": "references/shared/handbook/procedures/promotion.md",
+      "sourceDigest": "990a73ca15b4b3c2603ac44a11750adb23d04a70a5e3b2c8274931bcce22cb29",
+      "digest": "990a73ca15b4b3c2603ac44a11750adb23d04a70a5e3b2c8274931bcce22cb29"
+    },
+    {
+      "source": "handbook/procedures/README.md",
+      "path": "references/shared/handbook/procedures/README.md",
+      "sourceDigest": "66a1e2f81a1c4b6745b61239b6e3716e86e87cc576a6f2bec88249a8ed316618",
+      "digest": "66a1e2f81a1c4b6745b61239b6e3716e86e87cc576a6f2bec88249a8ed316618"
+    },
+    {
+      "source": "handbook/procedures/recovery.md",
+      "path": "references/shared/handbook/procedures/recovery.md",
+      "sourceDigest": "3facbaa5cdf96054e13f4c44a66bf9a7da64ad84b9120c98383fbf8b17f25a7c",
+      "digest": "3facbaa5cdf96054e13f4c44a66bf9a7da64ad84b9120c98383fbf8b17f25a7c"
+    },
+    {
+      "source": "handbook/procedures/retirement.md",
+      "path": "references/shared/handbook/procedures/retirement.md",
+      "sourceDigest": "7112456aaf68fecbfa9408086341ba1c9f0530352035029920c61f66b825c239",
+      "digest": "7112456aaf68fecbfa9408086341ba1c9f0530352035029920c61f66b825c239"
+    },
+    {
+      "source": "handbook/procedures/service-contracts.md",
+      "path": "references/shared/handbook/procedures/service-contracts.md",
+      "sourceDigest": "9f5f85041e33a2bfe8bfaa27d0159dddd49872260488a4e88fa927dc9df5f486",
+      "digest": "9f5f85041e33a2bfe8bfaa27d0159dddd49872260488a4e88fa927dc9df5f486"
+    },
+    {
+      "source": "handbook/procedures/upgrades.md",
+      "path": "references/shared/handbook/procedures/upgrades.md",
+      "sourceDigest": "05f6bab959bac3311796e33414444d11bf49224aa72a21dd6bf1851c9cf1fa47",
+      "digest": "05f6bab959bac3311796e33414444d11bf49224aa72a21dd6bf1851c9cf1fa47"
+    },
+    {
+      "source": "handbook/procedures/writing/checks.md",
+      "path": "references/shared/handbook/procedures/writing/checks.md",
+      "sourceDigest": "a8e7acc03a7a0fad6417da6390addf81768517827293912dc3aecef3245c0b1d",
+      "digest": "a8e7acc03a7a0fad6417da6390addf81768517827293912dc3aecef3245c0b1d"
+    },
+    {
+      "source": "handbook/procedures/writing/maintenance.md",
+      "path": "references/shared/handbook/procedures/writing/maintenance.md",
+      "sourceDigest": "0223458c6690c042b62fe2c9be851fa939a63205abd19b9eac76eb2a7e7c4f11",
+      "digest": "0223458c6690c042b62fe2c9be851fa939a63205abd19b9eac76eb2a7e7c4f11"
+    },
+    {
+      "source": "handbook/procedures/writing/README.md",
+      "path": "references/shared/handbook/procedures/writing/README.md",
+      "sourceDigest": "c7870cef7c9f94c1daba6dbe62b556f0b5d63e6b8ca0ad333911e341d6e546f9",
+      "digest": "c7870cef7c9f94c1daba6dbe62b556f0b5d63e6b8ca0ad333911e341d6e546f9"
+    },
+    {
+      "source": "handbook/procedures/writing/rehearsal.md",
+      "path": "references/shared/handbook/procedures/writing/rehearsal.md",
+      "sourceDigest": "9abae9eb4e57945ff649ebcabf15501322090ffc7dd7566bdac02a8a8a84ab1a",
+      "digest": "9abae9eb4e57945ff649ebcabf15501322090ffc7dd7566bdac02a8a8a84ab1a"
+    },
+    {
+      "source": "handbook/procedures/writing/sources.md",
+      "path": "references/shared/handbook/procedures/writing/sources.md",
+      "sourceDigest": "0c7ae98789923bdc896b8babee3965538e898831eb7a66d762c87461070d0bf0",
+      "digest": "0c7ae98789923bdc896b8babee3965538e898831eb7a66d762c87461070d0bf0"
+    },
+    {
+      "source": "handbook/procedures/writing/steps.md",
+      "path": "references/shared/handbook/procedures/writing/steps.md",
+      "sourceDigest": "ff8edbf645ff39f3378ceba5def6583db582ec92c93d164aa837a5fae601f560",
+      "digest": "ff8edbf645ff39f3378ceba5def6583db582ec92c93d164aa837a5fae601f560"
+    },
+    {
+      "source": "handbook/procedures/writing/structure.md",
+      "path": "references/shared/handbook/procedures/writing/structure.md",
+      "sourceDigest": "864319bc8423e0a6a58343a8c2c1f3e080d3efdbc68040bc81c9856dc746ee03",
+      "digest": "864319bc8423e0a6a58343a8c2c1f3e080d3efdbc68040bc81c9856dc746ee03"
+    },
+    {
+      "source": "handbook/product/journey.md",
+      "path": "references/shared/handbook/product/journey.md",
+      "sourceDigest": "db0a0d0ba78429cb6b783f7e3726b814b5425d96d290ac62a73fd676f8fe3c02",
+      "digest": "db0a0d0ba78429cb6b783f7e3726b814b5425d96d290ac62a73fd676f8fe3c02"
+    },
+    {
+      "source": "handbook/product/README.md",
+      "path": "references/shared/handbook/product/README.md",
+      "sourceDigest": "1293799069e59f3451c4bc8d6686a6492fc1df66d0aaa65f99744cf762d798dc",
+      "digest": "1293799069e59f3451c4bc8d6686a6492fc1df66d0aaa65f99744cf762d798dc"
+    },
+    {
+      "source": "handbook/profiles/generic.md",
+      "path": "references/shared/handbook/profiles/generic.md",
+      "sourceDigest": "d48c80a5291f4558d3f4f33ebec4036d77d5bb47661235ea1fe30e9cd3e91fbc",
+      "digest": "d5d80df28123b7674ef844959f80b48ec69bc7c8853117e230e5cbeeff16d39f"
+    },
+    {
+      "source": "handbook/profiles/kaiju.md",
+      "path": "references/shared/handbook/profiles/kaiju.md",
+      "sourceDigest": "828217ce67eba15ff14cb5e05ef8db2ad08dc73ebf54732f895f5cb4276c5522",
+      "digest": "724298ce8d30ba08e405d68d02427c3ef116c4afa884fa55f4571b61e352b340"
+    },
+    {
+      "source": "handbook/profiles/project.md",
+      "path": "references/shared/handbook/profiles/project.md",
+      "sourceDigest": "2d88219ea42a29370be44f53841538e9cad0c8c178644b7387e8dd4210c55fc3",
+      "digest": "1b2414fa56c3b30a83549922d9e31ef8620496a921884cf018db759151adde36"
+    },
+    {
+      "source": "handbook/profiles/README.md",
+      "path": "references/shared/handbook/profiles/README.md",
+      "sourceDigest": "de443d95505ddf17ac0ea524fb6c5f9932e89b6b51c50435d50d1a4f955b8dce",
+      "digest": "97b141bac9b6196e5368ca94aef2b3e7cd7bf040f0b5fc1da38b077f62e94a9c"
+    },
+    {
+      "source": "handbook/profiles/systems.json",
+      "path": "references/shared/handbook/profiles/systems.json",
+      "sourceDigest": "fb44848cf643b3931d7c747ec6ba964efe69b0c14aea45b6d432cce7f36800e2",
+      "digest": "fb44848cf643b3931d7c747ec6ba964efe69b0c14aea45b6d432cce7f36800e2"
+    },
+    {
+      "source": "handbook/project/acceptance.md",
+      "path": "references/shared/handbook/project/acceptance.md",
+      "sourceDigest": "1ea5e4759de1214d9cb605c702bc8c2ed24fffd9064a59f8602cc3408fc704b7",
+      "digest": "1ea5e4759de1214d9cb605c702bc8c2ed24fffd9064a59f8602cc3408fc704b7"
+    },
+    {
+      "source": "handbook/project/ci.md",
+      "path": "references/shared/handbook/project/ci.md",
+      "sourceDigest": "bd3a8f7f7cdee73a9599b85c2e56860cb77178117698cf560ceb21a90b0c2368",
+      "digest": "bd3a8f7f7cdee73a9599b85c2e56860cb77178117698cf560ceb21a90b0c2368"
+    },
+    {
+      "source": "handbook/project/commands.md",
+      "path": "references/shared/handbook/project/commands.md",
+      "sourceDigest": "24785ede3383dda60f64c7f083b824cd75f790620db5e5f5b4d9ce6efb8f72c8",
+      "digest": "24785ede3383dda60f64c7f083b824cd75f790620db5e5f5b4d9ce6efb8f72c8"
+    },
+    {
+      "source": "handbook/project/delivery.md",
+      "path": "references/shared/handbook/project/delivery.md",
+      "sourceDigest": "4fc054e837aa2746b20a0fdbe8a6ee641d645f1085ed076dee13d408be0e5928",
+      "digest": "4fc054e837aa2746b20a0fdbe8a6ee641d645f1085ed076dee13d408be0e5928"
+    },
+    {
+      "source": "handbook/project/identity.md",
+      "path": "references/shared/handbook/project/identity.md",
+      "sourceDigest": "38976bdafee07a8a919b68c085c594b909c6550b463dc1a3eb841fb483903991",
+      "digest": "38976bdafee07a8a919b68c085c594b909c6550b463dc1a3eb841fb483903991"
+    },
+    {
+      "source": "handbook/project/incidents.md",
+      "path": "references/shared/handbook/project/incidents.md",
+      "sourceDigest": "fe8a3814540b1da72a92231e7c439f1a757492111d5ae167663e555c6a3467d3",
+      "digest": "fe8a3814540b1da72a92231e7c439f1a757492111d5ae167663e555c6a3467d3"
+    },
+    {
+      "source": "handbook/project/models.md",
+      "path": "references/shared/handbook/project/models.md",
+      "sourceDigest": "067a526f5994597fb977d894970ed5642ab0070a5032b56d12eb630071933db6",
+      "digest": "067a526f5994597fb977d894970ed5642ab0070a5032b56d12eb630071933db6"
+    },
+    {
+      "source": "handbook/project/ownership.md",
+      "path": "references/shared/handbook/project/ownership.md",
+      "sourceDigest": "d815931354e2d40527cef4ac970120b99f3a99b3a7eea2b7b964f2af5efb1f24",
+      "digest": "d815931354e2d40527cef4ac970120b99f3a99b3a7eea2b7b964f2af5efb1f24"
+    },
+    {
+      "source": "handbook/project/prerequisites.md",
+      "path": "references/shared/handbook/project/prerequisites.md",
+      "sourceDigest": "7e053f6520aeaa2e4ae6b24bc2fc8ae2c92e7969beb699c5fb26cf41d1cafc78",
+      "digest": "7e053f6520aeaa2e4ae6b24bc2fc8ae2c92e7969beb699c5fb26cf41d1cafc78"
+    },
+    {
+      "source": "handbook/project/README.md",
+      "path": "references/shared/handbook/project/README.md",
+      "sourceDigest": "84eddc731a357fbb878277c3bca5cc3014be4093a63778a14efdb98903a29a38",
+      "digest": "84eddc731a357fbb878277c3bca5cc3014be4093a63778a14efdb98903a29a38"
+    },
+    {
+      "source": "handbook/project/scenarios.md",
+      "path": "references/shared/handbook/project/scenarios.md",
+      "sourceDigest": "632e47e5a88ca340ba73d0430add2e39237ea6d3f62c1a047e86b6c46b4b03bb",
+      "digest": "632e47e5a88ca340ba73d0430add2e39237ea6d3f62c1a047e86b6c46b4b03bb"
+    },
+    {
+      "source": "handbook/project/services.md",
+      "path": "references/shared/handbook/project/services.md",
+      "sourceDigest": "0e68577d0a11c59e98a87f8fc798cf2a3901898a7f9c10a2e1126923e3c6e206",
+      "digest": "0e68577d0a11c59e98a87f8fc798cf2a3901898a7f9c10a2e1126923e3c6e206"
+    },
+    {
+      "source": "handbook/README.md",
+      "path": "references/shared/handbook/README.md",
+      "sourceDigest": "9392ade1002e21febe571c1ec98470f5acfab7f24e63fc2a8c8c90766109fedf",
+      "digest": "9392ade1002e21febe571c1ec98470f5acfab7f24e63fc2a8c8c90766109fedf"
+    },
+    {
+      "source": "handbook/rust/ci.md",
+      "path": "references/shared/handbook/rust/ci.md",
+      "sourceDigest": "d4eb51db83c69347a52c744be0de61dad46b3a8a8ff9431c791f7d8a80417caa",
+      "digest": "d4eb51db83c69347a52c744be0de61dad46b3a8a8ff9431c791f7d8a80417caa"
+    },
+    {
+      "source": "handbook/rust/contract.md",
+      "path": "references/shared/handbook/rust/contract.md",
+      "sourceDigest": "ff7ba5a8c3b65ce6a05ce7c8e4309ef7c729e65ff618179dd58aa7fed20b1a2d",
+      "digest": "ff7ba5a8c3b65ce6a05ce7c8e4309ef7c729e65ff618179dd58aa7fed20b1a2d"
+    },
+    {
+      "source": "handbook/rust/data-design.md",
+      "path": "references/shared/handbook/rust/data-design.md",
+      "sourceDigest": "d33fa2e5b7ec980b626e2bc6550e25f837af126de460ff03f41ba0832830012b",
+      "digest": "9fc492a4ef455e979df77380318839cab161df53276ce07f4771f7660cf9fbd9"
+    },
+    {
+      "source": "handbook/rust/delivery.md",
+      "path": "references/shared/handbook/rust/delivery.md",
+      "sourceDigest": "7e9f9655bfb208c55b435f33ef2d965d9bbdb7afc0bfc45c4e0bbd254b6d30c9",
+      "digest": "7e9f9655bfb208c55b435f33ef2d965d9bbdb7afc0bfc45c4e0bbd254b6d30c9"
+    },
+    {
+      "source": "handbook/rust/ownership.md",
+      "path": "references/shared/handbook/rust/ownership.md",
+      "sourceDigest": "6a30b7aadbbd2f55aec07d423af941d3ea60437a423604a01a0d2ea15ca47f10",
+      "digest": "25f5e77c5cab5ec04a9fad6d42278a0368831883ed7ec79d27f7d2df44e4ce15"
+    },
+    {
+      "source": "handbook/rust/questions.md",
+      "path": "references/shared/handbook/rust/questions.md",
+      "sourceDigest": "0bc3e8e872b769ecf675731471f03e2eb7ef819c0339301bb5da6697a395988b",
+      "digest": "0bc3e8e872b769ecf675731471f03e2eb7ef819c0339301bb5da6697a395988b"
+    },
+    {
+      "source": "handbook/rust/README.md",
+      "path": "references/shared/handbook/rust/README.md",
+      "sourceDigest": "20b9f2d4cf46dc4f89ff3a287f375c54f4d2b09c4746722c0a5b12117c32d27b",
+      "digest": "95b3802fb01de209016f36ac1c05397901444281a67d2ae4db13ecd5cbe8c86f"
+    },
+    {
+      "source": "handbook/services/connected.md",
+      "path": "references/shared/handbook/services/connected.md",
+      "sourceDigest": "3259cfe3bd9810accebd00dbede1bbc8977aff7f93b6a1d395dcb8ecbce7879d",
+      "digest": "3259cfe3bd9810accebd00dbede1bbc8977aff7f93b6a1d395dcb8ecbce7879d"
+    },
+    {
+      "source": "handbook/services/data.md",
+      "path": "references/shared/handbook/services/data.md",
+      "sourceDigest": "978e019040280b2baf174e789aba7763b63d210d18b4cee179d512f97107e72f",
+      "digest": "978e019040280b2baf174e789aba7763b63d210d18b4cee179d512f97107e72f"
+    },
+    {
+      "source": "handbook/services/email.md",
+      "path": "references/shared/handbook/services/email.md",
+      "sourceDigest": "e08fb7aafd22714b394465c368b1c75329a0ad4bea285b7a6c394e809edf7455",
+      "digest": "e08fb7aafd22714b394465c368b1c75329a0ad4bea285b7a6c394e809edf7455"
+    },
+    {
+      "source": "handbook/services/http.md",
+      "path": "references/shared/handbook/services/http.md",
+      "sourceDigest": "1e3da032fa852d5859000c081036b8731446d01f537c549b52b1bfc13add29ea",
+      "digest": "1e3da032fa852d5859000c081036b8731446d01f537c549b52b1bfc13add29ea"
+    },
+    {
+      "source": "handbook/services/models.md",
+      "path": "references/shared/handbook/services/models.md",
+      "sourceDigest": "03f2ba8705c5d2ba007ea4874379ca9ef5fb4f02722d90ecb13e8c6fd23ff8ea",
+      "digest": "03f2ba8705c5d2ba007ea4874379ca9ef5fb4f02722d90ecb13e8c6fd23ff8ea"
+    },
+    {
+      "source": "handbook/services/network.md",
+      "path": "references/shared/handbook/services/network.md",
+      "sourceDigest": "b40eb8df50c348b0bf2e7338223722c082390aa94b35df4a1aff173b422022f8",
+      "digest": "b40eb8df50c348b0bf2e7338223722c082390aa94b35df4a1aff173b422022f8"
+    },
+    {
+      "source": "handbook/services/objects.md",
+      "path": "references/shared/handbook/services/objects.md",
+      "sourceDigest": "5b8e28c224f52f22b04f117c677aa8b2b77a89d845c9e3b0e8556da8104024ca",
+      "digest": "5b8e28c224f52f22b04f117c677aa8b2b77a89d845c9e3b0e8556da8104024ca"
+    },
+    {
+      "source": "handbook/services/packages.md",
+      "path": "references/shared/handbook/services/packages.md",
+      "sourceDigest": "0fd758c5db6dd74821f0cb6ea7a51a085d260863f8c6a9d61dc710c61c35ef6c",
+      "digest": "0fd758c5db6dd74821f0cb6ea7a51a085d260863f8c6a9d61dc710c61c35ef6c"
+    },
+    {
+      "source": "handbook/services/README.md",
+      "path": "references/shared/handbook/services/README.md",
+      "sourceDigest": "593310d230f06f626bbfa7abdc4fe32d57cac16e13d0454ab0fb8df2cb6c955b",
+      "digest": "593310d230f06f626bbfa7abdc4fe32d57cac16e13d0454ab0fb8df2cb6c955b"
+    },
+    {
+      "source": "handbook/start/agents-fragment.md",
+      "path": "references/shared/handbook/start/agents-fragment.md",
+      "sourceDigest": "a44686e5f1950d49cfe4adfd01cf1b83223bd4a62a0e2903346b04e8e2a4713c",
+      "digest": "a44686e5f1950d49cfe4adfd01cf1b83223bd4a62a0e2903346b04e8e2a4713c"
+    },
+    {
+      "source": "handbook/start/evidence.md",
+      "path": "references/shared/handbook/start/evidence.md",
+      "sourceDigest": "2ca1e84aef3f1649264ef4830f60770396c2969493ec7cd941748b7b4bf54b20",
+      "digest": "2ca1e84aef3f1649264ef4830f60770396c2969493ec7cd941748b7b4bf54b20"
+    },
+    {
+      "source": "handbook/start/first-value.md",
+      "path": "references/shared/handbook/start/first-value.md",
+      "sourceDigest": "ea0f2fe8234e13adde69ff71803194f677dee498bfbe543bb8879265a01b3555",
+      "digest": "ea0f2fe8234e13adde69ff71803194f677dee498bfbe543bb8879265a01b3555"
+    },
+    {
+      "source": "handbook/start/README.md",
+      "path": "references/shared/handbook/start/README.md",
+      "sourceDigest": "cddb18bb4bc2a44c65a55289c6bb37d09b85b4ee2e6b1064e6569f204f1cb582",
+      "digest": "cddb18bb4bc2a44c65a55289c6bb37d09b85b4ee2e6b1064e6569f204f1cb582"
+    },
+    {
+      "source": "handbook/start/required.md",
+      "path": "references/shared/handbook/start/required.md",
+      "sourceDigest": "30742cafdea008372adfb564a13201c8c2a0cf018d67aad433a27e5264296313",
+      "digest": "8754082b9a9dd47b3f0a3606ea00e13ae99266fd67588be17633f56150a27fa6"
+    },
+    {
+      "source": "handbook/tasks/affected-selection.md",
+      "path": "references/shared/handbook/tasks/affected-selection.md",
+      "sourceDigest": "7d13702cce97365ca39780149afc8f5a0707e56380e54e5a1d5403c91f7ef786",
+      "digest": "7d13702cce97365ca39780149afc8f5a0707e56380e54e5a1d5403c91f7ef786"
+    },
+    {
+      "source": "handbook/tasks/build-tool.md",
+      "path": "references/shared/handbook/tasks/build-tool.md",
+      "sourceDigest": "8bcca70eb855a21d5f17515e11e68e02882327ef3479f25567c03a76a1be3391",
+      "digest": "8bcca70eb855a21d5f17515e11e68e02882327ef3479f25567c03a76a1be3391"
+    },
+    {
+      "source": "handbook/tasks/cache-order.md",
+      "path": "references/shared/handbook/tasks/cache-order.md",
+      "sourceDigest": "5533021f5fbaa0b743c30fc8339ce0b07ebfbe95589fe0f77ada146cb9dff351",
+      "digest": "5533021f5fbaa0b743c30fc8339ce0b07ebfbe95589fe0f77ada146cb9dff351"
+    },
+    {
+      "source": "handbook/tasks/ci-baseline.md",
+      "path": "references/shared/handbook/tasks/ci-baseline.md",
+      "sourceDigest": "7c3282ae907b253cd6c9be477f99d5b8adb88a878dcb0648fb503108f60ae422",
+      "digest": "7c3282ae907b253cd6c9be477f99d5b8adb88a878dcb0648fb503108f60ae422"
+    },
+    {
+      "source": "handbook/tasks/ci-impact.md",
+      "path": "references/shared/handbook/tasks/ci-impact.md",
+      "sourceDigest": "34d036abe5168e2b5dfdfe1901ddda3100eeb241d58c1fdb3bd6cb6bec460dab",
+      "digest": "34d036abe5168e2b5dfdfe1901ddda3100eeb241d58c1fdb3bd6cb6bec460dab"
+    },
+    {
+      "source": "handbook/tasks/final-review.md",
+      "path": "references/shared/handbook/tasks/final-review.md",
+      "sourceDigest": "309e4b74b7d81d4567d78106803bf62043d7de764d5bd5f7b85abc825e5f482c",
+      "digest": "309e4b74b7d81d4567d78106803bf62043d7de764d5bd5f7b85abc825e5f482c"
+    },
+    {
+      "source": "handbook/tasks/frozen-install.md",
+      "path": "references/shared/handbook/tasks/frozen-install.md",
+      "sourceDigest": "99252714e4ef111f0850c4bd3b0ac23760c12659cdbcd2288e5b63569f8a5d3b",
+      "digest": "99252714e4ef111f0850c4bd3b0ac23760c12659cdbcd2288e5b63569f8a5d3b"
+    },
+    {
+      "source": "handbook/tasks/image-cache.md",
+      "path": "references/shared/handbook/tasks/image-cache.md",
+      "sourceDigest": "6abb9a2bcdb5ce93f3c368e771211771da63b237d74fe5c240d207156ccb6d31",
+      "digest": "6abb9a2bcdb5ce93f3c368e771211771da63b237d74fe5c240d207156ccb6d31"
+    },
+    {
+      "source": "handbook/tasks/implementation-plan.md",
+      "path": "references/shared/handbook/tasks/implementation-plan.md",
+      "sourceDigest": "f258be5b41b66d58854719fdf024b90f34c907379c37ad8dabdae2b49e149e76",
+      "digest": "f258be5b41b66d58854719fdf024b90f34c907379c37ad8dabdae2b49e149e76"
+    },
+    {
+      "source": "handbook/tasks/native-capabilities.md",
+      "path": "references/shared/handbook/tasks/native-capabilities.md",
+      "sourceDigest": "bf55ee32f622d3e55e93641089e1d93be59224bcf535f1104eafef55fc9352e7",
+      "digest": "bf55ee32f622d3e55e93641089e1d93be59224bcf535f1104eafef55fc9352e7"
+    },
+    {
+      "source": "handbook/tasks/package-exports.md",
+      "path": "references/shared/handbook/tasks/package-exports.md",
+      "sourceDigest": "edead4f9bf1bedc9cc57b016f43414a07d126305f891059a95f39b2cfb492fb7",
+      "digest": "edead4f9bf1bedc9cc57b016f43414a07d126305f891059a95f39b2cfb492fb7"
+    },
+    {
+      "source": "handbook/tasks/product-question.md",
+      "path": "references/shared/handbook/tasks/product-question.md",
+      "sourceDigest": "fe72b32f19a26f437d44a34b4511a4e05bd3802eb40e19348bd8e2927b143e6e",
+      "digest": "fe72b32f19a26f437d44a34b4511a4e05bd3802eb40e19348bd8e2927b143e6e"
+    },
+    {
+      "source": "handbook/tasks/README.md",
+      "path": "references/shared/handbook/tasks/README.md",
+      "sourceDigest": "8b9f559d14e77bec5c7c441ad8756e8857dddc4cabac309b6d4cf8563297fd40",
+      "digest": "8b9f559d14e77bec5c7c441ad8756e8857dddc4cabac309b6d4cf8563297fd40"
+    },
+    {
+      "source": "handbook/tasks/reuse-utilities.md",
+      "path": "references/shared/handbook/tasks/reuse-utilities.md",
+      "sourceDigest": "9c3166bf0e4e1ad3aed50725d538703796cc143e7615a37842df733aa598b116",
+      "digest": "9c3166bf0e4e1ad3aed50725d538703796cc143e7615a37842df733aa598b116"
+    },
+    {
+      "source": "handbook/tasks/rust.md",
+      "path": "references/shared/handbook/tasks/rust.md",
+      "sourceDigest": "32bc858ccd7fa68e18635c01c6ffe9e78e93cd2d1d2960ca83fd619c450f4af7",
+      "digest": "32bc858ccd7fa68e18635c01c6ffe9e78e93cd2d1d2960ca83fd619c450f4af7"
+    },
+    {
+      "source": "handbook/tasks/source-owners.md",
+      "path": "references/shared/handbook/tasks/source-owners.md",
+      "sourceDigest": "9ee38772895c6b863c045766fa3372e99c8c5797ea71802602d948ce1c764754",
+      "digest": "9ee38772895c6b863c045766fa3372e99c8c5797ea71802602d948ce1c764754"
+    },
+    {
+      "source": "handbook/tasks/task-cache.md",
+      "path": "references/shared/handbook/tasks/task-cache.md",
+      "sourceDigest": "29aff8e099b863ce84193df5ca4880cde5c9a42e4ab98d0b41f5c9be2204c810",
+      "digest": "29aff8e099b863ce84193df5ca4880cde5c9a42e4ab98d0b41f5c9be2204c810"
+    },
+    {
+      "source": "handbook/tasks/task-inputs.md",
+      "path": "references/shared/handbook/tasks/task-inputs.md",
+      "sourceDigest": "0c7bf9177eaf771ee8f51c4ab663e5e94148d72e4913f04de810012f03344520",
+      "digest": "0c7bf9177eaf771ee8f51c4ab663e5e94148d72e4913f04de810012f03344520"
+    },
+    {
+      "source": "handbook/tasks/team-anchor.md",
+      "path": "references/shared/handbook/tasks/team-anchor.md",
+      "sourceDigest": "82d209f382226865bd80d31a19e3c860fe341ae65b61720cbfd2a0e475aa41d7",
+      "digest": "82d209f382226865bd80d31a19e3c860fe341ae65b61720cbfd2a0e475aa41d7"
+    },
+    {
+      "source": "handbook/tasks/test-clocks.md",
+      "path": "references/shared/handbook/tasks/test-clocks.md",
+      "sourceDigest": "54be8735368f65a688960a4e88a89379f937037f2937d955e48dc665a1679be9",
+      "digest": "54be8735368f65a688960a4e88a89379f937037f2937d955e48dc665a1679be9"
+    },
+    {
+      "source": "handbook/tasks/test-purpose.md",
+      "path": "references/shared/handbook/tasks/test-purpose.md",
+      "sourceDigest": "9c988103b62f0fd52b4c1ede1d38fcd803cf528cdc1d7d5ae4f8303ac55b02e0",
+      "digest": "9c988103b62f0fd52b4c1ede1d38fcd803cf528cdc1d7d5ae4f8303ac55b02e0"
+    },
+    {
+      "source": "handbook/tasks/test-runner.md",
+      "path": "references/shared/handbook/tasks/test-runner.md",
+      "sourceDigest": "635aadcb424e12f54c9ccbd80a745f1c26d575a93160270732422612ba6ee72b",
+      "digest": "635aadcb424e12f54c9ccbd80a745f1c26d575a93160270732422612ba6ee72b"
+    },
+    {
+      "source": "handbook/tasks/test-shards.md",
+      "path": "references/shared/handbook/tasks/test-shards.md",
+      "sourceDigest": "09e6bc06d015651d48529fbfafa569fad9fb934e6a53d31806c1495ade93e01e",
+      "digest": "09e6bc06d015651d48529fbfafa569fad9fb934e6a53d31806c1495ade93e01e"
+    },
+    {
+      "source": "LICENSE",
+      "path": "references/shared/LICENSE",
+      "sourceDigest": "ec09a4b357980f0ba05ca5a90d109844b9aff16eac0535d5c671dafdbe3f7a01",
+      "digest": "ec09a4b357980f0ba05ca5a90d109844b9aff16eac0535d5c671dafdbe3f7a01"
+    },
+    {
+      "source": "references/base.md",
+      "path": "references/shared/references/base.md",
+      "sourceDigest": "7824d4714b4dd5babb3a17578765daa636c3ee9ec2f86389fc59c11dddab5dc2",
+      "digest": "7824d4714b4dd5babb3a17578765daa636c3ee9ec2f86389fc59c11dddab5dc2"
+    },
+    {
+      "source": "references/benchmarks.md",
+      "path": "references/shared/references/benchmarks.md",
+      "sourceDigest": "c2af735458a5b161cd184952fc719ffa8b5a9e56203b134f3f052477a910d4c0",
+      "digest": "c2af735458a5b161cd184952fc719ffa8b5a9e56203b134f3f052477a910d4c0"
+    },
+    {
+      "source": "references/comments.md",
+      "path": "references/shared/references/comments.md",
+      "sourceDigest": "ad3d5e9bfbed529933932bee8e9d39fa61882a2bd74e31c0281b48cc390800db",
+      "digest": "ad3d5e9bfbed529933932bee8e9d39fa61882a2bd74e31c0281b48cc390800db"
+    },
+    {
+      "source": "references/delivery.md",
+      "path": "references/shared/references/delivery.md",
+      "sourceDigest": "c162b7f4ff976231133dba6a980c1ad782651f43e56896e275dcd85578bd04d2",
+      "digest": "c162b7f4ff976231133dba6a980c1ad782651f43e56896e275dcd85578bd04d2"
+    },
+    {
+      "source": "references/docs.md",
+      "path": "references/shared/references/docs.md",
+      "sourceDigest": "0f52c705fe91f4d4e9e3fcb6439b9cd90163fc5a1001f114f4646986aebc2dd1",
+      "digest": "0f52c705fe91f4d4e9e3fcb6439b9cd90163fc5a1001f114f4646986aebc2dd1"
+    },
+    {
+      "source": "references/general.md",
+      "path": "references/shared/references/general.md",
+      "sourceDigest": "6fa53d2f1e0440401ab2263e54570b12eb3c2f054c44588043276c591adcd2d8",
+      "digest": "6fa53d2f1e0440401ab2263e54570b12eb3c2f054c44588043276c591adcd2d8"
+    },
+    {
+      "source": "references/review.md",
+      "path": "references/shared/references/review.md",
+      "sourceDigest": "eb94bae7fc59e9ef541675f30b5035dad0ad927723b5bd10ddfa9a3b2ca288ba",
+      "digest": "eb94bae7fc59e9ef541675f30b5035dad0ad927723b5bd10ddfa9a3b2ca288ba"
+    },
+    {
+      "source": "references/standards.md",
+      "path": "references/shared/references/standards.md",
+      "sourceDigest": "c1997c82064005fb066baa5dce60e1a2b4459859ed332f9ed16fd1ca7c2968d0",
+      "digest": "c1997c82064005fb066baa5dce60e1a2b4459859ed332f9ed16fd1ca7c2968d0"
+    },
+    {
+      "source": "references/testing.md",
+      "path": "references/shared/references/testing.md",
+      "sourceDigest": "8ddb8cc4e651507ab1c32b5eb2398c426a651ea5ada1355fc1b78d12e5fcd41d",
+      "digest": "7e262559aa89e9939aba410a45221efcc6627db2abd9e9ddb895a3939b92a620"
+    },
+    {
+      "source": "references/typescript.md",
+      "path": "references/shared/references/typescript.md",
+      "sourceDigest": "943be528f3e09420a46a35e813fd179df2407a9a565e943d23250ab8b171dd52",
+      "digest": "943be528f3e09420a46a35e813fd179df2407a9a565e943d23250ab8b171dd52"
+    },
+    {
+      "source": "references/validator.md",
+      "path": "references/shared/references/validator.md",
+      "sourceDigest": "4445ff280de4c494e459b92e5a2988eeb5314e974e24914f3705a99909f130e8",
+      "digest": "4445ff280de4c494e459b92e5a2988eeb5314e974e24914f3705a99909f130e8"
+    },
+    {
+      "source": "START.md",
+      "path": "references/shared/START.md",
+      "sourceDigest": "1ddf44047e3711e5ea7811f3c387fda34706f1909406e4dad065bfea74568a9b",
+      "digest": "1ddf44047e3711e5ea7811f3c387fda34706f1909406e4dad065bfea74568a9b"
+    },
+    {
+      "source": "skills/build-web/references/solid/reactivity.md",
+      "path": "references/solid/reactivity.md",
+      "sourceDigest": "2a628f690767fa78f1db1be4311ec000c7040ab2cc9f678e8dd08c96a08a94a3",
+      "digest": "38f43a941b522e31646dd5fa9b192b74665af8fe140b29064b63aeed1b2bfb03"
+    },
+    {
+      "source": "skills/build-web/references/solid/README.md",
+      "path": "references/solid/README.md",
+      "sourceDigest": "e03f9cb04b0a81c4d6bdfada133b0659d3391a7db47e30b7c2c323003982c049",
+      "digest": "77e20f82a0785db75fa794f3ce382ca9b0ad16970ed247b94ae03703094db111"
+    },
+    {
+      "source": "skills/build-web/references/solid/solid-1.md",
+      "path": "references/solid/solid-1.md",
+      "sourceDigest": "7823826b9a26d28c7839e1e1f6af67fc16d548b4fdc7bf052c57f5168cb51bac",
+      "digest": "7823826b9a26d28c7839e1e1f6af67fc16d548b4fdc7bf052c57f5168cb51bac"
+    },
+    {
+      "source": "skills/build-web/references/solid/solid-2.md",
+      "path": "references/solid/solid-2.md",
+      "sourceDigest": "474b26544d80614ea845d099fcaf1240314223cd86b74e3f83359a4eeb9df8f8",
+      "digest": "474b26544d80614ea845d099fcaf1240314223cd86b74e3f83359a4eeb9df8f8"
+    },
+    {
+      "source": "skills/build-web/references/solid/verification.md",
+      "path": "references/solid/verification.md",
+      "sourceDigest": "6468d32ba36306048674a4189f98ef00ea89a7dbbdd3e578f5d91b2bcb4128eb",
+      "digest": "6468d32ba36306048674a4189f98ef00ea89a7dbbdd3e578f5d91b2bcb4128eb"
+    },
+    {
+      "source": "skills/build-web/references/surfaces.md",
+      "path": "references/surfaces.md",
+      "sourceDigest": "bd5055b2c835f142c87df8f396e83dcdfa7331003e57ac9628d2ed14618514a3",
+      "digest": "bd5055b2c835f142c87df8f396e83dcdfa7331003e57ac9628d2ed14618514a3"
+    },
+    {
+      "source": "skills/build-web/references/touch-interactions.md",
+      "path": "references/touch-interactions.md",
+      "sourceDigest": "b607c3bddbbd3c8ad9a8fa6897ad1e6414f2a268c416103e5f58240f4fee323a",
+      "digest": "73db0d5a15097f28f6e274207917b0891e53d2a3139083e0a524ff56af8eef0f"
+    },
+    {
+      "source": "skills/build-web/references/ux-lint.md",
+      "path": "references/ux-lint.md",
+      "sourceDigest": "3bbd53e1b1b45e64ac07d6a816340e31d61c9d0e8a4a48ac7521117ab1d49614",
+      "digest": "5fb1f273fbc2f94d099b29cb8f8937ca97022aa5e46620a8928a74160eef7cc0"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/NOTICE.md",
+      "path": "references/vercel-composition-patterns/NOTICE.md",
+      "sourceDigest": "3e7ca7e6d2a5f6e8cd7c4f8bb2370ada303a1452d8c4c893583cff63fd9af5cb",
+      "digest": "3e7ca7e6d2a5f6e8cd7c4f8bb2370ada303a1452d8c4c893583cff63fd9af5cb"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/_sections.md",
+      "path": "references/vercel-composition-patterns/rules/_sections.md",
+      "sourceDigest": "2974c0bb65ee07ce5f6c20d15fc707c0b9ab54f4c6d357bba795350ce32f9d37",
+      "digest": "2974c0bb65ee07ce5f6c20d15fc707c0b9ab54f4c6d357bba795350ce32f9d37"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/_template.md",
+      "path": "references/vercel-composition-patterns/rules/_template.md",
+      "sourceDigest": "1b7e1e44893f0b97232ad01f61cce6250096130f142ac741f4cdacd3de6d68db",
+      "digest": "1b7e1e44893f0b97232ad01f61cce6250096130f142ac741f4cdacd3de6d68db"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md",
+      "path": "references/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md",
+      "sourceDigest": "71a4cbeea7c826c869eb7f0bb818d992fd4658ce455d2971f024b9ab64eb047b",
+      "digest": "71a4cbeea7c826c869eb7f0bb818d992fd4658ce455d2971f024b9ab64eb047b"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/architecture-compound-components.md",
+      "path": "references/vercel-composition-patterns/rules/architecture-compound-components.md",
+      "sourceDigest": "db4d8d914350ba41d84da9c0555188fcf4f638cb65481d1910e3efef97af2211",
+      "digest": "db4d8d914350ba41d84da9c0555188fcf4f638cb65481d1910e3efef97af2211"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/patterns-children-over-render-props.md",
+      "path": "references/vercel-composition-patterns/rules/patterns-children-over-render-props.md",
+      "sourceDigest": "4c509e0e7374ea23f24491010681d9d18a7229c88ab9de087aaf1bb6288840ab",
+      "digest": "4c509e0e7374ea23f24491010681d9d18a7229c88ab9de087aaf1bb6288840ab"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/patterns-explicit-variants.md",
+      "path": "references/vercel-composition-patterns/rules/patterns-explicit-variants.md",
+      "sourceDigest": "691fca33f05b8eb30a838b94ee2395ce6ecb6f355c8eef7e66a3e5acc6293f69",
+      "digest": "691fca33f05b8eb30a838b94ee2395ce6ecb6f355c8eef7e66a3e5acc6293f69"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/react19-no-forwardref.md",
+      "path": "references/vercel-composition-patterns/rules/react19-no-forwardref.md",
+      "sourceDigest": "3ce404be57cfbc27e14452d9d1f1278c0d2f474154cafd9299982d344ebe7a51",
+      "digest": "3ce404be57cfbc27e14452d9d1f1278c0d2f474154cafd9299982d344ebe7a51"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/state-context-interface.md",
+      "path": "references/vercel-composition-patterns/rules/state-context-interface.md",
+      "sourceDigest": "536ddd1151634e2d455f384a5558cc018183bcf63f028cbf6399100be9af1d4b",
+      "digest": "536ddd1151634e2d455f384a5558cc018183bcf63f028cbf6399100be9af1d4b"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/state-decouple-implementation.md",
+      "path": "references/vercel-composition-patterns/rules/state-decouple-implementation.md",
+      "sourceDigest": "0bd98ec5ee1e0693ce686c41839d7241639f8506f3cb59b783c3002c11384412",
+      "digest": "0bd98ec5ee1e0693ce686c41839d7241639f8506f3cb59b783c3002c11384412"
+    },
+    {
+      "source": "skills/build-web/references/vercel-composition-patterns/rules/state-lift-state.md",
+      "path": "references/vercel-composition-patterns/rules/state-lift-state.md",
+      "sourceDigest": "bee50a5c471caf2617dc9ee29566b5c9ac73100c5b3a03c289f5d26e8ef3fcf7",
+      "digest": "6fecade1645e62215ec0e041e066da559cc7c08e1cb13f5c035b7e766d74341f"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/NOTICE.md",
+      "path": "references/vercel-react-best-practices/NOTICE.md",
+      "sourceDigest": "9ae589358ca8e313a1e7ebd333190a94b64e7b79e612fff791d6e8647a9251a6",
+      "digest": "9ae589358ca8e313a1e7ebd333190a94b64e7b79e612fff791d6e8647a9251a6"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/_sections.md",
+      "path": "references/vercel-react-best-practices/rules/_sections.md",
+      "sourceDigest": "c4ae478651e491486fcdc9147ed18f3c86f59b6d305f7ece02d927681b9e7eeb",
+      "digest": "c4ae478651e491486fcdc9147ed18f3c86f59b6d305f7ece02d927681b9e7eeb"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/_template.md",
+      "path": "references/vercel-react-best-practices/rules/_template.md",
+      "sourceDigest": "d5328fa09b10226b975653969579c8549e9a8378013708c99830224eb04bb198",
+      "digest": "d5328fa09b10226b975653969579c8549e9a8378013708c99830224eb04bb198"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/advanced-effect-event-deps.md",
+      "path": "references/vercel-react-best-practices/rules/advanced-effect-event-deps.md",
+      "sourceDigest": "21e1442ebab9600725799995130f348e2fdf94434a0cec9042311ec1f6a72616",
+      "digest": "21e1442ebab9600725799995130f348e2fdf94434a0cec9042311ec1f6a72616"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/advanced-event-handler-refs.md",
+      "path": "references/vercel-react-best-practices/rules/advanced-event-handler-refs.md",
+      "sourceDigest": "496179f15741e3bd3479c4828e49e2f02c8cf61e83c6f477081975d8ad5c65cf",
+      "digest": "496179f15741e3bd3479c4828e49e2f02c8cf61e83c6f477081975d8ad5c65cf"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/advanced-init-once.md",
+      "path": "references/vercel-react-best-practices/rules/advanced-init-once.md",
+      "sourceDigest": "c6aa0d3d4a5f3a2762cc9481768e23c15033d1815fb34e54c30c60f88a486121",
+      "digest": "c6aa0d3d4a5f3a2762cc9481768e23c15033d1815fb34e54c30c60f88a486121"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/advanced-use-latest.md",
+      "path": "references/vercel-react-best-practices/rules/advanced-use-latest.md",
+      "sourceDigest": "2ef7fcaf2c485e9b73a9db6ca63d97a986e265fec981dc67d498d2f817e80409",
+      "digest": "2ef7fcaf2c485e9b73a9db6ca63d97a986e265fec981dc67d498d2f817e80409"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/async-api-routes.md",
+      "path": "references/vercel-react-best-practices/rules/async-api-routes.md",
+      "sourceDigest": "f0cade7d3ef016f67105db293dc953261b04a25a6ce165305232c0d8f2bb151b",
+      "digest": "f0cade7d3ef016f67105db293dc953261b04a25a6ce165305232c0d8f2bb151b"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/async-cheap-condition-before-await.md",
+      "path": "references/vercel-react-best-practices/rules/async-cheap-condition-before-await.md",
+      "sourceDigest": "38208d63a16e95d931e2b75a94d4bbb02b8befcfa7388f9c9a5c1f0d20f722a7",
+      "digest": "38208d63a16e95d931e2b75a94d4bbb02b8befcfa7388f9c9a5c1f0d20f722a7"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/async-defer-await.md",
+      "path": "references/vercel-react-best-practices/rules/async-defer-await.md",
+      "sourceDigest": "182a13012663a988aacc1bbfde06938d690f773c0281790e02de739b86778ef9",
+      "digest": "182a13012663a988aacc1bbfde06938d690f773c0281790e02de739b86778ef9"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/async-dependencies.md",
+      "path": "references/vercel-react-best-practices/rules/async-dependencies.md",
+      "sourceDigest": "fc77ddf72a20bcfdf21e9acc11e982e2385172352b60c2ab8b95ec91e2b7d48c",
+      "digest": "fc77ddf72a20bcfdf21e9acc11e982e2385172352b60c2ab8b95ec91e2b7d48c"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/async-parallel.md",
+      "path": "references/vercel-react-best-practices/rules/async-parallel.md",
+      "sourceDigest": "d603bf15c69a190160e280a50eb2e7311bf055cb6acbf6335ca3016a73bfa789",
+      "digest": "d603bf15c69a190160e280a50eb2e7311bf055cb6acbf6335ca3016a73bfa789"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/async-suspense-boundaries.md",
+      "path": "references/vercel-react-best-practices/rules/async-suspense-boundaries.md",
+      "sourceDigest": "51a1f0a036d7f278e8af0208c3828b0ab3fbea9d7292ad5b519d70c3321d0e8c",
+      "digest": "51a1f0a036d7f278e8af0208c3828b0ab3fbea9d7292ad5b519d70c3321d0e8c"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/bundle-analyzable-paths.md",
+      "path": "references/vercel-react-best-practices/rules/bundle-analyzable-paths.md",
+      "sourceDigest": "7a8d2b8183401f888080ea626c09f1491ac9c824b2d3a144b07bebea1c294a2a",
+      "digest": "7a8d2b8183401f888080ea626c09f1491ac9c824b2d3a144b07bebea1c294a2a"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/bundle-barrel-imports.md",
+      "path": "references/vercel-react-best-practices/rules/bundle-barrel-imports.md",
+      "sourceDigest": "346a7d72411e733b71a3c485793141bdef518779b980fd1485dbd9e7f45f0580",
+      "digest": "ca3d1e6bd96aa0666dc7e26109e661adf54cf99975d4c9ecdedd7d61c82a215b"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/bundle-conditional.md",
+      "path": "references/vercel-react-best-practices/rules/bundle-conditional.md",
+      "sourceDigest": "e03f53a4f984285040ea6c6b3ac790dbd454117ca450bcea6dcf42d82bfbe687",
+      "digest": "e03f53a4f984285040ea6c6b3ac790dbd454117ca450bcea6dcf42d82bfbe687"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/bundle-defer-third-party.md",
+      "path": "references/vercel-react-best-practices/rules/bundle-defer-third-party.md",
+      "sourceDigest": "accc07bce84b587d1e81132866fde60967553e82b0617bc6c32f85e6d599457d",
+      "digest": "accc07bce84b587d1e81132866fde60967553e82b0617bc6c32f85e6d599457d"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/bundle-dynamic-imports.md",
+      "path": "references/vercel-react-best-practices/rules/bundle-dynamic-imports.md",
+      "sourceDigest": "bc292b2293799a1ecd1b7b66ba33d19d564cadd7d3e6ce592ddaf1dd8a92d1e4",
+      "digest": "bc292b2293799a1ecd1b7b66ba33d19d564cadd7d3e6ce592ddaf1dd8a92d1e4"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/bundle-preload.md",
+      "path": "references/vercel-react-best-practices/rules/bundle-preload.md",
+      "sourceDigest": "e2f24e0a0cc0862abe519d14206319329207239e35ac6169a430005491461616",
+      "digest": "e2f24e0a0cc0862abe519d14206319329207239e35ac6169a430005491461616"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/client-event-listeners.md",
+      "path": "references/vercel-react-best-practices/rules/client-event-listeners.md",
+      "sourceDigest": "85e8438e341bd80a1e84c759f6edbec1bc2ed28d6fd8633ee8a3cabd844bfd4c",
+      "digest": "85e8438e341bd80a1e84c759f6edbec1bc2ed28d6fd8633ee8a3cabd844bfd4c"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/client-localstorage-schema.md",
+      "path": "references/vercel-react-best-practices/rules/client-localstorage-schema.md",
+      "sourceDigest": "799539080076dcf1c7b4ec68fe4885e3cfafb2322ed425c63fabff7e604366de",
+      "digest": "799539080076dcf1c7b4ec68fe4885e3cfafb2322ed425c63fabff7e604366de"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/client-passive-event-listeners.md",
+      "path": "references/vercel-react-best-practices/rules/client-passive-event-listeners.md",
+      "sourceDigest": "68f7d7574e97f8a77ba53ae4b48ad74a7bb11d68cc169b3b6802f8b515c9bb8d",
+      "digest": "68f7d7574e97f8a77ba53ae4b48ad74a7bb11d68cc169b3b6802f8b515c9bb8d"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/client-swr-dedup.md",
+      "path": "references/vercel-react-best-practices/rules/client-swr-dedup.md",
+      "sourceDigest": "179c102326167036314a6112d8e1b01ca2abb8234685f6f35d2bd7669abc04a9",
+      "digest": "179c102326167036314a6112d8e1b01ca2abb8234685f6f35d2bd7669abc04a9"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-batch-dom-css.md",
+      "path": "references/vercel-react-best-practices/rules/js-batch-dom-css.md",
+      "sourceDigest": "9b268129e650d5f3afce2316d67cca81978149bb18ebb3257bf090dcea908911",
+      "digest": "9b268129e650d5f3afce2316d67cca81978149bb18ebb3257bf090dcea908911"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-cache-function-results.md",
+      "path": "references/vercel-react-best-practices/rules/js-cache-function-results.md",
+      "sourceDigest": "32b77b820fd9629deb207d21ef747c1a2aa035b6ee3ab7930467bee9f458feb9",
+      "digest": "32b77b820fd9629deb207d21ef747c1a2aa035b6ee3ab7930467bee9f458feb9"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-cache-property-access.md",
+      "path": "references/vercel-react-best-practices/rules/js-cache-property-access.md",
+      "sourceDigest": "049e6d0cf9450cd3ab4a39d3b5e8a1ee9b5fb2190b4cce91007a2171ae8ba613",
+      "digest": "049e6d0cf9450cd3ab4a39d3b5e8a1ee9b5fb2190b4cce91007a2171ae8ba613"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-cache-storage.md",
+      "path": "references/vercel-react-best-practices/rules/js-cache-storage.md",
+      "sourceDigest": "59145454a0ba590032595efea54e64daa5e5781e070d511ddaca7214888bbad7",
+      "digest": "59145454a0ba590032595efea54e64daa5e5781e070d511ddaca7214888bbad7"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-combine-iterations.md",
+      "path": "references/vercel-react-best-practices/rules/js-combine-iterations.md",
+      "sourceDigest": "8e31865f08188d4e792ada0c18e8f89887b3478cd07b27b1e979757cf77d2f35",
+      "digest": "8e31865f08188d4e792ada0c18e8f89887b3478cd07b27b1e979757cf77d2f35"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-early-exit.md",
+      "path": "references/vercel-react-best-practices/rules/js-early-exit.md",
+      "sourceDigest": "8dfc0e6b47840183a921f9aa7954c44ba9f2557768a219e1a17d3845f07c3fce",
+      "digest": "8dfc0e6b47840183a921f9aa7954c44ba9f2557768a219e1a17d3845f07c3fce"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-flatmap-filter.md",
+      "path": "references/vercel-react-best-practices/rules/js-flatmap-filter.md",
+      "sourceDigest": "14c6afb424124849ea8b8284721a79d426c08941560d4c4325ac16185fd6f4e3",
+      "digest": "14c6afb424124849ea8b8284721a79d426c08941560d4c4325ac16185fd6f4e3"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-hoist-regexp.md",
+      "path": "references/vercel-react-best-practices/rules/js-hoist-regexp.md",
+      "sourceDigest": "817a3ed59e0bd0aae215940d145ab86b17aa4a8e048804dc98dcd413b69f1484",
+      "digest": "817a3ed59e0bd0aae215940d145ab86b17aa4a8e048804dc98dcd413b69f1484"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-index-maps.md",
+      "path": "references/vercel-react-best-practices/rules/js-index-maps.md",
+      "sourceDigest": "c4a57bbc6ad6669c0591332cb5e9351b99704ade0dd167b65404f2732165f200",
+      "digest": "c4a57bbc6ad6669c0591332cb5e9351b99704ade0dd167b65404f2732165f200"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-length-check-first.md",
+      "path": "references/vercel-react-best-practices/rules/js-length-check-first.md",
+      "sourceDigest": "2da68aefb5389934686b6b99f42d27012c1815b8367b11f393d88bdcf231a4b0",
+      "digest": "2da68aefb5389934686b6b99f42d27012c1815b8367b11f393d88bdcf231a4b0"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-min-max-loop.md",
+      "path": "references/vercel-react-best-practices/rules/js-min-max-loop.md",
+      "sourceDigest": "dc77484d9770ff68c90afe37a31d7b610e8fd74d9bd781a6a4abd6150fc75941",
+      "digest": "dc77484d9770ff68c90afe37a31d7b610e8fd74d9bd781a6a4abd6150fc75941"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-request-idle-callback.md",
+      "path": "references/vercel-react-best-practices/rules/js-request-idle-callback.md",
+      "sourceDigest": "0918a9cd24b0ee26038c172ffae65ceb72706c47b3e6de31f1d1b1a51fdec76a",
+      "digest": "0918a9cd24b0ee26038c172ffae65ceb72706c47b3e6de31f1d1b1a51fdec76a"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-set-map-lookups.md",
+      "path": "references/vercel-react-best-practices/rules/js-set-map-lookups.md",
+      "sourceDigest": "be78c033744b18ace0dcff79ced91a09035636494e4736059406ddb2bbe7c706",
+      "digest": "be78c033744b18ace0dcff79ced91a09035636494e4736059406ddb2bbe7c706"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/js-tosorted-immutable.md",
+      "path": "references/vercel-react-best-practices/rules/js-tosorted-immutable.md",
+      "sourceDigest": "2077cf03c2338c00897d6a003395bc54337d90794778b26faa99f3574e135754",
+      "digest": "2077cf03c2338c00897d6a003395bc54337d90794778b26faa99f3574e135754"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-activity.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-activity.md",
+      "sourceDigest": "c56a6fc91c529881c7b045ef2ad3c30d3fae5211a79047586d7b0af9b5fb7b39",
+      "digest": "c56a6fc91c529881c7b045ef2ad3c30d3fae5211a79047586d7b0af9b5fb7b39"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md",
+      "sourceDigest": "5f180d00cc3aa70515db7c80390e2a9d0137654e47243ed359d2d5c08b77aaae",
+      "digest": "5f180d00cc3aa70515db7c80390e2a9d0137654e47243ed359d2d5c08b77aaae"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-conditional-render.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-conditional-render.md",
+      "sourceDigest": "bf9e0da63aa0df7f174c8b366d82d3770611b0bb54cdcbd86d9432754858e659",
+      "digest": "bf9e0da63aa0df7f174c8b366d82d3770611b0bb54cdcbd86d9432754858e659"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-content-visibility.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-content-visibility.md",
+      "sourceDigest": "12d8ce2be031635d4237b5e4996337c4dc251bb8326ba0372ec5a7abeaa2a2ce",
+      "digest": "18c52252ab495b527da3b7a31a8feb325e94a6320b6cd71a11429c6c4c71a6bd"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-hoist-jsx.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-hoist-jsx.md",
+      "sourceDigest": "504730cc4de938332329d1a9dc7cf748e774a767f571f6051a1cfa4a561a4494",
+      "digest": "504730cc4de938332329d1a9dc7cf748e774a767f571f6051a1cfa4a561a4494"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md",
+      "sourceDigest": "db0e207e57f737cb422daac55667edf83fea2f4cd65cdb717deb47fb05da41eb",
+      "digest": "db0e207e57f737cb422daac55667edf83fea2f4cd65cdb717deb47fb05da41eb"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md",
+      "sourceDigest": "e2ba9311d27ed04df9180290ff1a240fd198b090e956c01089aebf2da7461b58",
+      "digest": "e2ba9311d27ed04df9180290ff1a240fd198b090e956c01089aebf2da7461b58"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-resource-hints.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-resource-hints.md",
+      "sourceDigest": "b6f8051ee65c5d4973b7df60412c28a8c6d302a0a4ef7bda55403cb2c1eed98b",
+      "digest": "b6f8051ee65c5d4973b7df60412c28a8c6d302a0a4ef7bda55403cb2c1eed98b"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-script-defer-async.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-script-defer-async.md",
+      "sourceDigest": "c7bad62ff61c81eb31b353d5d889e9f7f426fd9aa192e2d6a1d8f63d8e4376ae",
+      "digest": "c7bad62ff61c81eb31b353d5d889e9f7f426fd9aa192e2d6a1d8f63d8e4376ae"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-svg-precision.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-svg-precision.md",
+      "sourceDigest": "6bcc58bc08ef79d3bcebbb3e37acd5bf223f406cb125a6ae8801377fb6d6a612",
+      "digest": "6bcc58bc08ef79d3bcebbb3e37acd5bf223f406cb125a6ae8801377fb6d6a612"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rendering-usetransition-loading.md",
+      "path": "references/vercel-react-best-practices/rules/rendering-usetransition-loading.md",
+      "sourceDigest": "8842d6c5477c60bdcdfc600472ef08d6f272f07c2faedd2d639bc42f4447afd0",
+      "digest": "8842d6c5477c60bdcdfc600472ef08d6f272f07c2faedd2d639bc42f4447afd0"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-defer-reads.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-defer-reads.md",
+      "sourceDigest": "9c8ffb5c529559e1557efadd2cfbfeb50c273f95ac19e97ac50d372b9ff4701e",
+      "digest": "9c8ffb5c529559e1557efadd2cfbfeb50c273f95ac19e97ac50d372b9ff4701e"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-dependencies.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-dependencies.md",
+      "sourceDigest": "da9525687ef2f0de2a8f86d362bfe6590ccd00f91fedfa6bcba38746f89a9180",
+      "digest": "da9525687ef2f0de2a8f86d362bfe6590ccd00f91fedfa6bcba38746f89a9180"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md",
+      "sourceDigest": "ab4f676d29e277d1e7a1a2603798e68aa53dce7cbff6763652608d4bebb96565",
+      "digest": "ab4f676d29e277d1e7a1a2603798e68aa53dce7cbff6763652608d4bebb96565"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-derived-state.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-derived-state.md",
+      "sourceDigest": "09dd242435a33b76a9156b8d19971f9b259f6503c4bfe4b7236f74702b2063c1",
+      "digest": "09dd242435a33b76a9156b8d19971f9b259f6503c4bfe4b7236f74702b2063c1"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-functional-setstate.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-functional-setstate.md",
+      "sourceDigest": "25ae9157c0db02e130dd0e8569d2ef0f93cc190c1073d5f9c8b1c42326f92fe2",
+      "digest": "25ae9157c0db02e130dd0e8569d2ef0f93cc190c1073d5f9c8b1c42326f92fe2"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-lazy-state-init.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-lazy-state-init.md",
+      "sourceDigest": "ccbe100225bee59c87c25ab316d9bd317e93555dc9e97cb63a333460c8738dbe",
+      "digest": "ccbe100225bee59c87c25ab316d9bd317e93555dc9e97cb63a333460c8738dbe"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-memo-with-default-value.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-memo-with-default-value.md",
+      "sourceDigest": "716869e658e7c0136aeb98fa8dabbae462788bfbeb78d41fc9b15c809fdf4ab2",
+      "digest": "716869e658e7c0136aeb98fa8dabbae462788bfbeb78d41fc9b15c809fdf4ab2"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-memo.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-memo.md",
+      "sourceDigest": "32a4b81cd59ecea7320b698576d6f2cb57b4b901e0f429af123fd68227cafdfe",
+      "digest": "32a4b81cd59ecea7320b698576d6f2cb57b4b901e0f429af123fd68227cafdfe"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-move-effect-to-event.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-move-effect-to-event.md",
+      "sourceDigest": "a3343cbcb9d142c0d856eb0a164363dd02df260ee8c1285dcf7dfcd48f385c4e",
+      "digest": "a3343cbcb9d142c0d856eb0a164363dd02df260ee8c1285dcf7dfcd48f385c4e"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-no-inline-components.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-no-inline-components.md",
+      "sourceDigest": "5bd86cfae9a2251c6093fd4059f11e6d28f453b9b2cebfe29ebf7b313aec47dc",
+      "digest": "5bd86cfae9a2251c6093fd4059f11e6d28f453b9b2cebfe29ebf7b313aec47dc"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md",
+      "sourceDigest": "f7624ca5bec8ceb9c490ab6bea587eaddb8cf7f1eff23be99654444568f46711",
+      "digest": "f7624ca5bec8ceb9c490ab6bea587eaddb8cf7f1eff23be99654444568f46711"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-split-combined-hooks.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-split-combined-hooks.md",
+      "sourceDigest": "4054cf10c2b2d04b8cbf7d868fe660f7a709546834f510f3683da8867eabee23",
+      "digest": "4054cf10c2b2d04b8cbf7d868fe660f7a709546834f510f3683da8867eabee23"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-transitions.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-transitions.md",
+      "sourceDigest": "f3cbdf113d315974e8644a484eebd5996d3aa12dfcbec7bf1f2e2a940aae21ba",
+      "digest": "f3cbdf113d315974e8644a484eebd5996d3aa12dfcbec7bf1f2e2a940aae21ba"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-use-deferred-value.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-use-deferred-value.md",
+      "sourceDigest": "be06c1b8a160c8cf48f3487603492b80768325ad50d13d4988a9b44a7fc5abca",
+      "digest": "be06c1b8a160c8cf48f3487603492b80768325ad50d13d4988a9b44a7fc5abca"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md",
+      "path": "references/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md",
+      "sourceDigest": "fd0f137c2e9d20f711f141c7270066c78910edf76118622bd44ba545bedd338a",
+      "digest": "fd0f137c2e9d20f711f141c7270066c78910edf76118622bd44ba545bedd338a"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-after-nonblocking.md",
+      "path": "references/vercel-react-best-practices/rules/server-after-nonblocking.md",
+      "sourceDigest": "0852c09d08b00d39a1ac343c03c1d5c71106d9d7a3be849e0565276067defc9a",
+      "digest": "0852c09d08b00d39a1ac343c03c1d5c71106d9d7a3be849e0565276067defc9a"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-auth-actions.md",
+      "path": "references/vercel-react-best-practices/rules/server-auth-actions.md",
+      "sourceDigest": "b6ef0afca4e197d5a6eaabf49a44bca87a9b18aa3a417f62771bf6531b7ce445",
+      "digest": "b6ef0afca4e197d5a6eaabf49a44bca87a9b18aa3a417f62771bf6531b7ce445"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-cache-lru.md",
+      "path": "references/vercel-react-best-practices/rules/server-cache-lru.md",
+      "sourceDigest": "6ccd531c23ca6d8afd5e454f9130f78846a17f16bc3bf1fff5f4e97fd8e68752",
+      "digest": "6ccd531c23ca6d8afd5e454f9130f78846a17f16bc3bf1fff5f4e97fd8e68752"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-cache-react.md",
+      "path": "references/vercel-react-best-practices/rules/server-cache-react.md",
+      "sourceDigest": "7b8a6b08b4e59cfa441c9b0d942af5ab2708269e1878d997d86cbd271ce0edd4",
+      "digest": "7b8a6b08b4e59cfa441c9b0d942af5ab2708269e1878d997d86cbd271ce0edd4"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-dedup-props.md",
+      "path": "references/vercel-react-best-practices/rules/server-dedup-props.md",
+      "sourceDigest": "4af16aa90e381ec47ee1a14d5c81b180b6294f35c94f42fb65c33c2725a7edcb",
+      "digest": "4af16aa90e381ec47ee1a14d5c81b180b6294f35c94f42fb65c33c2725a7edcb"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-hoist-static-io.md",
+      "path": "references/vercel-react-best-practices/rules/server-hoist-static-io.md",
+      "sourceDigest": "afd37d88bf83d9d9e3e6b04c309789f7682e36847dd5a70aa59d86bd15cb49e9",
+      "digest": "afd37d88bf83d9d9e3e6b04c309789f7682e36847dd5a70aa59d86bd15cb49e9"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-no-shared-module-state.md",
+      "path": "references/vercel-react-best-practices/rules/server-no-shared-module-state.md",
+      "sourceDigest": "525a60e4ca5f3ac0e7e4afa6b41c6884e6e7db7c560f71227c84186127d3b57e",
+      "digest": "525a60e4ca5f3ac0e7e4afa6b41c6884e6e7db7c560f71227c84186127d3b57e"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-parallel-fetching.md",
+      "path": "references/vercel-react-best-practices/rules/server-parallel-fetching.md",
+      "sourceDigest": "6d17d41749046757566d687f5d3cd9ae467d06a4fba2668622a11db526c9bd0f",
+      "digest": "6d17d41749046757566d687f5d3cd9ae467d06a4fba2668622a11db526c9bd0f"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
+      "path": "references/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
+      "sourceDigest": "3aee62a5e265fefba189bc52296779e77aa7a1dfcd1cf872773e0ab33d8ef279",
+      "digest": "3aee62a5e265fefba189bc52296779e77aa7a1dfcd1cf872773e0ab33d8ef279"
+    },
+    {
+      "source": "skills/build-web/references/vercel-react-best-practices/rules/server-serialization.md",
+      "path": "references/vercel-react-best-practices/rules/server-serialization.md",
+      "sourceDigest": "7063214ab4ca3f322e658d93a0bd5497b18ac2634371c608d7c4af11d38c350a",
+      "digest": "7063214ab4ca3f322e658d93a0bd5497b18ac2634371c608d7c4af11d38c350a"
+    },
+    {
+      "source": "skills/build-web/references/verification.md",
+      "path": "references/verification.md",
+      "sourceDigest": "786d6c5a32817dbc9d887b0cfa67acb39243c04a2c6db1d1da3328962f4a636d",
+      "digest": "005d6208676ada7e764c5dc9430a67ea5daab8252c9923dbbe244a21d59f2a63"
+    },
+    {
+      "source": "skills/build-web/SKILL.md",
+      "path": "SKILL.md",
+      "sourceDigest": "6009930df6a41e8abce8c4c25acda831b1a4ce9d794c0db6c2ec9c284888ffec",
+      "digest": "c171a433a0a10bd5bf5aec58320f1043385bc779b89108363703820979f72aaf"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "skill": "accessibility",
+      "revision": "614bee2ac6c7e2be96a9a3ab9e7a37fa45d35274b3454e080c6dee15061ce429"
+    },
+    {
+      "skill": "benchmark-code",
+      "revision": "e061877f1198eabb7a86cb30c19371a1ee59136e9c7c6dc4bf875ad15c506fb2"
+    },
+    {
+      "skill": "build-apis",
+      "revision": "9b5dfc4a9c81b3db8126e3881574d9b6b894102767f5cd8c649face099819310"
+    },
+    {
+      "skill": "build-auth",
+      "revision": "d6c7c3c6c1294b445cb6adbd1753b46b74630c061e83cb03b06d04a17ed883b4"
+    },
+    {
+      "skill": "build-clis",
+      "revision": "33e2bcebfa07ed0b738914ea132c69b014375ed2dba8e11f63ea42f83cbcbee7"
+    },
+    {
+      "skill": "build-data",
+      "revision": "641336bec9dc402ed956b7227d52f3b814d3e4295bd3a2f7e4d9b88aa4b567f0"
+    },
+    {
+      "skill": "build-devtools",
+      "revision": "e2b83be011335b2871d9fbc4a543f6e145c52dfc957ea170accb26da7930f750"
+    },
+    {
+      "skill": "build-libraries",
+      "revision": "c52ee867b7e44794985051cbb756824e31a2acf39f70d45047dc8d667dd29e3f"
+    },
+    {
+      "skill": "build-sites",
+      "revision": "cf862a498a1c3b52e1be0fbe9eebcc11c8aebb34df31900c87815b46c917f263"
+    },
+    {
+      "skill": "build-web",
+      "revision": "b1a41bcced99081c7b8337bf292a047e2beb8f39da20aa6aaab386024a9762e3"
+    },
+    {
+      "skill": "build-web-apps",
+      "revision": "943ed4263d89637234aeb9cdf6f050dd930006b72b8b71e21fd94feb631a5375"
+    },
+    {
+      "skill": "build-workflows",
+      "revision": "1e4644740ae784067d5763070bf4bb0e2aa8dc7ad230a21960aa2d0e6f1a2a56"
+    },
+    {
+      "skill": "commit-changes",
+      "revision": "7090149a06b917b689ad82ad06121069923d10215c47d15d55ab5da706573e35"
+    },
+    {
+      "skill": "deno-software",
+      "revision": "49bbc38f9d8ebb5d98e41e3688182a5123aea32d0992555c8e65f55b5c67a501"
+    },
+    {
+      "skill": "design-interfaces",
+      "revision": "b1af8d3b134d770efadbc62d1ea7b2192c6f3e590edee71bfc6371c59567771f"
+    },
+    {
+      "skill": "explore-ecosystems",
+      "revision": "40876eaa41430ccaa0ec6dc59bcd64811ef4b74c50431052fe269e8a87d07cfc"
+    },
+    {
+      "skill": "plan-changes",
+      "revision": "4106974e00ea307216a6d9b5a653a02b1b550bafb7ae51890b63e624782bddbf"
+    },
+    {
+      "skill": "prepare-pull-requests",
+      "revision": "8099be57351791e1d1b1a8781558d4ec054b25b0f1db16724bfce805e1489d48"
+    },
+    {
+      "skill": "python-software",
+      "revision": "2e746dedb1691883f48f77750bcef32c0fa4d815ead1010008c662508b398ae7"
+    },
+    {
+      "skill": "refactor-code",
+      "revision": "85b3c73d0ae079ece846d63d60f12efa23492e3084452461dfa92be2459ef1d6"
+    },
+    {
+      "skill": "release-software",
+      "revision": "f18a751f63928a8f3d47ff30864ac83d41d965988f3695e5c1ee24e4288f93cb"
+    },
+    {
+      "skill": "review-code",
+      "revision": "c7b1ed7e985402987c72a2cf3fa31885276f9ba01bafc2b8a32a97d5bcbc627a"
+    },
+    {
+      "skill": "rust-software",
+      "revision": "c8d61753c15ac57ebae12e204a73ec351f8d742df10bd00e904333e62a5ecb59"
+    },
+    {
+      "skill": "shadcn",
+      "revision": "203ee2b2d0fc7dc6323a1071e91a0e628650501cb46e518f32af4c91403afbaa"
+    },
+    {
+      "skill": "test-code",
+      "revision": "09cad87eb10669d2a58c765a6bd48f07a9a2f5946ea31df093be06c3088648ca"
+    },
+    {
+      "skill": "use-okikio",
+      "revision": "51c76fb5f5e00b6f0390343ed36d639af289a6e06c325cf120e78b2e7f4b0721"
+    },
+    {
+      "skill": "use-utils",
+      "revision": "7156dfd2c89f942f0fcb9ae710de08e6f0dcb2319852c9fbd869ba1fb4b09c35"
+    },
+    {
+      "skill": "verify-behavior",
+      "revision": "8ae024720ed2046efb7fe2ee58f0fc48296b4885a14832bb7acb6a68019dd4ac"
+    },
+    {
+      "skill": "write-docs",
+      "revision": "a485af1dd7ee404f8309f2dbaffaf2d78d929dfe0b6ca0da320bc5c280b7ba05"
+    }
+  ]
+}

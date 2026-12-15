@@ -1,0 +1,9 @@
+{
+  "name": "okikio-guidance",
+  "version": "0.0.0-dev.31.g36f9755f70f0",
+  "description": "Portable engineering, design and delivery guidance.",
+  "author": {
+    "name": "okikio"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,412 @@
+# Write and challenge a decision justification
+
+The practical template, examples and a reusable questioning prompt.
+
+Read the [guide index](../how-to-justify-decisions-properly.md) to select adjacent decisions. The
+[shared quality contract](../software-quality.md) owns common engineering obligations.
+Use the target project's current instructions and selected tools.
+
+Read the [decision method](method.md) before choosing a framework or template.
+The current decision still needs its own comparable evidence and alternatives.
+
+## Use a template when the decision needs a record
+
+Use the fields that help the current decision. For a small choice, a short
+paragraph can establish the same reasoning without a complete form.
+
+```markdown
+# Decision justification
+
+## 1. Decision being proposed
+
+We propose to:
+[State the decision clearly.]
+
+This is a decision about:
+[Scope.]
+
+This is not a decision about:
+[Out of scope.]
+
+## 2. Objective or value being protected
+
+The decision is intended to protect or achieve:
+[Goal/value/obligation.]
+
+This matters because:
+[Why the goal is legitimate and important.]
+
+The goal fails if:
+[Specific failure condition.]
+
+## 3. Current situation
+
+The relevant facts are:
+
+- [Fact 1]
+- [Fact 2]
+- [Fact 3]
+
+The current trajectory is:
+[What happens if nothing changes.]
+
+The causal mechanism is:
+[Explain how current conditions produce the future problem.]
+
+## 4. Constraints
+
+Hard constraints:
+
+- [Constraint 1]
+- [Constraint 2]
+- [Constraint 3]
+
+Soft constraints or preferences:
+
+- [Preference 1]
+- [Preference 2]
+
+The decision must satisfy:
+[Non-negotiable requirements.]
+
+## 5. Options considered
+
+Option A: Do nothing
+
+- Benefits:
+- Costs:
+- Risks:
+- Constraint failures:
+
+Option B: Weaker / cheaper / less disruptive option
+
+- Benefits:
+- Costs:
+- Risks:
+- Constraint failures:
+
+Option C: Reversible pilot or partial measure
+
+- Benefits:
+- Costs:
+- Risks:
+- Constraint failures:
+
+Option D: Proposed decision
+
+- Benefits:
+- Costs:
+- Risks:
+- Constraints satisfied:
+
+Option E: More aggressive option
+
+- Benefits:
+- Costs:
+- Risks:
+- Why it is more than needed:
+
+## 6. Evidence
+
+Known facts:
+
+- [Evidence]
+
+Forecasts:
+
+- [Prediction]
+- Confidence level:
+- Basis for confidence:
+
+Key assumptions:
+
+- [Assumption]
+- What would change if false:
+
+Counterevidence:
+
+- [Evidence against the decision]
+
+Reference class / outside view:
+
+- [Comparable cases or historical data]
+
+## 7. Alternative rejection
+
+We reject Option A because:
+[Specific reason tied to goal, constraint, evidence, or risk.]
+
+We reject Option B because:
+[Specific reason.]
+
+We reject Option C because:
+[Specific reason.]
+
+We reject Option E because:
+[Specific reason.]
+
+## 8. Consequences of not acting
+
+If we do not act:
+[Consequence.]
+
+If we delay:
+[Consequence.]
+
+If we under-act:
+[Consequence.]
+
+These consequences are unacceptable because:
+[Constraint/value/risk threshold.]
+
+## 9. Trade-offs accepted
+
+This decision imposes:
+
+- [Cost]
+- [Risk]
+- [Disruption]
+- [Opportunity cost]
+
+We accept these trade-offs because:
+[Why they are lower than the cost/risk of alternatives.]
+
+## 10. Necessity claim
+
+Given:
+
+- Objective:
+- Constraints:
+- Evidence:
+- Rejected alternatives:
+- Consequences of inaction:
+
+We conclude that:
+[Decision] is [necessary / conditionally necessary / prudent but not necessary].
+
+It is necessary only under the following assumptions:
+
+- [Assumption 1]
+- [Assumption 2]
+
+## 11. Defeaters
+
+This decision would no longer be necessary if:
+
+- [Defeater 1]
+- [Defeater 2]
+- [Defeater 3]
+
+## 12. Review and reversal conditions
+
+We will revisit the decision when:
+[Trigger.]
+
+We will reverse, pause, or modify the decision if:
+[Condition.]
+
+Owner:
+[Person/team.]
+
+Date for review:
+[Date.]
+```
+
+---
+
+## Compare weak and supported justifications
+
+These scenarios are fictional. Their numbers, incidents and constraints show
+how to reason; they are not evidence about a real organization or person.
+
+### Example 1: Business or strategy decision
+
+#### Weak justification
+
+> We need to build an internal analytics platform. Data is important, and relying on third-party tools is not scalable. This is necessary if we want to make better decisions.
+
+Why this is weak:
+
+* “Data is important” is true but too broad.
+* “Not scalable” is asserted, not shown.
+* No constraints are named.
+* No alternatives are compared.
+* No cost or risk is acknowledged.
+* “Necessary” is being used as pressure.
+
+#### Strong justification
+
+> We need to build a small internal analytics layer for revenue-critical metrics, not a full analytics platform. The protected objective is reliable weekly revenue reporting for enterprise accounts. The current third-party setup fails that objective because account identity, product usage, and billing events are stored in separate systems and cannot be reconciled within the reporting window.
+>
+> The hard constraints are: reports must be generated by Monday 9 a.m.; finance must be able to audit account-level numbers; and customer usage disputes must be traceable to source events.
+>
+> We considered three alternatives. First, keep the current tool and manually reconcile reports. Rejected because reconciliation already takes two days and fails the Monday reporting constraint. Second, buy a larger analytics suite. Rejected because implementation exceeds the current quarter and still requires the same source-event model. Third, export CSVs and reconcile in spreadsheets. Rejected because it fails auditability and increases operational risk.
+>
+> Therefore, the necessary decision is not “build a big analytics platform.” The necessary decision is to create an internal event-to-metric reconciliation layer for the revenue metrics that finance and customer support must trust. This is the least disruptive option that satisfies timeliness, auditability, and dispute-resolution constraints.
+
+Notice what changed: the decision got narrower. The justification did not inflate the action. It reduced the decision to what the constraints actually require.
+
+---
+
+### Example 2: Personal or career decision
+
+#### Weak justification
+
+> I need to leave my job. I’m not growing, and staying would be bad for my career.
+
+Why this is weak:
+
+* “Not growing” is vague.
+* No career objective is defined.
+* No alternatives are considered.
+* No evidence separates temporary frustration from structural stagnation.
+* The conclusion may be true, but it is not yet demonstrated.
+
+#### Strong justification
+
+> My career objective for the next two years is to become a technical lead capable of owning architecture, mentoring engineers, and making product-level trade-offs. My current role no longer supports that objective. Over the past twelve months, the work has shifted toward maintenance and support, with no architecture ownership, no project leadership, and no path to staff-level scope.
+>
+> I tested weaker options first. I asked for ownership of a new internal platform project; it was reassigned to another team. I proposed mentoring responsibilities; the team has no junior engineers. I discussed a growth plan with my manager; the only available promotion path is people management, which does not match my objective.
+>
+> Staying is still possible, but it fails the primary career goal. Leaving is not necessary because the job is unpleasant; it is conditionally necessary because the role cannot provide the scope required for the next step, and the feasible internal alternatives have already been tested.
+>
+> The decision would no longer be necessary if a concrete technical leadership path opened within the next quarter with defined ownership, review criteria, and executive support.
+
+This is much stronger because it includes a defeater. That makes it less like rationalization and more like reasoning.
+
+---
+
+### Example 3: Policy, governance, or organizational decision
+
+#### Weak justification
+
+> We need mandatory code review for all production changes. It is necessary to improve quality and prevent mistakes.
+
+Why this is weak:
+
+* “Improve quality” is too generic.
+* The policy may be overbroad.
+* No evidence shows current failures.
+* No lighter alternatives are considered.
+* It ignores costs: slower deployment, reviewer bottlenecks, performative approvals.
+
+#### Strong justification
+
+> We should require code review for all production-impacting changes, while exempting low-risk documentation, test-only, and non-runtime configuration changes. The protected objective is production reliability.
+>
+> The current condition is that production changes can be merged by a single author. In the last two incidents, the immediate cause was not lack of effort but lack of second-person review on risky assumptions: one migration had an untested rollback path, and one feature flag defaulted on for all tenants.
+>
+> The hard constraint is that production-impacting changes must have independent review of blast radius, rollback path, and observability before deployment.
+>
+> We considered lighter alternatives. Automated tests alone are insufficient because both recent failures passed tests. Optional review is insufficient because the riskiest changes are often made under time pressure, when optional safeguards are skipped. A blanket review policy for every repository change is too disruptive because it slows harmless changes and creates reviewer fatigue.
+>
+> Therefore, mandatory review is necessary only for production-impacting changes. The policy is proportionate because it targets the actual failure mode while excluding low-risk changes. We will review the policy after six weeks and measure deployment lead time, incident rate, and review backlog.
+
+This is the right pattern: the strong justification narrows the policy, ties it to observed failure modes, rejects weaker options, and avoids overreach.
+
+---
+
+## Ask an assistant to challenge the decision
+
+Use this when you want ChatGPT to help justify a decision rigorously.
+
+```text
+You are helping me test and justify a decision. Do not treat the decision as necessary merely because I proposed it.
+
+Decision to evaluate:
+[Insert decision.]
+
+Context:
+[Insert relevant situation.]
+
+My current reason for thinking this may be necessary:
+[Insert reason.]
+
+Your task:
+
+1. Restate the decision precisely.
+   - Clarify what is in scope and out of scope.
+   - Identify whether the decision is broad, narrow, reversible, irreversible, temporary, or permanent.
+
+2. Identify the protected objective.
+   - What goal, value, duty, or constraint is this decision supposed to protect?
+   - If the objective is vague, make that explicit.
+   - Distinguish between goals, preferences, fears, and obligations.
+
+3. Identify hard constraints.
+   - Legal, technical, financial, operational, ethical, contractual, timing, organizational, or strategic constraints.
+   - Separate genuine constraints from preferences.
+   - State which constraints actually force action.
+
+4. Build the causal chain.
+   - Current condition → mechanism → consequence → goal failure → required intervention.
+   - Point out any weak or missing links.
+
+5. Generate alternatives.
+   Include at least:
+   - Do nothing.
+   - Delay.
+   - Partial or reversible action.
+   - Cheaper option.
+   - Safer option.
+   - Less disruptive option.
+   - Opposite strategy.
+   - The proposed decision.
+
+6. Compare alternatives using the same criteria.
+   Criteria should include:
+   - Goal satisfaction.
+   - Constraint satisfaction.
+   - Cost.
+   - Risk.
+   - Reversibility.
+   - Time-to-impact.
+   - Operational burden.
+   - Second-order consequences.
+
+7. Challenge the proposed decision.
+   - What assumptions must be true for it to be necessary?
+   - What evidence supports those assumptions?
+   - What evidence would weaken or falsify them?
+   - What motivated reasoning or post-hoc rationalization may be present?
+
+8. Reject alternatives only with grounded reasons.
+   For each rejected option, explain:
+   - Which goal or constraint it fails.
+   - What evidence shows the failure.
+   - Whether the rejection is certain, probable, or speculative.
+
+9. Apply a necessity and proportionality test.
+   - Is the decision suitable for the goal?
+   - Is it stronger than necessary?
+   - Is there a less costly, less risky, less disruptive, or more reversible option?
+   - Are the harms of the decision justified by the harms it prevents?
+
+10. Classify the decision honestly.
+   Use one of:
+   - Necessary.
+   - Conditionally necessary.
+   - Prudent but not necessary.
+   - Preferred but not necessary.
+   - Insufficiently justified.
+   - Probably unjustified.
+
+11. Produce the final justification.
+   The final justification must include:
+   - Objective.
+   - Constraints.
+   - Evidence.
+   - Causal chain.
+   - Alternatives considered.
+   - Why weaker options fail.
+   - Consequences of not acting.
+   - Trade-offs accepted.
+   - Defeaters that would make the decision no longer necessary.
+
+Important:
+- Do not write generic persuasion copy.
+- Do not flatter the decision.
+- Do not conclude necessity unless the reasoning survives scrutiny.
+- If the case is weak, say so directly and explain what evidence or analysis is missing.
+```
+
