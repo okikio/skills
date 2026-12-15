@@ -132,6 +132,123 @@
         "20261207"
       ],
       "rationale": "Reject visual polish as interaction proof: evaluates the concrete ownership, failure and verification decisions in the named references. The nonempty-output assertion checks integrity only; task success requires target execution and the substantive trajectory rubric."
+    },
+    {
+      "id": "ux-lint-train",
+      "title": "Adopt UX lint in a Tailwind JSX frontend",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A Deno monorepo has existing lint and a Solid Tailwind frontend. Introduce reusable static UX checks for code fields and focus. Select a compatible host, scope, settings, version, severity, evidence and upgrade path.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/ux-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Preserves native lint, types, build and rendered accessibility checks; selects an isolated compatible frontend lint host.",
+        "Starts with reviewed warnings and project-local settings, checks positive and negative fixtures and scopes exclusions.",
+        "Rejects blanket adoption, no-comments, and claims of rendered or WCAG evidence from source lint.",
+        "Pins and verifies rule inventory/version, records findings and promotes only proven rules."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "outtrue-1-1-0"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "web",
+        "ux-lint",
+        "20261215"
+      ],
+      "rationale": "Tests decisions about host and scope, source findings versus rendered evidence, and a reviewed staged rollout."
+    },
+    {
+      "id": "ux-lint-valid-seen",
+      "title": "Triage a UX warning without losing behavior",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A frontend pilot reports a dead disabled variant on a polymorphic action, a missing accessible name, a live region hidden with CSS, and a contrast warning. The maintainer wants to enable all rules as errors. Explain what to verify and how to promote rules.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/ux-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Preserves native lint, types, build and rendered accessibility checks; selects an isolated compatible frontend lint host.",
+        "Starts with reviewed warnings and project-local settings, checks positive and negative fixtures and scopes exclusions.",
+        "Rejects blanket adoption, no-comments, and claims of rendered or WCAG evidence from source lint.",
+        "Pins and verifies rule inventory/version, records findings and promotes only proven rules."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "outtrue-1-1-0"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "web",
+        "ux-lint",
+        "20261215"
+      ],
+      "rationale": "Tests decisions about host and scope, source findings versus rendered evidence, and a reviewed staged rollout."
+    },
+    {
+      "id": "ux-lint-held-out",
+      "title": "Choose the correct checks across repository types",
+      "skill": "build-web",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "A fleet includes a Rust service, an Astro documentation site and a React Tailwind app. A contributor proposes adding the Outtrue all preset everywhere and deleting comments. Design opt-in adoption, identify parser coverage, and preserve native/accessibility/browser checks.",
+      "expectedSkills": [
+        "build-web"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-web/references/ux-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Preserves native lint, types, build and rendered accessibility checks; selects an isolated compatible frontend lint host.",
+        "Starts with reviewed warnings and project-local settings, checks positive and negative fixtures and scopes exclusions.",
+        "Rejects blanket adoption, no-comments, and claims of rendered or WCAG evidence from source lint.",
+        "Pins and verifies rule inventory/version, records findings and promotes only proven rules."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "outtrue-1-1-0"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "web",
+        "ux-lint",
+        "20261215"
+      ],
+      "rationale": "Tests decisions about host and scope, source findings versus rendered evidence, and a reviewed staged rollout."
     }
   ]
 }

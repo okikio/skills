@@ -15906,6 +15906,34 @@
       "verification": [
         "Check local exports and primitive ownership, then exercise streaming status, empty and large output, keyboard activation and cleanup."
       ]
+    },
+    {
+      "id": "cap-web-ux-lint",
+      "skill": "build-web",
+      "reference": "references/ux-lint.md",
+      "capability": "Opt-in static UX lint with separate host and rendered evidence",
+      "ownership": "The build-web skill owns selecting and verifying web-specific UX lint. Projects retain their native lint and CI policy.",
+      "status": "observed-source",
+      "sourceIds": [
+        "outtrue-1-1-0"
+      ],
+      "evalIds": [
+        "ux-lint-train",
+        "ux-lint-valid-seen",
+        "ux-lint-held-out"
+      ],
+      "decisionQuestions": [
+        "Which UI source, lint host, primitive and theme settings, rule severity, and rendered checks fit this project?"
+      ],
+      "failureSignatures": [
+        "A blanket preset replaces native checks, catches framework-inapplicable source or deletes necessary comments; static reports are treated as rendered WCAG evidence."
+      ],
+      "exclusions": [
+        "Do not enable all rules, install lint dependencies globally, or mutate project configuration on skill activation."
+      ],
+      "verification": [
+        "Check exact rule inventory and compatible host using positive and negative fixtures; validate rendered behavior before promoting gate candidates."
+      ]
     }
   ]
 }

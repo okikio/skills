@@ -41,6 +41,16 @@ If the live tools are unavailable, use Lighthouse CLI or axe for automated cover
 | **AA** | Includes Level A and AA criteria | Usual project target; verify the applicable requirement |
 | **AAA** | Enhanced accessibility | Nice to have |
 
+Use the native role and visible accessible name when they express the
+intended control. A generic container cannot always receive an accessible
+name; use an appropriate semantic element instead of inventing a role.
+Remove a redundant aria-label or aria-disabled only after inspecting the
+rendered tree and actual disabled behavior. A custom control may need ARIA,
+while native disabled already supplies its state. A dialog close action is
+a button; actual navigation is a link. Keep live-region containers mounted
+and available to assistive technology before updating their content.
+Visually hidden content is different from display:none or visibility:hidden.
+
 ## Perceivable
 
 ### Text alternatives (1.1)

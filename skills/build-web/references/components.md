@@ -189,6 +189,29 @@ Component styling must survive:
 
 Do not encode semantic state only in color. Do not remove focus outlines without a visible replacement. Prefer logical properties where bidirectional layouts matter.
 
+Check that each state variant can actually occur on the rendered root. For
+example, a native disabled state cannot occur on a plain link; a placeholder
+pseudo-element does not apply to every input type. Inspect polymorphic
+components and the actual slot before removing a variant. Keep supported
+variant combinations closed and avoid emitting unreachable CSS.
+
+Compare the theme selector with the Tailwind dark variant, including custom
+variants and portal roots. Test both themes, the first render and theme
+changes. Match the design system's semantic tokens rather than hard-coding
+one theme at the call site. A reactive inline style can carry a measured
+coordinate, CSS variable or animation value; do not forbid it universally.
+Avoid reaching into private DOM from another component or escalating
+specificity with important declarations. Sanctioned slots and deliberate
+accessibility overrides are exceptions. When a primitive catalog is useful,
+derive it from the actual exported owner rather than maintaining a second
+handwritten index. Identical names in distinct feature owners alone do not
+prove duplicate primitives.
+
+In flexible grids use a zero minimum track or item minimum when the design
+requires content to shrink; preserve an intentional min-content constraint.
+Keep fixed-size meaningful icons, checkboxes and indicators from shrinking.
+Verify long labels, narrow viewports and the actual generated SVG size.
+
 ## Accessibility and interaction
 
 Start from the semantic element:
