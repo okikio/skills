@@ -45,6 +45,31 @@ jobs:
         env:
           GUIDANCE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || inputs.base }}
         run: deno task --frozen-lockfile project:check --base "$GUIDANCE_BASE"
+  distribution:
+    # Profile and package checks are independent of the source suite.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      DENO_DIR: ${{ github.workspace }}/.dist/deno
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.6
+          cache: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ env.DENO_DIR }}/npm
+            ${{ env.DENO_DIR }}/remote
+          key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'deno.json', 'deno.lock') }}
       - name: Exercise a fresh install and a repeat update
         env:
           PROFILE: ${{ runner.os == 'macOS' && 'kaiju' || 'personal' }}
@@ -90,7 +115,7 @@ jobs:
   publish:
     # Never publish a pull request, fork, or source revision with failed checks.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: guidance
+    needs: [guidance, distribution]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
