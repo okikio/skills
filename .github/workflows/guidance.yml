@@ -57,8 +57,11 @@ jobs:
           jq -e '(.create + .update + .remove) == []' "$RUNNER_TEMP/preview.json"
       - name: Exercise the pinned UX lint profile
         run: |
-          npm ci --prefix evals/fixtures/host-verification --no-audit --no-fund
-          node evals/fixtures/host-verification/verify.ts skills/build-web/assets/oxlint-ux.json
+          # Keep installed tool dependencies outside the authored evaluation corpus.
+          tools="$RUNNER_TEMP/host-verification"
+          cp -R evals/fixtures/host-verification "$tools"
+          npm ci --prefix "$tools" --no-audit --no-fund
+          node "$tools/verify.ts" skills/build-web/assets/oxlint-ux.json
       - name: Build and install the portable skill distribution
         run: |
           distribution="$RUNNER_TEMP/skills-distribution"
@@ -66,7 +69,7 @@ jobs:
           consumer="$(mktemp -d)"
           (
             cd "$consumer"
-            "$GITHUB_WORKSPACE/evals/fixtures/host-verification/node_modules/.bin/skills" add "$distribution" --skill '*' --agent codex --agent claude-code --copy --yes
+            "$RUNNER_TEMP/host-verification/node_modules/.bin/skills" add "$distribution" --skill '*' --agent codex --agent claude-code --copy --yes
             for skill in "$distribution"/plugins/okikio-guidance/skills/*/; do
               name="$(basename "$skill")"
               diff -r "$skill" ".agents/skills/$name"
