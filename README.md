@@ -144,35 +144,84 @@ and its limits.
 
 ## Install a self-contained skill bundle
 
-The authored tree has one owner for each shared document. A source skill folder
-therefore depends on files outside that folder. Ordinary skill installers copy
-only a selected folder; direct `npx skills add okikio/skills` does not provide
-this source layout's complete shared guidance.
-
-Build regular-file bundles before installing individual skills. Deno 2 is the
-collection's development tool; it is not a runtime requirement for projects
-that use the resulting Markdown skills.
+Install reviewed, self-contained skill folders from the generated `install`
+branch with the Vercel skills CLI. For example, select a single capability:
 
 ```sh
-git clone https://github.com/okikio/skills.git
-cd skills
+npx skills@1.11.0 add https://github.com/okikio/skills/tree/install/plugins/okikio-guidance/skills --skill build-web
+```
+
+Omit the selector to choose other capabilities interactively. Commit the
+project's skills lockfile when it is the chosen installation owner. Use
+`npx skills@1.11.0 update` to review and update tracked skills; pin a full
+distribution commit or release tag when reproducible installation is required.
+The distribution's `source.json` records the authored source revision.
+
+The authored `main` tree keeps one owner for each shared document. Source
+skills depend on files outside their folders, so installing directly from
+`main` loses shared guidance. The generated branch is written only after the
+main-branch integrity checks pass. It contains ordinary files, rewritten
+local links, attribution and the same portable skill tree for Claude and
+Codex plugin discovery. No hooks run and no dependencies are installed by
+the plugin itself.
+
+For a local build or review of a specific source checkout:
+
+```sh
 deno task bundle --out .dist/skills --skill plan-changes
-npx skills add ./.dist/skills
+npx skills@1.11.0 add ./.dist/skills
 ```
 
 Omit `--skill` to bundle the complete collection, or repeat it for selected
-capabilities. Pin the checkout to a reviewed commit for reproducibility. Pass
-`--ref` with that same commit or review branch when generating source links to
-optional companion skills. Bundles include the required shared documents,
-rewritten local links and attribution. They do not activate absent companions
-or copy private operational records. Per-skill bundles do not install the
-whole-project CI workflow or checker tooling.
+capabilities. Pass `--ref` with the source commit for traceable companion
+links. A full plugin distribution can also be built:
 
-Use your host's documented skill directory or local installer to install the
-built folders. Verify one real task after installation; a copied directory or a
-successful structural check does not prove that the host activated the skill.
-For whole-project adoption, follow [the adoption procedure](handbook/adoption.md)
-and merge project instructions against current source instead of overwriting them.
+```sh
+deno task distribution:build --out .dist/plugin --ref "$(git rev-parse HEAD)" --sequence "$(git rev-list --count HEAD)"
+```
+
+The generated distribution has Claude and Codex marketplace manifests at its
+root, and one plugin at `plugins/okikio-guidance`. For Claude Code, add the
+generated repository as a local marketplace and install
+`okikio-guidance@okikio-skills`. For Codex or ChatGPT desktop, use the
+repository or personal marketplace route in the
+[OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins).
+For Claude marketplace setup and updates, see the
+[Claude plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
+To use a local marketplace, clone the distribution branch into a dedicated
+directory. These commands install the whole plugin, rather than selecting
+individual skills:
+
+```sh
+git clone --branch install --single-branch https://github.com/okikio/skills.git okikio-guidance-install
+claude plugin marketplace add ./okikio-guidance-install
+claude plugin install okikio-guidance@okikio-skills
+```
+
+With Codex CLI versions that support plugin marketplaces:
+
+```sh
+codex plugin marketplace add okikio/skills --ref install
+codex plugin add okikio-guidance@okikio-skills
+```
+
+For a local checkout, pull the reviewed branch before updating the Claude
+marketplace and plugin. For a configured Git marketplace in Codex, use
+`codex plugin marketplace upgrade okikio-skills` and inspect the installed
+version. Do not mix a plugin install and individual skills in one host
+unless you have intentionally reconciled duplicate capabilities. Hosted ChatGPT workspace import
+and publication require their documented admin or publication flow; a Git
+checkout is not a hosted install.
+
+Verify the installed files and one real host task. A structural check does
+not prove the host activated the skill or that a model used its guidance.
+
+Individual skills and plugins do not install project instructions, checker
+tasks or a CI workflow. For complete project adoption, use the
+[adoption procedure](handbook/adoption.md), selecting the personal or Kaiju
+profile explicitly. For new web frontend projects, the
+[UX lint pilot](skills/build-web/references/ux-lint.md) shows an optional
+separate lint task; service-only projects do not need it.
 
 ## Use public package guidance deliberately
 
