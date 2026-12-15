@@ -213,6 +213,11 @@ unless you have intentionally reconciled duplicate capabilities. Hosted ChatGPT 
 and publication require their documented admin or publication flow; a Git
 checkout is not a hosted install.
 
+To test the pinned host fixture locally, copy `evals/fixtures/host-verification`
+to a new temporary directory before running its locked npm install and
+`node verify.ts` with the absolute path to the UX configuration asset.
+Keep installed dependencies outside the evaluation corpus.
+
 Verify the installed files and one real host task. A structural check does
 not prove the host activated the skill or that a model used its guidance.
 
