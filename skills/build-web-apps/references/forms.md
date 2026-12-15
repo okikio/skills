@@ -324,6 +324,15 @@ For long-lived drafts handle server version conflicts. Do not overwrite a change
 | Back loses multi-step progress | Ownership not durable/shareable | URL/server draft policy |
 | File upload succeeds but private file is public | Storage authorization mismatch | Upload/serve authorization path |
 
+Treat identifiers and codes as strings, including one-time codes, telephone
+numbers, card numbers and postal codes. Numeric keyboard hints can help but
+must not remove leading zeros or introduce increment/decrement semantics.
+Choose applicable autocomplete tokens. Validate the actual domain and accept
+paste. Keep actionable submission and validation where a user can correct
+the error; explain disabled states caused by an unmet prerequisite. A pending
+or destructive operation may need a disabled guard to prevent invalid or
+duplicate actions.
+
 ## Verification
 
 1. Submit with keyboard, pointer, touch, and Enter.

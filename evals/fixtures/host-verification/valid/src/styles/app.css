@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+}
+:root { --color-background: #ffffff; --color-foreground: #000000; }
+.dark { --color-background: #000000; --color-foreground: #ffffff; }
+@custom-variant dark (&:where(.dark, .dark *));

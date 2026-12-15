@@ -184,6 +184,9 @@ or accessibility.
   assets, component registries, privacy, and built-output verification.
 - [components.md](references/components.md): component primitives, Zaidan,
   shadcn-style generation, Kobalte/Corvu, tokens, accessibility, and ownership.
+- [UX lint](references/ux-lint.md): pilot static UI checks alongside existing
+  lint and browser tests; select the host and rule scope from the real project.
+
 - [motion.md](references/motion.md): motion purpose, presence, interruption,
   reduced motion, Solid lifetimes, Motion, Web Animations, WebGL, and cleanup.
   For a motion audit, begin at [audit from the visible symptom](references/motion.md#audit-motion-from-the-visible-symptom).

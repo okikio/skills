@@ -398,6 +398,21 @@ Also:
 - define interrupt, rapid toggle, and route navigation behavior;
 - do not announce decorative animation through live regions.
 
+Check the actual changed CSS properties against the transition list.
+Tailwind's current individual transform properties (translate, rotate and
+scale) may need different declarations than a legacy transform. Validate
+each property and comma-separated transition/will-change list with the
+browser or a CSS parser; preserve valid custom properties. Do not apply
+press feedback to an unavailable native or custom control. For measured
+layout animation, measure a stable inner element or the unconstrained
+layout, not the changing animated box that feeds its own measurement back.
+
+Reduced motion also applies to smooth scrolling, including CSS
+scroll-behavior and programmatic scroll calls. Preserve navigation,
+the final location and focus. Verify rapid theme switching with the real
+theme owner; do not add a framework-specific provider or globally disable
+intentional transitions to silence a lint rule.
+
 ## Failure signatures
 
 | Signature | Likely cause | Next inspection |

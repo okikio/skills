@@ -1,0 +1,10 @@
+{
+  "name": "okikio-guidance-host-verification",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "outtrue": "1.1.0",
+    "oxlint": "1.98.0",
+    "skills": "1.11.0"
+  }
+}

@@ -2474,6 +2474,14 @@
       "verifiedDate": "2026-12-10",
       "sha256": "8c731a1f7b5f441eadf825972afcfeedbf6de5080fada0e3ae42b0a520ab0084",
       "notes": "Grounded in the user request and retrieved ChatGPT conversation. Integrated into the user-supplied checkout; remote library checkpoint byte identity is unverified."
+    },
+    {
+      "id": "outtrue-1-1-0",
+      "artifact": "https://github.com/jakubkrehel/outtrue/tree/e3e630c989e185b8e5a2a9ca381c4a935498f07d",
+      "kind": "official-docs",
+      "status": "observed-source",
+      "role": "Pinned Outtrue rule inventory, project options, and host limitations; verified published plugin with Oxlint 1.98.0.",
+      "verifiedDate": "2026-12-15"
     }
   ]
 }

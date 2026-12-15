@@ -63,6 +63,13 @@ Record:
 
 Avoid duplicate owners such as an Astro provider plus a Fontsource CSS import for the same family. Preload only exact first-paint faces. A configured variable weight range must match the file's axes.
 
+Prefer dedicated font CSS properties when they express the intended feature.
+Use low-level feature or variation settings only for an axis that needs
+them. Font smoothing is an optional platform-dependent typography decision,
+not an accessibility requirement or a universal root class. If the design
+system selects a root smoothing policy, verify text and contrast across the
+supported operating systems, browsers and themes before applying it.
+
 ## Component-library integration
 
 Open-code component registries such as shadcn/Zaidan can carry icons and font classes from a different renderer or design system. After generation:

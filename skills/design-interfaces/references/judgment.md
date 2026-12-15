@@ -1,5 +1,9 @@
 # Interface design judgment
 
+Use typographic punctuation in human-facing copy when it fits the language
+and the project's writing rules. Preserve literal codes, identifiers, URLs
+and copied user input. A global punctuation rewrite is not a UX improvement.
+
 ## The decision model
 
 A user reads an interface to decide what is happening and what to do next.
