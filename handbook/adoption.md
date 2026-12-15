@@ -129,16 +129,19 @@ remains a derived copy and needs its own generation and integrity check.
 
 ## Install an individual skill with its dependencies
 
-Use the collection's [self-contained bundle instructions](https://github.com/okikio/skills#install-a-self-contained-skill-bundle)
-for the supported per-skill packaging command. A source skill can depend on
-shared files outside its directory; copying only that directory loses those
-dependencies. Generated bundles carry regular files and rewritten links.
-Verify their actual contents and resources after installation.
+Use the collection's [self-contained bundle instructions](https://github.com/okikio/skills#install-a-self-contained-skill-bundle).
+The generated install branch supplies the same portable skill tree through
+Vercel skills CLI or supported Claude and Codex marketplace adapters.
+Installing from the authored main branch loses external shared resources.
+Verify the installed resources, lock source and host activation. Do not mix
+individual skill installation and whole-project adoption in the same managed
+catalog. Choose one installation owner.
 
 Per-skill bundles remain useful when the host already has a project instruction
 contract and only needs one capability. They do not silently establish a
 whole-project profile, install the handbook's root startup route or add project
-CI and checker tooling.
+CI and checker tooling. Use the existing adoption command for either profile;
+the optional frontend UX lint pass is not part of every consumer's checks.
 
 ## Bind checks to real project commands
 
