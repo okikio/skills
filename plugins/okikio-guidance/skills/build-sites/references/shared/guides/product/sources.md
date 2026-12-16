@@ -26,6 +26,6 @@ ratio, mandatory provider, toolchain or deployment architecture.
 
 For the optional utility ecosystem, start with
 [`okikio/utils`](https://github.com/okikio/utils) and
-[use-utils](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/use-utils/SKILL.md). Verify the resolved package source,
+[use-utils](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/use-utils/SKILL.md). Verify the resolved package source,
 public exports, installed artifact and consumer behavior. A source manifest's
 version is not proof that a matching registry release exists.

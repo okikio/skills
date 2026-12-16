@@ -30,7 +30,7 @@ consumer exports, and recheck dated version observations before upgrading.
 
 The standalone `@okikio/observables` package supplies Observables and EventBus.
 The separate [okikio/utils workspace](https://github.com/okikio/utils) reuses it
-for Context state and input observation. Use [use-utils](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/use-utils/SKILL.md)
+for Context state and input observation. Use [use-utils](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/use-utils/SKILL.md)
 for that workspace's packages; the shared scope does not merge their ownership.
 
 ## Integrate the smallest useful capability
@@ -70,6 +70,10 @@ for that workspace's packages; the shared scope does not merge their ownership.
 Report the exact evidence checked, behavior exercised and remaining limits.
 Do not present an Observable as a durable event log, a query builder as a database
 engine, or a source-only package as an installed release.
+
+## Work with the collection
+
+Apply [shared quality standards](references/shared/guides/software-quality.md). Use the [skill map](references/shared/START.md) for related decisions. Look up companions by name in the installed catalog. If a required skill is missing, identify the gap before claiming full coverage. Keep one plan and one verification result.
 
 ## Optional companion skills
 

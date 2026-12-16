@@ -37,6 +37,10 @@ For projects using this playbook, the procedures and evidence gates are in [Star
 The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
 locate a decision-specific resource; it is not a reading checklist.
 
+## Work with the collection
+
+Apply [shared quality standards](references/shared/guides/software-quality.md). Use the [skill map](references/shared/START.md) for related decisions. Look up companions by name in the installed catalog. If a required skill is missing, identify the gap before claiming full coverage. Keep one plan and one verification result.
+
 ## Optional companion skills
 
 Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.

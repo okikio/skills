@@ -304,7 +304,7 @@ catalogs:
 
 This example shows catalog syntax using Vitest 5.1.2, checked on 2026-12-07.
 Preserve an existing project's selected major version unless a runner
-migration is in scope. Read the [Vitest reference](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/test-code/references/vitest.md)
+migration is in scope. Read the [Vitest reference](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/test-code/references/vitest.md)
 before changing its provider, compiler, discovery or benchmark configuration.
 
 Workspace protocol declarations remain in each consumer manifest. Publishing

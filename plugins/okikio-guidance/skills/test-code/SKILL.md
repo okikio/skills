@@ -25,7 +25,7 @@ Preserve visible setup and scenario intent. Test failure, cancellation, partial 
 
 Keep diagnosis separate from a fix unless both are authorized. Start with the smallest useful reproduction, then affected full checked gates. Use build-devtools for runner/container/CI mechanics, the actual domain owner for semantics, and deno-software or python-software for runtime proof. Tests do not replace verify-behavior when the claimed CLI, artifact or workflow can run.
 
-For browser rendered-content fixtures, read the shared [Break UI catalog](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/design-interfaces/references/rendered-content.md) with build-web. Pure contract tests do not need that browser detail or a visual redesign companion.
+For browser rendered-content fixtures, read the shared [Break UI catalog](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/design-interfaces/references/rendered-content.md) with build-web. Pure contract tests do not need that browser detail or a visual redesign companion.
 
 ## Project procedures
 
@@ -35,6 +35,10 @@ When the project adopts this playbook, use its procedure and evidence gates: [En
 
 The [complete resource index](references/resources.md) lists this capability’s maintained detail and assets. Use it only to
 locate a decision-specific resource; it is not a reading checklist.
+
+## Work with the collection
+
+Apply [shared quality standards](references/shared/guides/software-quality.md). Use the [skill map](references/shared/START.md) for related decisions. Look up companions by name in the installed catalog. If a required skill is missing, identify the gap before claiming full coverage. Keep one plan and one verification result.
 
 ## Optional companion skills
 

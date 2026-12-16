@@ -6,7 +6,18 @@ installed guidance and task commands. Preserve existing decisions that still
 apply. The shared source is personal engineering guidance; the
 [project profile](profiles/README.md) selects any organization-specific contract.
 
-## Install or update an existing project
+## Start with native skills
+
+Use Vercel Skills or Mise native skills to install the complete generated
+catalog. Choose one owner for each destination. Keep the project’s own
+instructions and checks. Each skill carries the shared router and quality
+guide. Use build-devtools for the optional lint plugin. Verify the chosen
+linter reports an undocumented export in a disposable consumer.
+
+## Maintain a legacy managed installation
+
+Continue below only for projects using generated startup files and checks.
+Keep these directories separate from a native installation.
 
 Work from a clean Git checkout of this collection beside the consumer. Keep
 the consumer's current work recoverable and stop other writers during the
@@ -79,7 +90,7 @@ deno task install:verify --root ../guidance-install
 
 Select `--profile kaiju` for Kaiju work. The profile chooses the explicit
 project route; it does not rename packages or install a utility dependency.
-The [utility selector](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/use-utils/references/projects.md) owns the
+The [utility selector](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/use-utils/references/projects.md) owns the
 research and compatibility procedure.
 
 | Installed surface | Responsibility |
