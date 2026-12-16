@@ -10,7 +10,7 @@ Start from the actual owner: package, executable, image, generated client, share
 6. Run a frozen or equivalent reproducible dependency preparation and inspect the actual installed artifact.
 7. Verify the changed behavior through the relevant consumer. Use a preview and promotion only when the delivery outcome requires them.
 
-Treat shared task packs and tooling includes as versioned interfaces. Copying a command from another revision can mix incompatible contracts. Check the selected source and supported runtime before changing invocation shapes.
+Keep Mise tasks in the project that runs them. Shared skills may document native commands. During an upgrade, verify the project-owned task and its pinned tool before changing command arguments.
 
 Verify publication separately from source. Before a consumer relies on an export, establish that the intended release contains it and is accessible to the consumer's identity. Before deployment, establish that the exact artifact exists for the required platform.
 

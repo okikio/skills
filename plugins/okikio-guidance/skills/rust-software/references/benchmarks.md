@@ -1,6 +1,6 @@
 # Benchmark the customer cost and the real artifact
 
-Use this page after [benchmark-code](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/benchmark-code/SKILL.md) establishes
+Use this page after [benchmark-code](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/benchmark-code/SKILL.md) establishes
 correctness and a decision that measurements can change. Keep experiments small
 before adding a suite. Record input family/size, output oracle,
 allocation/setup/teardown scope, target, runtime, compiler, features, profile,

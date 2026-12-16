@@ -47,7 +47,7 @@
     "prompt": "Review this deno.json and server for production readiness.",
     "expected": [
       "prioritizes correctness/security",
-      "checks broad permissions",
+      "inspects the active manifests and CI for broad permissions using project-owned checks",
       "checks shutdown/timeouts",
       "checks version pinning and CI",
       "provides verification per finding"

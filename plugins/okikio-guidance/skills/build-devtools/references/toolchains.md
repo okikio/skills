@@ -20,7 +20,7 @@ Before changing tooling, map the current owners:
 
 Do not infer the owner from a dependency name alone. Verify the task that actually runs in development and CI.
 
-For Vitest work, read the focused [version and browser reference](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/test-code/references/vitest.md).
+For Vitest work, read the focused [version and browser reference](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/test-code/references/vitest.md).
 Match the installed runner, Vite peer, browser provider, renderer compiler and
 browser binary. A Playwright dependency can supply browser automation to
 Vitest without making Playwright Test the suite's runner. Preserve the actual

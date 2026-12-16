@@ -27,7 +27,7 @@ Use `fast-check` when generated adversarial inputs can expose an invariant viola
 Use the selected browser runner for actual browser behavior. A Vitest-owned
 frontend can use Browser Mode with its Playwright provider; Playwright Test has
 a different fixture and isolation contract. Follow the
-[Vitest version-specific reference](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/test-code/references/vitest.md)
+[Vitest version-specific reference](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/test-code/references/vitest.md)
 before changing browser configuration or benchmark fixtures.
 
 Use Mitata for portable benchmarks unless the repository has selected another

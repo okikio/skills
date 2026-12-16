@@ -7,8 +7,8 @@ current Apple API contracts or claims about shipped Apple values. The source
 license remains in [sources/apple-design/LICENSE](sources/apple-design/LICENSE).
 
 Read [design judgment](judgment.md) for hierarchy and purpose,
-[shared motion](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/build-web/references/motion.md) for implementation and
-cleanup, and [touch interactions](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/build-web/references/touch-interactions.md)
+[shared motion](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/build-web/references/motion.md) for implementation and
+cleanup, and [touch interactions](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/build-web/references/touch-interactions.md)
 for gesture ownership. A visual technique does not replace native control
 semantics, keyboard behavior or a product's established design.
 

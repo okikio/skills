@@ -25,7 +25,7 @@ Preserve visible setup and scenario intent. Test failure, cancellation, partial 
 
 Keep diagnosis separate from a fix unless both are authorized. Start with the smallest useful reproduction, then affected full checked gates. Use build-devtools for runner/container/CI mechanics, the actual domain owner for semantics, and deno-software or python-software for runtime proof. Tests do not replace verify-behavior when the claimed CLI, artifact or workflow can run.
 
-For browser rendered-content fixtures, read the shared [Break UI catalog](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/design-interfaces/references/rendered-content.md) with build-web. Pure contract tests do not need that browser detail or a visual redesign companion.
+For browser rendered-content fixtures, read the shared [Break UI catalog](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/design-interfaces/references/rendered-content.md) with build-web. Pure contract tests do not need that browser detail or a visual redesign companion.
 
 ## Project procedures
 

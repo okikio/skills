@@ -10,6 +10,13 @@ Use the native runtime's manifests and lifecycle contracts. Keep orchestration t
 
 Keep user-facing command names and supported options grounded in the target repository. Do not copy another project's task family, runner label or cache configuration without checking the current contract.
 
+## Keep tasks with the project
+
+A skill can explain commands and provide examples. Declare runnable tasks in
+the consuming project's own configuration. Install tools and lint packages
+through the project's tool or dependency lock. Keep remote Mise task folders
+out of skill installation.
+
 ## Let the package tool select its members
 
 Member manifests own their package tasks and dependencies. Root tasks and Mise,

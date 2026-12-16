@@ -66,7 +66,7 @@ the outgoing view cannot reuse an old direction. See Emil's
 for staged, overlapping, and direction-aware examples; verify their APIs in
 the actual renderer.
 
-Sources: Emil [remove-animations](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/remove-animations/SKILL.md) and [choreograph](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/choreograph/SKILL.md), MIT, copyright Emil Kowalski 2026. The [retained Emil MIT notice](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/design-interfaces/references/sources/emil-design-eng/LICENSE) applies to adapted guidance.
+Sources: Emil [remove-animations](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/remove-animations/SKILL.md) and [choreograph](https://github.com/emilkowalski/skills/blob/c8a79627b59d72d764d6ab6f2c87c09a48169833/skills/choreograph/SKILL.md), MIT, copyright Emil Kowalski 2026. The [retained Emil MIT notice](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/design-interfaces/references/sources/emil-design-eng/LICENSE) applies to adapted guidance.
 
 
 ## Find where motion would help
@@ -120,7 +120,7 @@ Sources: Emil Kowalski's
 [find-animation-opportunities](https://github.com/emilkowalski/skills/blob/5206a950b715e0cabe7043ea0b2304332b91494e/skills/find-animation-opportunities/SKILL.md),
 [review-animations](https://github.com/emilkowalski/skills/blob/5206a950b715e0cabe7043ea0b2304332b91494e/skills/review-animations/SKILL.md),
 and [animation-performance](https://github.com/emilkowalski/skills/blob/5206a950b715e0cabe7043ea0b2304332b91494e/skills/animation-performance/SKILL.md)
-([MIT notice](https://github.com/okikio/skills/blob/36f9755f70f081a9e9dd044808535a5189324c34/skills/design-interfaces/references/sources/emil-design-eng/LICENSE)).
+([MIT notice](https://github.com/okikio/skills/blob/bddc5b107e7582924d9da444976eda7951c1cfc0/skills/design-interfaces/references/sources/emil-design-eng/LICENSE)).
 See [Chrome's performance trace guide](https://developer.chrome.com/docs/devtools/performance/reference)
 for interpreting recordings.
 
