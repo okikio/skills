@@ -31,6 +31,9 @@
       "evals/fixtures/**",
       ".dist/**",
       "reports/runs/**"
+    ],
+    "plugins": [
+      "./skills/build-devtools/assets/lint/plugin.ts"
     ]
   },
   "tasks": {
@@ -58,15 +61,7 @@
     "install:verify": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read scripts/verify_installation.ts",
     "format:check": "deno fmt --check",
     "lint": "deno lint",
-    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts",
-    "ci:check": {
-      "dependencies": [
-        "check",
-        "validate",
-        "test",
-        "sources:local"
-      ]
-    },
+    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts skills/build-devtools/assets/lint/plugin.ts",
     "project:discover": "deno run --allow-read --allow-run=git,gh --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/discover.ts",
     "stack": "deno run --allow-run=gh scripts/stack.ts",
     "eval:compare": "deno run --allow-read scripts/compare_guidance.ts",
