@@ -349,12 +349,12 @@ Copy the helpers from `assets/showcase/` (`preview-states.css`, `state-matrix.ts
 
 ### Coverage check
 
-```text
-node <skill-dir>/scripts/showcase-coverage.mjs src/components/ui src   # Vite.
-node <skill-dir>/scripts/showcase-coverage.mjs components/ui app      # Next.js.
-```
-
-The script compares component filenames with recognized import paths. It is a starting inventory, not rendered or behavioral coverage. Reconcile missing entries against the requested catalog, then inspect the live page. Do not install or render a second toast system just to make an import report empty.
+List the requested components and states. Match each to its showcase section
+and verify that section in the running app. Exercise the supported open, closed,
+error, disabled, and keyboard states directly. Record missing cases and
+intentional exclusions, such as a second toast implementation when the project
+has chosen one. If the project already owns browser tests, add the expected
+component states there so a future removal fails the project's own checks.
 
 ---
 

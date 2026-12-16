@@ -80,12 +80,15 @@ jobs:
           deno task --frozen-lockfile --config "$consumer/.agents/deno.json" docs:check
           mise run adopt --root "$consumer" --profile "$PROFILE" > "$RUNNER_TEMP/preview.json"
           jq -e '(.create + .update + .remove) == []' "$RUNNER_TEMP/preview.json"
-      - name: Exercise the pinned UX lint profile
+      - name: Run native Oxlint rules and verify the UX lint profile
         run: |
           # Keep installed tool dependencies outside the authored evaluation corpus.
           tools="$RUNNER_TEMP/host-verification"
           cp -R evals/fixtures/host-verification "$tools"
           (cd "$tools" && npm ci --no-audit --no-fund)
+          "$tools/node_modules/.bin/oxlint" -A all \
+            -D no-debugger -D no-var -D no-unsafe-finally -D typescript/no-explicit-any \
+            scripts src tests skills/deno-software/examples
           node "$tools/verify.ts" skills/build-web/assets/oxlint-ux.json
       - name: Build and install the portable skill distribution
         run: |

@@ -192,7 +192,9 @@ if sync should remove stale links that Mise created. Keep local links out of
 Git and choose one installer per target directory.
 
 The full portable catalog carries the shared guides, handbook and references
-inside skill directories. The project still owns its root instructions and
+inside skill directories. Install linters through the consuming project's
+tool or dependency lock and declare tasks in that project. Keep remote Mise
+task imports out of skill installs. The project owns its root instructions and
 profile selection. The current adoption procedure supplies the generated root
 startup files, selected profile and executable policy checks for projects that
 depend on those outputs.

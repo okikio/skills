@@ -50,6 +50,17 @@ async function checkCoverage(bundles: readonly BundleResult[]): Promise<void> {
       manifest.files.map(({ source }) => source)
     ),
   );
+  for (const { manifest } of bundles) {
+    for (const { path } of manifest.files) {
+      if (
+        /^(?:scripts\/|\.mise\/|\.?mise(?:\.[a-z0-9_-]+)?\.toml$)/i.test(path)
+      ) {
+        throw new Error(
+          `${manifest.skill}/${path}: keep executable tasks in project-owned tooling`,
+        );
+      }
+    }
+  }
   const required = ["GUIDANCE.md", "LICENSE", "START.md"];
   for (const directory of ["guides", "handbook", "references"]) {
     for await (const path of walkFiles(join(root, directory))) {
