@@ -15,7 +15,8 @@ tools="$(cd -- "$(dirname "$0")/node_modules/.bin" && pwd -P)"
 # Resolve runtimes before isolating the package manager's home.
 deno_bin="$(mise which deno)"
 node_bin="$(mise which node)"
-export PATH="$(dirname "$node_bin"):$PATH"
+PATH="$(dirname "$node_bin"):$PATH"
+export PATH
 
 # Verify the same relative config in copied and symlinked catalogs.
 verify_consumer() (
