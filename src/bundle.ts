@@ -128,6 +128,18 @@ export async function materializeSkill(
         throw new Error(`Source changed after graph analysis: ${file.source}`);
       }
       let content = rewriteMarkdown(source, (url) => links.get(url) ?? url);
+      // Keep the shared contract visible even when the host opens one skill directly.
+      if (
+        file.path === "SKILL.md" && graph.files.has("START.md") &&
+        graph.files.has("guides/software-quality.md")
+      ) {
+        content = content.trimEnd() + "\n\n## Work with the collection\n\n" +
+          "Apply [shared quality standards](references/shared/guides/software-quality.md). " +
+          "Use the [skill map](references/shared/START.md) for related decisions. " +
+          "Look up companions by name in the installed catalog. If a required skill is missing, " +
+          "identify the gap before claiming full coverage. " +
+          "Keep one plan and one verification result.\n";
+      }
       if (file.path === "SKILL.md" && graph.companions.length > 0) {
         content = content.trimEnd() + "\n\n## Optional companion skills\n\n" +
           "Links to other skills identify optional collaborators. Use a companion only when " +

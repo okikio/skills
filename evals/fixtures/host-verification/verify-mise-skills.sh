@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verify the whole portable catalog through Mise using an isolated Git source.
+# Exercise both native installers and both lint engines in isolated projects.
 set -euo pipefail
 
 plugin_path=plugins/okikio-guidance
@@ -11,6 +11,62 @@ producer="$fixture/producer"
 consumer="$fixture/consumer"
 mkdir -p "$producer/$plugin_path" "$consumer" "$fixture/home"
 cp -R "$distribution/$skills_path" "$producer/$plugin_path/"
+tools="$(cd -- "$(dirname "$0")/node_modules/.bin" && pwd -P)"
+# Resolve runtimes before isolating the package manager's home.
+deno_bin="$(mise which deno)"
+node_bin="$(mise which node)"
+export PATH="$(dirname "$node_bin"):$PATH"
+
+# Verify the same relative config in copied and symlinked catalogs.
+verify_consumer() (
+  cd "$1"
+  for skill in "$producer/$skills_path"/*/; do
+    name="$(basename "$skill")"
+    diff -r "$skill" ".agents/skills/$name"
+    diff -r "$skill" ".claude/skills/$name"
+    grep -q '## Work with the collection' ".agents/skills/$name/SKILL.md"
+    test -s ".agents/skills/$name/references/shared/START.md"
+    test -s ".agents/skills/$name/references/shared/guides/software-quality.md"
+  done
+  test ! -e .agents/mise.toml
+  test ! -e .github/workflows/guidance.yml
+  echo '{"lint":{"plugins":["./.agents/skills/build-devtools/assets/lint/plugin.ts"]}}' > deno.json
+  echo '{"extends":["./.agents/skills/build-devtools/assets/lint/oxlint.json"]}' > .oxlintrc.json
+  cat > good.ts <<'TS'
+/** Return the supplied value. */
+export function identity(value: string) { return value; }
+export { identity as alias };
+const example = "./.agents/skills/example.ts";
+export { example };
+TS
+  cat > bad.ts <<'TS'
+export function missing() {}
+export * from "./.agents/skills/example.ts";
+TS
+  awk 'BEGIN {for (i=1; i<=501; i++) print "// line"}' > long.ts
+  for engine in deno oxlint; do
+    if [[ "$engine" == deno ]]; then
+      command=("$deno_bin" lint)
+    else
+      command=("$tools/oxlint")
+    fi
+    "${command[@]}" good.ts
+    if "${command[@]}" bad.ts long.ts > "$engine.log" 2>&1; then
+      echo "$engine missed invalid input" >&2
+      exit 1
+    fi
+    for rule in export-docs no-skill-import file-size; do
+      grep -Eq "okikio[/(]$rule" "$engine.log" || { cat "$engine.log"; exit 1; }
+    done
+  done
+)
+
+mkdir "$fixture/copied"
+(
+  cd "$fixture/copied"
+  "$tools/skills" add "$distribution" --skill '*' --agent codex --agent claude-code --copy --yes
+)
+verify_consumer "$fixture/copied"
 export HOME="$fixture/home"
 git -C "$producer" init -q
 git -C "$producer" add "$skills_path"
@@ -56,9 +112,8 @@ for entrypoint in "${expected[@]}"; do
   skill_dir="$(dirname "$entrypoint")"
   name="$(basename "$skill_dir")"
   test -L ".agents/skills/$name"
-  diff -r "$skill_dir" ".agents/skills/$name"
-  diff -r "$skill_dir" ".claude/skills/$name"
 done
+verify_consumer "$consumer"
 installed=(.agents/skills/*)
 test "${#installed[@]}" -eq "${#expected[@]}"
 
