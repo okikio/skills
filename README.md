@@ -157,6 +157,30 @@ project's skills lockfile when it is the chosen installation owner. Use
 distribution commit or release tag when reproducible installation is required.
 The distribution's `source.json` records the authored source revision.
 
+If Mise already owns skill installation in the consumer, select a portable
+skill from the generated branch at its full distribution commit. This recipe
+was verified with Mise 2026.12.8.
+
+```toml
+[settings]
+experimental = true
+lockfile = true
+
+[skills.build-devtools]
+source = "github:okikio/skills"
+path = "plugins/okikio-guidance/skills/build-devtools"
+ref = "1cb1a5fb1d2b1913842e3820ba008820a4f58f00"
+```
+
+For a reviewed update, change the distribution commit and run `mise install`
+to generate the lock. Review and commit the pin with `mise.lock`. A clean
+consumer runs `mise install --locked` and `mise skills sync --dir .agents/skills`.
+Inspect the installed skill and one referenced guide. The sync creates local
+links. Keep them out of Git and use a different installation target if the
+full adopter already owns the catalog. The complete adopter still installs
+the selected Kaiju or personal profile, startup files, shared handbook and
+executable policy checks.
+
 The authored `main` tree keeps one owner for each shared document. Source
 skills depend on files outside their folders, so installing directly from
 `main` loses shared guidance. The generated branch is written only after the

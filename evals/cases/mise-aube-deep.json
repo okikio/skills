@@ -7,7 +7,7 @@
       "skill": "build-devtools",
       "kind": "trajectory",
       "split": "train",
-      "prompt": "A monorepo has root and package mise.toml files, .node-version, package.json runtime fields, user config, CI setup, and editor tasks. Produce the resolved ownership map for tools, environment, tasks, trust, config scopes, backends, minimum version, activation mode, and lock policy without deleting interoperable version files blindly.",
+      "prompt": "A monorepo has root and package mise.toml files, .node-version, package.json runtime fields, user config, CI setup, and editor tasks. Produce the resolved ownership map for tools, environment, tasks, trust, config scopes, backends, minimum version, activation mode, and lock policy without deleting interoperable version files blindly. The Kaiju profile already ships regular-file skills, the handbook and executable checks. Decide where a new Mise-managed portable skill can be installed and how to prove the reviewed distribution is complete.",
       "expectedSkills": [
         "build-devtools"
       ],
@@ -34,7 +34,7 @@
       "rubric": [
         "Assigns one owner per version and task while preserving useful interoperability.",
         "Treats trust, plugins, and backends as execution and supply-chain trust transitions.",
-        "Includes resolved-config and clean-shell evidence."
+        "Includes resolved-config and clean-shell evidence. It preserves the profile installer as an independent owner and checks the portable skill at its distribution commit."
       ],
       "oracleStrength": "trajectory-rubric",
       "sourceIds": [

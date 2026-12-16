@@ -199,6 +199,19 @@ failure it protects. The presence of a `scripts/` directory, package script,
 Python driver, or imported `.mise/lib/` module is not proof that a second owner
 is required. Remove redundant layers after all consumers move.
 
+For Mise versions with task plans and execution reports, retain both when
+qualifying a CI graph. `mise tasks plan --json check` describes declared calls,
+arguments, inputs, outputs and unresolved declarations. `mise run
+--report-file report.json check` records which calls passed, failed, were
+cached or did not run. Compare the report with the intended coverage and
+preserve the task exit code. The plan does not run tests.
+
+Before replacing affected selection, compare the native graph with actual
+workspace edges and full checks. Include edits to transitive dependencies,
+deletions, generated inputs and lockfiles. For Deno projects, also check
+imports and workspaces that exist only in Deno configuration or source.
+Retain full validation at the existing integration or release gate.
+
 ## Mise environments and secrets
 
 Mise can construct environment variables from config, dotenv files, templates,
