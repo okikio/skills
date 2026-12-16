@@ -1,7 +1,8 @@
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { strictOptions } from "../src/args.ts";
-import { materializePack } from "../src/bundle.ts";
+import { type BundleResult, materializePack } from "../src/bundle.ts";
+import { walkFiles } from "../src/files.ts";
 import { safeOutput } from "../src/guidance.ts";
 
 /** Source checkout, separate from the generated installation branch. */
@@ -38,6 +39,32 @@ async function write(path: string, value: unknown): Promise<void> {
   );
 }
 
+/**
+ * Fail publication when a shared file has no carrier in the native catalog.
+ * Individual skills still copy only their declared dependencies. The catalog
+ * is their union, and authors route new shared files through a maintained skill.
+ */
+async function checkCoverage(bundles: readonly BundleResult[]): Promise<void> {
+  const sources = new Set(
+    bundles.flatMap(({ manifest }) =>
+      manifest.files.map(({ source }) => source)
+    ),
+  );
+  const required = ["GUIDANCE.md", "LICENSE", "START.md"];
+  for (const directory of ["guides", "handbook", "references"]) {
+    for await (const path of walkFiles(join(root, directory))) {
+      required.push(relative(root, path).replaceAll("\\", "/"));
+    }
+  }
+  const missing = required.filter((source) => !sources.has(source));
+  if (missing.length > 0) {
+    throw new Error(
+      "Link these shared files from the portable skill catalog before publishing:\n" +
+        missing.join("\n"),
+    );
+  }
+}
+
 const pluginPath = `plugins/${plugin}`;
 const metadata = {
   name: plugin,
@@ -54,6 +81,7 @@ try {
     undefined,
     { sourceRef: options.ref },
   );
+  await checkCoverage(bundles);
   await write("skills.sh.json", {
     $schema: "https://skills.sh/schemas/skills.sh.schema.json",
     paths: [`./${pluginPath}/skills`],

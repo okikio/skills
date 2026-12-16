@@ -144,42 +144,58 @@ and its limits.
 
 ## Install a self-contained skill bundle
 
-Install reviewed, self-contained skill folders from the generated `install`
-branch with the Vercel skills CLI. For example, select a single capability:
+Use the Vercel skills CLI to copy a reviewed skill from an immutable commit
+on the generated `install` branch. This example selects one skill for Codex
+and Claude Code:
 
 ```sh
-npx skills@1.11.0 add https://github.com/okikio/skills/tree/install/plugins/okikio-guidance/skills --skill build-web
+npx skills@1.11.0 add \
+  https://github.com/okikio/skills/tree/1cb1a5fb1d2b1913842e3820ba008820a4f58f00/plugins/okikio-guidance/skills \
+  --skill build-devtools --agent codex --agent claude-code --copy --yes
 ```
 
-Omit the selector to choose other capabilities interactively. Commit the
-project's skills lockfile when it is the chosen installation owner. Use
-`npx skills@1.11.0 update` to review and update tracked skills; pin a full
-distribution commit or release tag when reproducible installation is required.
-The distribution's `source.json` records the authored source revision.
+Use `--skill '*'` for the entire portable catalog. Commit `skills-lock.json`
+and restore the recorded selection in a clean project:
 
-If Mise already owns skill installation in the consumer, select a portable
-skill from the generated branch at its full distribution commit. This recipe
-was verified with Mise 2026.12.8.
+```sh
+npx skills@1.11.0 install --frozen-lockfile --agent codex --agent claude-code
+```
+
+To update a pinned install, run the add command with a reviewed distribution
+commit and inspect the lockfile changes. The distribution's `source.json`
+records the authored source revision.
+
+If Mise owns skill installation in the consumer, declare the portable catalog
+at its full distribution commit. The wildcard installs every skill alongside
+its bundled resources. To install only one skill, use its name as the key and
+replace the wildcard with its directory name. These forms were verified with
+Mise 2026.12.8.
 
 ```toml
 [settings]
 experimental = true
 lockfile = true
 
-[skills.build-devtools]
-source = "github:okikio/skills"
-path = "plugins/okikio-guidance/skills/build-devtools"
+[skills.okikio]
+source = "git::https://github.com/okikio/skills.git"
+path = "plugins/okikio-guidance/skills/*"
 ref = "1cb1a5fb1d2b1913842e3820ba008820a4f58f00"
 ```
 
-For a reviewed update, change the distribution commit and run `mise install`
-to generate the lock. Review and commit the pin with `mise.lock`. A clean
-consumer runs `mise install --locked` and `mise skills sync --dir .agents/skills`.
-Inspect the installed skill and one referenced guide. The sync creates local
-links. Keep them out of Git and use a different installation target if the
-full adopter already owns the catalog. The complete adopter still installs
-the selected Kaiju or personal profile, startup files, shared handbook and
-executable policy checks.
+Run `mise lock` to resolve the catalog, including after changing the
+distribution commit. Review the locked members, commit and checksums and run
+`mise lock --check` before committing `mise.toml` and `mise.lock`. A clean
+consumer runs `mise install --locked` and `mise skills sync`. With default
+settings and neither host directory present, Mise creates `.agents/skills`
+and links `.claude/skills` to it. Set `skills.prune = true` under `[settings]`
+if sync should remove stale links that Mise created. Keep local links out of
+Git and choose one installer per target directory.
+
+The full portable catalog carries the shared guides, handbook and references
+inside skill directories. The project still owns its root instructions and
+profile selection. The current adoption procedure supplies the generated root
+startup files, selected profile and executable policy checks for projects that
+depend on those outputs.
 
 The authored `main` tree keeps one owner for each shared document. Source
 skills depend on files outside their folders, so installing directly from
