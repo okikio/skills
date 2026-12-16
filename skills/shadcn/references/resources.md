@@ -20,7 +20,7 @@ Read the entrypoint and shared quality contract first. Choose the detailed resou
 | Measure supported solid foreground/background pairs and surface unsupported contrast cases. | [ColorPair](../assets/showcase/color-pair.tsx) |
 | Render labeled visual-state specimens with explicit native versus simulated state. | [StateMatrix](../assets/showcase/state-matrix.tsx) |
 | Add visual hover, focus and pressed previews without mistaking them for interaction tests. | [Preview-state CSS](../assets/showcase/preview-states.css) |
-| Find component import paths missing from the showcase inventory. | [Import coverage](../scripts/showcase-coverage.mjs) |
+| Reconcile requested components and states with the rendered showcase. | [Coverage check](../design-system.md#coverage-check) |
 | Exercise component, chat and design-system scenarios against their expected behavior. | [Evaluation cases](../evals/evals.json) |
 | Use the compact skill icon in a host that supports it. | [Small icon](../assets/shadcn-small.png) |
 | Use the larger skill icon in a host that supports it. | [Large icon](../assets/shadcn.png) |

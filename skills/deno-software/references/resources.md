@@ -7,7 +7,7 @@ Historical entrypoints are retained in Git.
 | Resource | When to use it |
 | --- | --- |
 | [assets/icon.svg](../assets/icon.svg) | Render the skill's supplied interface icon; it is not implementation guidance. |
-| [deno.json](../deno.json) | Run this skill's structure, type, lint, formatting, and audit tasks. |
+| [deno.json](../deno.json) | Resolve dependencies and strict types when checking the Deno examples. |
 | [evals/cases.json](../evals/cases.json) | Evaluate skill behavior against the preserved scenarios; do not rewrite cases to match an answer. |
 | [examples/cli.ts](../examples/cli.ts) | Implement borrowed stdout and stderr streams, argument status, and awaited output failure. |
 | [examples/config.ts](../examples/config.ts) | Parse environment values with schema-owned defaults and inferred application types. |
@@ -28,8 +28,6 @@ Historical entrypoints are retained in Git.
 | [references/14-sources.md](14-sources.md) | Resolve uncertain Deno claims with repository evidence and current primary sources. |
 | [references/15-decision-cases.md](15-decision-cases.md) | Resolve ambiguous manifest, runtime, task, portability, or publication ownership. |
 | [references/16-standalone.md](16-standalone.md) | Apply the full delivery workflow when Deno is the only selected implementation capability. |
-| [scripts/audit.ts](../scripts/audit.ts) | Collect a read-only manifest and verification-file inventory with explicit heuristic limits. |
-| [scripts/validate.ts](../scripts/validate.ts) | Check this skill's required files, frontmatter, and local reference targets. |
 | [templates/ci.yml](../templates/ci.yml) | Start a Deno CI workflow, then align tool pins, tasks, and permissions with the repository. |
 | [templates/deno-package.jsonc](../templates/deno-package.jsonc) | Start a workspace package with public exports and explicit publication inclusion. |
 | [templates/deno-workspace.jsonc](../templates/deno-workspace.jsonc) | Start a workspace root with shared imports, permission sets, tasks, and dependency policy. |

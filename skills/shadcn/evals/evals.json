@@ -86,7 +86,7 @@
         "Pins the radius scale in @theme inline and overrides the shadow scale with the documented multi-layer shadows",
         "Implements the 2px outline focus with an offset instead of keeping the default ring",
         "Changes field control heights together with the button height",
-        "Reviews the requested rendered catalog; uses import coverage as an inventory aid, not proof that each component renders",
+        "Reconciles requested components and states with showcase cases and verifies the cases in the running app",
         "Runs the app typecheck and build, then checks console errors, intended initial scroll position, overflow, keyboard focus and form errors in a browser",
         "Shows color roles as surface/foreground pairs with measured contrast ratios",
         "Shows a variant × state matrix for Button with hover, focus, active and disabled pinned via data-preview",

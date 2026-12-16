@@ -27,7 +27,8 @@ Deno without breaking external tooling.”
 
 ### Stage 2: Discover the repository
 
-Run or emulate the audit in `scripts/audit.ts`. At minimum inspect:
+Use the [repository discovery procedure](03-repository-discovery.md) to locate
+the active project configuration. At minimum inspect:
 
 ```text
 deno.json / deno.jsonc
