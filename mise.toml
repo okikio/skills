@@ -1,16 +1,30 @@
-# Deno owns the task graph. Repository evaluation fixtures also run Node.
 [tools]
 deno = "2.9.6"
 node = "24.22.3"
 
+[tasks."tools:host"]
+description = "Restore locked host tools outside the evaluation corpus"
+run = """
+mkdir -p .dist/tools
+cp -R evals/fixtures/host-verification/. .dist/tools/
+npm ci --prefix .dist/tools --no-audit --no-fund
+"""
+
+[tasks."lint:deno"]
+run = "deno lint"
+
+[tasks."lint:oxlint"]
+depends = ["tools:host"]
+run = ".dist/tools/node_modules/.bin/oxlint scripts src tests skills/deno-software/examples skills/build-devtools/assets/lint"
+
 [tasks.lint]
-run = "deno task --frozen-lockfile lint"
+depends = ["lint:deno", "lint:oxlint", "lint:ux"]
 
 [tasks.types]
-run = "deno task --frozen-lockfile types"
+run = "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts skills/build-devtools/assets/lint/plugin.ts"
 
 [tasks.format]
-run = "deno task --frozen-lockfile format:check"
+run = "deno fmt --check"
 
 [tasks.validate]
 run = "deno task --frozen-lockfile validate"
@@ -18,8 +32,60 @@ run = "deno task --frozen-lockfile validate"
 [tasks.test]
 run = "deno task --frozen-lockfile test"
 
+[tasks.policy]
+shell = "bash -e -c"
+description = "Check repository-wide and changed-file policies against the selected base"
+run = 'deno task --frozen-lockfile project:check --base "${GUIDANCE_BASE:-HEAD}"'
+
+[tasks.sources]
+run = "deno task --frozen-lockfile sources:local"
+
 [tasks.check]
-run = "deno task --frozen-lockfile ci:check"
+depends = ["format", "types", "lint", "validate", "test", "sources", "policy"]
+
+[tasks."lint:ux"]
+depends = ["tools:host"]
+run = "node .dist/tools/verify.ts skills/build-web/assets/oxlint-ux.json"
+
+[tasks.distribution]
+shell = "bash -e -c"
+description = "Build once, test both native installers and archive that exact candidate"
+depends = ["lint:ux"]
+run = """
+set -eu
+stage=$(mktemp -d "$PWD/.dist/build.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+deno task --frozen-lockfile distribution:build --out "$stage/catalog" --ref "$(git rev-parse HEAD)" --sequence "$(git rev-list --count HEAD)"
+bash .dist/tools/verify-mise-skills.sh "$stage/catalog"
+tar -C "$stage/catalog" -cf "$stage/install.tar" .
+mv "$stage/install.tar" .dist/install.tar
+"""
+
+[tasks.publish]
+shell = "bash -e -c"
+description = "Advance the generated branch from the verified main artifact in GitHub Actions"
+run = """
+set -eu
+test "$GITHUB_EVENT_NAME" = push
+test "$GITHUB_REF" = refs/heads/main
+test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+stage=$(mktemp -d "$RUNNER_TEMP/publish.XXXXXXXX")
+tar -C "$stage" -xf "$RUNNER_TEMP/install.tar"
+jq -e --arg ref "$GITHUB_SHA" '.sourceRef == $ref' "$stage/source.json"
+parent=$(git rev-parse --verify refs/remotes/origin/install)
+git show "$parent:source.json" | jq -e '.sourceRef | test("^[a-f0-9]{40}$")'
+export GIT_INDEX_FILE="$stage.index"
+git --work-tree="$stage" add -f -A -- .
+tree=$(git write-tree)
+test "$tree" != "$(git rev-parse "$parent^{tree}")" || exit 0
+candidate=$(git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit-tree "$tree" -p "$parent" -m "build(distribution): publish $GITHUB_SHA")
+latest=$(git ls-remote --exit-code origin refs/heads/main)
+if [ "${latest%%[[:space:]]*}" != "$GITHUB_SHA" ]; then
+  echo "A newer main revision owns publication."
+  exit 0
+fi
+git push origin "$candidate:refs/heads/install"
+"""
 
 [tasks.discover]
 run = "deno task --frozen-lockfile project:discover"

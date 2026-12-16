@@ -77,7 +77,10 @@ and repository facts control the task; archived examples do not create authority
 - Run relevant checks, inspect built artifacts and exercise representative
   installed skills. Report what each check establishes and what did not run.
   A structural pass, case count or push does not prove model behavior or CI.
-- Keep full native installations under `.agents/`, including the handbook.
+- Test the complete portable catalog with `mise run distribution`. Verify both
+  installers, the shared router and lint diagnostics from installed paths.
+  Consumer projects own startup instructions, task definitions and lint activation.
+- For legacy managed installations, keep the handbook under `.agents/`.
   Generate the complete Claude adapter and root instruction files with
   `deno task install:build`; verify extracted output with `deno task install:verify`.
   Project bindings live in `.config/guidance/`, outside a reusable submodule.

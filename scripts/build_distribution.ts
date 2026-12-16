@@ -130,12 +130,12 @@ try {
   );
   await Deno.writeTextFile(
     join(output, pluginPath, "README.md"),
-    "# Okikio guidance\n\nThis package supplies self-contained engineering, design, and delivery skills. Select a skill for a concrete task and follow its linked resources. The skills do not install dependencies, run hooks or configure a repository. Use the source repository adoption procedure for whole-project instructions and checks.\n",
+    "# Okikio guidance\n\nThis package supplies self-contained engineering, design, and delivery skills. Select a skill for a concrete task and follow its linked resources. The skills do not install dependencies, run hooks or configure a repository. Install the whole collection for cross-skill work. Review the optional lint plugin in build-devtools/assets/lint before enabling it in your project.\n",
     { createNew: true },
   );
   await Deno.writeTextFile(
     join(output, "README.md"),
-    `# Okikio guidance installation\n\nGenerated from [${options.ref}](https://github.com/okikio/skills/tree/${options.ref}). Do not edit generated skills. See the [source installation instructions](https://github.com/okikio/skills/blob/${options.ref}/README.md#install-a-self-contained-skill-bundle).\n`,
+    `# Okikio guidance installation\n\nGenerated from [${options.ref}](https://github.com/okikio/skills/tree/${options.ref}). Do not edit generated skills. See the [source installation instructions](https://github.com/okikio/skills/blob/${options.ref}/README.md#install-the-complete-collection).\n`,
     { createNew: true },
   );
   console.log(`Built ${bundles.length} portable skills from ${options.ref}`);

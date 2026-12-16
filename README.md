@@ -37,7 +37,179 @@ plan and one completion verdict.
 sources. See [START.md](START.md) for the current routes. Historical revisions
 remain in Git; do not install the retired umbrella alongside its replacements.
 
-## Install or update an existing project
+## Install the complete collection
+
+Choose one installer for each destination. Both routes put the same portable
+skills under `.agents/skills/` for Codex and expose them under
+`.claude/skills/` for Claude Code. Keep your own root instructions, profile,
+tool versions and tasks. No remote task folder or generated CI is required.
+
+Start with the full catalog. A single skill carries its shared quality guide,
+router and handbook, but cannot supply every companion’s expertise. In your
+project instructions, direct contributors to
+`.agents/skills/build-devtools/references/shared/START.md` for routing.
+Guides live beside that file under `guides/`. Read the relevant sections
+when a decision changes. If you install a subset, use an installed skill’s
+own router and report any missing capability before claiming full coverage.
+
+Choose a reviewed commit on the generated `install` branch. Check its
+`source.json` against the source you reviewed. For lint support, confirm
+that the distribution includes `build-devtools/assets/lint/plugin.ts`.
+Older releases lack this file. Replace `INSTALL_COMMIT` with the full
+distribution SHA in the examples.
+
+### Vercel Skills CLI
+
+```sh
+npx skills@1.11.0 add \
+  https://github.com/okikio/skills/tree/INSTALL_COMMIT/plugins/okikio-guidance/skills \
+  --skill '*' --agent codex --agent claude-code --copy --yes
+```
+
+Review and commit `skills-lock.json`. Restore a clean checkout with
+`npx skills@1.11.0 install --frozen-lockfile --agent codex --agent claude-code`.
+For an intentional subset, replace the wildcard with the skill name.
+
+### Mise native skills
+
+Merge these settings into your existing `mise.toml`. Mise 2026.12.8
+uses the experimental skills feature.
+
+```toml
+[settings]
+experimental = true
+lockfile = true
+
+[skills.okikio]
+source = "git::https://github.com/okikio/skills.git"
+path = "plugins/okikio-guidance/skills/*"
+ref = "INSTALL_COMMIT"
+```
+
+Run `mise lock`, review the revision, checksums and members, then run
+`mise lock --check`. Commit the declaration and `mise.lock` together.
+On a clean checkout use `mise install --locked` and `mise skills sync`.
+For a subset, replace the group key and wildcard with the selected skill name.
+Keep unrelated local skills and check for collisions before updating.
+
+### Enable linting in an existing project
+
+Both routes include the plugin with `build-devtools`. Loading a plugin runs
+code. Review it and its pinned revision before enabling it. Keep the linter
+itself in your project’s tool lock. Append to existing arrays and adjust the
+paths if the configuration lives below the repository root.
+
+For Deno lint, merge this into `deno.json` and run `deno lint`.
+
+```json
+{
+  "lint": {
+    "plugins": ["./.agents/skills/build-devtools/assets/lint/plugin.ts"]
+  }
+}
+```
+
+For Oxlint, extend the preset in `.oxlintrc.json` and run `oxlint`.
+
+```json
+{
+  "extends": ["./.agents/skills/build-devtools/assets/lint/oxlint.json"]
+}
+```
+
+| Rule | Diagnostic |
+| --- | --- |
+| `okikio/export-docs` | Directly exported declarations need nonempty TSDoc. Re-exports inherit their owner’s documentation. |
+| `okikio/no-skill-import` | Replace literal application imports from agent skill directories with declared dependencies. |
+| `okikio/file-size` | Split files over 500 logical lines by responsibility. |
+
+Use Deno’s `lint.rules.exclude` or Oxlint’s `rules` to disable an individual
+rule by its full name when another tool owns it. Keep checks for package
+boundaries, absent files, renamed tests and expired exceptions in the project.
+A comment still needs human review. Test the integration with an undocumented
+export and verify that adding its explanation clears the diagnostic.
+
+For upgrades, review the new revision and lock changes, then repeat the
+installation and lint check. To roll back, restore the prior declaration and
+lock together, including the lint configuration if it used a newer plugin.
+
+## Build a self-contained skill bundle
+
+The authored `main` tree keeps one owner for each shared document. Source
+skills depend on files outside their folders, so installing directly from
+`main` loses shared guidance. The generated branch is written only after the
+main-branch integrity checks pass. It contains ordinary files, rewritten
+local links, attribution and the same portable skill tree for Claude and
+Codex plugin discovery. No hooks run and no dependencies are installed by
+the plugin itself.
+
+For a local build or review of a specific source checkout:
+
+```sh
+deno task bundle --out .dist/skills --skill plan-changes
+npx skills@1.11.0 add ./.dist/skills
+```
+
+Omit `--skill` to bundle the complete collection, or repeat it for selected
+capabilities. Pass `--ref` with the source commit for traceable companion
+links. A full plugin distribution can also be built:
+
+```sh
+deno task distribution:build --out .dist/plugin --ref "$(git rev-parse HEAD)" --sequence "$(git rev-list --count HEAD)"
+```
+
+The generated distribution has Claude and Codex marketplace manifests at its
+root, and one plugin at `plugins/okikio-guidance`. For Claude Code, add the
+generated repository as a local marketplace and install
+`okikio-guidance@okikio-skills`. For Codex or ChatGPT desktop, use the
+repository or personal marketplace route in the
+[OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins).
+For Claude marketplace setup and updates, see the
+[Claude plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
+To use a local marketplace, clone the distribution branch into a dedicated
+directory. These commands install the whole plugin, rather than selecting
+individual skills:
+
+```sh
+git clone --branch install --single-branch https://github.com/okikio/skills.git okikio-guidance-install
+claude plugin marketplace add ./okikio-guidance-install
+claude plugin install okikio-guidance@okikio-skills
+```
+
+With Codex CLI versions that support plugin marketplaces:
+
+```sh
+codex plugin marketplace add okikio/skills --ref install
+codex plugin add okikio-guidance@okikio-skills
+```
+
+For a local checkout, pull the reviewed branch before updating the Claude
+marketplace and plugin. For a configured Git marketplace in Codex, use
+`codex plugin marketplace upgrade okikio-skills` and inspect the installed
+version. Do not mix a plugin install and individual skills in one host
+unless you have intentionally reconciled duplicate capabilities. Hosted ChatGPT workspace import
+and publication require their documented admin or publication flow; a Git
+checkout is not a hosted install.
+
+To test the pinned host fixture locally, copy `evals/fixtures/host-verification`
+to a new temporary directory before running its locked npm install and
+`node verify.ts` with the absolute path to the UX configuration asset.
+Keep installed dependencies outside the evaluation corpus.
+
+Verify the installed files and one real host task. A structural check does
+not prove the host activated the skill or that a model used its guidance.
+
+Individual skills and plugins do not install project instructions, checker
+tasks or a CI workflow. For complete project adoption, use the
+[adoption procedure](handbook/adoption.md), selecting the personal or Kaiju
+profile explicitly. For new web frontend projects, the
+[UX lint pilot](skills/build-web/references/ux-lint.md) shows an optional
+separate lint task; service-only projects do not need it.
+
+## Existing managed installations only
+
+Use this legacy procedure only for projects that already rely on generated
+startup files, checks and workflows. Keep it separate from native installs.
 
 Start in the parent directory of your project. Clone the source once. Review
 the checkout and its Mise tasks before trusting it. Replace `../my-project`
@@ -142,134 +314,6 @@ those claims and explains recovery after an interrupted session. The
 [architecture decision](docs/decisions/automatic-guidance.md) records the design
 and its limits.
 
-## Install a self-contained skill bundle
-
-Use the Vercel skills CLI to copy a reviewed skill from an immutable commit
-on the generated `install` branch. This example selects one skill for Codex
-and Claude Code:
-
-```sh
-npx skills@1.11.0 add \
-  https://github.com/okikio/skills/tree/1cb1a5fb1d2b1913842e3820ba008820a4f58f00/plugins/okikio-guidance/skills \
-  --skill build-devtools --agent codex --agent claude-code --copy --yes
-```
-
-Use `--skill '*'` for the entire portable catalog. Commit `skills-lock.json`
-and restore the recorded selection in a clean project:
-
-```sh
-npx skills@1.11.0 install --frozen-lockfile --agent codex --agent claude-code
-```
-
-To update a pinned install, run the add command with a reviewed distribution
-commit and inspect the lockfile changes. The distribution's `source.json`
-records the authored source revision.
-
-If Mise owns skill installation in the consumer, declare the portable catalog
-at its full distribution commit. The wildcard installs every skill alongside
-its bundled resources. To install only one skill, use its name as the key and
-replace the wildcard with its directory name. These forms were verified with
-Mise 2026.12.8.
-
-```toml
-[settings]
-experimental = true
-lockfile = true
-
-[skills.okikio]
-source = "git::https://github.com/okikio/skills.git"
-path = "plugins/okikio-guidance/skills/*"
-ref = "1cb1a5fb1d2b1913842e3820ba008820a4f58f00"
-```
-
-Run `mise lock` to resolve the catalog, including after changing the
-distribution commit. Review the locked members, commit and checksums and run
-`mise lock --check` before committing `mise.toml` and `mise.lock`. A clean
-consumer runs `mise install --locked` and `mise skills sync`. With default
-settings and neither host directory present, Mise creates `.agents/skills`
-and links `.claude/skills` to it. Set `skills.prune = true` under `[settings]`
-if sync should remove stale links that Mise created. Keep local links out of
-Git and choose one installer per target directory.
-
-The full portable catalog carries the shared guides, handbook and references
-inside skill directories. Install linters through the consuming project's
-tool or dependency lock and declare tasks in that project. Keep remote Mise
-task imports out of skill installs. The project owns its root instructions and
-profile selection. The current adoption procedure supplies the generated root
-startup files, selected profile and executable policy checks for projects that
-depend on those outputs.
-
-The authored `main` tree keeps one owner for each shared document. Source
-skills depend on files outside their folders, so installing directly from
-`main` loses shared guidance. The generated branch is written only after the
-main-branch integrity checks pass. It contains ordinary files, rewritten
-local links, attribution and the same portable skill tree for Claude and
-Codex plugin discovery. No hooks run and no dependencies are installed by
-the plugin itself.
-
-For a local build or review of a specific source checkout:
-
-```sh
-deno task bundle --out .dist/skills --skill plan-changes
-npx skills@1.11.0 add ./.dist/skills
-```
-
-Omit `--skill` to bundle the complete collection, or repeat it for selected
-capabilities. Pass `--ref` with the source commit for traceable companion
-links. A full plugin distribution can also be built:
-
-```sh
-deno task distribution:build --out .dist/plugin --ref "$(git rev-parse HEAD)" --sequence "$(git rev-list --count HEAD)"
-```
-
-The generated distribution has Claude and Codex marketplace manifests at its
-root, and one plugin at `plugins/okikio-guidance`. For Claude Code, add the
-generated repository as a local marketplace and install
-`okikio-guidance@okikio-skills`. For Codex or ChatGPT desktop, use the
-repository or personal marketplace route in the
-[OpenAI plugin documentation](https://developers.openai.com/plugins/build/plugins).
-For Claude marketplace setup and updates, see the
-[Claude plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
-To use a local marketplace, clone the distribution branch into a dedicated
-directory. These commands install the whole plugin, rather than selecting
-individual skills:
-
-```sh
-git clone --branch install --single-branch https://github.com/okikio/skills.git okikio-guidance-install
-claude plugin marketplace add ./okikio-guidance-install
-claude plugin install okikio-guidance@okikio-skills
-```
-
-With Codex CLI versions that support plugin marketplaces:
-
-```sh
-codex plugin marketplace add okikio/skills --ref install
-codex plugin add okikio-guidance@okikio-skills
-```
-
-For a local checkout, pull the reviewed branch before updating the Claude
-marketplace and plugin. For a configured Git marketplace in Codex, use
-`codex plugin marketplace upgrade okikio-skills` and inspect the installed
-version. Do not mix a plugin install and individual skills in one host
-unless you have intentionally reconciled duplicate capabilities. Hosted ChatGPT workspace import
-and publication require their documented admin or publication flow; a Git
-checkout is not a hosted install.
-
-To test the pinned host fixture locally, copy `evals/fixtures/host-verification`
-to a new temporary directory before running its locked npm install and
-`node verify.ts` with the absolute path to the UX configuration asset.
-Keep installed dependencies outside the evaluation corpus.
-
-Verify the installed files and one real host task. A structural check does
-not prove the host activated the skill or that a model used its guidance.
-
-Individual skills and plugins do not install project instructions, checker
-tasks or a CI workflow. For complete project adoption, use the
-[adoption procedure](handbook/adoption.md), selecting the personal or Kaiju
-profile explicitly. For new web frontend projects, the
-[UX lint pilot](skills/build-web/references/ux-lint.md) shows an optional
-separate lint task; service-only projects do not need it.
-
 ## Use public package guidance deliberately
 
 `use-utils` starts with the explicit project profile: personal work uses
@@ -303,7 +347,7 @@ For individual checks and a complete export matrix, use the underlying tasks.
 
 ```sh
 deno task validate
-deno task check
+mise run lint
 deno task test
 deno task bundle --out .dist/skills
 deno task skillopt:matrix
@@ -347,11 +391,11 @@ collection.
 ## Reproducible guidance checks
 
 Install the pinned runtime with `mise install`, then run `mise run check`.
-Mise delegates to the same frozen Deno task graph as CI. To cap concurrent
-tasks on a small host, use `deno task --jobs 2 --frozen-lockfile ci:check`.
-Generated installations have an
-isolated `.agents/mise.toml` so they do not overwrite a product's tooling.
-See [adoption](handbook/adoption.md) for exact installed commands and limits.
+Mise schedules formatting, type checks, both lint engines, offline tests,
+validation, provenance and project policy. Set `GUIDANCE_BASE` to the reviewed
+Git base to reproduce a PR comparison. Run `mise run distribution` to build
+the candidate, exercise both installers and lint engines and produce
+`.dist/install.tar`. Publication requires a trusted push to main.
 
 The [adaptive harness decision](docs/decisions/adaptive-harness.md) records the
 reason for selective guidance and executable checks.

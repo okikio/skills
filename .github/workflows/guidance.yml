@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.12.6
+          version: 2026.12.8
           cache: true
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -39,14 +39,12 @@ jobs:
             ${{ env.DENO_DIR }}/npm
             ${{ env.DENO_DIR }}/remote
           key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'deno.json', 'deno.lock') }}
-      - name: Check source and run the offline evaluation and installation tests
-        run: mise run check
-      - name: Check the reviewed source changes
+      - name: Check source and project policy
         env:
           GUIDANCE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || inputs.base }}
-        run: deno task --frozen-lockfile project:check --base "$GUIDANCE_BASE"
+        run: mise run check
   distribution:
-    # Profile and package checks are independent of the source suite.
+    # Native installation checks are independent of the source suite.
     strategy:
       fail-fast: false
       matrix:
@@ -70,51 +68,15 @@ jobs:
             ${{ env.DENO_DIR }}/npm
             ${{ env.DENO_DIR }}/remote
           key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'deno.json', 'deno.lock') }}
-      - name: Exercise a fresh install and a repeat update
-        env:
-          PROFILE: ${{ runner.os == 'macOS' && 'kaiju' || 'personal' }}
-        run: |
-          consumer="$(mktemp -d)"
-          mise run adopt --root "$consumer" --profile "$PROFILE" --apply > "$RUNNER_TEMP/install.json"
-          mise run verify --root "$consumer"
-          deno task --frozen-lockfile --config "$consumer/.agents/deno.json" docs:check
-          mise run adopt --root "$consumer" --profile "$PROFILE" > "$RUNNER_TEMP/preview.json"
-          jq -e '(.create + .update + .remove) == []' "$RUNNER_TEMP/preview.json"
-      - name: Run native Oxlint rules and verify the UX lint profile
-        run: |
-          # Keep installed tool dependencies outside the authored evaluation corpus.
-          tools="$RUNNER_TEMP/host-verification"
-          cp -R evals/fixtures/host-verification "$tools"
-          (cd "$tools" && npm ci --no-audit --no-fund)
-          "$tools/node_modules/.bin/oxlint" -A all \
-            -D no-debugger -D no-var -D no-unsafe-finally -D typescript/no-explicit-any \
-            scripts src tests skills/deno-software/examples
-          node "$tools/verify.ts" skills/build-web/assets/oxlint-ux.json
-      - name: Build and install the portable skill distribution
-        run: |
-          distribution="$RUNNER_TEMP/skills-distribution"
-          deno task --frozen-lockfile distribution:build --out "$distribution" --ref "$(git rev-parse HEAD)" --sequence "$(git rev-list --count HEAD)"
-          consumer="$(mktemp -d)"
-          (
-            cd "$consumer"
-            "$RUNNER_TEMP/host-verification/node_modules/.bin/skills" add "$distribution" --skill '*' --agent codex --agent claude-code --copy --yes
-            for skill in "$distribution"/plugins/okikio-guidance/skills/*/; do
-              name="$(basename "$skill")"
-              diff -r "$skill" ".agents/skills/$name"
-              diff -r "$skill" ".claude/skills/$name"
-            done
-          )
-      - name: Verify Mise can lock and sync the portable skill catalog
-        run: bash evals/fixtures/host-verification/verify-mise-skills.sh "$RUNNER_TEMP/skills-distribution"
-      - name: Archive the verified distribution for publication
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && runner.os == 'Linux'
-        run: tar -C "$RUNNER_TEMP/skills-distribution" -cf "$RUNNER_TEMP/install.tar" .
+      - name: Verify portable installs and lint integration
+        run: mise run distribution
       - name: Retain the verified distribution for publication
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && runner.os == 'Linux'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: guidance-install
-          path: ${{ runner.temp }}/install.tar
+          path: .dist/install.tar
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
   publish:
@@ -133,40 +95,9 @@ jobs:
         with:
           name: guidance-install
           path: ${{ runner.temp }}
-      - name: Restore the verified distribution
-        run: |
-          mkdir "$RUNNER_TEMP/skills-distribution"
-          tar -C "$RUNNER_TEMP/skills-distribution" -xf "$RUNNER_TEMP/install.tar"
-          jq -e --arg ref "$GITHUB_SHA" '.sourceRef == $ref' "$RUNNER_TEMP/skills-distribution/source.json"
-      - name: Advance the generated installation branch
-        run: |
-          # Do not let a stale job publish over a more recent main revision.
-          read -r latest _ < <(git ls-remote origin refs/heads/main)
-          if [[ "$latest" != "$GITHUB_SHA" ]]; then
-            echo "A newer main revision owns publication."
-            exit 0
-          fi
-          target="$RUNNER_TEMP/install-worktree"
-          if git show-ref --verify --quiet refs/remotes/origin/install; then
-            git worktree add --detach "$target" refs/remotes/origin/install
-            # The branch is generated-only; refuse an unrelated branch.
-            jq -e '.sourceRef | test("^[a-f0-9]{40}$")' "$target/source.json"
-            git -C "$target" rm -r --ignore-unmatch .
-          else
-            git worktree add --detach "$target" "$GITHUB_SHA"
-            git -C "$target" switch --orphan install
-          fi
-          cp -R "$RUNNER_TEMP/skills-distribution/." "$target/"
-          git -C "$target" add -A
-          if git -C "$target" diff --cached --quiet; then
-            echo "Distribution is unchanged."
-            exit 0
-          fi
-          git -C "$target" -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "build(distribution): publish $GITHUB_SHA"
-          read -r latest _ < <(git ls-remote origin refs/heads/main)
-          if [[ "$latest" != "$GITHUB_SHA" ]]; then
-            echo "A newer main revision owns publication."
-            exit 0
-          fi
-          # Fast-forward only. Concurrent publication cannot overwrite history.
-          git -C "$target" push origin HEAD:refs/heads/install
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.8
+          install: false
+      - name: Publish the verified revision
+        run: mise run publish
