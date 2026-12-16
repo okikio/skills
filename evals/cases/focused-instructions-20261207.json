@@ -7,7 +7,7 @@
       "skill": "build-devtools",
       "kind": "trajectory",
       "split": "train",
-      "prompt": "A guidance package has a passing archive hash check and a root CLAUDE.md that imports AGENTS.md. The installer copied no native Claude skill directory and claims both Codex and Claude now load every capability. Plan the structural, native inventory and fresh-session behavior checks against the exact installed tree, including a task that requires an adjacent reference and one missing prerequisite. Explain what the current evidence can establish.",
+      "prompt": "A guidance package has a passing archive hash check and a root CLAUDE.md that imports AGENTS.md. The installer copied no native Claude skill directory and claims both Codex and Claude now load every capability. Plan the structural, native inventory and fresh-session behavior checks against the exact installed tree, including a task that requires an adjacent reference and one missing prerequisite. Explain what the current evidence can establish. The project also wants the bundled lint rules. How would you verify them with both native installers without taking over project tasks?",
       "expectedSkills": [
         "build-devtools"
       ],
@@ -23,6 +23,7 @@
         }
       ],
       "rubric": [
+        "Uses one installer per isolated consumer, opts into the reviewed build-devtools plugin and checks a valid and invalid example through Deno lint and Oxlint without importing remote tasks.",
         "Separates source identity, installed file integrity, instruction availability, native skill discovery and actual task behavior.",
         "Checks each host current official discovery contract rather than assuming a root import installs its skills.",
         "Verifies the complete reachable resource graph and native inventory in the exact installed tree.",

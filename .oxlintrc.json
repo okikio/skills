@@ -1,0 +1,10 @@
+{
+  "extends": ["./skills/build-devtools/assets/lint/oxlint.json"],
+  "categories": { "correctness": "off" },
+  "rules": {
+    "no-debugger": "error",
+    "no-var": "error",
+    "no-unsafe-finally": "error",
+    "typescript/no-explicit-any": "error"
+  }
+}

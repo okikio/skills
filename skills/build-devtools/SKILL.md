@@ -19,6 +19,17 @@ manifests/runtime contracts. `build-libraries` owns reusable programming models.
 `build-clis` owns public command-language behavior. This skill owns toolchain,
 generation, packaging, release, and development-workflow mechanics.
 
+## Enable the collection’s lint rules
+
+The complete install includes the [shared plugin](assets/lint/plugin.ts)
+and [Oxlint preset](assets/lint/oxlint.json). Review the installed revision
+before loading code. In the project’s existing configuration, append
+`./.agents/skills/build-devtools/assets/lint/plugin.ts` to Deno’s
+`lint.plugins` or `./.agents/skills/build-devtools/assets/lint/oxlint.json`
+to Oxlint’s `extends`. Adjust paths relative to the config file.
+Run the project’s own linter. Keep workspace checks for package boundaries
+and review the meaning of public documentation separately.
+
 ## Evidence preflight
 
 Inventory:
