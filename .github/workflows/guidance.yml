@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.12.6
+          version: 2026.12.8
           cache: true
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -101,6 +101,8 @@ jobs:
               diff -r "$skill" ".claude/skills/$name"
             done
           )
+      - name: Verify Mise can lock and sync the portable skill
+        run: bash evals/fixtures/host-verification/verify-mise-skills.sh "$RUNNER_TEMP/skills-distribution"
       - name: Archive the verified distribution for publication
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && runner.os == 'Linux'
         run: tar -C "$RUNNER_TEMP/skills-distribution" -cf "$RUNNER_TEMP/install.tar" .
