@@ -85,7 +85,7 @@ jobs:
           # Keep installed tool dependencies outside the authored evaluation corpus.
           tools="$RUNNER_TEMP/host-verification"
           cp -R evals/fixtures/host-verification "$tools"
-          npm ci --prefix "$tools" --no-audit --no-fund
+          (cd "$tools" && npm ci --no-audit --no-fund)
           node "$tools/verify.ts" skills/build-web/assets/oxlint-ux.json
       - name: Build and install the portable skill distribution
         run: |
@@ -101,7 +101,7 @@ jobs:
               diff -r "$skill" ".claude/skills/$name"
             done
           )
-      - name: Verify Mise can lock and sync the portable skill
+      - name: Verify Mise can lock and sync the portable skill catalog
         run: bash evals/fixtures/host-verification/verify-mise-skills.sh "$RUNNER_TEMP/skills-distribution"
       - name: Archive the verified distribution for publication
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && runner.os == 'Linux'
