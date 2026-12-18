@@ -9,7 +9,6 @@ import { ProjectConfigSchema, projectDefaults } from "../src/project_config.ts";
 /** These cases isolate ownership, selection and policy from documentation checks. */
 const importsOnly = {
   ...projectDefaults("personal"),
-  requireExportDocs: false,
 };
 
 /** Names and exports deliberately differ from the physical directory names. */
@@ -223,7 +222,7 @@ describe("project contract changes", () => {
     await repository({
       ...workspace,
       "packages/client/main.ts": 'import "@fixture/retired";\n',
-      "legacy.ts": "// Existing source.\n".repeat(501),
+      "legacy.md": "// Existing source.\n".repeat(501),
       "vendor/generated.ts": 'import "@fixture/retired";\n'.repeat(501),
     }, async (root) => {
       const config = { ...importsOnly, forbiddenImports: ["@fixture/retired"] };
@@ -234,7 +233,7 @@ describe("project contract changes", () => {
       );
       const report = await checkProject(root, config);
       expect(report.issues.map((issue) => [issue.path, issue.rule])).toEqual([
-        ["legacy.ts", "file-size"],
+        ["legacy.md", "file-size"],
         ["packages/client/main.ts", "forbidden-import"],
       ]);
       expect(report.importOnly).toEqual([]);

@@ -243,65 +243,8 @@ function exported(
   return matches.length > 0 && hasExportTarget(exports[matches[0]]);
 }
 
-/** Names in binding patterns still belong to the declaration that documents them. */
-function bindingNames(name: ts.BindingName): string[] {
-  if (ts.isIdentifier(name)) return [name.text];
-  return name.elements.flatMap((element) =>
-    ts.isBindingElement(element) ? bindingNames(element.name) : []
-  );
-}
-
 /**
- * Find declarations made public by export modifiers, local export lists or a
- * default identifier. External re-exports retain their original documentation.
- */
-function publicDeclarations(file: ts.SourceFile): ts.Statement[] {
-  const names = new Set<string>();
-  for (const statement of file.statements) {
-    if (
-      ts.isExportDeclaration(statement) && !statement.moduleSpecifier &&
-      statement.exportClause && ts.isNamedExports(statement.exportClause)
-    ) {
-      for (const item of statement.exportClause.elements) {
-        names.add((item.propertyName ?? item.name).text);
-      }
-    }
-    if (
-      ts.isExportAssignment(statement) &&
-      ts.isIdentifier(statement.expression)
-    ) names.add(statement.expression.text);
-  }
-  return file.statements.filter((statement) => {
-    if (
-      ts.isExportDeclaration(statement) || ts.isImportDeclaration(statement) ||
-      ts.isImportEqualsDeclaration(statement)
-    ) return false;
-    if (ts.isExportAssignment(statement)) {
-      return !ts.isIdentifier(statement.expression);
-    }
-    if (
-      ts.canHaveModifiers(statement) &&
-      ts.getModifiers(statement)?.some((modifier) =>
-        modifier.kind === ts.SyntaxKind.ExportKeyword
-      )
-    ) return true;
-    if (ts.isVariableStatement(statement)) {
-      return statement.declarationList.declarations.some((declaration) =>
-        bindingNames(declaration.name).some((name) => names.has(name))
-      );
-    }
-    if (
-      ts.isFunctionDeclaration(statement) || ts.isClassDeclaration(statement) ||
-      ts.isInterfaceDeclaration(statement) ||
-      ts.isTypeAliasDeclaration(statement) || ts.isEnumDeclaration(statement) ||
-      ts.isModuleDeclaration(statement)
-    ) return Boolean(statement.name && names.has(statement.name.text));
-    return false;
-  });
-}
-
-/**
- * Inspect import ownership and public documentation without matching source text.
+ * Inspect import ownership without matching source text.
  * Export-map membership does not prove condition resolution, file existence or
  * artifact compatibility; native type/build/consumer checks retain those jobs.
  */
@@ -391,28 +334,6 @@ export function inspectScript(
         rule: "package-export",
         message: `${target.name} does not expose ${subpath} in its export map.`,
       });
-    }
-  }
-  if (config.requireExportDocs && !/\.d\.[cm]?ts$/.test(path)) {
-    for (const statement of publicDeclarations(file)) {
-      const documented = ts.getJSDocCommentsAndTags(statement).some((comment) =>
-        ts.isJSDoc(comment) && Boolean(
-          typeof comment.comment === "string"
-            ? comment.comment.trim()
-            : comment.comment?.length,
-        )
-      );
-      if (!documented) {
-        issues.push({
-          path,
-          rule: "export-docs",
-          line:
-            file.getLineAndCharacterOfPosition(statement.getStart(file)).line +
-            1,
-          message:
-            "Explain this public declaration's purpose and relevant contract in useful TSDoc; direct re-exports inherit their owner's documentation.",
-        });
-      }
     }
   }
   return issues;

@@ -1,0 +1,11 @@
+{
+  "name": "@okikio/engineering-lint",
+  "version": "0.1.1",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./plugin.js",
+    "./oxlint.json": "./oxlint.json"
+  },
+  "files": ["plugin.js", "oxlint.json", "LICENSE"]
+}

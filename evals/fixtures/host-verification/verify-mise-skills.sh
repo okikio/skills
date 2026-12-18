@@ -31,12 +31,22 @@ verify_consumer() (
   done
   test ! -e .agents/mise.toml
   test ! -e .github/workflows/guidance.yml
-  echo '{"lint":{"plugins":["./.agents/skills/build-devtools/assets/lint/plugin.ts"]}}' > deno.json
-  echo '{"extends":["./.agents/skills/build-devtools/assets/lint/oxlint.json"]}' > .oxlintrc.json
+  test ! -e .agents/skills/build-devtools/assets/lint
+)
+
+# Load lint from a packed dependency in a project without agent files.
+(
+  npm pack ./lint --ignore-scripts --pack-destination "$fixture"
+  mkdir "$fixture/lint"
+  cd "$fixture/lint"
+  npm install --offline --ignore-scripts --no-audit --no-fund ../okikio-engineering-lint-0.1.1.tgz
+  echo '{"lint":{"plugins":["./node_modules/@okikio/engineering-lint/plugin.js"]}}' > deno.json
+  echo '{"extends":["./node_modules/@okikio/engineering-lint/oxlint.json"]}' > .oxlintrc.json
   cat > good.ts <<'TS'
 /** Return the supplied value. */
 export function identity(value: string) { return value; }
 export { identity as alias };
+/** A plain string is not an import. */
 const example = "./.agents/skills/example.ts";
 export { example };
 TS
@@ -52,6 +62,17 @@ TS
       command=("$tools/oxlint")
     fi
     "${command[@]}" good.ts
+    for example in 'function localPublic() {} export { localPublic as api };' \
+      '/** @returns a value */ export function tagsOnly() {}' \
+      'const { item } = { item: 1 }; export { item };' \
+      'const local = 1; export default local;'; do
+      printf '%s\n' "$example" > undocumented.ts
+      if "${command[@]}" undocumented.ts > "$engine.log" 2>&1; then
+        echo "$engine missed $example" >&2
+        exit 1
+      fi
+      grep -Eq 'okikio[/(]export-docs' "$engine.log" || { cat "$engine.log"; exit 1; }
+    done
     if "${command[@]}" bad.ts long.ts > "$engine.log" 2>&1; then
       echo "$engine missed invalid input" >&2
       exit 1

@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { discover, DiscoverySchema } from "../src/discovery.ts";
 import { projectDefaults } from "../src/project_config.ts";
-import { git } from "./installation_fixture.ts";
+import { git } from "./git_fixture.ts";
 
 /** Give each case its own Git history and a real, clean starting revision. */
 async function repository(test: (root: string) => Promise<void>) {

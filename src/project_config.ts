@@ -10,7 +10,6 @@ export const ProjectRuleSchema = z.enum([
   "package-depth",
   "workspace-import",
   "package-export",
-  "export-docs",
   "rename-companion",
   "forbidden-import",
   "file-name",
@@ -89,8 +88,6 @@ export const ProjectConfigSchema = z.strictObject({
   artifacts: z.array(ArtifactSchema).default([]),
   /** Related repositories to consult only when their contracts affect the task. */
   relatedSystems: z.array(RelatedSystemSchema).default([]),
-  /** Public declarations need useful documentation; this checks presence only. */
-  requireExportDocs: z.boolean().default(true),
   /** Exact package names or subpaths prohibited by a verified project decision. */
   forbiddenImports: z.array(z.string().trim().min(1)).default([]),
   /** Additional literal import restrictions for individual workspace owners. */

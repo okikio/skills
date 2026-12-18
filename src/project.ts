@@ -243,7 +243,8 @@ export async function checkProject(
     const lines = text === ""
       ? 0
       : text.replace(/\r?\n$/, "").split(/\r?\n/).length;
-    if (lines > config.maxLines) {
+    // Deno and Oxlint own script size. Keep the project threshold for other source formats.
+    if (!SCRIPT.test(path) && lines > config.maxLines) {
       issues.push({
         path,
         rule: "file-size",
@@ -284,13 +285,12 @@ export async function checkProject(
       issues.push(...inspectScript(path, text, owners, config));
     }
   }
-  const importsConfig = { ...config, requireExportDocs: false };
   for (const path of importCandidates) {
     const text = await projectText(root, path);
     if (text === undefined) continue;
     checked.push(path);
     importOnly.push(path);
-    issues.push(...inspectScript(path, text, owners, importsConfig));
+    issues.push(...inspectScript(path, text, owners, config));
   }
   if (!checked.length) {
     notes.push(

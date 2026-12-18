@@ -53,9 +53,7 @@ when a decision changes. If you install a subset, use an installed skill’s
 own router and report any missing capability before claiming full coverage.
 
 Choose a reviewed commit on the generated `install` branch. Check its
-`source.json` against the source you reviewed. For lint support, confirm
-that the distribution includes `build-devtools/assets/lint/plugin.ts`.
-Older releases lack this file. Replace `INSTALL_COMMIT` with the full
+`source.json` against the source you reviewed. Replace `INSTALL_COMMIT` with the full
 distribution SHA in the examples.
 
 ### Vercel Skills CLI
@@ -94,32 +92,20 @@ Keep unrelated local skills and check for collisions before updating.
 
 ### Enable linting in an existing project
 
-Both routes include the plugin with `build-devtools`. Loading a plugin runs
-code. Review it and its pinned revision before enabling it. Keep the linter
-itself in your project’s tool lock. Append to existing arrays and adjust the
-paths if the configuration lives below the repository root.
+Install lint independently. From the reviewed source checkout run
+`npm pack ./lint --ignore-scripts`. Keep the resulting archive in the consumer's
+`lint/` directory and run `pnpm add -D ./lint/okikio-engineering-lint-0.1.1.tgz`
+(or use the project's npm equivalent). Commit the archive and lockfile. Use
+a new package version for every change. Neither installer supplies executable lint code.
 
-For Deno lint, merge this into `deno.json` and run `deno lint`.
-
-```json
-{
-  "lint": {
-    "plugins": ["./.agents/skills/build-devtools/assets/lint/plugin.ts"]
-  }
-}
-```
-
-For Oxlint, extend the preset in `.oxlintrc.json` and run `oxlint`.
-
-```json
-{
-  "extends": ["./.agents/skills/build-devtools/assets/lint/oxlint.json"]
-}
-```
+Append `./node_modules/@okikio/engineering-lint/plugin.js` to Deno's
+`lint.plugins` and `./node_modules/@okikio/engineering-lint/oxlint.json`
+to Oxlint's `extends`. Adjust paths relative to each config file.
+Run both engines before installing guidance.
 
 | Rule | Diagnostic |
 | --- | --- |
-| `okikio/export-docs` | Directly exported declarations need nonempty TSDoc. Re-exports inherit their owner’s documentation. |
+| `okikio/export-docs` | Direct exports and local declarations exported later need descriptive TSDoc. External re-exports inherit documentation. |
 | `okikio/no-skill-import` | Replace literal application imports from agent skill directories with declared dependencies. |
 | `okikio/file-size` | Split files over 500 logical lines by responsibility. |
 
@@ -206,113 +192,11 @@ profile explicitly. For new web frontend projects, the
 [UX lint pilot](skills/build-web/references/ux-lint.md) shows an optional
 separate lint task; service-only projects do not need it.
 
-## Existing managed installations only
+## Migrate a managed checkout
 
-Use this legacy procedure only for projects that already rely on generated
-startup files, checks and workflows. Keep it separate from native installs.
-
-Start in the parent directory of your project. Clone the source once. Review
-the checkout and its Mise tasks before trusting it. Replace `../my-project`
-with the path to the existing repository.
-
-```sh
-git clone https://github.com/okikio/skills.git
-cd skills
-mise trust
-mise install
-mise run adopt --root ../my-project --profile personal
-```
-
-Read the proposed changes and the full source commit in the JSON report.
-Run the same command with `--apply` to publish them. Verify the installation,
-review the consumer diff and commit it with that project's normal workflow.
-
-```sh
-mise run adopt --root ../my-project --profile personal --apply
-mise run verify --root ../my-project
-git -C ../my-project status --short
-```
-
-For updates, fetch and inspect the new revision in the skills checkout.
-Check out the reviewed commit, then run the same preview, apply and verify
-commands. Existing project settings and CI appear under `review` when they
-differ. Local changes to managed resources stop the update. See the
-[adoption procedure](handbook/adoption.md) for recovery and rollback.
-
-```sh
-git fetch origin main
-git log --oneline HEAD..origin/main
-git diff --stat HEAD origin/main
-git switch --detach origin/main
-mise install
-```
-
-The source checkout has no generated `.agents` directory. From its root,
-run `mise run discover --profile kaiju` to see the Kaiju candidates and
-`mise run discover --profile kaiju --github Kaiju-Ind/Utils` to check read
-access with your signed-in GitHub CLI. An installed project instead uses
-its own policy when you run `mise run discover` from its `.agents` directory.
-
-## Inspect a complete installation before adoption
-
-Build a fresh directory when you want the generated layout on its own.
-Choose a new output path for each build. These Deno tasks also work without
-Mise when you already have the runtimes in `mise.toml`.
-
-```sh
-deno task --frozen-lockfile install:build --out .dist/personal --ref "$(git rev-parse HEAD)" --profile personal
-deno task --frozen-lockfile install:verify --root .dist/personal
-```
-
-Use `--profile kaiju` for Kaiju projects. The personal profile selects
-`okikio/utils`; the Kaiju profile selects `Kaiju-Ind/Utils`. Similar package
-names do not make these suites interchangeable.
-
-The generated layout includes:
-
-- `.agents/skills`, `.agents/guides`, `.agents/references` and `.agents/handbook`;
-- root `AGENTS.md` with the compact startup contract embedded from its single
-  authored source, plus `CLAUDE.md` importing that file;
-- a complete regular-file `.claude/` skill and resource adapter, with provenance
-  that detects edits to generated copies;
-- `.config/guidance/project.json` for the consumer's package owners, profile and
-  specific reviewed exceptions;
-- `.agents/deno.json` with copied installation, documentation and changed-source tasks;
-- `.github/workflows/guidance.yml` running `install:verify`, `docs:check` and
-  `project:check`, in that order, for either project profile.
-
-The installed documentation gate checks the reusable guidance under `.agents`:
-
-```sh
-deno task --frozen-lockfile --config .agents/deno.json docs:check
-```
-
-The copied script resolves that guidance root from its own location, so this
-command does not accept `--root`. It does not lint arbitrary product Markdown
-or require a copy of the source-only `docs/` directory. Correct the authored
-source and regenerate installed guidance when the gate finds a defect.
-
-Merge the generated startup blocks and CI binding into an existing project;
-retain its own instructions outside the managed markers. Keep project records
-outside a reusable `.agents` submodule. Follow [adoption](handbook/adoption.md)
-for installation, submodule updates and fresh-session checks.
-
-The `project:check` task uses the TypeScript 6 compiler API to inspect real import
-syntax, named package owners, public export keys, public-documentation presence,
-and conventional renamed test/benchmark families. Its size check covers changed
-Markdown, JavaScript/TypeScript, Python, Rust, Go, CSS/SCSS, HTML and supported
-component files. It does not count JSON/YAML/TOML, shell or SQL files; native
-tools and review still own those formats. It does not judge prose quality,
-utility suitability, export condition resolution or all possible test
-relationships. Native type, test, build and consumer checks remain required for
-their actual contracts.
-
-File presence does not prove native host loading. A passing CI job prevents a
-merge only when the repository requires that check. The
-[instruction procedure](handbook/engineering/instructions.md) distinguishes
-those claims and explains recovery after an interrupted session. The
-[architecture decision](docs/decisions/automatic-guidance.md) records the design
-and its limits.
+Review the old receipt and local changes before replacing generated files.
+Follow the [migration procedure](handbook/adoption.md). The consumer owns
+its instructions, linter dependencies, checks and workflows.
 
 ## Use public package guidance deliberately
 
@@ -359,8 +243,7 @@ behind `deno task docs:check` for example syntax, declaration and field
 documentation, fence languages and block separation. In the source checkout,
 its collection layout scans root Markdown, the required `skills/`, `guides/`,
 `references/`, `handbook/` and `docs/` directories, and four required active
-tooling documents. The generated task selects the installed layout with the
-same checker and permissions. Read the
+tooling documents. Read the
 [documentation scope, example metadata and review limits](guides/writing/markdown.md#check-maintained-examples)
 before maintaining an intentionally wrong or partial example.
 
@@ -390,7 +273,7 @@ collection.
 
 ## Reproducible guidance checks
 
-Install the pinned runtime with `mise install`, then run `mise run check`.
+Install the pinned tools with `mise install --locked`, then run `mise run check`.
 Mise schedules formatting, type checks, both lint engines, offline tests,
 validation, provenance and project policy. Set `GUIDANCE_BASE` to the reviewed
 Git base to reproduce a PR comparison. Run `mise run distribution` to build
@@ -399,3 +282,5 @@ the candidate, exercise both installers and lint engines and produce
 
 The [adaptive harness decision](docs/decisions/adaptive-harness.md) records the
 reason for selective guidance and executable checks.
+
+See the [distribution migration record](docs/decisions/native-distribution.md) for retired commands and the verification boundaries.

@@ -13,7 +13,6 @@
     "evals/fixtures"
   ],
   "maxLines": 500,
-  "requireExportDocs": true,
   "forbiddenImports": [],
   "exceptions": []
 }

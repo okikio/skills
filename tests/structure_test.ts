@@ -3,10 +3,10 @@ import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { checkProject } from "../src/project.ts";
 import { ProjectConfigSchema, projectDefaults } from "../src/project_config.ts";
-import { git } from "./installation_fixture.ts";
+import { git } from "./git_fixture.ts";
 
 /** Keep these cases focused on structure and literal module specifiers. */
-const policy = { ...projectDefaults("personal"), requireExportDocs: false };
+const policy = projectDefaults("personal");
 
 /** Write fixture paths relative to a disposable repository. */
 async function write(root: string, path: string, text: string): Promise<void> {
