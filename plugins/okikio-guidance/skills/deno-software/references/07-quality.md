@@ -66,7 +66,7 @@ ambient declarations is not Deno runtime proof.
 ### Browser tests
 
 Identify the runner from its actual task, configuration, and discovered tests.
-Read the [Vitest version and browser reference](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/test-code/references/vitest.md)
+Read the [Vitest version and browser reference](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/test-code/references/vitest.md)
 when Vitest owns the suite, including Vitest 5 projects. A Playwright provider
 can execute Vitest Browser Mode without making Playwright Test the runner.
 Use the selected runner for Window, worker, iframe, and service-worker behavior

@@ -30,23 +30,9 @@ and also runs inside `deno task validate`. It checks root Markdown and the
 required skills, guides, references, handbook and source `docs` directories,
 plus the four active tooling documents in the
 [documentation scope](../../guides/writing/markdown.md#check-maintained-examples).
-The generated `.agents/deno.json` task reuses that command and its permissions
-with `--layout installed`; that layout checks the installed guidance without
-requiring or copying source-only `docs/`.
-
-The consumer invokes the installed gate without a root override:
-
-```sh
-deno task --frozen-lockfile --config .agents/deno.json docs:check
-```
-
-The copied script resolves its root from its own location. Missing required
-guidance directories, unknown layouts and unknown options must fail rather than
-produce an incomplete passing scan. Generated CI runs `install:verify`,
-`docs:check` and `project:check` in that order for both personal and Kaiju
-profiles. The documentation gate checks installed reusable guidance, not
-arbitrary product Markdown. Generated guidance remains derived output; repair
-its source and regenerate it.
+The collection checks examples before packaging. A consumer restores locked
+skills and runs its own checks. Correct reusable examples in their authored
+source and rebuild the distribution.
 
 The gate checks Markdown structure, JavaScript-family syntax and documentation
 presence on recognized declarations and literal schema fields. The

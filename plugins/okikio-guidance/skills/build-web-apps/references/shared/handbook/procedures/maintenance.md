@@ -28,17 +28,8 @@ The checker detects structural omissions; verify API behavior, naming and useful
 explanations separately.
 
 Rebuild and inspect the installed copies after changing an authored owner.
-From a generated installation, run its documentation gate:
+The collection checks examples before packaging. A consumer restores locked
+skills and runs its own checks. Correct reusable examples in their authored
+source and rebuild the distribution.
 
-```sh
-deno task --frozen-lockfile --config .agents/deno.json docs:check
-```
-
-The copied task selects `--layout installed` with the same command permissions.
-Its script determines the `.agents` root; do not add `--root`. It checks installed
-root Markdown and required skills, guides, references and handbook directories,
-not arbitrary product Markdown or source-only `docs/`. A missing required
-directory or unknown option must fail. Generated CI runs this gate between
-`install:verify` and `project:check` for both profiles. Fix defects in the authored
-source, then regenerate the immutable guidance rather than patching its copies.
 Per-skill bundles do not install these project checks.

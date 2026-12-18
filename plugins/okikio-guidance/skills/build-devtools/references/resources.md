@@ -6,7 +6,6 @@ Historical entrypoints are retained in Git.
 
 | Resource | When to use it |
 | --- | --- |
-| [Lint plugin](../assets/lint/plugin.ts) and [Oxlint preset](../assets/lint/oxlint.json) | Review the shared rules before enabling them in a project’s Deno lint or Oxlint configuration. |
 | [references/generated-artifacts.md](generated-artifacts.md) | Define generator ownership, deterministic check/write modes, atomic output, and drift verification. |
 | [references/hygiene.md](hygiene.md) | Review repository contents, ignore rules, generated files, archive size, and safe cleanup. |
 | [references/mise-aube.md](mise-aube.md) | Design Mise task ownership and Aube release workflows against the selected versions. |

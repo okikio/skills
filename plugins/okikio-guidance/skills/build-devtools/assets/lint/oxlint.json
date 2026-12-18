@@ -1,8 +1,0 @@
-{
-  "jsPlugins": ["./plugin.ts"],
-  "rules": {
-    "okikio/export-docs": "error",
-    "okikio/no-skill-import": "error",
-    "okikio/file-size": "error"
-  }
-}

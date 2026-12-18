@@ -8,7 +8,7 @@ function name does not establish compatible behavior across majors.
 Read [reactivity](reactivity.md) for the shared mental model, then the installed
 major's contract: [Solid 1](solid-1.md) or [Solid 2](solid-2.md). Read
 [verification](verification.md) for a diagnosis or completion claim. Use
-[application integrations](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/build-web-apps/references/solid.md) only
+[application integrations](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web-apps/references/solid.md) only
 when selecting primitives or changing application state ownership.
 
 ## Choose the next reference
@@ -20,7 +20,7 @@ when selecting primitives or changing application state ownership.
 | `solid-js@2` split effects, async derivations, staged writes, or migration | [Solid 2 contracts](solid-2.md) |
 | Stale canvas, repeated subscriptions, diagnostics, SSR, or hydration evidence | [Verification](verification.md) |
 | Astro islands or several renderers share a route | [Renderer ownership](../renderers.md) |
-| URL, remote cache, session, forms, or Solid Primitives integration | [Application integrations](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/build-web-apps/references/solid.md) |
+| URL, remote cache, session, forms, or Solid Primitives integration | [Application integrations](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web-apps/references/solid.md) |
 | Focus, portal dismissal, touch, or motion behavior | [Components](../components.md), [touch](../touch-interactions.md), or [motion](../motion.md) for the affected decision |
 
 ## Establish the version before copying syntax

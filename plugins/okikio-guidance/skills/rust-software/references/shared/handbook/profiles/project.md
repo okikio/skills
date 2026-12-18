@@ -22,7 +22,7 @@ Complete these fields in the existing project record. Leave an irrelevant field 
 
 For each selected dependency or provider, record why the project needs it, the relevant current contract and the consumer that proves it works. Provider-specific setup belongs in the project's own instructions, with current primary-source links and verified commands.
 
-Resolve utilities through [project utility selection](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/use-utils/references/projects.md).
+Resolve utilities through [project utility selection](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/use-utils/references/projects.md).
 For a guidance submodule, record the committed gitlink and initialized state;
 for a generated installation, record its manifest and source revision. Keep
 project-specific checker settings and decisions outside the shared source tree.

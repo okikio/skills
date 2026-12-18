@@ -44,16 +44,15 @@ These are fallback preferences, not a reason to migrate a functioning project.
 
 ## Pick the next repository to inspect
 
-A package change can break a caller in another repository. Start at the consumer
-root with its `.config/guidance/project.json`. The first command reads the local
+A package change can break a caller in another repository. Run these commands in the guidance checkout with the consumer path and its `.config/guidance/project.json`. The first command reads the local
 Git tree. The second requests metadata for one named GitHub.com candidate.
 
 ```sh
-deno task --frozen-lockfile --config .agents/deno.json project:discover --root "$PWD"
-deno task --frozen-lockfile --config .agents/deno.json project:discover --root "$PWD" --github okikio/utils
+deno task --frozen-lockfile project:discover --root ../consumer
+deno task --frozen-lockfile project:discover --root ../consumer --github okikio/utils
 ```
 
-In the guidance checkout, omit `--config .agents/deno.json`. To select a
+To select a
 different project policy, put `--config path/to/project.json` **after**
 `project:discover`. That path is relative to the Git root.
 

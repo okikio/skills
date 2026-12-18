@@ -137,18 +137,9 @@ The collection layout also requires `evals/README.md`, `skillopt/README.md`,
 explicit file requirements, not a scan of the full evaluation or tooling trees.
 They are outside the installed layout.
 
-The generated `.agents/deno.json` task reuses the source command and permissions,
-adding `--layout installed`. It does not copy or require source-only `docs/`.
-From the consumer project, run:
-
-```sh
-deno task --frozen-lockfile --config .agents/deno.json docs:check
-```
-
-The copied script resolves the guidance root from its own location. It does not
-accept `--root`; unknown options, unknown layouts and missing required paths
-fail. Generated CI invokes this gate between `install:verify` and
-`project:check` for both personal and Kaiju profiles.
+The collection checks examples before packaging. A consumer restores locked
+skills and runs its own checks. Correct reusable examples in their authored
+source and rebuild the distribution.
 
 This checks reusable guidance, not arbitrary product Markdown. Correct authored
 sources and regenerate immutable installed copies. Per-skill bundles do not
