@@ -128,8 +128,8 @@ Check import safety, exact identity, missing bindings, valid/malformed requests,
 response contracts, current-actor authorization, cancellation and body cleanup.
 Use the real host for listener/readiness/shutdown claims and the real storage
 adapter for transaction claims. Route detailed API work to
-[build-apis](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/build-apis/SKILL.md) and data execution to
-[build-data](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/build-data/SKILL.md).
+[build-apis](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/build-apis/SKILL.md) and data execution to
+[build-data](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/build-data/SKILL.md).
 
 ## Sources and freshness
 

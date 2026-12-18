@@ -305,7 +305,7 @@ visible and actionable when its animation is skipped.
 ```
 
 Do not depend on an animation-end event for required cleanup or focus. Read
-[motion lifetimes](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/build-web/references/motion.md) when the interaction retains
+[motion lifetimes](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/build-web/references/motion.md) when the interaction retains
 exiting content or responds to preference changes.
 
 ## Understandable

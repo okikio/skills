@@ -7,7 +7,7 @@ and run a small direct probe before substantial implementation.
 
 The [product method](../product/README.md) owns the research and experiment loop.
 The [software-quality contract](../software-quality.md) remains in force.
-The [Rust skill](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/rust-software/SKILL.md) supplies Rust-specific
+The [Rust skill](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/rust-software/SKILL.md) supplies Rust-specific
 implementation references. This guide connects those rules to product decisions,
 acceptance evidence, and adoption in an existing repository.
 
@@ -48,7 +48,7 @@ pays: latency, memory, transfer, artifact size, build work, and operation count.
 | Decide what the current observations prove | [Evidence](evidence.md) |
 | Choose data representation from access, lifetime and measurements | [Data-oriented design](data-oriented-design.md) |
 | Connect rules to an existing package graph and CI | [Adoption](adoption.md) |
-| Choose exact Rust implementation techniques | [Rust skill](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/rust-software/SKILL.md) |
+| Choose exact Rust implementation techniques | [Rust skill](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/rust-software/SKILL.md) |
 | Apply the method through project procedures | [Rust handbook](../../handbook/rust/README.md) |
 | Start a complete copyable task | [Task prompts](../../handbook/tasks/README.md) |
 

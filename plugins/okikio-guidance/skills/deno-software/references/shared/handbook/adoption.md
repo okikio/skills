@@ -90,7 +90,7 @@ deno task install:verify --root ../guidance-install
 
 Select `--profile kaiju` for Kaiju work. The profile chooses the explicit
 project route; it does not rename packages or install a utility dependency.
-The [utility selector](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/use-utils/references/projects.md) owns the
+The [utility selector](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/use-utils/references/projects.md) owns the
 research and compatibility procedure.
 
 | Installed surface | Responsibility |

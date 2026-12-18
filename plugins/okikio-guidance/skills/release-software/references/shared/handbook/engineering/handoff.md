@@ -8,7 +8,7 @@ do not need padding. A larger coherent migration is appropriate when splitting
 it would leave broken consumers, duplicate ownership or repeated review setup.
 Explain its dependency order and review route. Avoid a stack of tiny PRs created
 only to meet a file count; every proposed stage must have a useful, verifiable
-state. Follow [PR preparation](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/prepare-pull-requests/SKILL.md) for
+state. Follow [PR preparation](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/prepare-pull-requests/SKILL.md) for
 the complete review and publication procedure.
 
 Run relevant type checks, meaningful tests, reproducible dependency preparation, builds and output inspection. Exercise the installed package, executable, required host or user journey when making that claim. Stop optional repeated testing once the remaining concrete risk and required gates are resolved.
@@ -24,7 +24,7 @@ Explain the result from the maintainer's position: what changed, why, how to use
 When the project selects GitHub PR stacks, use its actual stack feature. Record
 the native stack number, ordered PR numbers, branch heads, bases and required
 checks. A chain of dependent branches alone is not a registered stack. Follow
-[PR prose and delivery](https://github.com/okikio/skills/blob/53a220375b2aa000a1e8b886a42e88b74356cfd4/skills/prepare-pull-requests/references/pulls.md).
+[PR prose and delivery](https://github.com/okikio/skills/blob/4f816ce1d8d60bac54eb432de331415a5d778b72/skills/prepare-pull-requests/references/pulls.md).
 Use review comments and unresolved threads to guide the next batch; check them
 when resuming, before updating a layer, and before an authorized merge. Avoid
 constant polling. Verify CI for the actual head, and verify stack ancestry after
