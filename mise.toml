@@ -1,7 +1,7 @@
 [tools]
 deno = "2.9.6"
 node = "24.22.3"
-actionlint = "1.7.12"
+jactionlint = "2.6.0"
 "aqua:koalaman/shellcheck" = "0.11.0"
 
 [tasks."tools:host"]
@@ -21,7 +21,7 @@ run = ".dist/tools/node_modules/.bin/oxlint scripts src tests skills/deno-softwa
 
 [tasks."lint:ci"]
 run = [
-  "actionlint .github/workflows/guidance.yml",
+  "jactionlint .github/workflows/guidance.yml",
   "shellcheck evals/fixtures/host-verification/verify-mise-skills.sh",
 ]
 
