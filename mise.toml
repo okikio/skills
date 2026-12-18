@@ -17,7 +17,7 @@ run = "deno lint"
 
 [tasks."lint:oxlint"]
 depends = ["tools:host"]
-run = ".dist/tools/node_modules/.bin/oxlint scripts src tests skills/deno-software/examples skills/build-devtools/assets/lint"
+run = ".dist/tools/node_modules/.bin/oxlint scripts src tests skills/deno-software/examples lint"
 
 [tasks."lint:ci"]
 run = [
@@ -29,7 +29,7 @@ run = [
 depends = ["lint:deno", "lint:oxlint", "lint:ux", "lint:ci"]
 
 [tasks.types]
-run = "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts skills/build-devtools/assets/lint/plugin.ts"
+run = "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js lint/plugin.js"
 
 [tasks.format]
 run = "deno fmt --check"
@@ -103,14 +103,6 @@ run = "deno task --frozen-lockfile project:discover"
 
 [tasks.stack]
 run = "deno task --frozen-lockfile stack"
-
-[tasks.adopt]
-description = "Preview installation or update of a project. Pass --apply to write."
-run = "deno task --frozen-lockfile adopt"
-
-[tasks.verify]
-description = "Verify an installed project with --root PATH"
-run = "deno task --frozen-lockfile install:verify"
 
 [tasks.evals]
 description = "Run positive and negative repository fixtures without model access"

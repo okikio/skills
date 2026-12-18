@@ -33,7 +33,7 @@
       "reports/runs/**"
     ],
     "plugins": [
-      "./skills/build-devtools/assets/lint/plugin.ts"
+      "./lint/plugin.js"
     ]
   },
   "tasks": {
@@ -57,16 +57,13 @@
     "bundle": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read --allow-write scripts/bundle_skills.ts",
     "distribution:build": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read --allow-write scripts/build_distribution.ts",
     "project:check": "deno run --allow-read --allow-run=git --allow-env=TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/check_project.ts",
-    "install:build": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read --allow-write scripts/build_installation.ts",
-    "install:verify": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read scripts/verify_installation.ts",
     "format:check": "deno fmt --check",
     "lint": "deno lint",
-    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts skills/build-devtools/assets/lint/plugin.ts",
+    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js lint/plugin.js",
     "project:discover": "deno run --allow-read --allow-run=git,gh --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/discover.ts",
     "stack": "deno run --allow-run=gh scripts/stack.ts",
     "eval:compare": "deno run --allow-read scripts/compare_guidance.ts",
     "skillopt:behavior": "deno run --allow-read --allow-write --allow-run --allow-env scripts/run_behavioral.ts",
-    "adopt": "deno run --allow-env=LOG_TOKENS,LOG_STREAM --allow-read --allow-write --allow-run=git scripts/adopt.ts",
     "evals:check": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/behavior_test.ts",
     "sources:local": "deno run --allow-read scripts/verify_sources.ts --local"
   }

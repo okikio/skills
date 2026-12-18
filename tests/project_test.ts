@@ -6,10 +6,9 @@ import { checkProject } from "../src/project.ts";
 import { ProjectConfigSchema, projectDefaults } from "../src/project_config.ts";
 import { projectChanges, projectText } from "../src/project_git.ts";
 
-/** Import-focused cases leave documentation to its separate public-contract case. */
+/** Project checks own repository structure and package boundaries. */
 const importsOnly = {
   ...projectDefaults("personal"),
-  requireExportDocs: false,
 };
 
 /** Fixture writes create only paths owned by the disposable repository. */
@@ -324,10 +323,10 @@ describe("consumer project standards", () => {
       ...workspace,
       "existing.ts": "// Existing readable source.\n".repeat(600),
     }, async (root) => {
-      await write(root, "new file.ts", "// New source.\n".repeat(501));
+      await write(root, "new file.md", "// New source.\n".repeat(501));
       const report = await checkProject(root, importsOnly);
       expect(report.issues.map((issue) => [issue.path, issue.rule])).toEqual([
-        ["new file.ts", "file-size"],
+        ["new file.md", "file-size"],
       ]);
       const reason =
         "Keep this generated parser intact; the parser owner reviews its source table.";
@@ -335,45 +334,13 @@ describe("consumer project standards", () => {
         root,
         ProjectConfigSchema.parse({
           ...importsOnly,
-          exceptions: [{ path: "new file.ts", rule: "file-size", reason }],
+          exceptions: [{ path: "new file.md", rule: "file-size", reason }],
         }),
       );
       expect(waived.issues).toEqual([]);
       expect(waived.waived).toHaveLength(1);
       expect(waived.waived[0].reason).toBe(reason);
       expect(waived.checked).not.toContain("existing.ts");
-    });
-  });
-
-  it("requires descriptive TSDoc on declarations made public directly or by local export", async () => {
-    await repository(workspace, async (root) => {
-      await write(
-        root,
-        "packages/consumer/api.ts",
-        [
-          "/** Parses the caller input and reports malformed records. */",
-          "export function documented() {}",
-          "/** @returns a value */",
-          "export function tagsOnly() {}",
-          "// This is an ordinary implementation comment.",
-          "export const undocumented = 1;",
-          "function localPublic() {}",
-          "export { localPublic };",
-          "function privateOperation() {}",
-          'export { answer } from "@fixture/math";',
-        ].join("\n"),
-      );
-      await write(
-        root,
-        "packages/consumer/types.d.mts",
-        "export declare const value: string;\n",
-      );
-      const report = await checkProject(root, projectDefaults("personal"));
-      expect(report.issues.map((issue) => [issue.rule, issue.line])).toEqual([
-        ["export-docs", 4],
-        ["export-docs", 6],
-        ["export-docs", 7],
-      ]);
     });
   });
 
