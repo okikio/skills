@@ -469,6 +469,35 @@
       ]
     },
     {
+      "id": "cap-api-add-endpoint",
+      "skill": "build-apis",
+      "reference": "guides/add-an-endpoint.md",
+      "capability": "Add and verify a mounted operation",
+      "ownership": "Build APIs owns endpoint authoring. The shared standard owns readability, reuse, and evidence.",
+      "status": "observed-source",
+      "sourceIds": [
+        "new-finance:docs/service-module-authoring.md",
+        "guide-applying-standards"
+      ],
+      "evalIds": [
+        "integration-build-apis-service-modules-train",
+        "integration-build-apis-service-modules-valid-seen",
+        "integration-build-apis-service-modules-adversarial"
+      ],
+      "decisionQuestions": [
+        "Which existing operation, utility, and record-authority path can the new endpoint reuse?"
+      ],
+      "failureSignatures": [
+        "The new definition compiles but its handler is unreachable, its refusal is untested, or its setup requires a separate copy of shared guidance."
+      ],
+      "exclusions": [
+        "Do not assume the example project layout or add a database or worker when the requested behavior does not need one."
+      ],
+      "verification": [
+        "Trace an existing operation, bind the new definition, and exercise permitted and refused requests through the composed service."
+      ]
+    },
+    {
       "id": "cap-api-service-module-contract",
       "skill": "build-apis",
       "reference": "references/service-modules.md",

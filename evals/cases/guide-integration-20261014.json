@@ -4600,6 +4600,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
+        "build-apis/guides/add-an-endpoint.md",
         "build-apis/references/service-modules.md"
       ],
       "forbiddenReferences": [],
@@ -4671,6 +4672,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
+        "build-apis/guides/add-an-endpoint.md",
         "build-apis/references/service-modules.md"
       ],
       "forbiddenReferences": [],
@@ -4742,6 +4744,7 @@
       ],
       "forbiddenSkills": [],
       "requiredReferences": [
+        "build-apis/guides/add-an-endpoint.md",
         "build-apis/references/service-modules.md"
       ],
       "forbiddenReferences": [],

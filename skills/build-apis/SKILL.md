@@ -20,6 +20,9 @@ The shared quality contract owns the overall change and final verdict.
 semantics. `build-workflows` owns durable background execution. Keep those
 owners distinct.
 
+For a new operation in an existing service, follow the
+[endpoint walkthrough](guides/add-an-endpoint.md).
+
 ## Outcome
 
 Trace every material endpoint through one concrete path:
