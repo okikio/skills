@@ -1,12 +1,12 @@
 # Integrate Solid with application state
 
-Read the [Solid version and task selector](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web/references/solid/README.md)
-before choosing an API. Its [reactive model](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web/references/solid/reactivity.md)
+Read the [Solid version and task selector](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/build-web/references/solid/README.md)
+before choosing an API. Its [reactive model](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/build-web/references/solid/reactivity.md)
 owns accessors, tracking, composition, and identity. Read the selected
-[Solid 1](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web/references/solid/solid-1.md) or
-[Solid 2](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web/references/solid/solid-2.md) contract for effects,
+[Solid 1](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/build-web/references/solid/solid-1.md) or
+[Solid 2](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/build-web/references/solid/solid-2.md) contract for effects,
 stores, async state, cleanup, and renderer syntax. Use
-[Solid verification](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web/references/solid/verification.md) for a
+[Solid verification](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/build-web/references/solid/verification.md) for a
 reactive defect, lifecycle claim, or migration.
 
 This reference owns application integration and primitive selection. Its
@@ -76,7 +76,7 @@ A cancellation method does not establish that all retained work has stopped.
 Treat historical Solid motion experiments as evidence about their snapshot.
 Verify the installed runtime's gesture, presence, SSR, and type support. Preserve
 exit lifetime, interruption, nested ownership, focus, and reduced motion; the
-[web motion reference](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/build-web/references/motion.md) owns the detailed
+[web motion reference](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/build-web/references/motion.md) owns the detailed
 motion contract.
 
 ## Verify the integration at its consumer

@@ -2,7 +2,7 @@
 
 Read [package evidence](packages.md) before choosing an artifact. For composition,
 read [workflow ownership](workflows.md) when local observation meets Task or
-durable work, and [utility selection](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/use-utils/references/projects.md)
+durable work, and [utility selection](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/use-utils/references/projects.md)
 when the selected project also uses Context or another utility package.
 Examples below isolate one contract; application callbacks and DOM inputs must
 come from the consuming application.

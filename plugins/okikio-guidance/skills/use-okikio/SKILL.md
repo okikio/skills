@@ -30,7 +30,7 @@ consumer exports, and recheck dated version observations before upgrading.
 
 The standalone `@okikio/observables` package supplies Observables and EventBus.
 The separate [okikio/utils workspace](https://github.com/okikio/utils) reuses it
-for Context state and input observation. Use [use-utils](https://github.com/okikio/skills/blob/ed9870d00383f09e893d9d5323e4e998a0e7d321/skills/use-utils/SKILL.md)
+for Context state and input observation. Use [use-utils](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/use-utils/SKILL.md)
 for that workspace's packages; the shared scope does not merge their ownership.
 
 ## Integrate the smallest useful capability
