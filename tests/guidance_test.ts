@@ -76,7 +76,7 @@ describe("portable guidance bundles", () => {
       const entrypoint = await Deno.readTextFile(join(destination, "SKILL.md"));
       expect(entrypoint).toContain("references/shared/guides/start.md#step");
       expect(entrypoint).toContain(
-        "https://github.com/okikio/skills/blob/branch/test/skills/beta/SKILL.md",
+        "https://github.com/okikio/skills/blob/branch/test/standard/skills/beta/SKILL.md",
       );
       expect(entrypoint).toContain("only when it is installed and relevant");
       expect(await Deno.readTextFile(join(destination, "references/local.md")))

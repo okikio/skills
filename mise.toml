@@ -17,19 +17,24 @@ run = "deno lint"
 
 [tasks."lint:oxlint"]
 depends = ["tools:host"]
-run = ".dist/tools/node_modules/.bin/oxlint scripts src tests skills/deno-software/examples lint"
+run = ".dist/tools/node_modules/.bin/oxlint scripts src tests standard/skills/deno-software/examples standard/lint"
 
 [tasks."lint:ci"]
 run = [
   "jactionlint .github/workflows/guidance.yml",
-  "shellcheck evals/fixtures/host-verification/verify-mise-skills.sh",
+  "shellcheck evals/fixtures/host-verification/verify-mise-skills.sh evals/fixtures/host-verification/verify-work-standard.sh",
 ]
 
 [tasks.lint]
 depends = ["lint:deno", "lint:oxlint", "lint:ux", "lint:ci"]
 
+[tasks."standard:install-test"]
+description = "Verify the single-revision Mise install, update, and lint integration"
+depends = ["tools:host"]
+run = "bash evals/fixtures/host-verification/verify-work-standard.sh"
+
 [tasks.types]
-run = "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js lint/plugin.js"
+run = "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js standard/lint/plugin.js"
 
 [tasks.format]
 run = "deno fmt --check"
@@ -53,7 +58,7 @@ depends = ["format", "types", "lint", "validate", "test", "sources", "policy"]
 
 [tasks."lint:ux"]
 depends = ["tools:host"]
-run = "node .dist/tools/verify.ts skills/build-web/assets/oxlint-ux.json"
+run = "node .dist/tools/verify.ts standard/skills/build-web/assets/oxlint-ux.json"
 
 [tasks.distribution]
 shell = "bash -e -c"

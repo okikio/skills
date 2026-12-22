@@ -18,7 +18,14 @@ function documentation(context) {
     const comment = context.sourceCode.getCommentsBefore(node).at(-1);
     if (comment?.type === "Block" && comment.value.startsWith("*")) {
       const prose = comment.value.replace(/^\s*\*+\s?/gm, "").trim();
-      if (prose && !prose.startsWith("@")) return;
+      // A blank line separates a file note from the declaration it precedes.
+      const gap = context.sourceCode.text.slice(
+        comment.range[1],
+        node.range[0],
+      );
+      if (prose && !prose.startsWith("@") && !/\r?\n[ \t]*\r?\n/.test(gap)) {
+        return;
+      }
     }
     context.report({
       node,

@@ -358,7 +358,7 @@ export function bundledLink(
   if (link.companion) {
     const path = link.source.split("/").map(encodeURIComponent).join("/");
     const ref = sourceRef.split("/").map(encodeURIComponent).join("/");
-    return `https://github.com/okikio/skills/blob/${ref}/${path}${link.suffix}`;
+    return `https://github.com/okikio/skills/blob/${ref}/standard/${path}${link.suffix}`;
   }
   const fromPath = installedPath(graph.skill, from);
   const target = installedPath(graph.skill, link.source);
@@ -376,6 +376,8 @@ export function assertOutput(root: string, output: string): void {
   }
   for (
     const directory of [
+      "standard",
+      "lint",
       "skills",
       "guides",
       "references",

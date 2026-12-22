@@ -28,9 +28,9 @@ for (const source of registry.sources) {
   if (!source.sha256) continue;
   // Absolute paths identify historical workstation evidence. CI can only
   // reproduce the sources that ship with the checkout.
-  const local = source.artifact.startsWith("guides/") ||
+  const local = source.artifact.startsWith("standard/guides/") ||
     source.artifact.startsWith("evals/fixtures/") ||
-    source.artifact === "START.md";
+    source.artifact === "standard/START.md";
   if (localOnly !== local) continue;
   records++;
   const previous = expectedByArtifact.get(source.artifact);

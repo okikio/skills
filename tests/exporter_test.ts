@@ -16,10 +16,7 @@ async function copyInputs(source: string, destination: string): Promise<void> {
     const path of [
       "src",
       "scripts",
-      "skills",
-      "guides",
-      "references",
-      "handbook",
+      "standard",
       "evals",
     ]
   ) {
@@ -29,9 +26,6 @@ async function copyInputs(source: string, destination: string): Promise<void> {
     const path of [
       "deno.json",
       "deno.lock",
-      "START.md",
-      "GUIDANCE.md",
-      "LICENSE",
     ]
   ) {
     await Deno.copyFile(join(source, path), join(destination, path));

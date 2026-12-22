@@ -33,6 +33,8 @@ const root = await Deno.realPath(
   join(dirname(fileURLToPath(import.meta.url)), ".."),
 );
 
+const standard = join(root, "standard");
+
 /** Parse the source cases once for all workspaces in this invocation. */
 export async function readCases(): Promise<EvalCaseType[]> {
   const casePaths: string[] = [];
@@ -76,10 +78,10 @@ export async function writeWorkspace(options: {
   } = options;
   const references = options.reference === undefined ? [] : [options.reference];
   for (const skill of [targetSkill, ...companions]) {
-    await sourceFile(root, `skills/${skill}/SKILL.md`);
+    await sourceFile(standard, `skills/${skill}/SKILL.md`);
   }
   for (const reference of references) {
-    await resolveReference(root, `${targetSkill}/${reference}`);
+    await resolveReference(standard, `${targetSkill}/${reference}`);
   }
 
   const installed = new Set([targetSkill, ...companions]);
@@ -383,7 +385,7 @@ if (import.meta.main) {
       } else {
         bundles.push(
           await materializeSkill(
-            root,
+            standard,
             targetSkill,
             join(destination, "candidate", "skills", targetSkill),
             { sourceRef },
@@ -392,7 +394,7 @@ if (import.meta.main) {
         for (const skill of companions) {
           bundles.push(
             await materializeSkill(
-              root,
+              standard,
               skill,
               join(destination, "companions", "skills", skill),
               { sourceRef },

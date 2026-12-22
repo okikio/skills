@@ -256,7 +256,7 @@ describe("offline behavioral session", () => {
         ...["deno.json", "deno.lock"].map((name) =>
           Deno.copyFile(join(repository, name), join(root, name))
         ),
-        Deno.mkdir(join(root, "skills/alpha"), { recursive: true }),
+        Deno.mkdir(join(root, "standard/skills/alpha"), { recursive: true }),
         Deno.mkdir(join(root, "evals/cases"), { recursive: true }),
       ]);
       await git(root, "init", "--initial-branch=main");
@@ -268,7 +268,7 @@ describe("offline behavioral session", () => {
         "Identify the disposable benchmark fixture",
       );
       await Deno.writeTextFile(
-        join(root, "skills/alpha/SKILL.md"),
+        join(root, "standard/skills/alpha/SKILL.md"),
         "---\nname: alpha\ndescription: Check an alpha answer in the sample project.\n---\n# Alpha\n\nAnswer with alpha.\n",
       );
       const shared = {

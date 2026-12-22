@@ -3,6 +3,7 @@ import type { Nodes, Parent } from "mdast";
 import { z } from "zod";
 import * as code from "./example_code.ts";
 import { walkFiles } from "./files.ts";
+import { missingDocumentLinks } from "./document_links.ts";
 import { markdown } from "./guidance_markdown.ts";
 
 /** A source location that fails a mechanically checkable documentation rule. */
@@ -59,7 +60,7 @@ export async function documents(
     if (entry.isFile && entry.name.endsWith(".md")) paths.push(entry.name);
   }
   for (
-    const directory of selected === "collection" ? [...roots, "docs"] : roots
+    const directory of selected === "collection" ? ["standard", "docs"] : roots
   ) {
     for await (const path of walkFiles(join(root, directory))) {
       if (path.endsWith(".md")) {
@@ -68,6 +69,12 @@ export async function documents(
     }
   }
   if (selected === "collection") {
+    for (const directory of roots) {
+      const info = await Deno.lstat(join(root, "standard", directory));
+      if (!info.isDirectory) {
+        throw new Error(`Missing guidance directory: ${directory}`);
+      }
+    }
     for (const path of tooling) {
       const info = await Deno.lstat(join(root, path));
       if (!info.isFile || info.isSymlink) {
@@ -202,7 +209,16 @@ export async function check(
     issues: [],
   };
   for (const path of await documents(root, layout)) {
-    const result = inspect(path, await Deno.readTextFile(join(root, path)));
+    const source = await Deno.readTextFile(join(root, path));
+    const result = inspect(path, source);
+    for (const target of await missingDocumentLinks(root, path, source)) {
+      result.issues.push({
+        path,
+        line: 1,
+        rule: "link",
+        message: `Missing local target: ${target}`,
+      });
+    }
     report.documents += result.documents;
     report.examples += result.examples;
     report.counterexamples += result.counterexamples;

@@ -2,7 +2,7 @@
 
 This record compares source revision `53a22037` with the local migration. Use the
 [installation instructions](../../README.md) for a new project and the
-[adoption guide](../../handbook/adoption.md) for a previously managed checkout.
+[adoption guide](../../standard/handbook/adoption.md) for a previously managed checkout.
 
 ## What changed for consumers
 

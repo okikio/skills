@@ -104,7 +104,10 @@ export const DiscoverySchema = z.strictObject({
 
 /** Read profile data only when discovery runs, including in installed copies. */
 async function systems(config: ProjectConfigType) {
-  const path = new URL("../handbook/profiles/systems.json", import.meta.url);
+  const path = new URL(
+    "../standard/handbook/profiles/systems.json",
+    import.meta.url,
+  );
   const profiles = ProfilesSchema.parse(
     JSON.parse(await Deno.readTextFile(path)),
   );

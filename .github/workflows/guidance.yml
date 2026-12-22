@@ -68,6 +68,8 @@ jobs:
             ${{ env.DENO_DIR }}/npm
             ${{ env.DENO_DIR }}/remote
           key: modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'deno.json', 'deno.lock') }}
+      - name: Verify the pinned work standard
+        run: mise run standard:install-test
       - name: Verify portable installs and lint integration
         run: mise run distribution
       - name: Retain the verified distribution for publication

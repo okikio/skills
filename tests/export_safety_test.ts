@@ -56,13 +56,15 @@ async function exportWorkspace(
 
 /** Installable fixture companion with a reference owned by that skill. */
 async function addCompanion(root: string): Promise<void> {
-  await Deno.mkdir(join(root, "skills/beta/references"), { recursive: true });
+  await Deno.mkdir(join(root, "standard/skills/beta/references"), {
+    recursive: true,
+  });
   await Deno.writeTextFile(
-    join(root, "skills/beta/SKILL.md"),
+    join(root, "standard/skills/beta/SKILL.md"),
     "---\nname: beta\ndescription: Apply beta guidance when reviewing alpha changes.\n---\n# Beta\n\n[Review](references/review.md)\n",
   );
   await Deno.writeTextFile(
-    join(root, "skills/beta/references/review.md"),
+    join(root, "standard/skills/beta/references/review.md"),
     "# Review\n\nCheck the requested behavior.\n",
   );
 }
@@ -82,9 +84,9 @@ async function collection(
       join(repository, "scripts/export_skillopt.ts"),
       join(root, "scripts/export_skillopt.ts"),
     );
-    await Deno.mkdir(join(root, "skills/alpha"), { recursive: true });
+    await Deno.mkdir(join(root, "standard/skills/alpha"), { recursive: true });
     await Deno.writeTextFile(
-      join(root, "skills/alpha/SKILL.md"),
+      join(root, "standard/skills/alpha/SKILL.md"),
       "---\nname: alpha\ndescription: Apply alpha guidance to review a change.\n---\n# Alpha\n",
     );
     await Deno.mkdir(join(root, "evals/cases"), { recursive: true });
@@ -266,9 +268,9 @@ describe("exported case eligibility", () => {
       );
       expect(JSON.parse(data.trim()).id).toBe("alpha-valid-unseen");
       const before = await tree.getDigest(destination);
-      await Deno.mkdir(join(root, "skills/alpha/references"));
+      await Deno.mkdir(join(root, "standard/skills/alpha/references"));
       await Deno.writeTextFile(
-        join(root, "skills/alpha/references/choice.md"),
+        join(root, "standard/skills/alpha/references/choice.md"),
         "# Choice\n",
       );
       const referenceOnly = await exportWorkspace(root, "evaluate", undefined, [
