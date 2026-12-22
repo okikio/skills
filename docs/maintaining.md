@@ -24,6 +24,7 @@ same quality rules. Each authored page lives in `standard/`.
 | --- | --- | --- |
 | `deno task docs:check` | Maintained Markdown syntax, examples, and local link destinations | The named page and its parser finding |
 | `deno task validate` | Skill metadata, linked resources, reference ownership, and the case registry | `scripts/validate.ts` and the referenced source or case |
+| `mise run lint --help` | Shows the lint passes available through `--kind` | `.mise/tasks/lint` |
 | `mise run check` | Source tests, types, lint, repository policy, and registered source digests | The individual task named in the output |
 | `mise run standard:install-test` | Native Mise install and update of the authored tree, plus lint from the same lock | `evals/fixtures/host-verification/verify-work-standard.sh` |
 | `mise run distribution` | Portable bundles install through each supported catalog route | `scripts/build_distribution.ts` and the host verification fixture |

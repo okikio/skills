@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#MISE description="Lint the source, workflow configuration, and UX fixtures"
+#USAGE flag "--kind <kind>" default="all" { choices "all" "deno" "oxlint" "ci" "ux" }
+set -euo pipefail
+
+kind=${usage_kind:-all}
+case "$kind" in
+  all|oxlint|ux) mise run tools:host ;;
+esac
+case "$kind" in
+  all|deno) deno lint ;;
+esac
+case "$kind" in
+  all|oxlint)
+    .dist/tools/node_modules/.bin/oxlint scripts src tests standard/skills/deno-software/examples standard/lint
+    ;;
+esac
+case "$kind" in
+  all|ci)
+    jactionlint .github/workflows/guidance.yml
+    shellcheck evals/fixtures/host-verification/verify-mise-skills.sh evals/fixtures/host-verification/verify-work-standard.sh
+    ;;
+esac
+case "$kind" in
+  all|ux) node .dist/tools/verify.ts standard/skills/build-web/assets/oxlint-ux.json ;;
+esac
