@@ -49,7 +49,9 @@ describe("skill completion contract", () => {
       ),
     );
 
-    expect(await operationalSources(root)).toEqual([...mapped].sort());
+    expect(await operationalSources(join(root, "standard"))).toEqual(
+      [...mapped].sort(),
+    );
     expect(
       capabilities.capabilities.every((capability) =>
         capability.sourceIds.every((source) => {

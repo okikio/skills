@@ -18,7 +18,7 @@ it. A global Kaiju-only package rule is therefore incorrect.
 
 Ship the handbook, routing and references as resources of self-contained skills.
 Native installers own placement and locking. Projects keep their own instructions,
-CI and lint dependencies. The [migration procedure](../../handbook/adoption.md)
+CI and lint dependencies. The [migration procedure](../../standard/handbook/adoption.md)
 supersedes the former generated consumer tree.
 
 ## Evidence and limits

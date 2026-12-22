@@ -1,5 +1,5 @@
 {
-  "extends": ["./lint/oxlint.json"],
+  "extends": ["./standard/lint/oxlint.json"],
   "categories": { "correctness": "off" },
   "rules": {
     "no-debugger": "error",

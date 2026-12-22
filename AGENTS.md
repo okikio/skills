@@ -2,8 +2,8 @@
 
 Treat skills, shared guides, references, handbook procedures and generated
 installation bundles as production agent behavior. Apply the
-[engineering contract](handbook/start/required.md) and use [START.md](START.md)
-and [software quality](guides/software-quality.md) to find decision-specific
+[engineering contract](standard/handbook/start/required.md) and use [START.md](standard/START.md)
+and [software quality](standard/guides/software-quality.md) to find decision-specific
 rules. Do not reread an already loaded contract. Explicit user requirements
 and repository facts control the task; archived examples do not create authority.
 
@@ -42,7 +42,7 @@ and repository facts control the task; archived examples do not create authority
   and internal comments. Keep prose concrete and source-grounded.
 - Apply those rules to maintained examples and contract fields too. Run
   `deno task docs:check`, then review meaning and behavior beyond the structural
-  checks. Follow the [example classification rules](guides/writing/markdown.md#check-maintained-examples)
+  checks. Follow the [example classification rules](standard/guides/writing/markdown.md#check-maintained-examples)
   for deliberate counterexamples or partial syntax; never use markers to hide
   defects in recommended code.
 - Never run a broad formatter over Markdown. Make focused semantic patches and
@@ -51,8 +51,8 @@ and repository facts control the task; archived examples do not create authority
 - Keep installed `.agents/` guidance separate from disposable investigation.
   Use the repository-approved ignored workspace for probes and scratch output;
   keep durable tests with their owner. Follow the
-  [native-tool procedure](handbook/engineering/native-tools.md) before adding
-  package selection code, and the [structure guide](guides/naming-and-folder-structure-guide.md)
+  [native-tool procedure](standard/handbook/engineering/native-tools.md) before adding
+  package selection code, and the [structure guide](standard/guides/naming-and-folder-structure-guide.md)
   when moving files or splitting responsibilities.
 - Group commits by capability or behavior. Keep mechanical formatting separate
   from functional changes. Record the actual source and checks in review prose.

@@ -180,6 +180,18 @@ describe("documentation examples", () => {
           "# Topic\n\nKeep ownership clear.\n",
         );
       }
+      await Deno.mkdir(join(root, "standard"));
+      for (const directory of ["guides", "handbook", "references", "skills"]) {
+        await Deno.rename(
+          join(root, directory),
+          join(root, "standard", directory),
+        );
+      }
+      await Deno.rename(
+        join(root, "START.md"),
+        join(root, "standard/START.md"),
+      );
+      const installed = join(root, "standard");
       await Deno.mkdir(join(root, "docs"));
       await Deno.writeTextFile(
         join(root, "docs/decision.md"),
@@ -206,14 +218,15 @@ describe("documentation examples", () => {
         );
       }
 
-      expect(await documentation.documents(root, "installed")).toEqual([
+      expect(await documentation.documents(installed, "installed")).toEqual([
         "START.md",
         ...paths,
       ]);
-      expect((await documentation.check(root, "installed")).issues).toEqual([]);
+      expect((await documentation.check(installed, "installed")).issues)
+        .toEqual([]);
       expect(await documentation.documents(root)).toEqual([
-        "START.md",
-        ...paths,
+        "standard/START.md",
+        ...paths.map((path) => `standard/${path}`),
         "docs/decision.md",
         ...tooling,
       ].sort());
@@ -222,6 +235,22 @@ describe("documentation examples", () => {
           expect.objectContaining({ path, line: 4, rule: "documentation" })
         ),
       );
+
+      await Deno.writeTextFile(
+        join(installed, "START.md"),
+        "# Start\n\n[Guide][guide]\n\n[guide]: guides/topic.md\n",
+      );
+      expect((await documentation.check(installed, "installed")).issues)
+        .toEqual([]);
+      await Deno.writeTextFile(
+        join(installed, "START.md"),
+        "# Start\n\n[Guide][guide]\n\n[guide]: guides/missing.md\n",
+      );
+      expect((await documentation.check(installed, "installed")).issues)
+        .toEqual([
+          expect.objectContaining({ path: "START.md", rule: "link" }),
+        ]);
+      await Deno.writeTextFile(join(installed, "START.md"), "# Start\n");
 
       await Deno.remove(join(root, "evals/README.md"));
       await expect(documentation.check(root)).rejects.toBeInstanceOf(
@@ -244,9 +273,10 @@ describe("documentation examples", () => {
       await expect(documentation.check(root)).rejects.toBeInstanceOf(
         Deno.errors.NotFound,
       );
-      expect((await documentation.check(root, "installed")).issues).toEqual([]);
-      await Deno.remove(join(root, "guides"), { recursive: true });
-      await expect(documentation.check(root, "installed")).rejects
+      expect((await documentation.check(installed, "installed")).issues)
+        .toEqual([]);
+      await Deno.remove(join(installed, "guides"), { recursive: true });
+      await expect(documentation.check(installed, "installed")).rejects
         .toBeInstanceOf(
           Deno.errors.NotFound,
         );

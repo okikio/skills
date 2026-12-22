@@ -850,7 +850,7 @@
     },
     {
       "id": "portable-rust-data-design-guide",
-      "artifact": "guides/rust/data-oriented-design.md",
+      "artifact": "standard/guides/rust/data-oriented-design.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Portable product questions, operation mapping and complete lifecycle evidence for Rust data design",
@@ -917,7 +917,7 @@
     },
     {
       "id": "portable-guidance-storage-contract",
-      "artifact": "guides/engineering-standards.md",
+      "artifact": "standard/guides/engineering-standards.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Maintained agent guidance, disposable investigation and durable verification ownership",
@@ -933,7 +933,7 @@
     },
     {
       "id": "portable-structure-contract",
-      "artifact": "guides/naming-and-folder-structure-guide.md",
+      "artifact": "standard/guides/naming-and-folder-structure-guide.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Contextual names, cohesive file responsibilities and native tool workspace owners",
@@ -1710,16 +1710,16 @@
     },
     {
       "id": "skills-selection-20261014",
-      "artifact": "START.md",
+      "artifact": "standard/START.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Short selection model and decision ownership for the requested integration.",
       "verifiedDate": "2026-12-10",
-      "sha256": "1ddf44047e3711e5ea7811f3c387fda34706f1909406e4dad065bfea74568a9b"
+      "sha256": "4092c4eb34200f2bf09583a9be301ca2af88cc6b5d0428bb9261780cf8d6b76c"
     },
     {
       "id": "guide-applying-standards",
-      "artifact": "guides/applying-standards.md",
+      "artifact": "standard/guides/applying-standards.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1728,7 +1728,7 @@
     },
     {
       "id": "guide-cli-guidelines-audit-and-expansion",
-      "artifact": "guides/cli-guidelines-audit-and-expansion.md",
+      "artifact": "standard/guides/cli-guidelines-audit-and-expansion.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1737,7 +1737,7 @@
     },
     {
       "id": "guide-code-formatting-guide",
-      "artifact": "guides/code-formatting-guide.md",
+      "artifact": "standard/guides/code-formatting-guide.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1746,7 +1746,7 @@
     },
     {
       "id": "guide-engineering-standards",
-      "artifact": "guides/engineering-standards.md",
+      "artifact": "standard/guides/engineering-standards.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1755,7 +1755,7 @@
     },
     {
       "id": "guide-how-to-justify-decisions-properly",
-      "artifact": "guides/how-to-justify-decisions-properly.md",
+      "artifact": "standard/guides/how-to-justify-decisions-properly.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1764,7 +1764,7 @@
     },
     {
       "id": "guide-library-first-architecture-guidebook",
-      "artifact": "guides/library-first-architecture-guidebook.md",
+      "artifact": "standard/guides/library-first-architecture-guidebook.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1773,7 +1773,7 @@
     },
     {
       "id": "guide-naming-and-folder-structure-guide",
-      "artifact": "guides/naming-and-folder-structure-guide.md",
+      "artifact": "standard/guides/naming-and-folder-structure-guide.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1782,7 +1782,7 @@
     },
     {
       "id": "guide-prd-guide",
-      "artifact": "guides/prd-guide.md",
+      "artifact": "standard/guides/prd-guide.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -1791,7 +1791,7 @@
     },
     {
       "id": "guide-writing-technical-docs-in-plain-english-handbook",
-      "artifact": "guides/writing-technical-docs-in-plain-english-handbook.md",
+      "artifact": "standard/guides/writing-technical-docs-in-plain-english-handbook.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
@@ -2467,7 +2467,7 @@
     },
     {
       "id": "guide-readability-and-ownership",
-      "artifact": "guides/readability-and-ownership.md",
+      "artifact": "standard/guides/readability-and-ownership.md",
       "kind": "guidebook",
       "status": "normative",
       "role": "User-requested start and completion requirement for understandable, maintainable, shareable work, with customer, user, and system flows.",

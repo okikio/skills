@@ -11,6 +11,7 @@ import { readCases, writeWorkspace } from "./export_skillopt.ts";
 const root = await Deno.realPath(
   join(dirname(fileURLToPath(import.meta.url)), ".."),
 );
+const standard = join(root, "standard");
 const cases = await readCases();
 /** Bound concurrent filesystem operations without sharing mutable output paths. */
 const MAX_SKILL_LANES = 4;
@@ -29,7 +30,7 @@ async function checkInstallation(
     for (const id of [skill, ...companions]) {
       bundles.push(
         await materializeSkill(
-          root,
+          standard,
           id,
           join(
             directory,
@@ -96,7 +97,7 @@ const references = [
 const referencesBySkill = Map.groupBy(references, ([skill]) => skill);
 
 const skills: string[] = [];
-for await (const entry of Deno.readDir(join(root, "skills"))) {
+for await (const entry of Deno.readDir(join(standard, "skills"))) {
   if (entry.isDirectory) skills.push(entry.name);
 }
 for (const skill of referencesBySkill.keys()) {

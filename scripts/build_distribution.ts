@@ -8,6 +8,7 @@ import { safeOutput } from "../src/guidance.ts";
 /** Source checkout, separate from the generated installation branch. */
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 /** All host manifests point to this same complete portable skill collection. */
+const standard = join(root, "standard");
 const plugin = "okikio-guidance";
 /** Stable marketplace identity across generated revisions. */
 const marketplace = "okikio-skills";
@@ -63,8 +64,8 @@ async function checkCoverage(bundles: readonly BundleResult[]): Promise<void> {
   }
   const required = ["GUIDANCE.md", "LICENSE", "START.md"];
   for (const directory of ["guides", "handbook", "references"]) {
-    for await (const path of walkFiles(join(root, directory))) {
-      required.push(relative(root, path).replaceAll("\\", "/"));
+    for await (const path of walkFiles(join(standard, directory))) {
+      required.push(relative(standard, path).replaceAll("\\", "/"));
     }
   }
   const missing = required.filter((source) => !sources.has(source));
@@ -87,7 +88,7 @@ const metadata = {
 
 try {
   const bundles = await materializePack(
-    root,
+    standard,
     join(output, pluginPath, "skills"),
     undefined,
     { sourceRef: options.ref },
@@ -123,9 +124,9 @@ try {
     version,
     skills: bundles.length,
   });
-  await Deno.copyFile(join(root, "LICENSE"), join(output, "LICENSE"));
+  await Deno.copyFile(join(standard, "LICENSE"), join(output, "LICENSE"));
   await Deno.copyFile(
-    join(root, "LICENSE"),
+    join(standard, "LICENSE"),
     join(output, pluginPath, "LICENSE"),
   );
   await Deno.writeTextFile(

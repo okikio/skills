@@ -1,6 +1,7 @@
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectedArguments, stringArgument } from "../src/args.ts";
+import { safeOutput } from "../src/guidance.ts";
 import { materializePack } from "../src/bundle.ts";
 
 /** The authored collection remains the source for local bundles. */
@@ -11,8 +12,8 @@ if (!output) {
 }
 const selected = collectedArguments("skill");
 const results = await materializePack(
-  root,
-  resolve(output),
+  join(root, "standard"),
+  await safeOutput(root, resolve(output)),
   selected.length > 0 ? selected : undefined,
   { sourceRef: stringArgument("ref", "main") },
 );

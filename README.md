@@ -18,14 +18,14 @@ contract is part of the task.
 
 | You need to know | Start here |
 | --- | --- |
-| Which capability fits the request | [Skill router](START.md) |
-| How skills, guides, references, playbook and handbook relate | [Guidance ownership](GUIDANCE.md) |
-| What every code change must account for | [Software quality](guides/software-quality.md) |
-| What an agent must load when engineering work starts | [Required startup contract](handbook/start/required.md) |
-| How to turn unknowns into experiments and decisions | [Product method](guides/product/README.md) |
-| Which procedure and evidence gates fit a project task | [Playbook](handbook/playbook.md) |
-| How a team adopts and operates the method | [Handbook](handbook/README.md) |
-| How to use exact public utility contracts | [use-utils](skills/use-utils/SKILL.md) |
+| Which capability fits the request | [Skill router](standard/START.md) |
+| How skills, guides, references, playbook and handbook relate | [Guidance ownership](standard/GUIDANCE.md) |
+| What every code change must account for | [Software quality](standard/guides/software-quality.md) |
+| What an agent must load when engineering work starts | [Required startup contract](standard/handbook/start/required.md) |
+| How to turn unknowns into experiments and decisions | [Product method](standard/guides/product/README.md) |
+| Which procedure and evidence gates fit a project task | [Playbook](standard/handbook/playbook.md) |
+| How a team adopts and operates the method | [Handbook](standard/handbook/README.md) |
+| How to use exact public utility contracts | [use-utils](standard/skills/use-utils/SKILL.md) |
 
 Skills own capabilities such as planning, refactoring, reviewing, testing,
 benchmarking, verification and writing. Domain skills own API, data, workflow,
@@ -34,94 +34,82 @@ references provide detail only when it is relevant. A composed task keeps one
 plan and one completion verdict.
 
 `deliver-software` has been split into focused capabilities and shared quality
-sources. See [START.md](START.md) for the current routes. Historical revisions
+sources. See [START.md](standard/START.md) for the current routes. Historical revisions
 remain in Git; do not install the retired umbrella alongside its replacements.
 
 ## Install the complete collection
 
-Choose one installer for each destination. Both routes put the same portable
-skills under `.agents/skills/` for Codex and expose them under
-`.claude/skills/` for Claude Code. Keep your own root instructions, profile,
-tool versions and tasks. No remote task folder or generated CI is required.
+`standard/` is the authored collection. Its skills, guides, references,
+handbook, playbook, and lint rules travel together. The work standard applies
+before choosing a task-specific skill. Keep the consumer's project instructions,
+tool versions, and tasks with that project.
 
-Start with the full catalog. A single skill carries its shared quality guide,
-router and handbook, but cannot supply every companion’s expertise. In your
-project instructions, direct contributors to
-`.agents/skills/build-devtools/references/shared/START.md` for routing.
-Guides live beside that file under `guides/`. Read the relevant sections
-when a decision changes. If you install a subset, use an installed skill’s
-own router and report any missing capability before claiming full coverage.
-
-Choose a reviewed commit on the generated `install` branch. Check its
-`source.json` against the source you reviewed. Replace `INSTALL_COMMIT` with the full
-distribution SHA in the examples.
-
-### Vercel Skills CLI
-
-```sh
-npx skills@1.11.0 add \
-  https://github.com/okikio/skills/tree/INSTALL_COMMIT/plugins/okikio-guidance/skills \
-  --skill '*' --agent codex --agent claude-code --copy --yes
-```
-
-Review and commit `skills-lock.json`. Restore a clean checkout with
-`npx skills@1.11.0 install --frozen-lockfile --agent codex --agent claude-code`.
-For an intentional subset, replace the wildcard with the skill name.
-
-### Mise native skills
-
-Merge these settings into your existing `mise.toml`. Mise 2026.12.8
-uses the experimental skills feature.
+Add this to the consumer's Mise configuration. Merge the settings into any
+existing tables.
 
 ```toml
 [settings]
 experimental = true
 lockfile = true
 
-[skills.okikio]
+[settings.skills]
+dirs = [".agents"]
+
+[skills.work-standard]
 source = "git::https://github.com/okikio/skills.git"
-path = "plugins/okikio-guidance/skills/*"
-ref = "INSTALL_COMMIT"
+ref = "main"
+path = "standard"
 ```
 
-Run `mise lock`, review the revision, checksums and members, then run
-`mise lock --check`. Commit the declaration and `mise.lock` together.
-On a clean checkout use `mise install --locked` and `mise skills sync`.
-For a subset, replace the group key and wildcard with the selected skill name.
-Keep unrelated local skills and check for collisions before updating.
+Run `mise lock` on first adoption and review the commit and checksum in
+`mise.lock`. Commit the declaration and lock together. In a trusted checkout,
+restore and expose the pinned package with:
 
-### Enable linting in an existing project
+```sh
+mise install --locked
+mise skills sync
+```
 
-Install lint independently. From the reviewed source checkout run
-`npm pack ./lint --ignore-scripts`. Keep the resulting archive in the consumer's
-`lint/` directory and run `pnpm add -D ./lint/okikio-engineering-lint-0.1.1.tgz`
-(or use the project's npm equivalent). Commit the archive and lockfile. Use
-a new package version for every change. Neither installer supplies executable lint code.
+Mise creates `.agents/work-standard/`. For a project that uses both agents and
+the lint checks, create these relative links once:
 
-Append `./node_modules/@okikio/engineering-lint/plugin.js` to Deno's
-`lint.plugins` and `./node_modules/@okikio/engineering-lint/oxlint.json`
-to Oxlint's `extends`. Adjust paths relative to each config file.
-Run both engines before installing guidance.
+| Project path | Link target |
+| --- | --- |
+| `.agents/skills` | `work-standard/skills` |
+| `.claude/skills` | `../.agents/skills` |
+| `tools/lints` | `../.agents/work-standard/lint` |
+
+Review existing destinations before creating links. The consumer owns those
+links. Mise owns the machine-local `.agents/work-standard` link. In the project's root instructions, require agents to read the shared
+startup contract once when starting a task. Point them to `.agents/work-standard/handbook/start/required.md`
+and `.agents/work-standard/START.md`. Start a fresh agent session after setup.
+
+To update, run `mise skills upgrade work-standard` and `mise skills sync`.
+Review the lock diff, rerun the affected checks, then commit the updated lock.
+The skill list comes from the installed tree, so new skills and shared files
+arrive with the same revision. Restore the previous lock and repeat the locked
+install and sync to roll back.
+
+### Enable linting
+
+Add `./tools/lints/plugin.js` to Deno's `lint.plugins` and extend
+`./tools/lints/oxlint.json` in Oxlint. Run the restore before lint in CI. Keep
+the installed guidance outside the consumer's source scan.
 
 | Rule | Diagnostic |
 | --- | --- |
-| `okikio/export-docs` | Direct exports and local declarations exported later need descriptive TSDoc. External re-exports inherit documentation. |
-| `okikio/no-skill-import` | Replace literal application imports from agent skill directories with declared dependencies. |
+| `okikio/export-docs` | Public declarations need descriptive TSDoc. External re-exports inherit documentation. |
+| `okikio/no-skill-import` | Application imports must use declared dependencies in place of agent skill paths. |
 | `okikio/file-size` | Split files over 500 logical lines by responsibility. |
 
-Use Deno’s `lint.rules.exclude` or Oxlint’s `rules` to disable an individual
-rule by its full name when another tool owns it. Keep checks for package
-boundaries, absent files, renamed tests and expired exceptions in the project.
-A comment still needs human review. Test the integration with an undocumented
-export and verify that adding its explanation clears the diagnostic.
-
-For upgrades, review the new revision and lock changes, then repeat the
-installation and lint check. To roll back, restore the prior declaration and
-lock together, including the lint configuration if it used a newer plugin.
+Verify that an undocumented export fails and that adding its contract clears
+the diagnostic. Human review still checks whether the comment is accurate.
+See the [maintainer guide](docs/maintaining.md) for the rule implementation
+and installation fixture.
 
 ## Build a self-contained skill bundle
 
-The authored `main` tree keeps one owner for each shared document. Source
+The authored `standard/` tree keeps one owner for each shared document. Source
 skills depend on files outside their folders, so installing directly from
 `main` loses shared guidance. The generated branch is written only after the
 main-branch integrity checks pass. It contains ordinary files, rewritten
@@ -187,15 +175,15 @@ not prove the host activated the skill or that a model used its guidance.
 
 Individual skills and plugins do not install project instructions, checker
 tasks or a CI workflow. For complete project adoption, use the
-[adoption procedure](handbook/adoption.md), selecting the personal or Kaiju
+[adoption procedure](standard/handbook/adoption.md), selecting the personal or Kaiju
 profile explicitly. For new web frontend projects, the
-[UX lint pilot](skills/build-web/references/ux-lint.md) shows an optional
+[UX lint pilot](standard/skills/build-web/references/ux-lint.md) shows an optional
 separate lint task; service-only projects do not need it.
 
 ## Migrate a managed checkout
 
 Review the old receipt and local changes before replacing generated files.
-Follow the [migration procedure](handbook/adoption.md). The consumer owns
+Follow the [migration procedure](standard/handbook/adoption.md). The consumer owns
 its instructions, linter dependencies, checks and workflows.
 
 ## Use public package guidance deliberately
@@ -203,7 +191,7 @@ its instructions, linter dependencies, checks and workflows.
 `use-utils` starts with the explicit project profile: personal work uses
 [`okikio/utils`](https://github.com/okikio/utils), and Kaiju work uses
 [`Kaiju-Ind/Utils`](https://github.com/Kaiju-Ind/Utils). Its
-[project selector](skills/use-utils/references/projects.md) distinguishes
+[project selector](standard/skills/use-utils/references/projects.md) distinguishes
 verified source contracts from package names that merely look similar.
 `use-okikio` covers the distinct public library ecosystem, including observables.
 Package names, source exports, registry releases and installed behavior are
@@ -211,6 +199,9 @@ separate facts. Inspect the resolved artifact before adopting an example;
 source version fields do not prove a usable release exists in a registry.
 
 ## Develop and validate the collection
+
+The [maintainer guide](docs/maintaining.md) traces a change through the checks,
+installation fixture, and evaluation pipeline.
 
 Run `mise run check` for the same checks that CI runs on Linux and macOS.
 Use `mise run evals` for just the offline fixture tests. They check that
@@ -241,10 +232,10 @@ Validation checks portable metadata, Markdown resource links, authored document
 ownership, source records and evaluation coverage. It also runs the checker
 behind `deno task docs:check` for example syntax, declaration and field
 documentation, fence languages and block separation. In the source checkout,
-its collection layout scans root Markdown, the required `skills/`, `guides/`,
-`references/`, `handbook/` and `docs/` directories, and four required active
+its collection layout scans root Markdown, the required `standard/skills/`, `standard/guides/`,
+`standard/references/`, `standard/handbook/` and `docs/` directories, and four required active
 tooling documents. Read the
-[documentation scope, example metadata and review limits](guides/writing/markdown.md#check-maintained-examples)
+[documentation scope, example metadata and review limits](standard/guides/writing/markdown.md#check-maintained-examples)
 before maintaining an intentionally wrong or partial example.
 
 Packaging tests inspect isolated installed

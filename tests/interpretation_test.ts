@@ -202,9 +202,11 @@ describe("explicit historical owner interpretation", () => {
         join(root, "scripts/export_skillopt.ts"),
       );
       for (const skill of evaluation.expectedSkills) {
-        await Deno.mkdir(join(root, "skills", skill), { recursive: true });
+        await Deno.mkdir(join(root, "standard", "skills", skill), {
+          recursive: true,
+        });
         await Deno.writeTextFile(
-          join(root, "skills", skill, "SKILL.md"),
+          join(root, "standard", "skills", skill, "SKILL.md"),
           `---\nname: ${skill}\ndescription: Apply ${skill} to the requested migration.\n---\n# ${skill}\n`,
         );
       }

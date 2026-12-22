@@ -33,7 +33,7 @@
       "reports/runs/**"
     ],
     "plugins": [
-      "./lint/plugin.js"
+      "./standard/lint/plugin.js"
     ]
   },
   "tasks": {
@@ -59,7 +59,7 @@
     "project:check": "deno run --allow-read --allow-run=git --allow-env=TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/check_project.ts",
     "format:check": "deno fmt --check",
     "lint": "deno lint",
-    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js lint/plugin.js",
+    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js standard/lint/plugin.js",
     "project:discover": "deno run --allow-read --allow-run=git,gh --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/discover.ts",
     "stack": "deno run --allow-run=gh scripts/stack.ts",
     "eval:compare": "deno run --allow-read scripts/compare_guidance.ts",

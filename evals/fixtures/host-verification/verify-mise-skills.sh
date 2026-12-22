@@ -36,10 +36,10 @@ verify_consumer() (
 
 # Load lint from a packed dependency in a project without agent files.
 (
-  npm pack ./lint --ignore-scripts --pack-destination "$fixture"
+  archive=$(npm pack ./standard/lint --ignore-scripts --pack-destination "$fixture")
   mkdir "$fixture/lint"
   cd "$fixture/lint"
-  npm install --offline --ignore-scripts --no-audit --no-fund ../okikio-engineering-lint-0.1.1.tgz
+  npm install --offline --ignore-scripts --no-audit --no-fund "../$archive"
   echo '{"lint":{"plugins":["./node_modules/@okikio/engineering-lint/plugin.js"]}}' > deno.json
   echo '{"extends":["./node_modules/@okikio/engineering-lint/oxlint.json"]}' > .oxlintrc.json
   cat > good.ts <<'TS'
@@ -73,6 +73,12 @@ TS
       fi
       grep -Eq 'okikio[/(]export-docs' "$engine.log" || { cat "$engine.log"; exit 1; }
     done
+    printf '%s\n' '/** Explain the file rather than the export. */' '' 'export function detached() {}' > detached.ts
+    if "${command[@]}" detached.ts > "$engine.log" 2>&1; then
+      echo "$engine treated a detached comment as export documentation" >&2
+      exit 1
+    fi
+    grep -Eq 'okikio[/(]export-docs' "$engine.log"
     if "${command[@]}" bad.ts long.ts > "$engine.log" 2>&1; then
       echo "$engine missed invalid input" >&2
       exit 1

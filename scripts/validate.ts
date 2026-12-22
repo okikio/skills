@@ -1,3 +1,4 @@
+import { skillMetadata } from "../src/guidance_markdown.ts";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -32,17 +33,24 @@ const cases: EvalCaseType[] = [];
 const casesById = new Map<string, EvalCaseType>();
 const sourceIds = new Set<string>();
 const sourceClaimPaths = new Map<string, Set<string>>();
+const standard = join(root, "standard");
 const graphs = new Map<string, GuidanceGraph>();
+
+// The collection entry point is discoverable as a package, outside the skill catalog.
+skillMetadata(
+  await Deno.readTextFile(join(standard, "SKILL.md")),
+  "work-standard",
+);
 
 const documentReport = await documentation.check(root);
 for (const issue of documentReport.issues) {
   errors.push(`${issue.path}:${issue.line}: ${issue.rule}: ${issue.message}`);
 }
 
-for (const skill of await skillNames(root)) skills.add(skill);
+for (const skill of await skillNames(standard)) skills.add(skill);
 for (const skill of skills) {
   try {
-    const graph = await guidanceGraph(root, skill);
+    const graph = await guidanceGraph(standard, skill);
     graphs.set(skill, graph);
     for (const source of unroutedDocuments(graph)) {
       errors.push(`${source}: not reachable from ${skill}/SKILL.md`);
@@ -51,12 +59,12 @@ for (const skill of skills) {
     errors.push(`${skill}: ${error}`);
   }
 }
-const operational = await operationalSources(root);
+const operational = await operationalSources(standard);
 const documents = new Set([
   ...operational,
   ...[...graphs.values()].flatMap((graph) => [...graph.documents.keys()]),
 ]);
-for (const issue of await documentBudgets(root, [...documents])) {
+for (const issue of await documentBudgets(standard, [...documents])) {
   errors.push(
     `${issue.source}: ${issue.lines} lines exceed 500; split the authored guidance by decision`,
   );
@@ -71,7 +79,7 @@ async function checkReference(reference: string, label: string): Promise<void> {
   }
   try {
     const source = referenceSource(reference);
-    await resolveReference(root, reference);
+    await resolveReference(standard, reference);
     const graph = graphs.get(skill);
     if (graph && !graph.reachable.has(source)) {
       errors.push(
@@ -206,9 +214,9 @@ if (!sources.success) {
     if (sourceIds.has(source.id)) {
       errors.push(`duplicate source id: ${source.id}`);
     }
-    if (source.artifact.startsWith("guides/")) {
+    if (source.artifact.startsWith("standard/guides/")) {
       if (
-        !documents.has(source.artifact) ||
+        !documents.has(source.artifact.slice("standard/".length)) ||
         source.sha256 !== await hash.file(join(root, source.artifact))
       ) {
         errors.push(`${source.id}: missing or stale guide ${source.artifact}`);
