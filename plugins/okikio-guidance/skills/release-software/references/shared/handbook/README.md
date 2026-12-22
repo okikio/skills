@@ -4,11 +4,10 @@ Use this handbook to connect a requested outcome to the people, code, evidence a
 
 The [generic profile](profiles/generic.md) is the default method. Bind the guidance to the repository's existing runtime, commands, dependencies and supported hosts. A project can select additional constraints through its own instructions and [project profile](profiles/project.md). The [Kaiju profile](profiles/kaiju.md) applies its utility identity only to Kaiju work.
 
-The authored handbook lives beside the skills in this repository. A whole-project
-installation places it at `.agents/handbook/`, with project `AGENTS.md` and
-`CLAUDE.md` routing to the [required engineering contract](start/required.md).
-Use [adoption](adoption.md) for the generated installation and source-submodule
-options. Keep this maintained tree separate from temporary investigation output.
+The handbook lives beside the skills. The Mise install exposes it under
+`.agents/work-standard/handbook/`. Project instructions link to the short
+[required contract](start/required.md). Use [adoption](adoption.md) to connect
+the collection to a project.
 
 ## Know which document answers the question
 

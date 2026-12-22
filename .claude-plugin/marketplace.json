@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "okikio-guidance",
-      "version": "0.0.0-dev.40.gb405a45225f7",
+      "version": "0.0.0-dev.42.g16eb1682f173",
       "description": "Portable engineering, design and delivery guidance.",
       "author": {
         "name": "okikio"

@@ -1,6 +1,6 @@
 # Deliver Rust behavior on the required hosts
 
-Start with the intended operation and the hosts the project actually supports. The [Rust skill](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/rust-software/SKILL.md) owns implementation detail; the [Rust guide](../../guides/rust/README.md) connects it to shared quality and evidence rules.
+Start with the intended operation and the hosts the project actually supports. The [Rust skill](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/rust-software/SKILL.md) owns implementation detail; the [Rust guide](../../guides/rust/README.md) connects it to shared quality and evidence rules.
 
 Skills: `rust-software`, `plan-changes`, `build-devtools`, `benchmark-code`, `verify-behavior`.
 

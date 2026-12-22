@@ -6,35 +6,28 @@ their decisions. Keep project-specific facts in the parent repository and shared
 methods in the collection. Read [adoption](../adoption.md) before selecting an
 installation mode.
 
-The whole-project builder renders the canonical [required contract](required.md)
-into root `AGENTS.md` and rewrites its relative links. Prefer that reproducible
-route for a new installation. A prose link alone does not cause every host to
-load the linked file. Embedding the compact contract places its invariants in
-the host's root instruction surface without importing the entire handbook.
+To apply the shared rules even when an agent selects no skill, make the
+[required contract](required.md) part of the project's root instruction
+sequence. A link alone does not tell an agent when to read it.
 
 ## Integrate with existing instructions
 
-Read the current root and scoped instruction files before editing. Preserve
-their precedence and project decisions. If retaining the current root file,
-merge the rendered required contract as one bounded section and keep its
-authored owner recorded. Regenerate that section from the same owner when it
-changes; do not maintain a second hand-written ruleset.
+Keep the consumer's root and scoped instructions. Near the start, tell the
+agent to read the required contract once before making implementation
+decisions. Link to its installed location,
+`.agents/work-standard/handbook/start/required.md`, and link to
+`.agents/work-standard/START.md` for selecting companions. If a host already
+loads the contract into context, reuse it. Open the relevant sections of
+other guides when they govern a decision.
 
-Place that section near the beginning of the root instructions. Inspect the
-complete instruction chain, including parent and project-specific text, against
-the selected host's current context limit. The generated block has its own
-budget; that does not measure instructions supplied by other owners.
+Verify the links in a prepared checkout. If guidance is missing, run the
+consumer's locked setup before claiming to apply the shared standard.
 
-Use actual Markdown links for routes. From root `AGENTS.md`, the required
-source is `.agents/handbook/start/required.md`, the capability router is
-`.agents/START.md`, and the shared quality guide is
-`.agents/guides/software-quality.md`. Verify those paths in the installed tree.
-
-Add the verified project facts alongside the rendered contract:
+Add the verified project facts alongside the shared contract:
 
 ```text
 Guidance profile: personal or kaiju, selected explicitly for this project.
-Guidance identity: installation revision and manifest, or source submodule SHA.
+Guidance identity: the revision and checksum in the Mise lock.
 Project record: the existing location for task state and acceptance evidence.
 Tooling: the actual runtimes, native task entrypoint and supported environments.
 Verification: the implemented project checks and their expected failure behavior.
@@ -51,9 +44,7 @@ For Claude Code, root `CLAUDE.md` imports the root contract with:
 ```
 
 Preserve any existing Claude-specific instructions. This import routes project
-instructions; native Claude skill discovery uses the generated `.claude/`
-adapter in a whole-project installation. Codex's native `.agents/skills`
-discovery has a different contract. Validate both selected host surfaces using
+instructions; Claude and Codex discover individual skills in their respective skill directories. Validate both selected host surfaces using
 [instruction checks](../engineering/instructions.md).
 
 ## Preserve the route through interruption

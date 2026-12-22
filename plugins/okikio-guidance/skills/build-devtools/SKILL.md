@@ -21,11 +21,10 @@ generation, packaging, release, and development-workflow mechanics.
 
 ## Enable the collection’s lint rules
 
-Install the reviewed engineering lint package through the project's dependency manager.
-Commit the lockfile. Load its plugin from the project dependency tree in Deno lint
-or extend its Oxlint preset. Keep lint execution independent of agent installation.
-Run the project’s own linter. Keep workspace checks for package boundaries
-and review the meaning of public documentation separately.
+For a project using the complete standard, point the linters at the locked
+rules under `tools/lints/`. The consumer owns which files it checks and when
+the checks run. See [adoption](references/shared/handbook/adoption.md) for the installation
+and an example that proves the plugin loaded.
 
 ## Evidence preflight
 

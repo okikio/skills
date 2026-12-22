@@ -47,12 +47,11 @@ bundles described in [adoption](handbook/adoption.md). Generated bundles contain
 copies of required documents with rewritten local links. Edit their canonical
 sources here and regenerate; never maintain competing copies by hand.
 
-For a whole-project installation, the builder places this shared tree, including
-the handbook, in `.agents/`. Root `AGENTS.md` contains the compact startup rules;
-root `CLAUDE.md` imports them. Claude's native skill catalog receives a generated
-complete `.claude/` adapter. The installation verifier checks both resource
-graphs and generated identities. Project configuration, active task records and
-the selected CI binding remain owned by the consuming repository.
+The whole-standard Mise install preserves this tree as one revision. Project
+instructions link to its startup contract and router. Codex and Claude can
+discover individual skills through links into the same tree. Project
+configuration, active task records, and CI remain owned by the consuming
+repository.
 
 ## Distinguish instructions from evidence
 

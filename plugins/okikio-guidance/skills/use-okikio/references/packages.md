@@ -20,7 +20,7 @@ resolved artifact when installing, upgrading or relying on a changed contract.
 
 The separate [okikio/utils](https://github.com/okikio/utils) workspace owns
 Context, Task, Workflow, Server, HTTP, Schema, Env and the related focused
-packages. Use [use-utils](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/use-utils/SKILL.md). Its source package versions
+packages. Use [use-utils](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/use-utils/SKILL.md). Its source package versions
 must not be presented as registry releases without verification.
 
 ## Classify the evidence
@@ -88,5 +88,5 @@ Standalone reference sources are linked in each detail file. Current npm
 [`@okikio/observables`](https://registry.npmjs.org/@okikio/observables) metadata was
 read on 2026-11-26 and reported 1.4.0 with public root and focused subpaths.
 Utility source provenance and registry limits are recorded in
-[utility adoption](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/use-utils/references/adoption.md). Recheck dated source
+[utility adoption](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/use-utils/references/adoption.md). Recheck dated source
 observations before treating them as current installation advice.

@@ -1,8 +1,7 @@
 # Select the capability and the decisions it affects
 
-The [engineering contract](handbook/start/required.md) is rendered into the
-installed root instructions. Read the authored copy only if that contract is
-not already available. Identify the requested outcome and the decision that
+Apply the [engineering contract](handbook/start/required.md) at task startup.
+Read it once unless the host has already supplied it. Identify the requested outcome and the decision that
 controls the next useful action. Consult the [shared quality guide](guides/software-quality.md)
 and [product method](guides/product/README.md) when their details affect that
 decision. Investigate connected systems and reusable capabilities before design.

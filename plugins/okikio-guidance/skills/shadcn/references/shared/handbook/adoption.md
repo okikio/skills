@@ -8,12 +8,11 @@ apply. The shared source is personal engineering guidance; the
 
 ## Start with native skills
 
-Use Vercel Skills or Mise native skills to install the complete generated
-catalog. Choose one owner for each destination. Keep the project’s own
-instructions and checks. Each skill carries the shared router and quality
-guide. Install lint separately through the project's locked
-dependencies. Verify each engine reports a deliberately undocumented export
-without an installed skill directory.
+Use one Mise declaration for `standard/` and sync the locked collection.
+Keep the consumer's startup instructions and checks in its own repository.
+Point them at the installed startup contract and router. Link the installed
+lint directory at `tools/lints/` and verify both engines using an undocumented
+export. The source checkout's README gives the declaration and paths.
 
 ## Move a project from the managed installation
 
@@ -25,7 +24,7 @@ without an installed skill directory.
    callers use project commands. Keep local instructions for both hosts.
 3. Remove only reviewed generated paths. Choose one installation route from the
    source README. Commit its lock and declaration together. On a fresh checkout
-   restore the catalog and open `.agents/skills/plan-changes/references/shared/START.md`.
+   restore the catalog and open `.agents/work-standard/START.md`.
    Follow its links to the handbook and the selected project profile.
 4. Verify all expected skills in each supported host, run the project's existing
    checks and repeat the restore with unrelated instructions in place. For a

@@ -33,7 +33,7 @@ context when the relevant contract is understood.
 These are personal engineering standards, usable in many projects. Kaiju is an
 explicit project profile. It selects `Kaiju-Ind/Utils`; other projects use the
 personal `okikio/utils` route. Verify exact exports and existing consumer choices
-through the [utility selector](https://github.com/okikio/skills/blob/b405a45225f78d6bb2fab15c1c03f574c8ea9474/skills/use-utils/references/projects.md).
+through the [utility selector](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/use-utils/references/projects.md).
 
 Use the existing project structure and maintained libraries. Select domain or
 runtime companions only for decisions in scope. Rust work must function on its
@@ -47,12 +47,11 @@ bundles described in [adoption](handbook/adoption.md). Generated bundles contain
 copies of required documents with rewritten local links. Edit their canonical
 sources here and regenerate; never maintain competing copies by hand.
 
-For a whole-project installation, the builder places this shared tree, including
-the handbook, in `.agents/`. Root `AGENTS.md` contains the compact startup rules;
-root `CLAUDE.md` imports them. Claude's native skill catalog receives a generated
-complete `.claude/` adapter. The installation verifier checks both resource
-graphs and generated identities. Project configuration, active task records and
-the selected CI binding remain owned by the consuming repository.
+The whole-standard Mise install preserves this tree as one revision. Project
+instructions link to its startup contract and router. Codex and Claude can
+discover individual skills through links into the same tree. Project
+configuration, active task records, and CI remain owned by the consuming
+repository.
 
 ## Distinguish instructions from evidence
 
