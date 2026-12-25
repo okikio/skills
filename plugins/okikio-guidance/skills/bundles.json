@@ -3,119 +3,119 @@
   "skills": [
     {
       "skill": "accessibility",
-      "revision": "ebbe9221b157a558df68200bee5473fe42109a0e99a65188857358d573bf9a5f"
+      "revision": "a73f945eda1fa8185efe07be56449093c1347be2b8f8a3cc1384f001a8c53735"
     },
     {
       "skill": "benchmark-code",
-      "revision": "8b5e1f5eef2b7ab4c687834dea36964b66ef336509c922937c58d687f883ecbf"
+      "revision": "4e0af00bcd7e40ab13c47058d2d0ce2df992b6811ecf56815a7c751182787977"
     },
     {
       "skill": "build-apis",
-      "revision": "ad091b29edf2f6aedaecbafc26061948b758699f97d7798d97004380a5e0af79"
+      "revision": "b89053140f61fb8b9dee3ebf8e7e4783078dbde76f9c13fb15706e13f43ed857"
     },
     {
       "skill": "build-auth",
-      "revision": "57a71d0c2591512fb0fa233f031290173fb353aa75bb49b24239db86d6f9acbd"
+      "revision": "dcc00210b94eb63680267aad440bb4fba6b057b1c6a92dcaa827401cfccb0751"
     },
     {
       "skill": "build-clis",
-      "revision": "c0fd06c00e419f75841ffc1a1f738b5bedf9c904a6079cc7a4db33d73ff02177"
+      "revision": "4b841aa4f900560cc5e8ac3dddf22e57be8947f0934ba8988e2d5c854d1df37d"
     },
     {
       "skill": "build-data",
-      "revision": "4df86c0c071d4ecc177d2c683f14be2b0563bce3c656479b20f14d2681a453d9"
+      "revision": "b6624a2ed7552334a4c154a9cfb3d242fded098da3e3dc08c37df12fdad91391"
     },
     {
       "skill": "build-devtools",
-      "revision": "0ca4f57e7fa0e92f88619c4f5b24f62261a85cfcdb2a13ded7fdb089db25e143"
+      "revision": "be40399dafb31e059a57d37e03be30e6cbe82431879d1d896473904cf19eff96"
     },
     {
       "skill": "build-libraries",
-      "revision": "69d7f91bde6e8b2f3da0dc6358f734db0ca0c116c9ec6f089853f26119cf6eea"
+      "revision": "b5ef48f56e3936001744a6889856c83b1f0db7f0da4c26d28e1f7ed45bae23dd"
     },
     {
       "skill": "build-sites",
-      "revision": "20f2ee3f598e4a96080737b135a546a4bf79e5aa79becf3a7b562f914b6cf2ae"
+      "revision": "badfe90f88254063039e6c52b7147d11eb1cda47df395699ea59d29c0a25d0a2"
     },
     {
       "skill": "build-web",
-      "revision": "c86ff59cafa9c83f340715784d1337374e715a7d9da72ef211e1d4b0b775c3fb"
+      "revision": "74a0b4f41db08caa6f1915a8377b4e423dcb088e85fbd53780db1d77c9ae4f26"
     },
     {
       "skill": "build-web-apps",
-      "revision": "d892966e8cd905b692f1feb402f226f745e59b827b6be7cc8ae70389be64c102"
+      "revision": "396338f6352dab757a69a49a54ff4eee3b41e7746b7d91799762c69aafd0e313"
     },
     {
       "skill": "build-workflows",
-      "revision": "68eb591111b80fe05b65cf66f093295c3b2605db02a6244d6621ec6b9c5a15a7"
+      "revision": "cdbd2ca81edeede9c939596e64a724b3aa61723130c1465f595916db439f2e65"
     },
     {
       "skill": "commit-changes",
-      "revision": "b04028be40d8fdc0c1642315d1ddcaacca9989d45cf0db96650c1ecec02458b8"
+      "revision": "670a5724759713b3cbfecc1ab7399eef670dcf68b6122faca85c295a2167bd16"
     },
     {
       "skill": "deno-software",
-      "revision": "6a1ad0da5264a24a5f83fd09ea52df79dc506c9d47f3f7cece038c282be7d77d"
+      "revision": "bc06a59404f2d7a656d3fc90025d9311f5494edfb648cf0663a074af8b1418c6"
     },
     {
       "skill": "design-interfaces",
-      "revision": "a3fa209c932679b4756af305598d64a07b0b0d516b8bd47f56887ab1fabd50aa"
+      "revision": "e08e6b178cf13100f3c9fefd350b27a2da05d74ad5e18396be61dc3763da688a"
     },
     {
       "skill": "explore-ecosystems",
-      "revision": "29bd52672e8db100c48c56ba18fbdfc873a1dd2ec5061478332e767f8ab1f97f"
+      "revision": "658f3bd008fd73c00f8d817e8a9e7e9d5f2077f91cf676233258ccc3e13de88a"
     },
     {
       "skill": "plan-changes",
-      "revision": "40587e9b24c23f420295c9ff187d55fd52ab66a9acdc603bb375302ec1de55cc"
+      "revision": "cb6610bb1f27e18733093f2d98d84602049e518d9d95023a7340e7482bb46fdf"
     },
     {
       "skill": "prepare-pull-requests",
-      "revision": "de77c0e399ea9e6339cc5dc5549a1e6b12e08cf09360f9bcedd605cc46dc2a18"
+      "revision": "e5d77ea867be132a8f53f33b2af1039e06c3b8fd1983b8c3b8d1488d3254e90f"
     },
     {
       "skill": "python-software",
-      "revision": "06a9106caa35b81c4a9aba571e2e584e362faefd4ca7b359282e7d1c375f1b22"
+      "revision": "50ef24256ad5f33f220e8af5c70389b71ab5392500f2d6ee4ecaf84542783274"
     },
     {
       "skill": "refactor-code",
-      "revision": "8e9941d87d0a906c73dca7ab89c70df2cb1859465a96326c9f99480e3074ae2b"
+      "revision": "7c0f9ff9ff07ca2d102100efd8bdae28ef7f4629c38ecd7ca409a22ab3788328"
     },
     {
       "skill": "release-software",
-      "revision": "edd4845ee89d536585a42049d6c300f0a931a012d3631563185d2eba85497a71"
+      "revision": "bbfbd8428f5d8204ec0fe0eff52c26c355ea22ad3e11190dba607f9d345000e1"
     },
     {
       "skill": "review-code",
-      "revision": "6402470a1e9b59ada157963160f4ef39a428e7ddf6dc0cc8addd359cb3e4f5e3"
+      "revision": "7c820c2257da03d1b7823b1768e4bc21ba8986228ba777a4b43871acf7be40fb"
     },
     {
       "skill": "rust-software",
-      "revision": "845bf13d6d1ed4d99dd81a0113a61984c86c83b6f2b7c668aa2b4803fd7fa54a"
+      "revision": "8111c3b1932b01b715a3da471973959b5845c3db383effa76fe25c0b37e39a65"
     },
     {
       "skill": "shadcn",
-      "revision": "3e4e62b7617c2a8ae65c3b83229a80039965a5979afb054017631b4a9903bde1"
+      "revision": "fae3e262e60d4816cf75098c921e87886968916d8e661f51383c702d8144ba51"
     },
     {
       "skill": "test-code",
-      "revision": "3877b7d01d76f1efcae020bfac6ab5403eecee1a6591b43fb091a4b2b6a8c1da"
+      "revision": "eaff24ba5109b1a2d004a2ca315bfc2433fe973822d21c6e9af9677bd4a8190c"
     },
     {
       "skill": "use-okikio",
-      "revision": "030dfc505c2f213fe6f71c81aca321c1eaf55274027ce6d95129ac5cd3757e9c"
+      "revision": "625f74d55918af357fcbbad22450188f5681bb2353ab70c930d00c8506d2c528"
     },
     {
       "skill": "use-utils",
-      "revision": "809e40537fb68436b1d6646ecbb2d8fc7cfa5c2d980df7aa4b1015e57ffec326"
+      "revision": "36313feecb7f7e2bac05d30f19aefb8a3cd20e754e7b4aac73169c707893d2ee"
     },
     {
       "skill": "verify-behavior",
-      "revision": "9ec3159845de7c1fdf6243968d13cc2ecd00afb2f223cb01146b0ab44dc54a60"
+      "revision": "955f9ac0a5d60c5a5606d237403084a6eba9dfcf5f25a77d13454529d75420d7"
     },
     {
       "skill": "write-docs",
-      "revision": "906b5cd30672521aebc9fe60bfabba1694eefb201ebe1a0992358bed9d0b1000"
+      "revision": "9f3c75a12f474a273e431c7fc2b9c97d47a206ee0d90d33add77d98f40ab98a1"
     }
   ]
 }

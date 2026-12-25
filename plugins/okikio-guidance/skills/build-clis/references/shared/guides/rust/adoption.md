@@ -7,7 +7,7 @@ task families, source history, and current user instructions.
 ## Connect the complete guidance
 
 Route Rust tasks from the repository's skills entrypoint to
-[`rust-software`](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/rust-software/SKILL.md). Link its mandatory
+[`rust-software`](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/rust-software/SKILL.md). Link its mandatory
 contract to this guide and the [Rust handbook](../../handbook/rust/README.md).
 Keep the product-question method and existing planning, review, benchmark,
 documentation, and delivery rules in force. Install the short topic files as
@@ -54,10 +54,10 @@ worktree and configuration as required. Measure cold, restored, repeated, and
 small-edit builds, including cache transfer, contention, runner time, and cost.
 Faster wall time is insufficient if required checks disappear.
 
-Use [Rust adoption details](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/rust-software/references/adoption.md)
-for command forms and [CI](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/rust-software/references/ci.md),
-[worktrees](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/rust-software/references/worktrees.md), and
-[caching](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/rust-software/references/caching.md) for scoped decisions.
+Use [Rust adoption details](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/rust-software/references/adoption.md)
+for command forms and [CI](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/rust-software/references/ci.md),
+[worktrees](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/rust-software/references/worktrees.md), and
+[caching](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/rust-software/references/caching.md) for scoped decisions.
 
 ## Verify adoption and make resumption reliable
 

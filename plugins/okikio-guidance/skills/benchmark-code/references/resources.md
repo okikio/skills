@@ -5,5 +5,5 @@ the affected decision; this index is not a mandatory reading order.
 
 | Resource | When to use it |
 | --- | --- |
-| [Benchmark method](shared/references/benchmarks.md) | Define a correctness oracle, comparable workloads and an honest performance claim. |
+| [Benchmark method](shared/references/benchmarks.md) | Give the file one job, choose comparable workloads and make an honest performance claim. |
 | [Experiment design](shared/guides/product/experiments.md) | Choose the smallest measurement that can change the current decision. |

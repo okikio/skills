@@ -2,6 +2,8 @@
 
 Benchmark only after behavioral tests pass. A faster resolver that changes
 precedence, provenance, redaction, output bytes, or cancellation is a defect.
+Those tests are separate files. A benchmark here
+[only measures](shared/references/benchmarks.md#give-the-file-one-job-measure).
 
 ## Contents
 
@@ -132,8 +134,8 @@ unions:       no switch, repeated atomic branch switch
 provenance:   off/comparator, decisions only, decisions + redacted values
 ```
 
-Every benchmark fixture must first pass the same semantic oracle used by unit
-tests. Before timing, assert:
+Unit tests use the same fixtures and own the semantic oracle. Import the fixture
+from one module in both files. The tests show that:
 
 - public highest-to-lowest precedence resolves correctly;
 - internal lowest-to-highest operation evaluation is correct;
@@ -207,7 +209,7 @@ Before comparing commits:
 - pin deterministic fixture content and temporary-directory layout;
 - warm caches only for warm cases; create fresh processes for cold cases;
 - keep stdout/stderr away from an interactive terminal unless testing it;
-- validate output and exit status outside or before the timed region;
+- cover output and exit status with a test of the same command;
 - compare distributions, not one fastest sample;
 - retain runner output as an artifact.
 
@@ -273,7 +275,7 @@ export const BenchmarkRecordSchema = z.object({
 
 The handoff should state:
 
-1. Which semantic tests passed before benchmarking.
+1. Which tests of the measured operation passed, and the command that ran them.
 2. Exact benchmark command and fixture.
 3. Baseline and candidate revisions.
 4. Median, variability/tail, and sample count.

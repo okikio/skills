@@ -59,7 +59,8 @@ Choose companions by changed decisions, not every technology mentioned.
 A review of Deno auth code needs review-code and build-auth; add deno-software when runtime-specific behavior matters.
 A small Astro React island fix needs build-web for renderer/lifetime and the
 state or publishing owner for the changed contract; it does not imply Next.js.
-A benchmark still needs correct output, readable fixtures and accurate comments.
+A benchmark still needs readable fixtures and accurate comments. A test, not the
+benchmark, shows that the measured operation is correct.
 Keep one discovery, plan and verdict; do not recursively load every companion.
 If one is unavailable, inspect the contract and state the consequential limit.
 

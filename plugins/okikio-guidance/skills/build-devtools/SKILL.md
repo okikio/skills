@@ -77,7 +77,7 @@ another tool that overlaps the same responsibility.
    Define what happens when one registry succeeds and another fails.
 8. **Performance work protects real workflows.** Use Mitata where the repository
    selected it, but benchmark representative operations, warm/cold behavior,
-   correctness, variance, memory/resource use, and regressions. Do not optimize a
+   variance, memory/resource use, and regressions. Tests own correctness. Do not optimize a
    microbenchmark that makes the developer workflow slower or less correct.
 9. **Keep functional and mechanical changes separate.** Tooling changes can
    trigger huge formatter/import/generated diffs. Restrict formatting to files
@@ -101,7 +101,9 @@ Test or inspect for:
 - release version/tag/artifact disagreement;
 - one registry published while another failed;
 - stale cache hiding a generator/build defect;
-- benchmark result without correctness or representative workload;
+- benchmark result without a passing test of the operation, or without a
+  representative workload;
+- benchmark file with assertions or a `--check` mode, and a task that runs it;
 - tool upgrade that changes generated output without a reviewed migration.
 
 ## Verification ladder

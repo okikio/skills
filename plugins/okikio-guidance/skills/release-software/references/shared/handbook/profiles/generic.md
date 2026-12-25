@@ -17,7 +17,7 @@ Bind only the fields the task needs:
 An existing architecture is a starting point to inspect. Change it when the requested work or a demonstrated limitation justifies the cost. Keep examples conditional: a Python project retains its Python contract, a native Rust tool retains its declared hosts, and a library need not acquire a web preview or cloud stack.
 
 For generic utility research outside Kaiju, start with the personal
-`okikio/utils` source, following [project utility selection](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/use-utils/references/projects.md).
+`okikio/utils` source, following [project utility selection](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/use-utils/references/projects.md).
 Inspect the target project's existing owner before adopting a replacement.
 For Kaiju work, use the [Kaiju profile](kaiju.md). These repositories and their
 package scopes are distinct; a similar name or source version does not prove

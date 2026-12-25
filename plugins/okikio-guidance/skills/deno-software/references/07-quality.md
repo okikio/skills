@@ -66,7 +66,7 @@ ambient declarations is not Deno runtime proof.
 ### Browser tests
 
 Identify the runner from its actual task, configuration, and discovered tests.
-Read the [Vitest version and browser reference](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/test-code/references/vitest.md)
+Read the [Vitest version and browser reference](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/test-code/references/vitest.md)
 when Vitest owns the suite, including Vitest 5 projects. A Playwright provider
 can execute Vitest Browser Mode without making Playwright Test the runner.
 Use the selected runner for Window, worker, iframe, and service-worker behavior
@@ -142,7 +142,8 @@ how to operate the changed capability.
 | types pass, runtime import fails | environment/runtime not executed |
 | Deno test passes only with global ambient mix | target separation missing |
 | browser code tested in Node mocks only | actual API/context unverified |
-| benchmark faster but output wrong | no correctness oracle |
+| benchmark faster but output wrong | no test covers the measured operation |
+| benchmark has assertions or `--check` | test hidden in the wrong file |
 | CI and local tasks differ | duplicated task authority |
 | huge unrelated fmt diff | functional/mechanical work mixed |
 | package tree passes but ZIP fails after extraction | deliverable not revalidated |

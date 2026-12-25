@@ -175,8 +175,8 @@ resource. Do not let handlers call the full resolver again.
   checkpoints, reconciliation, exit status, and error ownership.
 - [cli-testing.md](references/cli-testing.md): layered, subprocess, generated-surface,
   cancellation, packaging, and clean-machine verification.
-- [benchmarking.md](references/benchmarking.md): correctness-gated mitata and
-  installed-artifact benchmarks for parsing, config loading, merging, Zod,
+- [benchmarking.md](references/benchmarking.md): mitata and
+  installed-artifact benchmarks, after separate tests, for parsing, config loading, merging, Zod,
   provenance, LogTape, startup, memory, and regression reporting.
 - [distribution.md](references/distribution.md): manifests, compiled assets,
   package contents, installation, upgrade, and uninstall.

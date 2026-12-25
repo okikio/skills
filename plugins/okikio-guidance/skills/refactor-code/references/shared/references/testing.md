@@ -21,7 +21,7 @@ Use:
 Preserve a repository's established runner when it deliberately uses another
 one. For frontend tests owned by Vitest, use the installed version's Browser
 Mode when the contract needs a real browser. Read the focused
-[Vitest reference](https://github.com/okikio/skills/blob/16eb1682f173b6d20372c62172146684357eda70/standard/skills/test-code/references/vitest.md) for version 5
+[Vitest reference](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/test-code/references/vitest.md) for version 5
 configuration, provider ownership, assertions and benchmark migration. Do not
 add another runner or duplicate test implementations merely to satisfy a
 general preference or a second runtime.
@@ -140,7 +140,10 @@ because the final application runs in a browser.
 
 ## Benchmarks
 
-Benchmarks answer performance questions; tests answer correctness questions. Keep them separate.
+Benchmarks answer performance questions; tests answer correctness questions. Keep
+them in separate files. A test of the measured operation belongs in the test
+suite, and a benchmark file has no assertion and no check mode. See
+[give the file one job](benchmarks.md#give-the-file-one-job-measure).
 
 Use the selected benchmark harness with representative inputs. Mitata remains
 the default for this collection's portable TypeScript library work. Use

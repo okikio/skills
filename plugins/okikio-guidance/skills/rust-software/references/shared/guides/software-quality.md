@@ -4,7 +4,7 @@ The [engineering contract](../handbook/start/required.md) states the shared
 requirements. Installed root instructions already include it. Use this guide
 for decision-specific detail, rather than as a second mandatory startup read.
 
-A code review includes its comments and docs. A benchmark must still be correct.
+A code review includes its comments and docs. A benchmark still needs a test of the operation it measures.
 An auth change needs meaningful names and import-safe ownership. These duties
 apply directly; selecting a separate documentation or testing skill is not what
 makes them apply. They hold in every repository that

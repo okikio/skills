@@ -18,9 +18,56 @@ Then define the metric needed to evaluate that claim: throughput, latency distri
 
 Do not optimize an unnamed “fast path.” Name what work is expensive and why it matters.
 
+## Give the file one job: measure
+
+A benchmark measures. A test checks results. Put each in its own file:
+
+| Question | File |
+| --- | --- |
+| Does the operation return the right rows? | `rows.test.ts` |
+| How long does it take for 100,000 rows? | `rows.bench.ts` |
+
+So a `*.bench.ts` file has:
+
+- no assertion and no comparison with an expected result;
+- no `--check`, dry run or other second mode. Running it measures;
+- no place in the type check, the test command or a pull request gate, unless a
+  named owner has a stable budget to protect.
+
+If the benchmark breaks, it fails when a person runs it. That is enough,
+because no other work depends on it.
+
+Correct output still matters. A faster function that returns the wrong rows is
+a defect. Find the test that covers the measured operation and its input. If
+no test covers it, write that test in the test suite, where it runs for every
+change. Run the tests before you report a speed. Two implementations are only
+comparable when tests show that both do the same work.
+
+A benchmark may let an error stop it. With Mitata, use `run({ throw: true })`:
+without it, a benchmark that throws is one line in the report and the command
+succeeds.
+
+Do not hide a measurement in a test either. A test that repeats the same call
+for load, inserts many rows only to be slow, or changes its size with an
+environment variable is a benchmark in the wrong file. Move it.
+
+## Avoid numbers that are wrong without a warning
+
+Mitata 1.0.34 behaves as follows. Check the installed version before you rely on it.
+
+| Mistake | Result |
+| --- | --- |
+| The function returns a thenable, such as a query builder, and not a `Promise` | Mitata does not wait. It reports the time to build the query. Use an `async` function |
+| `.gc("inner")` on a fast function | A full collection before each call also cools the code. A 15 µs call can read as 415 µs |
+| A tail percentile of a slow function | Sampling stops after 12 calls or 0.64 seconds, whichever is later. For a slow call, p99 is one of the slowest few. Use `measure(fn, { min_samples })` for more |
+| An argument named `concurrency` | Mitata runs that many calls at once. The time is for all of them together |
+| Cleanup after `yield` in a generator | It does not run when the measured function throws. Own resources outside |
+| Two sizes that share one database table | The database can scan all rows for both. Give each size its own data |
+| A fallback inside the operation | The slow path is measured under the name of the fast one. Make the fallback throw |
+
 ## Preserve the work under measurement
 
-Always consume benchmark results with `do_not_optimize()` or the equivalent offered by the selected harness. A benchmark that computes a result no observer needs can be optimized into a different workload than the source suggests.
+Consume the results of synchronous, pure code with `do_not_optimize()` or the equivalent offered by the selected harness. An awaited query cannot be removed and does not need it. A benchmark that computes a result no observer needs can be optimized into a different workload than the source suggests.
 
 Avoid constant folding and loop hoisting. Use generated or parameterized inputs when a literal can be precomputed. Reusing stable fixtures is valid when the real workload reuses data, but make setup versus measured work explicit.
 
@@ -89,9 +136,9 @@ Use equivalent input, runtime, warmup, output requirements, validation, and clea
 
 If an optimization changes semantics, expose the semantic difference and, where practical, benchmark both enabled and disabled modes.
 
-## Benchmark fixtures are implementation evidence
+## Describe the workload
 
-Benchmark workloads can encode important invariants just like tests. Document non-obvious fixture construction, corpus selection, generation seeds, cache state, and expected scaling behavior.
+Document non-obvious fixture construction, corpus selection, generation seeds, cache state, and expected scaling behavior.
 
 Keep large external corpora traceable with source/version/checksum metadata. Do not silently replace a real corpus with a tiny synthetic fixture and preserve the old performance claim.
 
@@ -149,6 +196,8 @@ Keep benchmark data as data. For multiple runs, normalize one row per workload, 
 - different inputs are compared as equivalent;
 - no baseline exists;
 - benchmark numbers are treated as correctness evidence;
+- a benchmark asserts results, or has a `--check` mode that runs only those assertions;
+- a test measures time or repeats a call for load;
 - retained memory is inferred from throughput;
 - performance claim survives after workload or implementation changes but benchmark fixtures are stale;
 - faster code is kept despite a semantic regression that was never measured;

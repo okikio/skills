@@ -476,8 +476,8 @@ complete changed-surface review can include:
   when the change affects lifecycle.
 
 For large-scale data or crawler work, test the representative data shape and
-volume, not only tiny fixtures. Keep benchmark correctness oracles and raw
-samples when the benchmark can influence architecture.
+volume, not only tiny fixtures. Keep correctness oracles in tests, and keep raw
+benchmark samples when they can influence architecture.
 
 Report each check as `passed`, `failed`, `blocked`, or `not applicable`. Do not
 collapse blocked verification into success.
