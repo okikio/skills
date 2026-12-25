@@ -88,7 +88,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 | `short-name` | At most four words in an exported name. One is best. The file and the namespace carry the rest |
 | `exact-name` | No `Manager`, `Helper`, `Utils` or `Processor`, no `I` before an interface, no `res`, `tmp` or `cb` |
 | `name-case` | `camelCase` for values and `PascalCase` for types. `UPPER_CASE` only for a fixed constant |
-| `schema-name` | `RowSchema` and `RowType` for Zod, and no interface that repeats the shape |
+| `schema-name` | `RowSchema`, `RowCodec` and `RowType` for Zod, and no interface that repeats the shape |
 
 ### Layout
 

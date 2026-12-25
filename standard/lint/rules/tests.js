@@ -93,6 +93,10 @@ export const keptResult = {
   create(context) {
     if (!/\.bench\.[cm]?[jt]sx?$/.test(context.filename)) return {};
     let mitata = false;
+    /** Mitata awaits a promise, so a call of an async function of this file is fine. @type {Set<string>} */
+    const promised = new Set();
+    /** @type {Deno.lint.Expression[]} */
+    const dropped = [];
     /** @param {Deno.lint.Node | null | undefined} node */
     function check(node) {
       if (
@@ -104,13 +108,30 @@ export const keptResult = {
           context.sourceCode.getText(node.body),
         )
       ) return;
-      context.report({
-        node: node.body,
-        message:
-          "Mitata drops this result, so V8 can remove the work. Write do_not_optimize(…), or async () => await … for a promise.",
-      });
+      dropped.push(node.body);
     }
     return {
+      FunctionDeclaration({ async, id }) {
+        if (async && id) promised.add(id.name);
+      },
+      VariableDeclarator({ id, init }) {
+        if (
+          id.type === "Identifier" && init && "async" in init && init.async
+        ) promised.add(id.name);
+      },
+      "Program:exit"() {
+        for (const node of dropped) {
+          if (
+            node.type === "CallExpression" &&
+            node.callee.type === "Identifier" && promised.has(node.callee.name)
+          ) continue;
+          context.report({
+            node,
+            message:
+              "Mitata drops this result, so V8 can remove the work. Write do_not_optimize(…), or async () => await … for a promise.",
+          });
+        }
+      },
       ImportDeclaration(node) {
         if (node.source.value === "mitata") mitata = true;
       },

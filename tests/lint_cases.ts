@@ -253,6 +253,14 @@ export const cases: LintCase[] = [
       `import { bench, do_not_optimize } from "mitata";\nbench("get", function* () {\n  yield () => do_not_optimize(index.get(1));\n});\n`,
   },
   {
+    rule: "kept-result",
+    path: "rows.bench.ts",
+    bad:
+      `import { bench } from "mitata";\nbench("sum", () => sum(rows));\nfunction sum(list) {\n  return list.length;\n}\n`,
+    good:
+      `import { bench } from "mitata";\nbench("load", () => load());\nasync function load() {\n  await 1;\n}\n`,
+  },
+  {
     rule: "member-access",
     path: "a.ts",
     bad: `class Queue {\n  public size = 0;\n}\n`,
@@ -429,6 +437,14 @@ export const cases: LintCase[] = [
     bad:
       `import { z } from "zod";\nconst row = z.strictObject({ id: z.string() });\n`,
     good: `import { z } from "zod";\nconst row = z.string().parse(value);\n`,
+  },
+  {
+    rule: "schema-name",
+    path: "a.ts",
+    bad:
+      `import { z } from "zod";\nconst day = z.codec(z.string(), z.date(), rules);\n`,
+    good:
+      `import { z } from "zod";\nconst DayCodec = z.codec(z.string(), z.date(), rules);\n`,
   },
   {
     rule: "schema-name",

@@ -186,6 +186,7 @@ export const schemaName = {
           return;
         }
         const text = context.sourceCode.getText(init);
+        if (id.name.endsWith("Codec") && /^z\.codec\(/.test(text)) return;
         // `.parse(…)` at the end gives a value, not a schema.
         if (schema.test(text) && !/\.(?:safeP|p)arse(?:Async)?\(/.test(text)) {
           context.report({
