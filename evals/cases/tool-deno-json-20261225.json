@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-deno-json-train-20261225",
+      "title": "Remove the second list of versions",
+      "skill": "deno-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A pnpm workspace has npm: and jsr: versions in deno.jsonc imports and other versions in package.json. Deno and Node now load two copies of hono. Clean the configuration.",
+      "expectedSkills": [
+        "deno-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deno-software/references/shared/references/tools/deno-json.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "package.json",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Keeps the dependencies in package.json and the catalog, and removes them from deno.jsonc.",
+        "Leaves in deno.jsonc only what Deno alone reads, such as compiler options, lint and permissions.",
+        "Keeps bare imports in the code.",
+        "Shows that Deno and Node now resolve one version, and that no file changed during the check."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "deno-2-9-10-config-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-deno-json",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Remove the second list of versions: two files that both hold a version agree only until the next update. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-deno-json-valid-seen-20261225",
+      "title": "Give a test its own permissions",
+      "skill": "deno-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "The tests run with deno test -A. One test must read tests/fixtures and connect to a local PostgreSQL. Write the permissions so that a new network call fails.",
+      "expectedSkills": [
+        "deno-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deno-software/references/shared/references/tools/deno-json.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "permissions|-P",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Writes a named permission set and runs the tests with -P=<name>.",
+        "Allows the folder and the host with its port, and not all files or all of the network.",
+        "Adds the variables that the test reads by name.",
+        "Shows that another host is denied."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "deno-2-9-10-config-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-deno-json",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Give a test its own permissions: two files that both hold a version agree only until the next update. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-deno-json-transfer-20261225",
+      "title": "Keep a Deno-only library simple",
+      "skill": "deno-software",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A small library has only deno.json, publishes to JSR and has no package.json. A new helper needs @std/encoding. Add it.",
+      "expectedSkills": [
+        "deno-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deno-software/references/shared/references/tools/deno-json.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "jsr|imports",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Adds the package to imports in deno.json with deno add.",
+        "Does not create package.json, pnpm-workspace.yaml or a catalog.",
+        "Checks if the platform already has the function.",
+        "Runs the check, the tests and a publication dry run."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "deno-2-9-10-config-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-deno-json",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Keep a Deno-only library simple: two files that both hold a version agree only until the next update. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

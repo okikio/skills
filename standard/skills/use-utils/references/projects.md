@@ -24,11 +24,12 @@ The personal [package map](packages.md), [adoption examples](adoption.md),
 For Kaiju work, inspect the corresponding Kaiju source and resolved package.
 Do not translate an import scope and assume the behavior moved with it.
 
-On 2026-12-07, source checks resolved these distinct revisions:
+Source checks resolved these distinct revisions, for the personal suite on 2026-12-25
+and for Kaiju on 2026-12-07:
 
 | Source | Checked commit | Example source manifest |
 | --- | --- | --- |
-| Personal utilities | `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7` | [`@okikio/context` 1.0.0](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/context/package.json) |
+| Personal utilities | `41d097db844e438722d0ae96ca587deddd3ce5dc` | [`@okikio/context` 0.1.4](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/context/package.json) |
 | Kaiju utilities | `f7135abf954c6d75d6feba0514d2a85b75570e11` | [`@kaiju-ind/context` 1.0.4](https://github.com/Kaiju-Ind/Utils/blob/f7135abf954c6d75d6feba0514d2a85b75570e11/packages/context/package.json) |
 
 Both checked Context manifests expose `/state`, but they declare different

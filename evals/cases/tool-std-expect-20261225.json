@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-std-expect-train-20261225",
+      "title": "Compare two dates that differ",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A test says expect(invoice.due).toEqual(Temporal.PlainDate.from(\"2026-03-01\")). It passes, but customers get 2026-04-01. Repair the test and look for others like it.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/shared/references/tools/std-expect.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "toString|String|addEqualityTesters",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Finds that toEqual sees two Temporal values as equal, because they have no own fields.",
+        "Compares the text or adds an equality tester.",
+        "Shows that the repaired test fails with the present code, and then repairs the code if the task allows it.",
+        "Looks for the same comparison in other tests, also inside objects."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "std-expect-1-0-20-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-std-expect",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Compare two dates that differ: some values are always equal for toEqual, so the test passes with a wrong result. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-std-expect-valid-seen-20261225",
+      "title": "Check an error and its cause",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "load() must reject with a NotFoundError that names the file, and with the original error as its cause. The test has expect(load(\"x\")).rejects.toThrow() without await. Write it correctly.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/shared/references/tools/std-expect.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "toThrow|rejects",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Waits for the assertion.",
+        "Checks the class and the part of the message that has the name.",
+        "Checks the cause separately, because toEqual on errors compares only the message.",
+        "Shows that the test fails when load returns a value."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "std-expect-1-0-20-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-std-expect",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Check an error and its cause: some values are always equal for toEqual, so the test passes with a wrong result. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-std-expect-transfer-20261225",
+      "title": "Use the assertions that a project has",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A Node library uses node:assert/strict in 200 tests. Add a test that compares two objects with a Map and a Date in them.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/shared/references/tools/std-expect.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "assert",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses assert.deepStrictEqual and adds no package.",
+        "Checks that it can fail, with a different date.",
+        "Follows the names and the structure of the other tests.",
+        "Runs only the new file first, and then the suite."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "std-expect-1-0-20-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-std-expect",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Use the assertions that a project has: some values are always equal for toEqual, so the test passes with a wrong result. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

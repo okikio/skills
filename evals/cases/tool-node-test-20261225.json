@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-node-test-train-20261225",
+      "title": "Test a retry without a wait",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Write a test for retry(load, { attempts: 3, delay: 1000 }). It must run with node --test and deno test, and take no real time. The current test sleeps for three seconds.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/shared/references/tools/node-test.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "timers|TestClock|clock",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses mock timers or an injected clock that work in both runtimes.",
+        "Checks the number of calls and the result, and also the last failure.",
+        "Restores the timers after the test.",
+        "Runs the file in Node and in Deno."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "node-test-26-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-node-test",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Test a retry without a wait: a test that a runtime skips looks the same as a test that passed. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-node-test-valid-seen-20261225",
+      "title": "Clean up when a test fails",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A test opens a server on port 8080 and a temporary folder, and closes both on its last line. After a failure the next file cannot start. Repair the test.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/shared/references/tools/node-test.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "after|await using",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses port 0 and reads the port that the system gives.",
+        "Registers the cleanup when each thing is opened, so that it runs after a failure.",
+        "Waits for the server to close.",
+        "Shows a run with a failure and a good next run."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "node-test-26-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-node-test",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Clean up when a test fails: a test that a runtime skips looks the same as a test that passed. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-node-test-transfer-20261225",
+      "title": "Stay with the runner of the frontend",
+      "skill": "test-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "An Astro project tests its components with Vitest in Chromium. A new component needs a test for its keyboard behavior. A guide in the repository says that backend tests use node:test. Add the test.",
+      "expectedSkills": [
+        "test-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "test-code/references/shared/references/tools/node-test.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "vitest",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses Vitest Browser Mode, because the project has chosen it for components.",
+        "Finds the control by its role and name, and presses real keys.",
+        "Does not add node:test, jsdom or a second config.",
+        "Runs the file and shows that it fails without the behavior."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "node-test-26-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-node-test",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Stay with the runner of the frontend: a test that a runtime skips looks the same as a test that passed. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

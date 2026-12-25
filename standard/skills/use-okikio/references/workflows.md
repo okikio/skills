@@ -2,7 +2,7 @@
 
 Choose the recovery requirement before the library. A display subscription,
 one running operation and a saved workflow have different owners and failure
-modes. The public [okikio/utils source](https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7)
+modes. The public [okikio/utils source](https://github.com/okikio/utils/tree/41d097db844e438722d0ae96ca587deddd3ce5dc)
 provides focused contracts; [adoption](../../use-utils/references/adoption.md)
 explains why source versions alone do not establish installable releases.
 
@@ -71,11 +71,12 @@ fencing or provider idempotency. Follow
 
 ## Sources and freshness
 
-Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
-[Context](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/task/mod.ts),
-[Activity](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/activity/mod.ts), [Workflow](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts),
-[dispatch](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/dispatch.ts),
-[history](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/history.ts), and
-[storage export map](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/package.json).
+Read on 2026-11-26. The links, the package entries and the examples were checked again
+on 2026-12-25 at `41d097db844e438722d0ae96ca587deddd3ce5dc`:
+[Context](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/task/mod.ts),
+[Activity](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/activity/mod.ts), [Workflow](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/mod.ts),
+[dispatch](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/dispatch.ts),
+[history](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/history.ts), and
+[storage export map](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/storage/package.json).
 See [Observables](observables.md) for that standalone library's versioned
 subscription and operator contract.

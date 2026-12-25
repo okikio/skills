@@ -12,7 +12,7 @@
         "build-devtools"
       ],
       "requiredReferences": [
-        "build-devtools/references/mise-aube.md"
+        "build-devtools/references/shared/references/tools/mise.md"
       ],
       "assertions": [
         {
@@ -61,7 +61,7 @@
         "build-devtools"
       ],
       "requiredReferences": [
-        "build-devtools/references/mise-aube.md"
+        "build-devtools/references/shared/references/tools/mise-tasks.md"
       ],
       "assertions": [
         {
@@ -110,7 +110,7 @@
         "build-devtools"
       ],
       "requiredReferences": [
-        "build-devtools/references/mise-aube.md"
+        "build-devtools/references/shared/references/tools/mise.md"
       ],
       "assertions": [
         {

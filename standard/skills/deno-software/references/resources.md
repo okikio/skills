@@ -6,6 +6,8 @@ Historical entrypoints are retained in Git.
 
 | Resource | When to use it |
 | --- | --- |
+| [tools/deno-json.md](../../../references/tools/deno-json.md) | Add or change a field of `deno.json` or `deno.jsonc`. |
+| [tools/std.md](../../../references/tools/std.md) | Find the `@std` package for a small helper. |
 | [assets/icon.svg](../assets/icon.svg) | Render the skill's supplied interface icon; it is not implementation guidance. |
 | [deno.json](../deno.json) | Resolve dependencies and strict types when checking the Deno examples. |
 | [evals/cases.json](../evals/cases.json) | Evaluate skill behavior against the preserved scenarios; do not rewrite cases to match an answer. |

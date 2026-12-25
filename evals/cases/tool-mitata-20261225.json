@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-mitata-train-20261225",
+      "title": "Correct a time that is too good",
+      "skill": "benchmark-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "bench(\"lookup\", () => index.get(key)) prints 0.4 ns, and a pull request says that the new index is 50 times faster. Find out if that is true and repair the benchmark.",
+      "expectedSkills": [
+        "benchmark-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "benchmark-code/references/shared/references/tools/mitata.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "do_not_optimize",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Sees that the engine removed the call, because Mitata drops the returned value.",
+        "Uses do_not_optimize and gives the key through a generator argument.",
+        "Compares both versions again in one run, with sizes that users have.",
+        "Corrects the claim in the pull request, also when the result is worse."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mitata-1-0-34-page-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mitata",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Correct a time that is too good: a benchmark can print a precise time for work that never ran. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-mitata-valid-seen-20261225",
+      "title": "Remove the second job of a benchmark",
+      "skill": "benchmark-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "search.bench.ts checks its rows with an assertion, has a --check argument that CI runs, and reads its size from an environment variable. Make it a benchmark.",
+      "expectedSkills": [
+        "benchmark-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "benchmark-code/references/shared/references/tools/mitata.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "test",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Moves the check to a test of the same operation, unless one exists.",
+        "Removes the argument, the assertion and the CI task.",
+        "Uses .args or .range for the sizes.",
+        "Ends with run({ throw: true }), and does not type check the file in CI."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mitata-1-0-34-page-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mitata",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Remove the second job of a benchmark: a benchmark can print a precise time for work that never ran. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-mitata-transfer-20261225",
+      "title": "Measure a query in the harness that exists",
+      "skill": "benchmark-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A frontend package measures with vitest bench. Add a measurement for a function that sorts 10,000 rows, and compare it with the present one.",
+      "expectedSkills": [
+        "benchmark-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "benchmark-code/references/shared/references/tools/mitata.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "vitest|harness",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses vitest bench and adds no Mitata.",
+        "Makes the input outside the measured function, and does not sort an array that is already sorted.",
+        "Has a test which shows that both functions give the same order.",
+        "Reports the machine, the runtime and the spread, and not only a factor."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mitata-1-0-34-page-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mitata",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Measure a query in the harness that exists: a benchmark can print a precise time for work that never ran. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

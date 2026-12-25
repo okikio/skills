@@ -1728,7 +1728,7 @@
       "status": "normative",
       "role": "Short selection model and decision ownership for the requested integration.",
       "verifiedDate": "2026-12-25",
-      "sha256": "5828ddae1a296b1fdb7e35d4f2c31e520e413d8fd90b6d2304b9978e48fbbee5"
+      "sha256": "8b8ec77bdb219d10a2991de87eda5ce624027e6855d81cbdd4c9661da48efe50"
     },
     {
       "id": "guide-applying-standards",
@@ -2504,6 +2504,105 @@
       "kind": "codebase",
       "role": "Rules, repairs and cases of @okikio/engineering-lint 0.2.0 for Deno lint, Oxlint and repository files",
       "notes": "Each rule has a wrong and a right case that ran in Deno 2.9.10 and Oxlint 1.98.0 before and after its repair."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "mise-2026-12-17-20261225",
+      "artifact": "https://github.com/jdx/mise/tree/main/docs",
+      "kind": "codebase",
+      "role": "Configuration, tools, lock, environment and CI documentation of Mise 2026.12.17",
+      "notes": "The commands and the order of the environment values ran on Linux x64."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "mise-tasks-2026-12-17-20261225",
+      "artifact": "https://github.com/jdx/mise/tree/main/docs/tasks",
+      "kind": "codebase",
+      "role": "Task documentation of Mise 2026.12.17",
+      "notes": "File tasks, usage, workspace selection, the cache and --affected ran on Linux x64."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "package-json-probe-20261225",
+      "artifact": "https://nodejs.org/api/packages.html",
+      "kind": "codebase",
+      "role": "Package entry points, conditions and imports",
+      "notes": "Exports, imports and packing ran in Node 26.15.1, Deno 2.9.10, Bun 1.4.5 and pnpm 12.30.1."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "pnpm-12-30-1-20261225",
+      "artifact": "https://pnpm.io/pnpm-workspace_yaml",
+      "kind": "codebase",
+      "role": "Workspace settings, catalogs and supply chain policy of pnpm 12",
+      "notes": "add, update, publish and the catalog modes ran with pnpm 12.30.1."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "tsdown-0-23-12-20261225",
+      "artifact": "https://github.com/rolldown/tsdown",
+      "kind": "codebase",
+      "role": "Options, dependency rules, exports and types of tsdown 0.23.12",
+      "notes": "A package, a service and a worker were built and started from an empty folder."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "deno-2-9-10-config-20261225",
+      "artifact": "https://docs.deno.com/runtime/fundamentals/configuration/",
+      "kind": "codebase",
+      "role": "Configuration of Deno 2.9.10",
+      "notes": "Permission sets, catalogs, the type check and tasks ran in a pnpm workspace."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "denoland-std-20261225",
+      "artifact": "https://github.com/denoland/std",
+      "kind": "codebase",
+      "role": "Packages, exports and runtime support of @std",
+      "notes": "Each stable package was imported in Deno 2.9.10, Node 26.15.1 and Bun 1.4.5."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "node-test-26-20261225",
+      "artifact": "https://nodejs.org/api/test.html",
+      "kind": "codebase",
+      "role": "Test runner documentation of Node 26",
+      "notes": "Hooks, mocks, timers, snapshots and concurrency ran in Node 26.15.1, Deno 2.9.10 and Bun 1.4.5."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "std-expect-1-0-20-20261225",
+      "artifact": "https://github.com/denoland/std/tree/main/expect",
+      "kind": "codebase",
+      "role": "Matchers and equality of @std/expect 1.0.20",
+      "notes": "Each value type in the page was compared in Deno 2.9.10 and Node 26.15.1."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "mitata-1-0-34-page-20261225",
+      "artifact": "https://github.com/evanwashere/mitata/tree/8a956d3facd42dbb32c9820852451f34d1c40b44",
+      "kind": "codebase",
+      "role": "Runner, generator, arguments and statistics of Mitata 1.0.34",
+      "notes": "Each mistake in the page was run in Node 26.15.1 and Deno 2.9.10."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "okikio-utils-npm-20261225",
+      "artifact": "https://github.com/okikio/utils/tree/41d097db844e438722d0ae96ca587deddd3ce5dc",
+      "kind": "codebase",
+      "role": "Public packages of okikio/utils at the versions on npm",
+      "notes": "The examples ran from npm in Node 26.15.1, Deno 2.9.10 and Bun 1.4.5."
     }
   ]
 }

@@ -13,7 +13,7 @@ clients, gateways and documentation need shared method, path and schema facts.
 | Runtime | Live requests and owned resource lifetimes | Ownership of injected clients |
 | Host | Listener, environment, credentials and shutdown | Business acceptance from transport success |
 
-Use the public [source export map](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/package.json), then the
+Use the public [source export map](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/server/package.json), then the
 consumer's resolved version. `service.compile(implementation)` builds the
 executable graph; `service.compileDefinition(definition)` prepares a graph
 without handlers for client/gateway/documentation work. Both are exported.
@@ -110,7 +110,7 @@ placement have different contracts.
 ## Treat queries and effects according to their guarantees
 
 `query.define()` checks the caller's allowed fields, operators, sorting and
-pagination. The [PostgreSQL adapter](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/query/postgres.ts) exports
+pagination. The [PostgreSQL adapter](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/query/postgres.ts) exports
 `compile` and `compilePage`; it produces SQL and parameters and never executes
 them. The application owns execution, transactions, tenant policy, cursor scope
 and counts. Reject unsupported query features before touching storage.
@@ -133,11 +133,12 @@ adapter for transaction claims. Route detailed API work to
 
 ## Sources and freshness
 
-Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
-[service](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/mod.ts),
-[compilation](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/compile.ts),
-[HTTP responses](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/http/response/mod.ts),
-[resources](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/capability/resource/mod.ts),
-[queries](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/query/postgres.ts), and
-[effects](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/capability/effect/mod.ts).
+Read on 2026-11-26. The links, the package entries and the examples were checked again
+on 2026-12-25 at `41d097db844e438722d0ae96ca587deddd3ce5dc`:
+[service](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/server/service/mod.ts),
+[compilation](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/server/service/compile.ts),
+[HTTP responses](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/http/response/mod.ts),
+[resources](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/capability/resource/mod.ts),
+[queries](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/query/postgres.ts), and
+[effects](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/capability/effect/mod.ts).
 See [adoption](adoption.md) for source-versus-release status.

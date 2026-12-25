@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-std-train-20261225",
+      "title": "Replace a folder of helpers",
+      "skill": "deno-software",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A Deno tool has utils/ with its own chunk, slugify, base64, parseArgs, joinPath and a glob walker, 400 lines in all. Replace what can be replaced.",
+      "expectedSkills": [
+        "deno-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deno-software/references/shared/references/tools/std.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "@std",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses the platform first, for example Uint8Array.fromBase64, and then the @std package with that function.",
+        "Declares each package in the manifest and uses bare imports.",
+        "Deletes the old files and changes each caller.",
+        "Compares edge cases such as an empty input and Windows paths with a test."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "denoland-std-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-std",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Replace a folder of helpers: a helper written by hand repeats bugs that the library fixed years ago. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-std-valid-seen-20261225",
+      "title": "Choose a package that Node can run",
+      "skill": "deno-software",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A shared package runs in Deno and in Node 26. It must read a dotenv file and walk a folder. The first version uses @std/fs and @std/dotenv/load and fails in Node with \"Deno is not defined\". Repair it.",
+      "expectedSkills": [
+        "deno-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deno-software/references/shared/references/tools/std.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "node:",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses @std/dotenv parse with a file that the host reads, and not the load entry.",
+        "Walks the folder with node:fs, which both runtimes have.",
+        "Runs the same test in both runtimes.",
+        "Does not add a check for the Deno global in the shared code."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "denoland-std-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-std",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Choose a package that Node can run: a helper written by hand repeats bugs that the library fixed years ago. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-std-transfer-20261225",
+      "title": "Leave a Python project with its library",
+      "skill": "deno-software",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A Python script joins paths with string addition and parses its arguments by hand. The reviewer asks for \"the standard library, as we do with @std\". Improve it.",
+      "expectedSkills": [
+        "deno-software"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "deno-software/references/shared/references/tools/std.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "pathlib|standard library",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses pathlib and argparse from the Python standard library.",
+        "Adds no JavaScript package and no third-party package.",
+        "Keeps the arguments that callers use.",
+        "Runs the script with a path that has a space."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "denoland-std-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-std",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Leave a Python project with its library: a helper written by hand repeats bugs that the library fixed years ago. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

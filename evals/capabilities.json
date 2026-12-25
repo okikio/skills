@@ -2632,7 +2632,7 @@
     {
       "id": "cap-devtools-mise-toolchain",
       "skill": "build-devtools",
-      "reference": "references/mise-aube.md",
+      "reference": "references/shared/references/tools/mise.md",
       "capability": "Mise tool, environment, task, trust, and provenance ownership",
       "ownership": "The developer-tools skill owns repository toolchain and task evidence; Mise may own selected tool versions, environments, and task adapters without displacing manifest, secret, runtime, or CI owners silently.",
       "status": "observed-source",
@@ -2641,12 +2641,8 @@
       ],
       "evalIds": [
         "deep-devtools-mise-config-ownership",
-        "deep-devtools-mise-task-semantics",
         "deep-devtools-mise-lock-provenance",
-        "deep-devtools-aube-existing-lockfile",
-        "deep-devtools-aube-build-jail",
-        "deep-devtools-aube-workspace-deploy",
-        "deep-devtools-mise-aube-owner-loop"
+        "tool-mise-config-valid-seen-20261225"
       ],
       "decisionQuestions": [
         "Which resolved configuration scope owns each tool, environment value, task, backend, trust decision, lock entry, and runtime, and what evidence proves clean-shell and CI parity?"
@@ -2676,9 +2672,6 @@
         "deep-devtools-aube-existing-lockfile",
         "deep-devtools-aube-build-jail",
         "deep-devtools-aube-workspace-deploy",
-        "deep-devtools-mise-config-ownership",
-        "deep-devtools-mise-task-semantics",
-        "deep-devtools-mise-lock-provenance",
         "deep-devtools-mise-aube-owner-loop"
       ],
       "decisionQuestions": [
@@ -2708,9 +2701,6 @@
       ],
       "evalIds": [
         "deep-devtools-mise-aube-owner-loop",
-        "deep-devtools-mise-config-ownership",
-        "deep-devtools-mise-task-semantics",
-        "deep-devtools-mise-lock-provenance",
         "deep-devtools-aube-existing-lockfile",
         "deep-devtools-aube-build-jail",
         "deep-devtools-aube-workspace-deploy"
@@ -15996,6 +15986,326 @@
       ],
       "verification": [
         "Run the lint with its repair, then the formatter, the type check and the tests, and read the diff."
+      ]
+    },
+    {
+      "id": "cap-tool-mise-config",
+      "skill": "build-devtools",
+      "reference": "references/shared/references/tools/mise.md",
+      "capability": "mise.toml, its lock, its environment and CI",
+      "ownership": "build-devtools owns the one Mise config of a repository. The application owns the schema of the values that it reads.",
+      "status": "observed-source",
+      "sourceIds": [
+        "mise-2026-12-17-20261225"
+      ],
+      "evalIds": [
+        "tool-mise-config-train-20261225",
+        "tool-mise-config-valid-seen-20261225",
+        "tool-mise-config-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Which file and which form of a value decides what a command gets on a laptop, in CI and in a deployment?"
+      ],
+      "failureSignatures": [
+        "A plain value in [env] hides the value that a deployment sets.",
+        "CI fails because the lock has one platform."
+      ],
+      "exclusions": [
+        "Do not add Mise to a repository that chose another tool manager, and do not add a mise.toml to each package."
+      ],
+      "verification": [
+        "Run mise config ls, mise ls --current and mise set, install with --locked, and run the CI command on your own machine."
+      ]
+    },
+    {
+      "id": "cap-tool-mise-tasks",
+      "skill": "build-devtools",
+      "reference": "references/shared/references/tools/mise-tasks.md",
+      "capability": "Mise tasks, their arguments, order, inputs and cache",
+      "ownership": "build-devtools owns where a command lives and when it can be skipped. A package owns what its own scripts do.",
+      "status": "observed-source",
+      "sourceIds": [
+        "mise-tasks-2026-12-17-20261225"
+      ],
+      "evalIds": [
+        "tool-mise-tasks-train-20261225",
+        "tool-mise-tasks-valid-seen-20261225",
+        "tool-mise-tasks-transfer-20261225",
+        "deep-devtools-mise-task-semantics"
+      ],
+      "decisionQuestions": [
+        "Where does this command belong, what must run before it, and which inputs change its result?"
+      ],
+      "failureSignatures": [
+        "A test is skipped after a change in a package that it uses.",
+        "A loop calls mise run for each package and stops at the first failure."
+      ],
+      "exclusions": [
+        "Do not give inputs to a task with a side effect, and do not move a package check into a root script."
+      ],
+      "verification": [
+        "Run the task twice, change an input of a dependency, and show that it runs again. Read mise tasks info and mise tasks deps."
+      ]
+    },
+    {
+      "id": "cap-tool-package-json",
+      "skill": "build-devtools",
+      "reference": "references/shared/references/tools/package-json.md",
+      "capability": "package.json: identity, exports, imports, dependencies, scripts and publication",
+      "ownership": "build-devtools owns the fields. The package owner decides what is public.",
+      "status": "observed-source",
+      "sourceIds": [
+        "package-json-probe-20261225"
+      ],
+      "evalIds": [
+        "tool-package-json-train-20261225",
+        "tool-package-json-valid-seen-20261225",
+        "tool-package-json-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Which program reads this field, and what breaks for a consumer when it changes?"
+      ],
+      "failureSignatures": [
+        "A test in the workspace passes and an installed package has a missing file.",
+        "A script names one test file and the next file never runs."
+      ],
+      "exclusions": [
+        "Do not export every file, and do not rewrite the module format of a published package without a decision."
+      ],
+      "verification": [
+        "Pack the package, install the archive in an empty project, and import each export in each runtime that the package names."
+      ]
+    },
+    {
+      "id": "cap-tool-pnpm-workspace",
+      "skill": "build-devtools",
+      "reference": "references/shared/references/tools/pnpm.md",
+      "capability": "pnpm workspaces, catalogs and install policy",
+      "ownership": "build-devtools owns the versions and the install policy of the workspace. Each package owns which packages it needs.",
+      "status": "observed-source",
+      "sourceIds": [
+        "pnpm-12-30-1-20261225"
+      ],
+      "evalIds": [
+        "tool-pnpm-workspace-train-20261225",
+        "tool-pnpm-workspace-valid-seen-20261225",
+        "tool-pnpm-workspace-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Which file has this version, and does an install have the right to change it?"
+      ],
+      "failureSignatures": [
+        "One package has its own version beside the catalog.",
+        "An override stays after the package that needed it was updated."
+      ],
+      "exclusions": [
+        "Do not change the package manager of a project, and do not turn off the release age for all packages."
+      ],
+      "verification": [
+        "Install with --frozen-lockfile, list the versions with pnpm why, and look at the packed manifest."
+      ]
+    },
+    {
+      "id": "cap-tool-tsdown",
+      "skill": "build-devtools",
+      "reference": "references/shared/references/tools/tsdown.md",
+      "capability": "tsdown builds for packages, services and workers",
+      "ownership": "build-devtools owns the build config. The package owner owns the public entries.",
+      "status": "observed-source",
+      "sourceIds": [
+        "tsdown-0-23-12-20261225"
+      ],
+      "evalIds": [
+        "tool-tsdown-train-20261225",
+        "tool-tsdown-valid-seen-20261225",
+        "tool-tsdown-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Who starts this code, and does that program need a build at all?"
+      ],
+      "failureSignatures": [
+        "A service starts in the workspace and fails in its image with a missing package.",
+        "A worker thread is not in the output."
+      ],
+      "exclusions": [
+        "Do not add a build for code that Deno or Node runs from source."
+      ],
+      "verification": [
+        "Copy the output to an empty folder and start it, or pack the library and import it in an empty project."
+      ]
+    },
+    {
+      "id": "cap-tool-deno-json",
+      "skill": "deno-software",
+      "reference": "references/shared/references/tools/deno-json.md",
+      "capability": "deno.jsonc in a workspace that also has package.json",
+      "ownership": "deno-software owns the settings of the Deno tools. package.json owns names, versions and dependencies.",
+      "status": "observed-source",
+      "sourceIds": [
+        "deno-2-9-10-config-20261225"
+      ],
+      "evalIds": [
+        "tool-deno-json-train-20261225",
+        "tool-deno-json-valid-seen-20261225",
+        "tool-deno-json-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Does Deno need this field, or does another file already say it?"
+      ],
+      "failureSignatures": [
+        "An import map repeats the dependencies of package.json.",
+        "Deno writes a workspaces field into package.json during a type check."
+      ],
+      "exclusions": [
+        "Do not move a Deno-only project to package.json without a reason."
+      ],
+      "verification": [
+        "Run deno check, deno lint and the tests with the named permission sets, and look at git status after them."
+      ]
+    },
+    {
+      "id": "cap-tool-std",
+      "skill": "deno-software",
+      "reference": "references/shared/references/tools/std.md",
+      "capability": "The Deno standard library and where it runs",
+      "ownership": "deno-software owns which @std package fits a need. A project utility owns lifetimes and policies.",
+      "status": "observed-source",
+      "sourceIds": [
+        "denoland-std-20261225"
+      ],
+      "evalIds": [
+        "tool-std-train-20261225",
+        "tool-std-valid-seen-20261225",
+        "tool-std-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Does the platform, the project or @std already have this helper, and does it run where the code runs?"
+      ],
+      "failureSignatures": [
+        "A helper for globs or paths is written again.",
+        "Code for Node imports a package that needs the Deno global."
+      ],
+      "exclusions": [
+        "Do not add @std to a project that has the same function already."
+      ],
+      "verification": [
+        "Import the package in each runtime that the code names, and call it once with real input."
+      ]
+    },
+    {
+      "id": "cap-tool-node-test",
+      "skill": "test-code",
+      "reference": "references/shared/references/tools/node-test.md",
+      "capability": "node:test in Deno, Node and Bun",
+      "ownership": "test-code owns the shape of a test and its command. The runtime decides which parts of node:test exist.",
+      "status": "observed-source",
+      "sourceIds": [
+        "node-test-26-20261225"
+      ],
+      "evalIds": [
+        "tool-node-test-train-20261225",
+        "tool-node-test-valid-seen-20261225",
+        "tool-node-test-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Which runtimes must run this file, and does each one have the part of node:test that it uses?"
+      ],
+      "failureSignatures": [
+        "A test.only stays, and the other tests are skipped with a green result.",
+        "A test sleeps for real time and fails on a slow machine."
+      ],
+      "exclusions": [
+        "Do not replace Vitest in a project that uses it, and do not wrap node:test in a helper package."
+      ],
+      "verification": [
+        "Run the file in each runtime, make the tested code wrong once, and see the test fail."
+      ]
+    },
+    {
+      "id": "cap-tool-std-expect",
+      "skill": "test-code",
+      "reference": "references/shared/references/tools/std-expect.md",
+      "capability": "What @std/expect compares, and what it does not",
+      "ownership": "test-code owns the choice of the assertion.",
+      "status": "observed-source",
+      "sourceIds": [
+        "std-expect-1-0-20-20261225"
+      ],
+      "evalIds": [
+        "tool-std-expect-train-20261225",
+        "tool-std-expect-valid-seen-20261225",
+        "tool-std-expect-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Can this assertion fail for the values that the code returns?"
+      ],
+      "failureSignatures": [
+        "toEqual passes for two different Temporal values.",
+        "An assertion on a promise has no await and never fails."
+      ],
+      "exclusions": [
+        "Do not add another assertion library beside the one in the project."
+      ],
+      "verification": [
+        "Put a wrong value in the code or in the expected result, and see the assertion fail."
+      ]
+    },
+    {
+      "id": "cap-tool-mitata",
+      "skill": "benchmark-code",
+      "reference": "references/shared/references/tools/mitata.md",
+      "capability": "Mitata files, options and wrong numbers",
+      "ownership": "benchmark-code owns how a benchmark is written and read. A test owns the correct result.",
+      "status": "observed-source",
+      "sourceIds": [
+        "mitata-1-0-34-page-20261225"
+      ],
+      "evalIds": [
+        "tool-mitata-train-20261225",
+        "tool-mitata-valid-seen-20261225",
+        "tool-mitata-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Did the measured function do the work, and only the work?"
+      ],
+      "failureSignatures": [
+        "A time below one nanosecond is reported as a result.",
+        "A benchmark has assertions, a --check flag or a task in CI."
+      ],
+      "exclusions": [
+        "Do not add Mitata to a project that measures with Vitest or another harness."
+      ],
+      "verification": [
+        "Run the file three times, change the size of the input, and see that the time follows it."
+      ]
+    },
+    {
+      "id": "cap-tool-okikio-utils",
+      "skill": "use-utils",
+      "reference": "references/shared/references/tools/okikio-utils.md",
+      "capability": "The call in @okikio/utils for each common need",
+      "ownership": "use-utils owns the choice between the platform, @std and the project suite. The application owns its policy.",
+      "status": "observed-source",
+      "sourceIds": [
+        "okikio-utils-npm-20261225"
+      ],
+      "evalIds": [
+        "tool-okikio-utils-train-20261225",
+        "tool-okikio-utils-valid-seen-20261225",
+        "tool-okikio-utils-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Which package already owns this behavior, and what must the caller give it: a signal, a limit, a clock?"
+      ],
+      "failureSignatures": [
+        "A retry loop, a sleep or a semaphore is written again.",
+        "npm installed 0.0.0 on an old Node and the import fails."
+      ],
+      "exclusions": [
+        "Do not use this suite for Kaiju work, and do not add it for one line that the platform has."
+      ],
+      "verification": [
+        "Import the entry from the installed version, run the success and the cancel path, and look at the versions in the lockfile."
       ]
     }
   ]

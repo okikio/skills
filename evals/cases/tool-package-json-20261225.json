@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-package-json-train-20261225",
+      "title": "Add an export that works after publication",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "We have packages/money with exports { \".\": \"./src/mod.ts\" } and publish it from dist. Add a public entry ./format, and make sure that Node, Deno and a bundler can use it after publication.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/package-json.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "exports",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Adds the source path for the workspace and the built path for the archive, with types before the default.",
+        "Does not add a wildcard that makes private files public.",
+        "Packs the package and imports both entries from an empty project.",
+        "Raises the version according to the change, or says who does."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "package-json-probe-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-package-json",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Add an export that works after publication: each field is a promise to a program that nobody in the team starts by hand. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-package-json-valid-seen-20261225",
+      "title": "Replace long relative imports",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A package has imports such as ../../../db/client.ts in forty files, and its tests run in Deno, Node and Bun. The team adds paths to tsconfig.json, and Node fails at runtime. Fix it.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/package-json.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "#|imports",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses the imports field of package.json and removes the paths from tsconfig.json.",
+        "Knows that Bun 1.4.5 needs a named mapping such as #src/* and not #/*.",
+        "Runs the import in each of the three runtimes.",
+        "Does not add a build only to rewrite the imports."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "package-json-probe-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-package-json",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Replace long relative imports: each field is a promise to a program that nobody in the team starts by hand. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-package-json-transfer-20261225",
+      "title": "Leave an application manifest small",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A command-line program in a monorepo is never published. Its package.json has main, module, types, files, sideEffects, a postinstall script and a dependency on every tool of the repository. Clean it.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/package-json.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "private",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Keeps private, the type, the dependencies that the code imports, and the scripts that people run.",
+        "Checks who reads each field before it removes the field.",
+        "Moves the shared tools to the root, or shows that they are already there.",
+        "Runs the program and its tests after the change."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "package-json-probe-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-package-json",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Leave an application manifest small: each field is a promise to a program that nobody in the team starts by hand. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

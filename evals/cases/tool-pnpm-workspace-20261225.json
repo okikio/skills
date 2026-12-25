@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-pnpm-workspace-train-20261225",
+      "title": "Give one package one version",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Zod is 4.3.0 in one package.json, ^4.4.0 in two others and \"latest\" in a fourth. Schemas from one package fail instanceof checks in another. Repair the workspace so that it cannot happen again.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/pnpm.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "catalog:",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Puts one version in the catalog and writes catalog: in the four packages.",
+        "Sets catalogMode to strict, so that the next pnpm add uses the catalog.",
+        "Shows with pnpm why that one version is left.",
+        "Uses workspace:* for the packages of the workspace, and does not put them in the catalog."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pnpm-12-30-1-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-pnpm-workspace",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Give one package one version: two versions of one package compile, and then fail when a value goes from one to the other. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-pnpm-workspace-valid-seen-20261225",
+      "title": "Install a release from this morning",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "pnpm add fails for a fix that a trusted author released two hours ago. A colleague wants to set minimumReleaseAge to 0. Choose the change.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/pnpm.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "minimumReleaseAge",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Keeps the release age for all other packages.",
+        "Excludes only the exact package or version, with a reason, and plans to remove it.",
+        "Uses the setting in pnpm-workspace.yaml and not in .npmrc.",
+        "Checks the new version and the changed lock before the merge."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pnpm-12-30-1-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-pnpm-workspace",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Install a release from this morning: two versions of one package compile, and then fail when a value goes from one to the other. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-pnpm-workspace-transfer-20261225",
+      "title": "Work in a Yarn repository",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A repository uses Yarn 4 with a yarn.lock and its own catalog settings. Add the package p-limit to two workspaces with one shared version.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/pnpm.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "yarn",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses Yarn and its own catalog, after it reads how the repository writes it.",
+        "Creates no pnpm-workspace.yaml and no second lock file.",
+        "Checks if the platform or an installed package already has the helper.",
+        "Installs with the frozen lock and runs the tests of both workspaces."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pnpm-12-30-1-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-pnpm-workspace",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Work in a Yarn repository: two versions of one package compile, and then fail when a value goes from one to the other. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

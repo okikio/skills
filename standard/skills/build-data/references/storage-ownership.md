@@ -245,4 +245,4 @@ Apply migrations to an empty disposable database and upgrade from a representati
 
 ## Sources and freshness
 
-Use the consumer's active deployment, migrations, startup and query paths to establish authority. Public utility storage contracts are available in [`storage`](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/mod.ts); a focused store adapter does not supply an application-wide database policy. Review the selected database or engine's official transaction and recovery documentation at the deployed version. The ownership tables are design criteria, not deployment evidence.
+Use the consumer's active deployment, migrations, startup and query paths to establish authority. Public utility storage contracts are available in [`storage`](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/storage/mod.ts); a focused store adapter does not supply an application-wide database policy. Review the selected database or engine's official transaction and recovery documentation at the deployed version. The ownership tables are design criteria, not deployment evidence.
