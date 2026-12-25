@@ -938,7 +938,7 @@
       "status": "normative",
       "role": "Contextual names, cohesive file responsibilities and native tool workspace owners",
       "verifiedDate": "2026-12-10",
-      "sha256": "646982125c05294a425085e502f740ee00b122410222d01bf16c800dbff0e7c1",
+      "sha256": "fedb71e032f75b5a04d47e83beb0a33cb653baebcb0e97e236c96fbb57c8141e",
       "claimPaths": [
         "guides/naming-and-folder-structure-guide.md",
         "handbook/architecture/files.md"
@@ -1755,7 +1755,7 @@
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
       "verifiedDate": "2026-12-10",
-      "sha256": "129914f866ac0ec45d4ff98e84e28d9b2ef46f27c6da47727b8a4e4085d107aa"
+      "sha256": "cec8abcac89a7030507a8a68db239493fdd757bbcfca668b5cbd5382d6c457b5"
     },
     {
       "id": "guide-engineering-standards",
@@ -1791,7 +1791,7 @@
       "status": "normative",
       "role": "Canonical guide used as policy or conditional detail; portable copies must match exactly.",
       "verifiedDate": "2026-12-10",
-      "sha256": "646982125c05294a425085e502f740ee00b122410222d01bf16c800dbff0e7c1"
+      "sha256": "fedb71e032f75b5a04d47e83beb0a33cb653baebcb0e97e236c96fbb57c8141e"
     },
     {
       "id": "guide-prd-guide",
@@ -2495,6 +2495,15 @@
       "status": "observed-source",
       "role": "Pinned Outtrue rule inventory, project options, and host limitations; verified published plugin with Oxlint 1.98.0.",
       "verifiedDate": "2026-12-15"
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-25",
+      "id": "engineering-lint-20261225",
+      "artifact": "https://github.com/okikio/skills/tree/main/standard/lint",
+      "kind": "codebase",
+      "role": "Rules, repairs and cases of @okikio/engineering-lint 0.2.0 for Deno lint, Oxlint and repository files",
+      "notes": "Each rule has a wrong and a right case that ran in Deno 2.9.10 and Oxlint 1.98.0 before and after its repair."
     }
   ]
 }

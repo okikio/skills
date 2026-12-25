@@ -15968,6 +15968,35 @@
       "verification": [
         "Check exact rule inventory and compatible host using positive and negative fixtures; validate rendered behavior before promoting gate candidates."
       ]
+    },
+    {
+      "id": "cap-style-lints",
+      "skill": "build-devtools",
+      "reference": "references/shared/references/tools/lint.md",
+      "capability": "Style and structure rules that a lint enforces",
+      "ownership": "build-devtools owns which rules a project turns on, how it runs them in one command, and how a finding is answered.",
+      "status": "observed-source",
+      "sourceIds": [
+        "engineering-lint-20261225"
+      ],
+      "evalIds": [
+        "style-lints-train-20261225",
+        "style-lints-valid-seen-20261225",
+        "style-lints-transfer-20261225"
+      ],
+      "decisionQuestions": [
+        "Which rule can prove this demand from syntax, a file name or a manifest, and is there one right repair?"
+      ],
+      "failureSignatures": [
+        "A style rule stays in prose, or a script that starts other programs checks it.",
+        "A finding is silenced with a comment that gives no reason, or a wrong rule is ignored in place of being changed."
+      ],
+      "exclusions": [
+        "Do not turn on the private rules in a project that did not choose them, and do not call a clean lint a review of meaning."
+      ],
+      "verification": [
+        "Run the lint with its repair, then the formatter, the type check and the tests, and read the diff."
+      ]
     }
   ]
 }

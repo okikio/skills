@@ -82,6 +82,13 @@ When a repository has selected Oxc, reuse its parser/linter/formatter/transform 
 
 Do not claim support from the Oxc project family unless the installed package and current repository configuration expose the exact feature needed. Version-sensitive behavior must be checked against current primary documentation and the lockfile.
 
+## Put a style rule in a lint
+
+A rule in a guide is advice, and each agent and each person must remember it. When
+the syntax, a file name or a manifest can prove the rule, use the
+[engineering lints](../../../references/tools/lint.md) in a project that chose this
+style. They repair most findings. Do not write a script that searches the source.
+
 ## Unplugin is an integration mechanism
 
 Unplugin packages provide adapters across build tools. The package name alone does not prove that every host behaves identically.
