@@ -81,10 +81,12 @@ export const taskFile = ({ root: folder, tasks }) =>
     }
     if (
       /\b(?:ba|z)sh\b/.test(head) && steps(text) > 1 &&
-      !/^\s*set -[A-Za-z]*e/m.test(text)
+      !/^\s*set -[A-Za-z]*e/m.test(text) &&
+      // A task that shows every failure keeps them with `|| failed=1` and exits with the result.
+      !(/^\s*set -[A-Za-z]*u/m.test(text) && /\|\|\s*\w+\+?=/.test(text))
     ) {
       add(
-        "Add set -euo pipefail. Without it, the task goes on after a command that failed.",
+        "Add set -euo pipefail, or set -uo pipefail and `|| failed=1` after each command. The task goes on after a failure now.",
       );
     }
     return found;

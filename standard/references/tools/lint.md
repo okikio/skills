@@ -14,6 +14,15 @@ ones it turns on.
 
 ## Turn it on
 
+The package is not on npm. In a pnpm workspace, take it from a reviewed revision.
+Name the same revision as the skills in `mise.toml`:
+
+```yaml
+# pnpm-workspace.yaml
+catalog:
+  "@okikio/engineering-lint": github:okikio/skills#<commit>&path:/standard/lint
+```
+
 Oxlint reads both presets. `strict.json` has rules that need types, so the project
 also needs `oxlint-tsgolint`:
 
@@ -141,7 +150,7 @@ leaves a rule out. The exit code is 1 when something is left.
 | `publish-fields` | `license`, `exports`, `files` and `sideEffects` in a published package |
 | `one-mise-config` | One `mise.toml`, at the root |
 | `tool-version` | No `latest` without `mise.lock` |
-| `task-file` | A shebang, a description, a file that can run, and `set -euo pipefail` when there is more than one command |
+| `task-file` | A shebang, a description, a file that can run, and `set -euo pipefail` when there is more than one command, or `\|\| failed=1` after each one |
 | `task-cache` | `sources` beside `outputs` |
 | `glob` | A pattern in a command, not the name of one test or benchmark |
 | `own-action` | A Mise task in place of an action in `.github/actions/` |
