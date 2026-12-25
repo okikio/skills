@@ -197,6 +197,27 @@ export const blindEqual = {
 /** Hooks and calls that `@std/testing/bdd` and `node:test` spell the same. */
 const shared = new Set(["describe", "it", "test", "beforeEach", "afterEach"]);
 
+/** Report a second assertion library in a test. Two of them compare the same values in two ways.
+ * @type {Deno.lint.Rule} */
+export const stdExpect = {
+  create(context) {
+    if (!/[._]test\.[cm]?[jt]sx?$/.test(context.filename)) return {};
+    return {
+      ImportDeclaration({ source }) {
+        if (
+          !/^(?:(?:jsr:)?@std\/assert|(?:node:)?assert|chai)(?:[@/].*)?$/.test(
+            source.value,
+          )
+        ) return;
+        context.report({
+          node: source,
+          message: "Use expect from @std/expect.",
+        });
+      },
+    };
+  },
+};
+
 /** Write a test with `node:test` and `@std/expect`, so Deno, Node and Bun run the
  * same file.
  * @type {Deno.lint.Rule} */
@@ -226,14 +247,11 @@ export const portableTest = {
                 fixer.replaceText(node.source, `${raw[0]}node:test${raw[0]}`)
               : undefined,
           });
-        } else if (
-          /^(?:(?:jsr:)?@std\/assert|(?:node:)?assert|chai|bun:test|@jest\/globals)(?:[@/].*)?$/
-            .test(value)
-        ) {
+        } else if (value === "bun:test" || value === "@jest/globals") {
           context.report({
             node: node.source,
             message:
-              "Use expect from @std/expect, and describe and it from node:test.",
+              "Import test from node:test, so that every runtime can run it.",
           });
         }
       },

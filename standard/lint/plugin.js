@@ -49,6 +49,7 @@ const plugin = {
     "root-import": fixable(imports.rootImport),
     "schema-name": names.schemaName,
     "short-name": names.shortName,
+    "std-expect": tests.stdExpect,
     "typescript": runtime.typescript,
     "useful-docs": docs.usefulDocs,
   },

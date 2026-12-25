@@ -30,6 +30,7 @@
     "okikio/root-import": "error",
     "okikio/schema-name": "error",
     "okikio/short-name": "error",
+    "okikio/std-expect": "error",
     "okikio/typescript": "error",
     "okikio/useful-docs": "error"
   }
