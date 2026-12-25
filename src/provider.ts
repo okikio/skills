@@ -1,6 +1,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as command from "./command.ts";
+import type { CallResultType } from "./command.ts";
 import type { ModelAdapterType } from "./model.ts";
 import {
   type JudgeRequestType,
@@ -163,7 +164,7 @@ export async function call(
   }
 
   const started = performance.now();
-  let call: command.CallResultType;
+  let call: CallResultType;
   try {
     call = await command.call(executable, args, {
       cwd,

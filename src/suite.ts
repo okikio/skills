@@ -2,7 +2,7 @@ import { z } from "zod";
 import { SkillIdSchema } from "./corpus.ts";
 
 /** Case ids also name result directories. Only one portable component is valid. */
-const caseId = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/);
+const CaseIdSchema = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/);
 
 /** Exact focused case/run matrix; every exported case is included in its report. */
 export const BehavioralSuiteSchema = z.strictObject({
@@ -10,8 +10,8 @@ export const BehavioralSuiteSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   targetSkill: SkillIdSchema,
   companions: z.array(SkillIdSchema),
-  evaluateCases: z.array(caseId).min(1),
-  releaseCases: z.array(caseId),
+  evaluateCases: z.array(CaseIdSchema).min(1),
+  releaseCases: z.array(CaseIdSchema),
   seeds: z.array(z.number().int()).min(3),
 }).superRefine((value, context) => {
   for (

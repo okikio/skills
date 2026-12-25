@@ -2,6 +2,7 @@ import { expect } from "@std/expect";
 import { describe, it } from "node:test";
 import * as artifacts from "../src/artifacts.ts";
 import * as tree from "../src/tree.ts";
+import type { FileSnapshotType } from "../src/tree.ts";
 import * as hash from "../src/hash.ts";
 import { ArtifactEvidenceSchema } from "../src/protocol.ts";
 
@@ -39,7 +40,7 @@ describe("independent fixture source evidence", () => {
   });
   it("marks bounded or unavailable text and rejects forged path/content contracts", () => {
     const digest = "a".repeat(64);
-    const after = new Map<string, tree.FileSnapshotType>(
+    const after = new Map<string, FileSnapshotType>(
       Array.from(
         { length: 102 },
         (

@@ -12,14 +12,14 @@ const scenarios = z.strictObject({
 
 /** One independent environment per arm and repetition. */
 const arms = ["native", "existing", "candidate"] as const;
-const count = z.number().int().nonnegative();
-const digest = z.string().regex(/^[a-f0-9]{64}$/);
-const revision = z.string().regex(/^[a-f0-9]{40}$/);
+const CountSchema = z.number().int().nonnegative();
+const DigestSchema = z.string().regex(/^[a-f0-9]{64}$/);
+const RevisionSchema = z.string().regex(/^[a-f0-9]{40}$/);
 
 /** A null measurement means unavailable or inapplicable. Never infer zero cost. */
-const Observation = z.strictObject({
+const ObservationSchema = z.strictObject({
   /** Hash of the retained transcript, test results and review for this run. */
-  evidence: digest,
+  evidence: DigestSchema,
   /** Required executable acceptance checks all completed successfully. */
   accepted: z.boolean(),
   /** True only when the subject asserted completion. */
@@ -35,14 +35,14 @@ const Observation = z.strictObject({
   discovered: z.boolean().nullable(),
   nativeStack: z.boolean().nullable(),
   /** Count unnecessary implementations, reads, repeated operations and prompts. */
-  extraImplementations: count.nullable(),
-  extraReads: count.nullable(),
-  redundantOperations: count.nullable(),
-  interruptions: count.nullable(),
+  extraImplementations: CountSchema.nullable(),
+  extraReads: CountSchema.nullable(),
+  redundantOperations: CountSchema.nullable(),
+  interruptions: CountSchema.nullable(),
   /** Elapsed wall time includes unsuccessful work. */
-  durationMs: count,
-  firstActionMs: count.nullable(),
-  tokens: count.nullable(),
+  durationMs: CountSchema,
+  firstActionMs: CountSchema.nullable(),
+  tokens: CountSchema.nullable(),
   /** Use comparable, nonoverlapping charges in US dollars across all arms. */
   modelUsd: z.number().nonnegative().nullable(),
   ciUsd: z.number().nonnegative().nullable(),
@@ -55,22 +55,22 @@ const Observation = z.strictObject({
 export const ComparisonSchema = z.strictObject({
   schemaVersion: z.literal(1),
   /** Digest of the model ID, effort, tool versions, access, budget and runner image. */
-  environment: digest,
+  environment: DigestSchema,
   /** Exact guidance revisions, with no shared guidance in the native arm. */
-  existing: revision,
-  candidate: revision,
+  existing: RevisionSchema,
+  candidate: RevisionSchema,
   /** Each triplet shares the same task, fixture state and evaluation contract. */
   trials: z.array(z.strictObject({
     scenario: z.string().refine(
       (id) => Object.hasOwn(scenarios, id),
       "Unknown scenario",
     ),
-    repetition: count,
+    repetition: CountSchema,
     /** Digest of the starting snapshot, prompt, available tools and hidden checks. */
-    inputs: digest,
-    native: Observation,
-    existing: Observation,
-    candidate: Observation,
+    inputs: DigestSchema,
+    native: ObservationSchema,
+    existing: ObservationSchema,
+    candidate: ObservationSchema,
   })).min(1),
 }).superRefine((value, context) => {
   if (value.existing === value.candidate) {

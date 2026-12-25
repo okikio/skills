@@ -12,6 +12,7 @@ import { walkFiles } from "../src/files.ts";
 import * as hash from "../src/hash.ts";
 import { EvalResultSchema } from "../src/evaluation.ts";
 import * as report from "../src/report.ts";
+import type { ReportCaseType } from "../src/report.ts";
 import * as rolloutResources from "../src/rollout_resources.ts";
 import * as tree from "../src/tree.ts";
 import { verifyWorkspace } from "../src/workspace.ts";
@@ -97,7 +98,7 @@ if (
   );
 }
 
-const cases = new Map<string, report.ReportCaseType>();
+const cases = new Map<string, ReportCaseType>();
 for (let index = 0; index < workspaces.length; index++) {
   const workspace = workspaces[index]!;
   const workspaceRoot = dirname(manifestPaths[index]!);

@@ -2,10 +2,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { strictOptions } from "../src/args.ts";
 import * as documentation from "../src/documentation.ts";
+import { LayoutSchema } from "../src/documentation.ts";
 
 /** Validate the selected artifact layout before reading any guidance directory. */
 const selected = strictOptions(["layout"]);
-const layout = documentation.LayoutSchema.parse(
+const layout = LayoutSchema.parse(
   selected.layout ?? "collection",
 );
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");

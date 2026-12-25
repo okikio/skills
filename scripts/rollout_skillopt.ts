@@ -15,9 +15,7 @@ function integerArgument(name: string, fallback: number): number {
   const raw = stringArgument(name);
   if (raw === undefined) return fallback;
   const value = Number(raw);
-  if (!Number.isInteger(value)) {
-    throw new Error(`--${name} must be an integer`);
-  }
+  if (!Number.isInteger(value)) throw new Error(`--${name} must be an integer`);
   return value;
 }
 
@@ -38,9 +36,7 @@ if (isAbsolute(relation) || relation.startsWith("..")) {
 }
 const workspaceRoot = dirname(manifestPath);
 const verified = await verifyWorkspace(manifestPath);
-if (verified.failures.length > 0) {
-  throw new Error(verified.failures.join("\n"));
-}
+if (verified.failures.length > 0) throw new Error(verified.failures.join("\n"));
 const workspace = verified.workspace;
 const caseRecord = workspace.cases.find((record) => record.id === caseId);
 if (!caseRecord) throw new Error(`Unknown workspace case: ${caseId}`);
