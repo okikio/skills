@@ -42,7 +42,7 @@ verify_consumer() (
   mkdir "$fixture/lint"
   cd "$fixture/lint"
   echo '{"private":true,"type":"module"}' > package.json
-  npm install --offline --ignore-scripts --no-audit --no-fund "../$archive"
+  npm install --prefer-offline --ignore-scripts --no-audit --no-fund "../$archive"
   echo '{"lint":{"plugins":["./node_modules/@okikio/engineering-lint/plugin.js"]}}' > deno.json
   echo '{"extends":["./node_modules/@okikio/engineering-lint/oxlint.json"]}' > .oxlintrc.json
   cases() {
