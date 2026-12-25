@@ -4,7 +4,7 @@ Select the existing application's owners first. Standalone libraries can add a
 specific capability, such as SPARQL serialization or Observable composition.
 The public [okikio/utils source](https://github.com/okikio/utils/tree/41d097db844e438722d0ae96ca587deddd3ce5dc)
 provides a separate set of service, HTTP, query, schema and resource contracts.
-Use [use-utils](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/use-utils/SKILL.md) for its source-versus-release checks.
+Use [use-utils](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/use-utils/SKILL.md) for its source-versus-release checks.
 
 ## Match the need to the current owner
 
@@ -30,7 +30,7 @@ establish authentication-provider or session behavior.
 
 Keep import-safe endpoint definitions separate from implementation binding,
 graph compilation, live service creation and the host listener. Use
-[the complete service example](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/use-utils/references/services.md) when that
+[the complete service example](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/use-utils/references/services.md) when that
 model fits. A plain Fetch route does not require a compiled graph.
 
 Current endpoint slots are lower-case, including `param`, `query`, `header`,
@@ -64,8 +64,8 @@ provider clients, listeners and shutdown.
 Verify valid and rejected requests, undeclared handler results, wrong-tenant
 access, cancelled/failed streaming responses and repeated resource borrowing.
 Use the actual adapter for database and deployment claims. Follow
-[build-apis](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-apis/SKILL.md), [build-data](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-data/SKILL.md)
-and [build-auth](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-auth/SKILL.md) for the corresponding behavior.
+[build-apis](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/build-apis/SKILL.md), [build-data](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/build-data/SKILL.md)
+and [build-auth](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/build-auth/SKILL.md) for the corresponding behavior.
 
 ## Sources and freshness
 

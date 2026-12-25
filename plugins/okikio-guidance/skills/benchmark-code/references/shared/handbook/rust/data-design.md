@@ -2,7 +2,7 @@
 
 Use this for Rust data structures, ASTs, batches, shared strings, pools and arenas.
 Read the [shared guide](../../guides/rust/data-oriented-design.md) and
-[Rust procedure](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/rust-software/references/data-oriented-design.md).
+[Rust procedure](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/rust-software/references/data-oriented-design.md).
 Keep the work in the [active task record](../agents/task-record.md) and follow the research/experiment loop.
 
 ## 1. Define the customer cost and exact work
@@ -14,7 +14,7 @@ input families, sizes, skew, configured limits and simultaneous requests.
 Map each phase to fields read/written, traversal order, repetitions, mutation,
 allocation, retained output and release. Check whether removing work or changing
 the algorithm would help before choosing a different container.
-Use the [layout record](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/rust-software/assets/layout-record.md)
+Use the [layout record](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/rust-software/assets/layout-record.md)
 when the current task record lacks these fields.
 
 ## 2. Make the smallest discriminating comparison

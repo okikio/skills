@@ -3,7 +3,7 @@
 Choose the recovery requirement before the library. A display subscription,
 one running operation and a saved workflow have different owners and failure
 modes. The public [okikio/utils source](https://github.com/okikio/utils/tree/41d097db844e438722d0ae96ca587deddd3ce5dc)
-provides focused contracts; [adoption](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/use-utils/references/adoption.md)
+provides focused contracts; [adoption](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/use-utils/references/adoption.md)
 explains why source versions alone do not establish installable releases.
 
 ## Select by what must survive
@@ -18,7 +18,7 @@ explains why source versions alone do not establish installable releases.
 | Replay recorded steps | `@okikio/workflow` | Stable identity, compatible history, selected dispatch and executor |
 | Recover after process loss | Explicit durable storage/queue/outbox adapter | Fresh process, claim fencing, replay and external-effect policy |
 
-Use [utility lifetime and workflow contracts](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/use-utils/references/workflows.md)
+Use [utility lifetime and workflow contracts](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/use-utils/references/workflows.md)
 for exact APIs. Do not reuse a historical private workflow control plane merely
 because its name resembles the current package. The third-party `effect` and
 `@effect/workflow` libraries have their own versions and contracts; utility
@@ -67,7 +67,7 @@ inputs/versions, compensation and operator repair.
 
 A type check or in-memory test cannot prove PostgreSQL atomicity, multi-worker
 fencing or provider idempotency. Follow
-[build-workflows](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-workflows/SKILL.md) for design and the final verdict.
+[build-workflows](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/build-workflows/SKILL.md) for design and the final verdict.
 
 ## Sources and freshness
 

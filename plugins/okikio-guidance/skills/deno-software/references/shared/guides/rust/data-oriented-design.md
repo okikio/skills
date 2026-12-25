@@ -1,7 +1,7 @@
 # Make data design answer a product question
 
 Use this guide when changing the shape, ownership or processing order of data.
-The [Rust procedure](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/rust-software/references/data-oriented-design.md)
+The [Rust procedure](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/rust-software/references/data-oriented-design.md)
 owns implementation detail. [The handbook procedure](../../handbook/rust/data-design.md)
 turns it into project steps. Use both within the existing product task record.
 

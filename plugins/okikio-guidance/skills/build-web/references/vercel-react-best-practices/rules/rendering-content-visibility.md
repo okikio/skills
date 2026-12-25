@@ -43,5 +43,5 @@ The saving depends on viewport, row dimensions and browser behavior. The DOM
 and application data remain present; this is not virtualization. Measure the
 actual initial render and scrolling flow. Verify focus, find-in-page, accessible
 reading and changing row heights. Do not defer above-the-fold critical content.
-Read [data-view ownership](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-web-apps/references/data-views.md)
+Read [data-view ownership](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/build-web-apps/references/data-views.md)
 before combining this with a virtualizer or chat scroller.

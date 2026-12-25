@@ -72,7 +72,7 @@ observed; mark hardware behavior unverified if no device is available.
 
 Sources: Emil Kowalski's [gestures](https://github.com/emilkowalski/skills/blob/5206a950b715e0cabe7043ea0b2304332b91494e/skills/gestures/SKILL.md)
 and [mobile-native](https://github.com/emilkowalski/skills/blob/5206a950b715e0cabe7043ea0b2304332b91494e/skills/mobile-native/SKILL.md)
-([MIT notice](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/design-interfaces/references/sources/emil-design-eng/LICENSE)).
+([MIT notice](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/design-interfaces/references/sources/emil-design-eng/LICENSE)).
 Browser contracts: [Pointer Events](https://www.w3.org/TR/pointerevents3/),
 [overscroll behavior](https://drafts.csswg.org/css-overscroll-1/),
 [viewport units](https://web.dev/blog/viewport-units),

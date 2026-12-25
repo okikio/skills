@@ -81,7 +81,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 
 | Rule | What it asks |
 | --- | --- |
-| `root-import` | `#/store/rows.ts` in place of `../../store/rows.ts`. One step up may stay. **fix** when `imports` maps `#/*` or a name such as `#src/*` |
+| `root-import` | `#/store/rows.ts` in place of `../store/rows.ts`, when `imports` maps `#/*` or a name such as `#src/*`. **fix**. Without a map, only `../../` is reported |
 | `package-import` | `@demo/db/rows` in place of a path into another package. **fix** when that file is exported |
 | `package-url` | No `new URL("../other/file", import.meta.url)` that leaves the package |
 | `file-extension` | The real file in a relative import, such as `./rows.ts`. **fix** |
