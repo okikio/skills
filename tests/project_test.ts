@@ -37,9 +37,7 @@ async function git(root: string, ...args: string[]): Promise<string> {
     stdout: "piped",
     stderr: "piped",
   }).output();
-  if (!output.success) {
-    throw new Error(new TextDecoder().decode(output.stderr));
-  }
+  if (!output.success) throw new Error(new TextDecoder().decode(output.stderr));
   return new TextDecoder().decode(output.stdout).trim();
 }
 

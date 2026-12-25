@@ -13,6 +13,7 @@ import { effectivePrompt } from "./interpretation.ts";
 import * as qualitative from "./judge.ts";
 import type { ModelAdapterType } from "./model.ts";
 import * as provider from "./provider.ts";
+import type { CallType } from "./provider.ts";
 import {
   RolloutRequestSchema,
   RolloutResponseSchema,
@@ -22,6 +23,7 @@ import * as target from "./target.ts";
 import * as artifacts from "./artifacts.ts";
 import type { ArtifactEvidenceType } from "./protocol.ts";
 import * as tree from "./tree.ts";
+import type { ChangeType, SnapshotType } from "./tree.ts";
 import { type SkillOptWorkspaceType, verifyWorkspace } from "./workspace.ts";
 
 /** One exported case identity stored in a SkillOpt workspace manifest. */
@@ -62,7 +64,7 @@ interface ResourcesType {
   readonly skills: string;
   readonly fixture: string;
   readonly baseline: string;
-  readonly baselineSnapshot: tree.SnapshotType;
+  readonly baselineSnapshot: SnapshotType;
   readonly fixtureDigestBefore: string;
   readonly installedIds: string[];
   readonly revisions: Record<string, string>;
@@ -70,10 +72,10 @@ interface ResourcesType {
 
 /** Target-provider evidence after deterministic checks and fixture inspection. */
 interface TargetEvidenceType {
-  readonly call: provider.CallType<RolloutResponseType>;
+  readonly call: CallType<RolloutResponseType>;
   readonly response: RolloutResponseType;
   readonly assertionResults: AssertionResultType[];
-  readonly changes: tree.ChangeType;
+  readonly changes: ChangeType;
   readonly fixtureDigestAfter?: string;
   readonly artifacts: ArtifactEvidenceType;
   readonly errors: string[];
@@ -236,7 +238,7 @@ async function callTarget(
     ),
   );
 
-  let snapshot: tree.SnapshotType;
+  let snapshot: SnapshotType;
   let fixtureDigestAfter: string | undefined;
   try {
     snapshot = await tree.snapshot(resources.fixture);

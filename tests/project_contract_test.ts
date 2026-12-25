@@ -50,9 +50,7 @@ async function git(root: string, ...args: string[]): Promise<void> {
     stdout: "piped",
     stderr: "piped",
   }).output();
-  if (!output.success) {
-    throw new Error(new TextDecoder().decode(output.stderr));
-  }
+  if (!output.success) throw new Error(new TextDecoder().decode(output.stderr));
 }
 
 /** A committed baseline makes every test exercise real Git selection and cleanup. */
@@ -287,9 +285,7 @@ describe("project contract changes", () => {
       const report = JSON.parse(new TextDecoder().decode(output.stdout));
       expect(report.changed).toEqual(["policy/checker.json"]);
       expect(report.issues.map((issue: { rule: string }) => issue.rule))
-        .toEqual([
-          "forbidden-import",
-        ]);
+        .toEqual(["forbidden-import"]);
       expect(
         report.notes.some((note: string) =>
           note.includes("Checker configuration changed (policy/checker.json)")

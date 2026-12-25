@@ -45,9 +45,7 @@ export async function snapshot(root: string): Promise<SnapshotType> {
 
   for await (const path of walkFiles(root)) {
     count++;
-    if (count > MAX_FILES) {
-      throw new Error(`Tree exceeds ${MAX_FILES} files`);
-    }
+    if (count > MAX_FILES) throw new Error(`Tree exceeds ${MAX_FILES} files`);
 
     const stat = await Deno.stat(path);
     let text: string | undefined;

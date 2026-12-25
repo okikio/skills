@@ -23,10 +23,7 @@ async function copyInputs(source: string, destination: string): Promise<void> {
     await copyDirectory(join(source, path), join(destination, path));
   }
   for (
-    const path of [
-      "deno.json",
-      "deno.lock",
-    ]
+    const path of ["deno.json", "deno.lock"]
   ) {
     await Deno.copyFile(join(source, path), join(destination, path));
   }

@@ -2,6 +2,7 @@ import type { ModelAdapterType } from "./model.ts";
 import type { EvalCaseType } from "./corpus.ts";
 import { effectivePrompt } from "./interpretation.ts";
 import * as provider from "./provider.ts";
+import type { CallType } from "./provider.ts";
 import {
   type ArtifactEvidenceType,
   JudgeRequestSchema,
@@ -41,7 +42,7 @@ export interface EvaluateOptionsType {
 /** Qualitative evaluation returned to the repository rollout composition. */
 export interface EvaluationType {
   readonly results: RubricResultType[];
-  readonly call?: provider.CallType<JudgeResponseType>;
+  readonly call?: CallType<JudgeResponseType>;
   readonly secrets: Readonly<Record<string, string | undefined>>;
   readonly error?: string;
 }
