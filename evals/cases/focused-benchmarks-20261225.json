@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-benchmarks-train-20261225",
+      "title": "Remove a check mode from a benchmark",
+      "skill": "benchmark-code",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "rows.bench.ts parses a CSV file. It compares the rows with an expected array, returns early when process.argv has --check, and otherwise runs Mitata. CI runs it with --check in a job named Benchmark correctness. rows.test.ts covers quoted fields, but not a row at the size limit, which the benchmark compares. Decide what each file and the CI job should have, and make the change.",
+      "expectedSkills": [
+        "benchmark-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "benchmark-code/references/shared/references/benchmarks.md",
+        "benchmark-code/references/shared/references/testing.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "rows\\.test\\.ts|test",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Keeps only measurement in rows.bench.ts: no comparison with expected rows, no argument and no early return.",
+        "Moves the size limit case into rows.test.ts with an expected value that the parser did not compute, and does not copy the cases that the test already has.",
+        "Removes the CI job and task that ran --check, because the normal test command now covers the case.",
+        "Runs the tests, then the benchmark once, and reports both results separately."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mitata-source-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "benchmarks",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Remove a check mode from a benchmark: the owner of the rule is a file that only measures. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "focused-benchmarks-valid-seen-20261225",
+      "title": "Write a new database benchmark",
+      "skill": "benchmark-code",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Add a Mitata benchmark that compares two ways to page 100,000 orders in PostgreSQL. A reviewer asks for an assertion at the top so that nobody measures a wrong query. The query builder returns a thenable, and the first run reports 160 nanoseconds for a page. Write the benchmark and answer the reviewer.",
+      "expectedSkills": [
+        "benchmark-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "benchmark-code/references/shared/references/benchmarks.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "async|promise",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Answers that equal pages belong in a test of both queries, names or adds that test, and puts no assertion or check mode in the benchmark.",
+        "Finds that Mitata did not wait for the thenable, and returns a real promise from an async function.",
+        "Uses a group or summary with a baseline, keeps the data setup outside the measured function, and ends with run({ throw: true }).",
+        "Does not add .gc(\"inner\") or do_not_optimize to an awaited query without a reason."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mitata-source-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "benchmarks",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Write a new database benchmark: the owner of the rule is a file that only measures. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "focused-benchmarks-transfer-20261225",
+      "title": "Find a measurement inside a test",
+      "skill": "benchmark-code",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A slow Python test inserts 20,000 rows when REPORT_SCALE=1 is set, repeats the same read four times in parallel and prints the elapsed time. No command sets the variable. The project uses pytest and pytest-benchmark. The team wants the suite to be faster but does not want to lose coverage. Review it and propose the change.",
+      "expectedSkills": [
+        "benchmark-code"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "benchmark-code/references/shared/references/benchmarks.md",
+        "benchmark-code/references/shared/references/testing.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "pytest",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Separates the check of the result, which stays in the test once and at a small size, from the question about speed.",
+        "Moves the large data set and the timing to a benchmark in the project's harness, with no assertion about results.",
+        "Removes the environment variable, and says which behavior the remaining test still proves.",
+        "Does not introduce Mitata or another TypeScript harness."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mitata-source-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "benchmarks",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Find a measurement inside a test: the owner of the rule is a file that only measures. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

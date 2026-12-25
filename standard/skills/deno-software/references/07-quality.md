@@ -142,7 +142,8 @@ how to operate the changed capability.
 | types pass, runtime import fails | environment/runtime not executed |
 | Deno test passes only with global ambient mix | target separation missing |
 | browser code tested in Node mocks only | actual API/context unverified |
-| benchmark faster but output wrong | no correctness oracle |
+| benchmark faster but output wrong | no test covers the measured operation |
+| benchmark has assertions or `--check` | test hidden in the wrong file |
 | CI and local tasks differ | duplicated task authority |
 | huge unrelated fmt diff | functional/mechanical work mixed |
 | package tree passes but ZIP fails after extraction | deliverable not revalidated |

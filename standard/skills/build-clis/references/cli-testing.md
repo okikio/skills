@@ -301,8 +301,8 @@ was not run, narrow the claim in the handoff.
 
 ## Benchmark gates
 
-Benchmarks run after semantic tests. Each fixture must pass its merge,
-provenance, and output oracle before timing. Separate:
+Benchmarks run after semantic tests, as a separate command. The tests own the
+merge, provenance, and output oracle of each fixture. Separate:
 
 - installed cold startup;
 - warm parser/resolver throughput;

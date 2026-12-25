@@ -4423,19 +4423,24 @@
         "current-guides-20260819",
         "standards-refresh-20260819",
         "skills-refresh-20260819",
-        "guide-applying-standards"
+        "guide-applying-standards",
+        "mitata-source-20261225"
       ],
       "evalIds": [
         "completion-delivery-quality-train",
         "completion-delivery-quality-seen",
         "completion-delivery-quality-heldout",
-        "portable-benchmark-transfer-transfer"
+        "portable-benchmark-transfer-transfer",
+        "focused-benchmarks-train-20261225",
+        "focused-benchmarks-valid-seen-20261225",
+        "focused-benchmarks-transfer-20261225"
       ],
       "decisionQuestions": [
         "When Benchmarking Rules applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
       ],
       "failureSignatures": [
-        "The implementation cites Benchmarking Rules but skips one of the ownership, failure, compatibility, or verification rules that the routed reference requires."
+        "The implementation cites Benchmarking Rules but skips one of the ownership, failure, compatibility, or verification rules that the routed reference requires.",
+        "A benchmark file asserts results or has a check mode, or a test measures time or repeats a call for load."
       ],
       "exclusions": [
         "Do not treat Benchmarking Rules as a generic tool checklist, use it outside the current task and its canonical owner, or let an older example override newer repository and upstream evidence."
