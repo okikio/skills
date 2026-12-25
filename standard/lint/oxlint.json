@@ -1,9 +1,34 @@
 {
   "jsPlugins": ["./plugin.js"],
   "rules": {
+    "okikio/bare-import": "error",
+    "okikio/benchmark-only": "error",
+    "okikio/compact": "error",
+    "okikio/delay": "error",
+    "okikio/exact-name": "error",
     "okikio/export-docs": "error",
-    "okikio/no-skill-import": "error",
+    "okikio/file-extension": "error",
+    "okikio/file-name": "error",
     "okikio/file-size": "error",
-    "okikio/benchmark-only": "error"
+    "okikio/folder-name": "error",
+    "okikio/folder-prefix": "error",
+    "okikio/guard": "error",
+    "okikio/inert-module": "error",
+    "okikio/member-access": "error",
+    "okikio/name-case": "error",
+    "okikio/named-types": "error",
+    "okikio/namespace-export": "error",
+    "okikio/no-enum": "error",
+    "okikio/no-program": "error",
+    "okikio/no-skill-import": "error",
+    "okikio/package-import": "error",
+    "okikio/package-url": "error",
+    "okikio/plain-comments": "error",
+    "okikio/portable-test": "error",
+    "okikio/root-import": "error",
+    "okikio/schema-name": "error",
+    "okikio/short-name": "error",
+    "okikio/typescript": "error",
+    "okikio/useful-docs": "error"
   }
 }

@@ -14,6 +14,8 @@ Read the relevant chapter before changing the contract it governs.
 ## Apply the guide to the actual task
 
 The configured formatter and current repository instructions govern mechanical
-style. Keep behavior changes separate from unrelated formatting. Use the
+style. The [lint rules](../references/tools/lint.md) check short calls, one-line
+guards and imports by name, and repair most of them; run the repair before you
+format by hand. Keep behavior changes separate from unrelated formatting. Use the
 [engineering documentation chapter](engineering/documentation.md) for comment
 and explanation obligations; formatting alone does not make a contract clear.

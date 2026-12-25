@@ -53,8 +53,8 @@ mkdir "$producer/standard/skills/install-probe"
 printf '%s\n' '---' 'name: install-probe' 'description: Verify that the catalog grows without a consumer edit.' '---' > "$producer/standard/skills/install-probe/SKILL.md"
 printf '\nInstall fixture revision.\n' >> "$producer/standard/handbook/playbook.md"
 printf '\nInstall fixture revision.\n' >> "$producer/standard/guides/software-quality.md"
-sed 's/Explain this export/Describe this export/' "$producer/standard/lint/plugin.js" > "$fixture/plugin.js"
-mv "$fixture/plugin.js" "$producer/standard/lint/plugin.js"
+sed 's/Explain this export/Describe this export/' "$producer/standard/lint/rules/docs.js" > "$fixture/docs.js"
+mv "$fixture/docs.js" "$producer/standard/lint/rules/docs.js"
 git -C "$producer" add standard
 commit_fixture 2020-01-02T00:00:00Z 'Update guidance, skills, and lint together'
 mise skills upgrade work-standard

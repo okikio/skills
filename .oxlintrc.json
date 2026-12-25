@@ -1,10 +1,17 @@
 {
-  "extends": ["./standard/lint/oxlint.json"],
-  "categories": { "correctness": "off" },
+  "extends": [
+    "./standard/lint/oxlint.json"
+  ],
+  "categories": {
+    "correctness": "off"
+  },
   "rules": {
     "no-debugger": "error",
     "no-var": "error",
     "no-unsafe-finally": "error",
-    "typescript/no-explicit-any": "error"
+    "typescript/no-explicit-any": "error",
+    "okikio/file-name": "off",
+    "okikio/no-program": "off",
+    "okikio/typescript": "off"
   }
 }

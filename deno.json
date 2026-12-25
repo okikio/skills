@@ -6,7 +6,11 @@
     "mdast-util-from-markdown": "npm:mdast-util-from-markdown@2.1.0",
     "mdast-util-to-markdown": "npm:mdast-util-to-markdown@2.2.4",
     "mdast": "npm:@types/mdast@4.0.4",
+    "@okikio/engineering-lint": "./standard/lint/plugin.js",
+    "@okikio/engineering-lint/structure": "./standard/lint/structure/mod.js",
     "yaml": "npm:yaml@2.9.1",
+    "smol-toml": "npm:smol-toml@1.9.1",
+    "jsonc-parser": "npm:jsonc-parser@3.3.1",
     "typescript": "npm:typescript@6.0.3"
   },
   "fmt": {
@@ -25,10 +29,17 @@
     "rules": {
       "tags": [
         "recommended"
+      ],
+      "exclude": [
+        "okikio/file-name",
+        "okikio/no-program",
+        "okikio/typescript"
       ]
     },
     "exclude": [
       "evals/fixtures/**",
+      "reports/behavioral/**",
+      "standard/skills/shadcn/assets/**",
       ".dist/**",
       "reports/runs/**"
     ],
@@ -44,7 +55,7 @@
         "types"
       ]
     },
-    "test": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/",
+    "test": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,__MINIMATCH_TESTING_PLATFORM__,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/",
     "validate": "deno run --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS --allow-read scripts/validate.ts",
     "docs:check": "deno run --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS --allow-read scripts/check_documentation.ts",
     "sources:verify": "deno run --allow-read --allow-run=unzip scripts/verify_sources.ts",
@@ -59,7 +70,7 @@
     "project:check": "deno run --allow-read --allow-run=git --allow-env=TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/check_project.ts",
     "format:check": "deno fmt --check",
     "lint": "deno lint",
-    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js standard/lint/plugin.js",
+    "types": "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js standard/lint/plugin.js standard/lint/structure/*.js",
     "project:discover": "deno run --allow-read --allow-run=git,gh --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS scripts/discover.ts",
     "stack": "deno run --allow-run=gh scripts/stack.ts",
     "eval:compare": "deno run --allow-read scripts/compare_guidance.ts",

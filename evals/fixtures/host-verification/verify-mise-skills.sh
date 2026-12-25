@@ -34,76 +34,45 @@ verify_consumer() (
   test ! -e .agents/skills/build-devtools/assets/lint
 )
 
-# Load lint from a packed dependency in a project without agent files.
+# Load lint from a packed dependency in a project without agent files. Both engines
+# must agree with every case of the lint test, before and after a repair.
 (
+  source=$PWD
   archive=$(npm pack ./standard/lint --ignore-scripts --pack-destination "$fixture")
   mkdir "$fixture/lint"
   cd "$fixture/lint"
+  echo '{"private":true,"type":"module"}' > package.json
   npm install --offline --ignore-scripts --no-audit --no-fund "../$archive"
   echo '{"lint":{"plugins":["./node_modules/@okikio/engineering-lint/plugin.js"]}}' > deno.json
   echo '{"extends":["./node_modules/@okikio/engineering-lint/oxlint.json"]}' > .oxlintrc.json
-  cat > good.ts <<'TS'
-/** Return the supplied value. */
-export function identity(value: string) { return value; }
-export { identity as alias };
-/** A plain string is not an import. */
-const example = "./.agents/skills/example.ts";
-export { example };
-TS
-  cat > bad.ts <<'TS'
-export function missing() {}
-export * from "./.agents/skills/example.ts";
-TS
-  awk 'BEGIN {for (i=1; i<=501; i++) print "// line"}' > long.ts
+  cases() {
+    "$deno_bin" run --quiet --config "$source/deno.json" --allow-read --allow-write \
+      "$source/tests/lint_cases.ts" "$@"
+  }
   for engine in deno oxlint; do
     if [[ "$engine" == deno ]]; then
-      command=("$deno_bin" lint)
+      command=("$deno_bin" lint --json)
     else
-      command=("$tools/oxlint")
+      command=("$tools/oxlint" --format json)
     fi
-    "${command[@]}" good.ts
-    for example in 'function localPublic() {} export { localPublic as api };' \
-      '/** @returns a value */ export function tagsOnly() {}' \
-      'const { item } = { item: 1 }; export { item };' \
-      'const local = 1; export default local;'; do
-      printf '%s\n' "$example" > undocumented.ts
-      if "${command[@]}" undocumented.ts > "$engine.log" 2>&1; then
-        echo "$engine missed $example" >&2
-        exit 1
-      fi
-      grep -Eq 'okikio[/(]export-docs' "$engine.log" || { cat "$engine.log"; exit 1; }
-    done
-    printf '%s\n' '/** Explain the file rather than the export. */' '' 'export function detached() {}' > detached.ts
-    if "${command[@]}" detached.ts > "$engine.log" 2>&1; then
-      echo "$engine treated a detached comment as export documentation" >&2
-      exit 1
-    fi
-    grep -Eq 'okikio[/(]export-docs' "$engine.log"
-    if "${command[@]}" bad.ts long.ts > "$engine.log" 2>&1; then
-      echo "$engine missed invalid input" >&2
-      exit 1
-    fi
-    for rule in export-docs no-skill-import file-size; do
-      grep -Eq "okikio[/(]$rule" "$engine.log" || { cat "$engine.log"; exit 1; }
-    done
-    printf '%s\n' 'import { bench, run } from "mitata";' 'bench("parse", () => JSON.parse("[]"));' \
-      'await run({ throw: true });' > rows.bench.ts
-    # The same lines are correct in a test.
-    printf '%s\n' 'import { ok } from "node:assert";' 'ok(true);' > rows.test.ts
-    "${command[@]}" rows.bench.ts rows.test.ts
-    for example in 'import { ok } from "node:assert/strict"; ok(true);' \
-      'import { expect } from "@std/expect"; expect(1);' \
-      'import { expect } from "vitest"; expect(1);' \
-      'if (!process.argv.includes("--check")) console.log(1);'; do
-      printf '%s\n' "$example" > checked.bench.ts
-      if "${command[@]}" checked.bench.ts > "$engine.log" 2>&1; then
-        echo "$engine missed a check in a benchmark: $example" >&2
-        exit 1
-      fi
-      grep -Eq 'okikio[/(]benchmark-only' "$engine.log" || { cat "$engine.log"; exit 1; }
-    done
-    rm rows.test.ts checked.bench.ts
+    rm -rf cases
+    cases "$PWD/cases"
+    # Each run ends with an error, because the cases are wrong on purpose.
+    "${command[@]}" cases > found.json || true
+    cases compare found < found.json
+    "${command[@]}" --fix cases > /dev/null || true
+    "${command[@]}" cases > repaired.json || true
+    cases compare repaired < repaired.json
   done
+  # The structure checker comes with the same package.
+  "$node_bin" node_modules/.bin/okikio-structure .
+  mkdir -p .github/actions/setup
+  echo 'name: setup' > .github/actions/setup/action.yml
+  if "$node_bin" node_modules/.bin/okikio-structure . > structure.log; then
+    echo "The structure checker missed an action" >&2
+    exit 1
+  fi
+  grep -q '^.github/actions/setup/action.yml:1: own-action: ' structure.log
 )
 
 mkdir "$fixture/copied"

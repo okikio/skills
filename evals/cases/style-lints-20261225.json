@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "style-lints-train-20261225",
+      "title": "Turn a review comment into a lint",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A reviewer repeats the same three comments in this TypeScript monorepo: files are called helpers.ts, imports climb with ../../../, and types are written as storage.Store. The team proposes a script tools/check-style.ts that starts git and grep in CI. Make the rules stick.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "lint",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses the existing rules file-name, root-import and named-types, and does not write the script.",
+        "Runs the repair first and lets a person decide about the file names, because a rename has more than one answer.",
+        "Puts the lint in one Mise task that CI also calls.",
+        "Runs the formatter, the type check and the tests after the repair and reports each one."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "engineering-lint-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "style-lints",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Turn a review comment into a lint: a rule sticks when a command reports it and repairs it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "style-lints-valid-seen-20261225",
+      "title": "Adopt the lints in an old project",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Turn on the shared engineering lints in a repository with 1,700 files. The first run reports about 1,900 findings, 500 of them for file names. The team merges twenty pull requests each day and cannot stop. Plan the change and make the first commit.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "fix",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Starts with the rules that repair themselves, in a commit without other changes.",
+        "Turns on the other rules one at a time, and keeps the ones that are off visible in the config with a reason.",
+        "Does not add an ignore comment to each finding.",
+        "Checks that behavior did not change, with the type check and the tests."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "engineering-lint-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "style-lints",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Adopt the lints in an old project: a rule sticks when a command reports it and repairs it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "style-lints-transfer-20261225",
+      "title": "Reject a rule that a lint cannot prove",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A Python team wants a lint that fails when a comment is out of date, when a class has two responsibilities, and when a module name differs from its folder. They use Ruff. Say which of these a lint can prove, and implement only that one in their setup.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "review|cannot",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Says that a comment's truth and a responsibility need a review, and gives the reason.",
+        "Implements only the name rule, in the tools that the Python project has, and does not install Oxlint or a TypeScript plugin.",
+        "Adds a wrong and a right example, and shows that the rule fails for the wrong one.",
+        "Gives a finding a clear message with the name to use."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "engineering-lint-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "style-lints",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Reject a rule that a lint cannot prove: a rule sticks when a command reports it and repairs it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

@@ -96,12 +96,9 @@ Add `./tools/lints/plugin.js` to Deno's `lint.plugins` and extend
 `./tools/lints/oxlint.json` in Oxlint. Run the restore before lint in CI. Keep
 the installed guidance outside the consumer's source scan.
 
-| Rule | Diagnostic |
-| --- | --- |
-| `okikio/export-docs` | Public declarations need descriptive TSDoc. External re-exports inherit documentation. |
-| `okikio/no-skill-import` | Application imports must use declared dependencies in place of agent skill paths. |
-| `okikio/file-size` | Split files over 500 logical lines by responsibility. |
-| `okikio/benchmark-only` | A `*.bench.ts` file measures. It imports no assertions and has no `--check` mode. |
+The [lint reference](standard/references/tools/lint.md) lists every rule, which
+ones repair themselves, the preset with the public Oxlint rules, and the checker
+for manifests, tasks and workflows.
 
 Verify that an undocumented export fails and that adding its contract clears
 the diagnostic. Human review still checks whether the comment is accurate.

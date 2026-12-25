@@ -18,7 +18,7 @@ depends = ["tools:host"]
 run = "bash evals/fixtures/host-verification/verify-work-standard.sh"
 
 [tasks.types]
-run = "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js standard/lint/plugin.js"
+run = "deno check --frozen-lockfile scripts/*.ts src/*.ts tests/*.ts --check-js standard/lint/plugin.js standard/lint/structure/*.js"
 
 [tasks.format]
 run = "deno fmt --check"
