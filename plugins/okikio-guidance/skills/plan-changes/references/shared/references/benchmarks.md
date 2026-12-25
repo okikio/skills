@@ -43,9 +43,8 @@ no test covers it, write that test in the test suite, where it runs for every
 change. Run the tests before you report a speed. Two implementations are only
 comparable when tests show that both do the same work.
 
-A benchmark may let an error stop it. With Mitata, use `run({ throw: true })`:
-without it, a benchmark that throws is one line in the report and the command
-succeeds.
+A benchmark may let an error stop it, and it must: a broken benchmark that
+reports success is a wrong number.
 
 Do not hide a measurement in a test either. A test that repeats the same call
 for load, inserts many rows only to be slow, or changes its size with an
@@ -53,17 +52,11 @@ environment variable is a benchmark in the wrong file. Move it.
 
 ## Avoid numbers that are wrong without a warning
 
-Mitata 1.0.34 behaves as follows. Check the installed version before you rely on it.
-
-| Mistake | Result |
-| --- | --- |
-| The function returns a thenable, such as a query builder, and not a `Promise` | Mitata does not wait. It reports the time to build the query. Use an `async` function |
-| `.gc("inner")` on a fast function | A full collection before each call also cools the code. A 15 µs call can read as 415 µs |
-| A tail percentile of a slow function | Sampling stops after 12 calls or 0.64 seconds, whichever is later. For a slow call, p99 is one of the slowest few. Use `measure(fn, { min_samples })` for more |
-| An argument named `concurrency` | Mitata runs that many calls at once. The time is for all of them together |
-| Cleanup after `yield` in a generator | It does not run when the measured function throws. Own resources outside |
-| Two sizes that share one database table | The database can scan all rows for both. Give each size its own data |
-| A fallback inside the operation | The slow path is measured under the name of the fast one. Make the fallback throw |
+A harness can report a time for work that never happened. [Mitata](tools/mitata.md)
+lists the mistakes that give a wrong number without an error, and how to write
+the file so that they cannot happen. With another harness, look for the same
+four: work that the compiler removed, a promise that nobody awaited, one sample
+that includes the setup, and a fallback that hides the slow path.
 
 ## Preserve the work under measurement
 
@@ -88,7 +81,7 @@ Do not compare a cold implementation with a warm competitor and call the result 
 
 ## Garbage collection and allocation
 
-For Mitata, use its GC controls deliberately. Allocation-heavy scenarios often benefit from inner GC control when per-iteration stability matters. Outer control has less overhead when the benchmark can tolerate more inter-iteration noise.
+Control garbage collection only with a reason. A collection before each call makes an allocation-heavy case more stable, and it makes a fast function look many times slower, because it also cools the code.
 
 Do not put ad-hoc heap sampling inside the hot callback unless heap sampling itself is the workload. Memory regressions are often clearer in a separate lifecycle test or benchmark that measures retained heap after a known sequence of operations and cleanup.
 

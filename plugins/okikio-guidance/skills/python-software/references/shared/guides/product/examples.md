@@ -58,7 +58,7 @@ completion where relevant. If parsing takes only a small part of the customer's
 wait, a faster parser may not justify a migration. If parsing dominates, compare
 alternatives on equivalent work, including validation and retained fields.
 
-This sequence is illustrated in the [Okikio Utils benchmark guide](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/docs/benchmarks/01-running.md). Keep its
+This sequence is illustrated in the [Okikio Utils benchmark guide](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/docs/benchmarks/01-running.md). Keep its
 repository commands in the repository profile; use the same reasoning for any
 runtime. Preserve failed attempts, setup time, memory scope, and uncertainty.
 

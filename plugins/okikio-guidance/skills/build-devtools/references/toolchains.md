@@ -20,7 +20,7 @@ Before changing tooling, map the current owners:
 
 Do not infer the owner from a dependency name alone. Verify the task that actually runs in development and CI.
 
-For Vitest work, read the focused [version and browser reference](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/test-code/references/vitest.md).
+For Vitest work, read the focused [version and browser reference](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/test-code/references/vitest.md).
 Match the installed runner, Vite peer, browser provider, renderer compiler and
 browser binary. A Playwright dependency can supply browser automation to
 Vitest without making Playwright Test the suite's runner. Preserve the actual
@@ -81,6 +81,13 @@ behavior and migrate its callers before removing it.
 When a repository has selected Oxc, reuse its parser/linter/formatter/transform capabilities where they satisfy the requirement. Before introducing Babel, ESLint, Prettier, or another compiler path, identify the concrete missing capability and the cost of a second configuration and AST pipeline.
 
 Do not claim support from the Oxc project family unless the installed package and current repository configuration expose the exact feature needed. Version-sensitive behavior must be checked against current primary documentation and the lockfile.
+
+## Put a style rule in a lint
+
+A rule in a guide is advice, and each agent and each person must remember it. When
+the syntax, a file name or a manifest can prove the rule, use the
+[engineering lints](shared/references/tools/lint.md) in a project that chose this
+style. They repair most findings. Do not write a script that searches the source.
 
 ## Unplugin is an integration mechanism
 

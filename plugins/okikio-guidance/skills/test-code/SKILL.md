@@ -1,12 +1,22 @@
 ---
 name: test-code
-description: Design, implement or diagnose meaningful tests and regression fixtures. Use for independent oracles, test isolation, lifecycle, runtime parity and test-container ownership; compose with benchmark-code for performance claims.
+description: Design, implement or diagnose meaningful tests and regression fixtures. Use before you write or change a *.test.ts file, a fixture or a test command, with node:test, @std/expect or Vitest; and for independent oracles, test isolation, lifecycle, runtime parity and test-container ownership; compose with benchmark-code for performance claims.
 ---
 
 # Test code
 
 Apply the shared engineering contract. Consult [software quality](references/shared/guides/software-quality.md)
 for relevant decisions. Keep one plan and completion verdict across skills.
+
+## Read the page of the runner first
+
+| The project uses | Page |
+| --- | --- |
+| `node:test`, in Deno, Node or Bun | [node-test.md](references/shared/references/tools/node-test.md): structure, hooks, mocks, clocks, commands, and what each runtime lacks |
+| `@std/expect` | [std-expect.md](references/shared/references/tools/std-expect.md): what each assertion compares, and the values that it calls equal when they are not |
+| Vitest, for a frontend | [vitest.md](references/vitest.md) |
+
+## Write the test
 
 Read [testing](references/shared/references/testing.md) and use [validation](references/shared/references/validator.md) for a distinct read-only validation pass. Resolve the actual selected runner, aliases and assertion helpers. Name the failed behavior and independently expected result before writing a test; do not mirror the candidate's implementation or settle for length/checksum/positive-only assertions.
 
@@ -25,7 +35,7 @@ Preserve visible setup and scenario intent. Test failure, cancellation, partial 
 
 Keep diagnosis separate from a fix unless both are authorized. Start with the smallest useful reproduction, then affected full checked gates. Use build-devtools for runner/container/CI mechanics, the actual domain owner for semantics, and deno-software or python-software for runtime proof. Tests do not replace verify-behavior when the claimed CLI, artifact or workflow can run.
 
-For browser rendered-content fixtures, read the shared [Break UI catalog](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/design-interfaces/references/rendered-content.md) with build-web. Pure contract tests do not need that browser detail or a visual redesign companion.
+For browser rendered-content fixtures, read the shared [Break UI catalog](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/design-interfaces/references/rendered-content.md) with build-web. Pure contract tests do not need that browser detail or a visual redesign companion.
 
 ## Project procedures
 
@@ -44,6 +54,7 @@ Apply [shared quality standards](references/shared/guides/software-quality.md). 
 
 Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.
 
+- `deno-software`
 - `design-interfaces`
 - `plan-changes`
 - `prepare-pull-requests`

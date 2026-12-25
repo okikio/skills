@@ -235,4 +235,4 @@ outcome.
   (primary sources, checked 2026-07-17).
 - Temporal Activity guidance: https://docs.temporal.io/develop/typescript/activities
   (primary source; external-effect idempotency remains application-owned).
-- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/outbox/postgres.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/storage/outbox/postgres.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

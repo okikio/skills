@@ -43,7 +43,7 @@ the user's chosen direction unless changing it is within scope.
    selected/disabled/focus states, and narrow layouts where applicable.
 4. Use motion to explain continuity, origin, or feedback. Judge timing by travel,
    frequency, interruption, and user cost; no universal duration proves quality.
-   For proposals to add motion, use [where motion would help](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/build-web/references/motion.md#find-where-motion-would-help).
+   For proposals to add motion, use [where motion would help](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-web/references/motion.md#find-where-motion-would-help).
 5. Verify rendered hierarchy, reflow, keyboard/focus, contrast, reduced motion,
    and interruption at the level affected by the change. A screenshot proves
    appearance at that state, not accessibility or lifecycle correctness.
@@ -74,7 +74,7 @@ Read [Apple interaction](references/apple-design.md) or
 interaction decision. Continue to [component motion](references/sources/emil-design-eng/components.md)
 for drawers, popovers and controls, or [gesture lifecycle](references/sources/emil-design-eng/interaction.md)
 for drag, scroll, interruption and cleanup. Use [motion judgment](references/judgment.md) and
-[renderer execution](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/build-web/references/motion.md) to select and verify an
+[renderer execution](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-web/references/motion.md) to select and verify an
 effect. Consult an upstream catalogue only when a concrete effect calls for it;
 check its current specification and license. This collection does not vendor
 restricted transition packs or claim that a screenshot proves runtime behavior.
@@ -99,6 +99,7 @@ Apply [shared quality standards](references/shared/guides/software-quality.md). 
 Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.
 
 - `build-web`
+- `deno-software`
 - `plan-changes`
 - `prepare-pull-requests`
 - `rust-software`

@@ -117,6 +117,7 @@ Apply [shared quality standards](references/shared/guides/software-quality.md). 
 Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.
 
 - `benchmark-code`
+- `deno-software`
 - `plan-changes`
 - `prepare-pull-requests`
 - `test-code`

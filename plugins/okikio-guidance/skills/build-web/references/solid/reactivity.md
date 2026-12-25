@@ -4,7 +4,7 @@ Use this reference for props, derivation, composition, list identity, or a stale
 read. Select [Solid 1](solid-1.md) or [Solid 2](solid-2.md) before using API
 syntax. For external resources and proof of updates, continue to
 [verification](verification.md). Application cache and session ownership belongs
-to [application integrations](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/build-web-apps/references/solid.md).
+to [application integrations](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-web-apps/references/solid.md).
 
 ## Identify the read that must subscribe
 

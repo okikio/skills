@@ -20,4 +20,6 @@ Read the [current naming contract](naming/names.md) before applying an older
 example. The [engineering contract chapter](engineering/contracts.md) owns
 cross-project schema, field and public export requirements. Keep local names
 short when their actual namespace supplies the context. Rename consumers, tests
-and benchmarks together when the concept changes.
+and benchmarks together when the concept changes. The [lint rules](../references/tools/lint.md)
+check file names, folder names, depth, import paths and the length of a name. They
+cannot tell whether a name is the word that the domain uses.

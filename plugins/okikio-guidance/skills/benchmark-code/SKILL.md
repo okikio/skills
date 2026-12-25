@@ -1,6 +1,6 @@
 ---
 name: benchmark-code
-description: Design, implement or assess reproducible code benchmarks that only measure, with representative workloads, fair baselines, clear comments/docs, naming, imports, readable fixtures and honest performance interpretation. Use for measurement or performance claims, not routine code changes without a performance question.
+description: Design, implement or assess reproducible code benchmarks that only measure, with representative workloads, fair baselines, clear comments/docs, naming, imports, readable fixtures and honest performance interpretation. Use before you write or change a *.bench.ts file or use Mitata, and for measurement or performance claims, not routine code changes without a performance question.
 ---
 
 # Measure behavior that tests already cover
@@ -24,6 +24,9 @@ decision-triggered resources below, find the relevant headings and read
 those sections. A listed filename or truncated output is not a completed
 read; report any consequential unavailable guidance.
 
+- [Mitata](references/shared/references/tools/mitata.md): how to write the file, stop the
+  compiler from removing the work, run it, and read the result. Read it before you
+  touch a `*.bench.ts` file.
 - [Quality obligations](references/shared/guides/software-quality.md): shared scope, source precedence and companion selection.
 - [Benchmarking](references/shared/references/benchmarks.md): the full measurement contract, including memory, scaling, baselines, uncertainty and reporting.
 - [Testing](references/shared/references/testing.md): where every correctness check lives: independent expected results, edge/failure cases and actual host behavior.
@@ -111,6 +114,7 @@ Apply [shared quality standards](references/shared/guides/software-quality.md). 
 
 Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.
 
+- `deno-software`
 - `plan-changes`
 - `prepare-pull-requests`
 - `rust-software`

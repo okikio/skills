@@ -56,6 +56,26 @@ Choose companions by changed decisions, not every technology mentioned.
 | Detailed accessibility audit | `accessibility` |
 | Exact installed shadcn primitives/registry | `shadcn` |
 
+## Read the page of the file before you edit it
+
+These pages have the way we use each tool, every field that matters, and the
+mistakes that cost time. One page is enough for one file. A project that chose
+another tool keeps it.
+
+| You touch, or you are about to write | Read | Skill |
+| --- | --- | --- |
+| `mise.toml`, `mise.lock`, `.env`, a CI workflow | [Mise](references/tools/mise.md) | `build-devtools` |
+| `.mise/tasks/**`, a task, a cache rule | [Mise tasks](references/tools/mise-tasks.md) | `build-devtools` |
+| `package.json`: exports, imports, dependencies, scripts | [package.json](references/tools/package-json.md) | `build-devtools` |
+| `pnpm-workspace.yaml`, a catalog, `pnpm-lock.yaml` | [pnpm](references/tools/pnpm.md) | `build-devtools` |
+| `tsdown.config.ts`, a build, a Docker image of a service | [tsdown](references/tools/tsdown.md) | `build-devtools` |
+| A lint config, a style rule, a review comment that repeats | [Lint rules](references/tools/lint.md) | `build-devtools` |
+| `deno.json`, `deno.jsonc` | [deno.jsonc](references/tools/deno-json.md) | `deno-software` |
+| `*.test.ts`, a fixture, a test command | [node:test](references/tools/node-test.md) and [@std/expect](references/tools/std-expect.md) | `test-code` |
+| `*.bench.ts`, a number about speed | [Mitata](references/tools/mitata.md) | `benchmark-code` |
+| A helper for a path, a glob, text, bytes or a stream | [@std](references/tools/std.md) | `deno-software` |
+| A helper for time, cancellation, retries, limits, settings, IDs, SQL or requests | [@okikio/utils](references/tools/okikio-utils.md) | `use-utils` |
+
 A review of Deno auth code needs review-code and build-auth; add deno-software when runtime-specific behavior matters.
 A small Astro React island fix needs build-web for renderer/lifetime and the
 state or publishing owner for the changed contract; it does not imply Next.js.

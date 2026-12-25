@@ -11,7 +11,7 @@ Use its actual package manifests, exports, source, tests and resolved consumer
 artifacts. Personal [okikio/utils](https://github.com/okikio/utils) is a separate
 repository. Neither repository's package scope is an alias for the other.
 
-Follow the shared [utility selection procedure](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/use-utils/references/projects.md)
+Follow the shared [utility selection procedure](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/use-utils/references/projects.md)
 for evidence and compatibility checks. Personal API examples in the utility
 skill do not become Kaiju APIs by replacing an import prefix. A source version
 also does not prove registry publication, installed availability or runtime

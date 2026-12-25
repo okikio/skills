@@ -1,6 +1,6 @@
 ---
 name: build-devtools
-description: Design, implement, migrate, review, diagnose, benchmark, package, or release developer tooling. Use for repository toolchains, Mise tasks, Oxc, Unplugin-based build integrations, code generators, source-preserving transforms, package builds, generated artifacts, release/version automation, CI parity, benchmarks, repository hygiene, or developer-tool CLIs. Do not use for an application feature that merely invokes an existing tool without changing its tooling contract.
+description: Design, implement, migrate, review, diagnose, package, or release developer tooling. Use before you edit mise.toml, .mise/tasks, package.json (exports, imports, scripts), pnpm-workspace.yaml and its catalogs, tsdown.config.ts, an Oxlint or Deno lint config, or a GitHub Actions workflow; and for code generators, source-preserving transforms, package builds, releases, CI parity and repository hygiene. Do not use for an application feature that merely invokes an existing tool without changing its tooling contract.
 ---
 
 # Build developer tools
@@ -18,6 +18,25 @@ The shared quality contract owns overall completion. `deno-software` owns Deno-s
 manifests/runtime contracts. `build-libraries` owns reusable programming models.
 `build-clis` owns public command-language behavior. This skill owns toolchain,
 generation, packaging, release, and development-workflow mechanics.
+
+## Read the page of the file first
+
+Each page has the way we use the tool, its fields, and its traps. Read it before
+you edit the file, and do not answer from memory: these tools changed this year.
+
+| File or work | Page |
+| --- | --- |
+| `mise.toml`, `mise.lock`, `.env`, `.github/workflows/*` | [mise.md](references/shared/references/tools/mise.md) |
+| `.mise/tasks/**`, task order, inputs, outputs, cache | [mise-tasks.md](references/shared/references/tools/mise-tasks.md) |
+| `package.json`: identity, `exports`, `imports`, dependencies, scripts, publish | [package-json.md](references/shared/references/tools/package-json.md) |
+| `pnpm-workspace.yaml`: members, `catalog:`, `workspace:`, install policy | [pnpm.md](references/shared/references/tools/pnpm.md) |
+| `tsdown.config.ts`: a package, a service, a worker | [tsdown.md](references/shared/references/tools/tsdown.md) |
+| Style, names, file structure, `.oxlintrc.json` | [lint.md](references/shared/references/tools/lint.md) |
+| `deno.json`, `deno.jsonc` | [deno-json.md](references/shared/references/tools/deno-json.md) |
+
+The pages show the setup for a TypeScript workspace with Mise, pnpm and Deno.
+A project that chose other tools keeps them; use the page only for the tools that
+it has.
 
 ## Enable the collection’s lint rules
 
@@ -122,9 +141,9 @@ Test or inspect for:
 
 - [toolchains.md](references/toolchains.md): ownership of compiler/linter/
   formatter/bundler/task/package-manager configuration and parity.
-- [mise-aube.md](references/mise-aube.md): detailed Mise and Aube configuration,
-  tasks, lockfiles, workspaces, security, lifecycle build jails, CI, migration,
-  and rollback.
+- [mise-aube.md](references/mise-aube.md): Aube as the package manager, with its
+  lockfiles, workspaces, build jail, migration and rollback, and who owns what
+  when Mise installs it.
 - [generated-artifacts.md](references/generated-artifacts.md): generated versus
   authored ownership, check/write modes, deterministic output, provenance,
   source-preserving edits, and drift.
@@ -165,6 +184,7 @@ Apply [shared quality standards](references/shared/guides/software-quality.md). 
 
 Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.
 
+- `deno-software`
 - `plan-changes`
 - `prepare-pull-requests`
 - `rust-software`

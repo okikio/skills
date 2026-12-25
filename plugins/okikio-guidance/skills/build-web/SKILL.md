@@ -236,6 +236,7 @@ Links to other skills identify optional collaborators. Use a companion only when
 
 - `accessibility`
 - `build-web-apps`
+- `deno-software`
 - `design-interfaces`
 - `plan-changes`
 - `prepare-pull-requests`

@@ -1,6 +1,6 @@
 ---
 name: deno-software
-description: Apply Deno 2 runtime and toolchain contracts when execution, workspace resolution, packaging, permissions, native tasks, tests, CI or supported hosts materially affect the task. Ordinary TypeScript changes use the domain capability unless a Deno-specific decision is involved.
+description: Use before you edit deno.json or deno.jsonc, or add a helper that @std may have. Apply Deno 2 runtime and toolchain contracts when execution, workspace resolution, packaging, permissions, native tasks, tests, CI or supported hosts materially affect the task. Ordinary TypeScript changes use the domain capability unless a Deno-specific decision is involved.
 license: MIT
 metadata:
   author: Okiki Ojo
@@ -21,6 +21,16 @@ decisions. A read-only review of a worker's permission set belongs here. A
 wording fix in its README usually needs only the writing guidance. For a
 standalone implementation without the shared delivery guidance, use
 [the standalone fallback](references/16-standalone.md).
+
+## Read the page of the file first
+
+- [deno-json.md](references/shared/references/tools/deno-json.md): every field of `deno.jsonc`
+  that we use, what stays in `package.json`, permission sets, and the traps of a
+  workspace with pnpm.
+- [std.md](references/shared/references/tools/std.md): which `@std` package has the helper, and
+  which ones fail in Node or Bun.
+- [node-test.md](references/shared/references/tools/node-test.md) for a test, and
+  [mitata.md](references/shared/references/tools/mitata.md) for a benchmark.
 
 ## Choose a reference by decision
 

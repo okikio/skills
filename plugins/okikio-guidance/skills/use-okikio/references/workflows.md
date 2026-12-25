@@ -2,8 +2,8 @@
 
 Choose the recovery requirement before the library. A display subscription,
 one running operation and a saved workflow have different owners and failure
-modes. The public [okikio/utils source](https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7)
-provides focused contracts; [adoption](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/use-utils/references/adoption.md)
+modes. The public [okikio/utils source](https://github.com/okikio/utils/tree/41d097db844e438722d0ae96ca587deddd3ce5dc)
+provides focused contracts; [adoption](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/use-utils/references/adoption.md)
 explains why source versions alone do not establish installable releases.
 
 ## Select by what must survive
@@ -18,7 +18,7 @@ explains why source versions alone do not establish installable releases.
 | Replay recorded steps | `@okikio/workflow` | Stable identity, compatible history, selected dispatch and executor |
 | Recover after process loss | Explicit durable storage/queue/outbox adapter | Fresh process, claim fencing, replay and external-effect policy |
 
-Use [utility lifetime and workflow contracts](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/use-utils/references/workflows.md)
+Use [utility lifetime and workflow contracts](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/use-utils/references/workflows.md)
 for exact APIs. Do not reuse a historical private workflow control plane merely
 because its name resembles the current package. The third-party `effect` and
 `@effect/workflow` libraries have their own versions and contracts; utility
@@ -67,15 +67,16 @@ inputs/versions, compensation and operator repair.
 
 A type check or in-memory test cannot prove PostgreSQL atomicity, multi-worker
 fencing or provider idempotency. Follow
-[build-workflows](https://github.com/okikio/skills/blob/73258d72bdfd625b8644dc724db73f8ca5e6317c/standard/skills/build-workflows/SKILL.md) for design and the final verdict.
+[build-workflows](https://github.com/okikio/skills/blob/f87b6d8be913b4291ea90217739fd399cebd75bd/standard/skills/build-workflows/SKILL.md) for design and the final verdict.
 
 ## Sources and freshness
 
-Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
-[Context](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/task/mod.ts),
-[Activity](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/activity/mod.ts), [Workflow](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts),
-[dispatch](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/dispatch.ts),
-[history](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/history.ts), and
-[storage export map](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/storage/package.json).
+Read on 2026-11-26. The links, the package entries and the examples were checked again
+on 2026-12-25 at `41d097db844e438722d0ae96ca587deddd3ce5dc`:
+[Context](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/task/mod.ts),
+[Activity](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/activity/mod.ts), [Workflow](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/mod.ts),
+[dispatch](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/dispatch.ts),
+[history](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/history.ts), and
+[storage export map](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/storage/package.json).
 See [Observables](observables.md) for that standalone library's versioned
 subscription and operator contract.
