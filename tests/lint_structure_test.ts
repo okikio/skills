@@ -27,6 +27,9 @@ const clean = {
     `{ "name": "@demo/db", "private": true, "type": "module" }\n`,
   "mise.toml":
     '[tools]\nnode = "26.15.1"\n\n[tasks.build]\nrun = "tsdown"\nsources = ["packages/**"]\noutputs = ["dist/**"]\n',
+  // It shows every failure, so it cannot stop at the first one.
+  ".mise/tasks/lint":
+    '#!/usr/bin/env bash\n#MISE description="Lint"\nset -uo pipefail\nfailed=0\ntypos || failed=1\nlychee . || failed=1\nexit "$failed"\n',
   ".mise/tasks/test":
     '#!/usr/bin/env bash\n#MISE description="Run the tests"\nset -euo pipefail\nmise run build\nnode --test "packages/**/*.test.ts"\n',
   ".github/workflows/ci.yml":

@@ -44,7 +44,9 @@ fi
 - `#USAGE` lines stay together, above the first blank line or code. Mise checks the
   arguments, writes `--help` and completes them in the shell.
 - A value arrives as `$usage_name`. `${usage_name?}` stops when it is missing.
-- `set -euo pipefail` is needed as soon as there are two commands.
+- `set -euo pipefail` is needed as soon as there are two commands. A task that must show
+  every failure has `set -uo pipefail`, `|| failed=1` after each command, and
+  `exit "$failed"` at the end.
 - One command at the end can use `exec`, so signals reach it.
 
 | Usage | Meaning |
