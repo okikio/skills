@@ -409,7 +409,14 @@ export const cases: LintCase[] = [
     files: { "package.json": manifest },
     bad: `import { rows } from "../../store/rows.ts";\n`,
     fixed: `import { rows } from "#/store/rows.ts";\n`,
-    good: `import { rows } from "../rows.ts";\n`,
+    good: `import { rows } from "./rows.ts";\n`,
+  },
+  {
+    rule: "root-import",
+    path: "queue/claim/a.ts",
+    files: { "package.json": manifest },
+    bad: `import { rows } from "../rows.ts";\n`,
+    fixed: `import { rows } from "#/queue/rows.ts";\n`,
   },
   {
     rule: "root-import",
@@ -429,6 +436,7 @@ export const cases: LintCase[] = [
     path: "queue/claim/a.ts",
     files: { "package.json": `{"name":"@demo/plain"}` },
     bad: `import { rows } from "../../store/rows.ts";\n`,
+    good: `import { rows } from "../rows.ts";\n`,
   },
   {
     rule: "schema-name",

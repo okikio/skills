@@ -78,19 +78,21 @@ export const fileExtension = {
   },
 };
 
-/** Rewrite `../../resources/rows.ts` as `#/resources/rows.ts` inside a package.
- * One step up is still easy to follow. The manifest names the root: `#/*`, or
- * `#src/*` for Bun, which does not read `#/`.
+/** Rewrite `../resources/rows.ts` as `#/resources/rows.ts` inside a package. The
+ * reader sees where the file is, and it can move without a change to its imports.
+ * The manifest names the root: `#/*`, or `#src/*` for Bun, which does not read `#/`.
+ * Without such a name, one step up may stay.
  * @type {Deno.lint.Rule} */
 export const rootImport = {
   create(context) {
     return each((source) => {
-      if (!source.value.startsWith("../../")) return;
+      if (!source.value.startsWith("../")) return;
       const folder = dirname(context.filename);
       const from = owner(folder);
       const path = resolve(folder, source.value);
       if (!from || owner(dirname(path)) !== from) return;
       const name = own(from, path);
+      if (!name && !source.value.startsWith("../../")) return;
       const rest = relative(from.root, path).replaceAll("\\", "/");
       context.report({
         node: source,
