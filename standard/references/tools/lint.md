@@ -72,7 +72,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 
 | Rule | What it asks |
 | --- | --- |
-| `root-import` | `#/store/rows.ts` in place of `../../store/rows.ts`. One step up may stay. **fix** when the manifest maps `#/*` |
+| `root-import` | `#/store/rows.ts` in place of `../../store/rows.ts`. One step up may stay. **fix** when `imports` maps `#/*` or a name such as `#src/*` |
 | `package-import` | `@demo/db/rows` in place of a path into another package. **fix** when that file is exported |
 | `package-url` | No `new URL("../other/file", import.meta.url)` that leaves the package |
 | `file-extension` | The real file in a relative import, such as `./rows.ts`. **fix** |
@@ -110,7 +110,9 @@ formatter, and they stop at 100.
 | `no-program` | No child process in TypeScript. Call the library, or let a Mise task run the command |
 | `no-enum` | An object with `as const` |
 | `delay` | A wait that takes a signal |
-| `portable-test` | `node:test` and `@std/expect`, so Deno, Node and Bun run one file. **fix** for `Deno.test` and `@std/testing/bdd` |
+| `portable-test` | `node:test` and `@std/expect`, so Deno, Node and Bun run one file. No `test.only`. **fix** for `Deno.test` and `@std/testing/bdd` |
+| `blind-equal` | No `toEqual` with a `Temporal` value, a `Response` or a `Blob`. It passes for different values |
+| `kept-result` | `do_not_optimize` around the result of a synchronous benchmark |
 | `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **fix** for `throw` |
 
 ### Comments

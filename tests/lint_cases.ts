@@ -1,11 +1,4 @@
-/**
- * One wrong and one right file for each lint rule, for both engines.
- *
- * `lint_test.ts` runs them through the plugin interface of Deno and compares each
- * repair. The install test writes the same files into a project, lints them with the
- * packed dependency in Deno lint and in Oxlint, and gives the output to `compare`.
- */
-import { dirname, join } from "node:path";
+/** One wrong and one right file for each lint rule, for both engines. */
 
 /** A rule that must report `bad` once, and stay silent about `good`. */
 export interface LintCase {
@@ -61,6 +54,14 @@ export const cases: LintCase[] = [
     rule: "benchmark-only",
     path: "rows.bench.ts",
     bad: `const only = process.argv.includes("--check");\n`,
+  },
+  {
+    rule: "blind-equal",
+    path: "a.test.ts",
+    bad:
+      `import { expect } from "@std/expect";\nexpect(row).toEqual({ day: Temporal.PlainDate.from("2026-01-01") });\n`,
+    good:
+      `import { expect } from "@std/expect";\nexpect(await read(new Response("a"))).toEqual("2026-01-01");\n`,
   },
   {
     rule: "compact",
@@ -236,6 +237,22 @@ export const cases: LintCase[] = [
     goodPath: "hosts/api.ts",
   },
   {
+    rule: "kept-result",
+    path: "rows.bench.ts",
+    bad:
+      `import { bench } from "mitata";\nbench("parse", () => parse(text));\n`,
+    good:
+      `import { bench } from "mitata";\nbench("load", async () => await load());\n`,
+  },
+  {
+    rule: "kept-result",
+    path: "rows.bench.ts",
+    bad:
+      `import { bench, do_not_optimize } from "mitata";\nbench("get", function* () {\n  yield { 0: () => 1, bench: (key) => index.get(key) };\n});\n`,
+    good:
+      `import { bench, do_not_optimize } from "mitata";\nbench("get", function* () {\n  yield () => do_not_optimize(index.get(1));\n});\n`,
+  },
+  {
     rule: "member-access",
     path: "a.ts",
     bad: `class Queue {\n  public size = 0;\n}\n`,
@@ -374,12 +391,37 @@ export const cases: LintCase[] = [
     good: `import { expect } from "@std/expect";\n`,
   },
   {
+    rule: "portable-test",
+    path: "a.test.ts",
+    bad: `import { test } from "node:test";\ntest.only("reads", () => {});\n`,
+    good: `import { test } from "node:test";\ntest("reads", () => {});\n`,
+  },
+  {
     rule: "root-import",
     path: "queue/claim/a.ts",
     files: { "package.json": manifest },
     bad: `import { rows } from "../../store/rows.ts";\n`,
     fixed: `import { rows } from "#/store/rows.ts";\n`,
     good: `import { rows } from "../rows.ts";\n`,
+  },
+  {
+    rule: "root-import",
+    path: "queue/claim/a.ts",
+    // Bun does not read `#/`, so a portable package names its folders.
+    files: {
+      "package.json": JSON.stringify({
+        name: "@demo/portable",
+        imports: { "#all/*": "./*", "#store/*": "./store/*" },
+      }),
+    },
+    bad: `import { rows } from "../../store/rows.ts";\n`,
+    fixed: `import { rows } from "#store/rows.ts";\n`,
+  },
+  {
+    rule: "root-import",
+    path: "queue/claim/a.ts",
+    files: { "package.json": `{"name":"@demo/plain"}` },
+    bad: `import { rows } from "../../store/rows.ts";\n`,
   },
   {
     rule: "schema-name",
@@ -418,64 +460,3 @@ export const cases: LintCase[] = [
       `/** Gets the root, without a slash at its end. */\nexport function getRoot() {}\n`,
   },
 ];
-
-/** Write every case below a folder: `bad/<number>` and `good/<number>`. */
-export async function write(root: string): Promise<void> {
-  /** Keep each case apart, because a rule can read the files beside it. */
-  async function put(folder: string, files: Record<string, string>) {
-    for (const [path, text] of Object.entries(files)) {
-      const file = join(folder, path);
-      await Deno.mkdir(dirname(file), { recursive: true });
-      await Deno.writeTextFile(file, text);
-    }
-  }
-  await Promise.all(cases.flatMap((item, index) => {
-    const id = `${index}-${item.rule}`;
-    const right = item.good === undefined ? [] : [put(join(root, "good", id), {
-      ...item.files,
-      [item.goodPath ?? item.path]: item.good,
-    })];
-    return [
-      put(join(root, "bad", id), { ...item.files, [item.path]: item.bad }),
-      ...right,
-    ];
-  }));
-}
-
-/** The part of the JSON output that Deno lint and Oxlint share. */
-interface Output {
-  diagnostics: { code: string; filename: string }[];
-}
-
-/** Compare the output of one engine with the cases. It returns one line for each
- * difference. After `--fix`, a case with a repair must be quiet. */
-export function compare(output: Output, repaired: boolean): string[] {
-  const seen = new Set(
-    output.diagnostics.map(({ code, filename }) => {
-      const [, kind, id] = /(?:^|\/)(bad|good)\/([^/]+)\//.exec(filename) ?? [];
-      const rule = /^okikio[/(]([\w-]+)/.exec(code)?.[1];
-      return `${kind} ${id} ${rule}`;
-    }),
-  );
-  return cases.flatMap(({ rule, fixed }, index) => {
-    const id = `${index}-${rule}`;
-    const expected = !(repaired && fixed);
-    return [
-      ...(seen.has(`bad ${id} ${rule}`) === expected
-        ? []
-        : [`${id}: ${expected ? "not reported" : "not repaired"}`]),
-      ...(seen.has(`good ${id} ${rule}`) ? [`${id}: reports right code`] : []),
-    ];
-  });
-}
-
-if (import.meta.main) {
-  const [root, state] = Deno.args;
-  if (!root) throw new TypeError("Name the folder for the cases.");
-  if (!state) await write(root);
-  else {
-    const output = JSON.parse(await new Response(Deno.stdin.readable).text());
-    const wrong = compare(output, state === "repaired");
-    if (wrong.length) throw new Error(wrong.join("\n"));
-  }
-}

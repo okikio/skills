@@ -22,6 +22,7 @@ const plugin = {
   rules: {
     "bare-import": fixable(imports.bareImport),
     "benchmark-only": fixable(tests.benchmarkOnly),
+    "blind-equal": tests.blindEqual,
     "compact": fixable(format.compact),
     "delay": runtime.delay,
     "exact-name": names.exactName,
@@ -33,6 +34,7 @@ const plugin = {
     "folder-prefix": files.folderPrefix,
     "guard": fixable(format.guard),
     "inert-module": runtime.inertModule,
+    "kept-result": tests.keptResult,
     "member-access": fixable(format.memberAccess),
     "name-case": names.nameCase,
     "named-types": fixable(imports.namedTypes),

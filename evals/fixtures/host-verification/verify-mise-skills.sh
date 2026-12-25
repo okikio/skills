@@ -47,7 +47,7 @@ verify_consumer() (
   echo '{"extends":["./node_modules/@okikio/engineering-lint/oxlint.json"]}' > .oxlintrc.json
   cases() {
     "$deno_bin" run --quiet --config "$source/deno.json" --allow-read --allow-write \
-      "$source/tests/lint_cases.ts" "$@"
+      "$source/tests/lint_project.ts" "$@"
   }
   for engine in deno oxlint; do
     if [[ "$engine" == deno ]]; then
