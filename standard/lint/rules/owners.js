@@ -11,7 +11,8 @@ import { dirname, join, relative } from "node:path";
  * @typedef {object} Owner
  * @property {string} root Absolute folder of the manifest.
  * @property {string} name Package name, or an empty string.
- * @property {string | undefined} base Absolute folder that `#/` means, if it is mapped.
+ * @property {readonly { name: string, folder: string }[]} roots What `#/` or `#src/` means, the
+ * deepest folder first.
  * @property {ReadonlySet<string>} dependencies Names that the manifest declares.
  * @property {ReadonlyMap<string, string>} exported Import name of each exported file.
  */
@@ -54,13 +55,22 @@ function read(root) {
   const name = String(node.name ?? deno.name ?? "");
   const listed = node.exports ?? deno.exports ?? {};
   const exports = typeof listed === "string" ? { ".": listed } : record(listed);
-  const mapped = record(node.imports)["#/*"] ?? record(deno.imports)["#/"];
+  const roots = Object.entries({
+    ...record(deno.imports),
+    ...record(node.imports),
+  }).flatMap(([name, target]) => {
+    // `"#/*": "./*"` in package.json, and `"#/": "./"` in deno.json.
+    const [, prefix] = /^(#[^*]*\/)\*?$/.exec(name) ?? [];
+    const folder = typeof target === "string" &&
+      /^(\.\/(?:[^*]*\/)?)\*?$/.exec(target)?.[1];
+    return prefix && folder
+      ? [{ name: prefix, folder: join(root, folder) }]
+      : [];
+  }).sort((left, right) => right.folder.length - left.folder.length);
   return {
     root,
     name,
-    base: typeof mapped === "string"
-      ? join(root, mapped.replace(/\*$/, ""))
-      : undefined,
+    roots,
     dependencies: new Set([
       ...["dependencies", "devDependencies", "peerDependencies"].flatMap(
         (field) => Object.keys(record(node[field])),
@@ -93,11 +103,17 @@ export function owner(folder) {
   return found;
 }
 
-/** Return the `#/` name of a file, seen from the folder that `#/` means.
- * @param {string} base
- * @param {string} path */
-export const own = (base, path) =>
-  `#/${relative(base, path).replaceAll("\\", "/")}`;
+/** Return the short name of a file, such as `#/store/rows.ts`, or nothing when no
+ * mapping of its package reaches it.
+ * @param {Owner} from
+ * @param {string} path
+ * @returns {string | undefined} */
+export function own({ roots }, path) {
+  for (const { name, folder } of roots) {
+    const rest = relative(folder, path).replaceAll("\\", "/");
+    if (!rest.startsWith("../")) return name + rest;
+  }
+}
 
 /** List the code files of a folder, sorted.
  * @param {string} folder

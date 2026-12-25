@@ -2,7 +2,7 @@
  * @module
  */
 import { existsSync, statSync } from "node:fs";
-import { dirname, resolve, sep } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 import { own, owner } from "./owners.js";
 
 /** @typedef {Deno.lint.RuleContext} Context */
@@ -79,7 +79,8 @@ export const fileExtension = {
 };
 
 /** Rewrite `../../resources/rows.ts` as `#/resources/rows.ts` inside a package.
- * One step up is still easy to follow.
+ * One step up is still easy to follow. The manifest names the root: `#/*`, or
+ * `#src/*` for Bun, which does not read `#/`.
  * @type {Deno.lint.Rule} */
 export const rootImport = {
   create(context) {
@@ -89,17 +90,16 @@ export const rootImport = {
       const from = owner(folder);
       const path = resolve(folder, source.value);
       if (!from || owner(dirname(path)) !== from) return;
-      const name = own(from.base ?? from.root, path);
-      // The project maps `#/` to a folder that does not hold this file.
-      if (name.startsWith("#/..")) return;
+      const name = own(from, path);
+      const rest = relative(from.root, path).replaceAll("\\", "/");
       context.report({
         node: source,
-        message: from.base
+        message: name
           ? `Import it from the package root: ${name}`
           : `Map "#/*" to "./*" in the imports of ${
             from.name || "this package"
-          }, and import ${name}.`,
-        fix: from.base
+          }, and import #/${rest}.`,
+        fix: name
           ? (fixer) => fixer.replaceText(source, quoted(source, name))
           : undefined,
       });

@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { expect } from "@std/expect";
 import plugin from "@okikio/engineering-lint";
-import { cases, write } from "./lint_cases.ts";
+import { cases } from "./lint_cases.ts";
+import { write } from "./lint_project.ts";
 
 /** Replace the parts that a rule repairs, from the end to the start. */
 function repair(source: string, found: Deno.lint.Diagnostic[]): string {

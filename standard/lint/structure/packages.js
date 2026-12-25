@@ -65,7 +65,9 @@ function line({ text }, path) {
 function catalogs({ workspace }) {
   const named = Object.entries(fields(workspace?.value.catalogs))
     .map(([name, value]) => /** @type {const} */ ([name, fields(value)]));
-  const own = fields(workspace?.value.catalog);
+  const plain = fields(workspace?.value.catalog);
+  // pnpm 12 can keep settings beside the packages, under `entries`.
+  const own = plain.entries ? fields(plain.entries) : plain;
   return new Map([
     ...(Object.keys(own).length
       ? [/** @type {const} */ (["default", own])]
@@ -129,7 +131,7 @@ export function catalog(project) {
   );
 }
 
-/** Report a catalog entry that nobody uses. Updates and audits still read it.
+/** Report a catalog entry that nobody uses. `unused: prune` lets pnpm remove it. Updates and audits still read it.
  * @param {Project} project
  * @returns {Finding[]} */
 export function unusedCatalog(project) {
@@ -272,7 +274,7 @@ export function manifest(project) {
       // `publish` in the Deno config beside it chooses the files too.
       const chosen = project.deno.some((item) =>
         dirname(item.path) === folder && item.value.publish !== undefined
-      );
+      ) || fields(value.publishConfig).directory !== undefined;
       const missing = ["license", "exports", "files", "sideEffects"]
         .filter((field) =>
           value[field] === undefined && !(chosen && field === "files")

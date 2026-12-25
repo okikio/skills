@@ -86,6 +86,93 @@ export const benchmarkOnly = {
   },
 };
 
+/** Use the result of a synchronous benchmark. Mitata calls the function and drops
+ * what it returns, so V8 may remove the whole call and report half a nanosecond.
+ * @type {Deno.lint.Rule} */
+export const keptResult = {
+  create(context) {
+    if (!/\.bench\.[cm]?[jt]sx?$/.test(context.filename)) return {};
+    let mitata = false;
+    /** @param {Deno.lint.Node | null | undefined} node */
+    function check(node) {
+      if (
+        !mitata || node?.type !== "ArrowFunctionExpression" || node.async ||
+        node.body.type === "BlockStatement"
+      ) return;
+      if (
+        /^\(?(?:void\b|do_not_optimize\()/.test(
+          context.sourceCode.getText(node.body),
+        )
+      ) return;
+      context.report({
+        node: node.body,
+        message:
+          "Mitata drops this result, so V8 can remove the work. Write do_not_optimize(…), or async () => await … for a promise.",
+      });
+    }
+    return {
+      ImportDeclaration(node) {
+        if (node.source.value === "mitata") mitata = true;
+      },
+      CallExpression({ callee, arguments: list }) {
+        if (callee.type === "Identifier" && callee.name === "bench") {
+          check(list.at(-1));
+        }
+      },
+      YieldExpression({ argument }) {
+        if (argument?.type !== "ObjectExpression") return check(argument);
+        for (const item of argument.properties) {
+          if (
+            item.type === "Property" && item.key.type === "Identifier" &&
+            item.key.name === "bench"
+          ) check(item.value);
+        }
+      },
+    };
+  },
+};
+
+/** Values that `@std/expect` sees as empty objects, so all of them are equal. */
+const blind =
+  /\bTemporal\.\w+\.(?:from|instant|\w+ISO)\(|\bnew (?:Response|Request|Blob|File)\(|\bnew Uint8Array\([^)]*\)\.buffer\b/;
+
+/** Report `expect(date).toEqual(Temporal.PlainDate.from("2026-01-01"))`. It passes
+ * for every date, because the values have no field that a program can list.
+ * @type {Deno.lint.Rule} */
+export const blindEqual = {
+  create(context) {
+    let std = false;
+    return {
+      ImportDeclaration({ source }) {
+        if (/^(?:jsr:)?@std\/expect\b/.test(source.value)) std = true;
+      },
+      CallExpression(node) {
+        const { callee } = node;
+        if (
+          !std || callee.type !== "MemberExpression" ||
+          callee.property.type !== "Identifier" ||
+          !/^to(?:Strict)?Equal$|^toMatchObject$|^toContainEqual$/.test(
+            callee.property.name,
+          )
+        ) return;
+        const expected = node.arguments.map((item) =>
+          context.sourceCode.getText(item)
+        ).join();
+        // `expect(await read(new Response(text)))` compares what `read` returns.
+        if (
+          !blind.test(expected) ||
+          context.sourceCode.text.includes("addEqualityTesters")
+        ) return;
+        context.report({
+          node: callee.property,
+          message:
+            "This passes for different values. Compare their text, such as String(date), or their fields.",
+        });
+      },
+    };
+  },
+};
+
 /** Hooks and calls that `@std/testing/bdd` and `node:test` spell the same. */
 const shared = new Set(["describe", "it", "test", "beforeEach", "afterEach"]);
 
@@ -131,7 +218,15 @@ export const portableTest = {
       },
       CallExpression(node) {
         const { callee } = node;
-        if (context.sourceCode.getText(callee) !== "Deno.test") return;
+        const name = context.sourceCode.getText(callee);
+        if (/^(?:test|it|describe|suite|Deno\.test)\.only$/.test(name)) {
+          context.report({
+            node: callee,
+            message:
+              "Remove only. Deno then skips every other test, and the command still succeeds.",
+          });
+        }
+        if (name !== "Deno.test") return;
         // The options object of Deno has no equal in Node. Leave it to a person.
         const simple = node.arguments.length === 2;
         const add = simple && !imported;
