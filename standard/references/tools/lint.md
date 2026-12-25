@@ -119,7 +119,8 @@ formatter, and they stop at 100.
 | `no-program` | No child process in TypeScript. Call the library, or let a Mise task run the command |
 | `no-enum` | An object with `as const` |
 | `delay` | A wait that takes a signal |
-| `portable-test` | `node:test` and `@std/expect`, so Deno, Node and Bun run one file. No `test.only`. **fix** for `Deno.test` and `@std/testing/bdd` |
+| `portable-test` | `node:test`, so Deno, Node and Bun run one file. No `test.only`. **fix** for `Deno.test` and `@std/testing/bdd` |
+| `std-expect` | One assertion library: `@std/expect` |
 | `blind-equal` | No `toEqual` with a `Temporal` value, a `Response` or a `Blob`. It passes for different values |
 | `kept-result` | `do_not_optimize` around the result of a synchronous benchmark |
 | `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **fix** for `throw` |

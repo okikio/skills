@@ -395,8 +395,7 @@ export const cases: LintCase[] = [
   {
     rule: "portable-test",
     path: "a.test.ts",
-    bad: `import assert from "node:assert/strict";\n`,
-    good: `import { expect } from "@std/expect";\n`,
+    bad: `import { test } from "bun:test";\n`,
   },
   {
     rule: "portable-test",
@@ -460,6 +459,12 @@ export const cases: LintCase[] = [
     bad:
       `/** Open it. */\nexport const createDefaultQueueStorageDatabase = 1;\n`,
     good: `/** Open it. */\nexport const createQueueStore = 1;\n`,
+  },
+  {
+    rule: "std-expect",
+    path: "a.test.ts",
+    bad: `import assert from "node:assert/strict";\n`,
+    good: `import { expect } from "@std/expect";\n`,
   },
   {
     rule: "typescript",
