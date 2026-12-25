@@ -1032,6 +1032,19 @@
       "notes": "Published manifest, official source and documentation were compared. Focused Node 24.22.3 mock and benchmark probes passed; Chromium execution was blocked by unavailable browser binaries and denied download. No browser behavior pass is claimed."
     },
     {
+      "id": "mitata-source-20261225",
+      "artifact": "https://github.com/evanwashere/mitata/tree/8a956d3facd42dbb32c9820852451f34d1c40b44",
+      "kind": "codebase",
+      "status": "observed-source",
+      "role": "Mitata 1.0.34 sampling, promise detection, garbage collection, generator, concurrency and error behavior",
+      "verifiedDate": "2026-12-25",
+      "claimPaths": [
+        "src/lib.mjs",
+        "src/main.mjs"
+      ],
+      "notes": "The source was read completely. Thenables, inner collection, sample counts, concurrency time, skipped cleanup and the exit code of a failed benchmark were each run with Deno 2.9.10 on Linux x64. No other runtime was run."
+    },
+    {
       "id": "personal-utils-source-20261207",
       "artifact": "https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7",
       "kind": "codebase",
@@ -1714,8 +1727,8 @@
       "kind": "guidebook",
       "status": "normative",
       "role": "Short selection model and decision ownership for the requested integration.",
-      "verifiedDate": "2026-12-10",
-      "sha256": "4092c4eb34200f2bf09583a9be301ca2af88cc6b5d0428bb9261780cf8d6b76c"
+      "verifiedDate": "2026-12-25",
+      "sha256": "5828ddae1a296b1fdb7e35d4f2c31e520e413d8fd90b6d2304b9978e48fbbee5"
     },
     {
       "id": "guide-applying-standards",

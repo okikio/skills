@@ -3,6 +3,7 @@
   "rules": {
     "okikio/export-docs": "error",
     "okikio/no-skill-import": "error",
-    "okikio/file-size": "error"
+    "okikio/file-size": "error",
+    "okikio/benchmark-only": "error"
   }
 }

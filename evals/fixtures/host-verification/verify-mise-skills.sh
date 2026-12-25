@@ -86,6 +86,23 @@ TS
     for rule in export-docs no-skill-import file-size; do
       grep -Eq "okikio[/(]$rule" "$engine.log" || { cat "$engine.log"; exit 1; }
     done
+    printf '%s\n' 'import { bench, run } from "mitata";' 'bench("parse", () => JSON.parse("[]"));' \
+      'await run({ throw: true });' > rows.bench.ts
+    # The same lines are correct in a test.
+    printf '%s\n' 'import { ok } from "node:assert";' 'ok(true);' > rows.test.ts
+    "${command[@]}" rows.bench.ts rows.test.ts
+    for example in 'import { ok } from "node:assert/strict"; ok(true);' \
+      'import { expect } from "@std/expect"; expect(1);' \
+      'import { expect } from "vitest"; expect(1);' \
+      'if (!process.argv.includes("--check")) console.log(1);'; do
+      printf '%s\n' "$example" > checked.bench.ts
+      if "${command[@]}" checked.bench.ts > "$engine.log" 2>&1; then
+        echo "$engine missed a check in a benchmark: $example" >&2
+        exit 1
+      fi
+      grep -Eq 'okikio[/(]benchmark-only' "$engine.log" || { cat "$engine.log"; exit 1; }
+    done
+    rm rows.test.ts checked.bench.ts
   done
 )
 

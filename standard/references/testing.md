@@ -140,7 +140,10 @@ because the final application runs in a browser.
 
 ## Benchmarks
 
-Benchmarks answer performance questions; tests answer correctness questions. Keep them separate.
+Benchmarks answer performance questions; tests answer correctness questions. Keep
+them in separate files. A test of the measured operation belongs in the test
+suite, and a benchmark file has no assertion and no check mode. See
+[give the file one job](benchmarks.md#give-the-file-one-job-measure).
 
 Use the selected benchmark harness with representative inputs. Mitata remains
 the default for this collection's portable TypeScript library work. Use

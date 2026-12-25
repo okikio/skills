@@ -144,6 +144,42 @@ function size(context) {
   };
 }
 
+/** Packages whose only purpose is to check a result. */
+const checkers =
+  /^(?:(?:node:)?(?:assert|test)(?:\/.*)?|(?:jsr:)?@std\/(?:assert|expect|testing)(?:[@/].*)?|bun:test|chai|expect)$/;
+
+/** Keep a benchmark to one job. A check in it is a test that no test command runs. */
+/** @param {Context} context
+ * @returns {Deno.lint.LintVisitor} */
+function benchmark(context) {
+  if (!/\.bench\.[cm]?[jt]sx?$/.test(context.filename)) return {};
+  /** @param {Deno.lint.Node} node */
+  function report(node) {
+    context.report({
+      node,
+      message:
+        "A benchmark only measures. Check the result in a test of the same operation, and give the benchmark no check mode.",
+    });
+  }
+  return {
+    ImportDeclaration(node) {
+      if (checkers.test(node.source.value)) report(node);
+      else if (node.source.value === "vitest") {
+        for (const item of node.specifiers) {
+          if (
+            item.type === "ImportSpecifier" &&
+            item.imported.type === "Identifier" &&
+            /^(?:expect|assert)$/.test(item.imported.name)
+          ) report(item);
+        }
+      }
+    },
+    Literal(node) {
+      if (node.value === "--check") report(node);
+    },
+  };
+}
+
 /** Both engines read the same visitors. Oxlint uses meta.name for the prefix. */
 const plugin = {
   name: "okikio",
@@ -152,6 +188,7 @@ const plugin = {
     "export-docs": { create: documentation },
     "no-skill-import": { create: imports },
     "file-size": { create: size },
+    "benchmark-only": { create: benchmark },
   },
 };
 export default plugin;

@@ -101,6 +101,7 @@ the installed guidance outside the consumer's source scan.
 | `okikio/export-docs` | Public declarations need descriptive TSDoc. External re-exports inherit documentation. |
 | `okikio/no-skill-import` | Application imports must use declared dependencies in place of agent skill paths. |
 | `okikio/file-size` | Split files over 500 logical lines by responsibility. |
+| `okikio/benchmark-only` | A `*.bench.ts` file measures. It imports no assertions and has no `--check` mode. |
 
 Verify that an undocumented export fails and that adding its contract clears
 the diagnostic. Human review still checks whether the comment is accurate.

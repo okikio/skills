@@ -93,10 +93,10 @@ or real consumer behavior. A database query win must not increase write cost,
 merge backlog, recovery time, or result errors. A build-speed win must not lose
 types, source maps, or package checks.
 
-Verify the benchmark reaches the intended path. Count operations/output, assert
-result digests, instrument branch/hit rates if necessary, and detect dead-code
-elimination or cached precomputation. A benchmark that returns the wrong result
-quickly is a correctness failure.
+Verify that the benchmark reaches the intended path. Do this once while you write
+it: read the profile or a branch/hit counter, and look for dead-code elimination
+or cached precomputation. Compare result digests in a test, not in the benchmark.
+A candidate that returns the wrong result quickly is a correctness failure.
 
 ## Candidate isolation and provenance
 
@@ -123,7 +123,7 @@ copy current source into an old approach directory after results exist.
 
 ## Timing protocol
 
-1. Establish environment preflight and correctness.
+1. Check the environment, and run the tests of both variants.
 2. Choose process isolation. Use fresh processes when JIT/GC/global caches or
    module state can leak between variants.
 3. Define warmup separately from measured samples; record it.

@@ -234,7 +234,7 @@ Before running:
 
 1. state question and mechanism;
 2. name target and protected workflows;
-3. define semantic oracle;
+3. name the tests that own the semantics, and run them;
 4. set practical threshold and regression guardrails;
 5. record baseline source, harness, fixtures, runtime, and environment;
 6. choose cold/warm, process isolation, warmup, order, repetitions, and seeds;
@@ -288,7 +288,7 @@ A before/after heap subtraction without lifecycle repetition is not a leak test.
 - cancel while waiting, active, writing, and cleaning up;
 - run repeated lifecycle cycles and inspect plateau behavior;
 - benchmark cold and warm paths separately;
-- preserve raw samples and correctness digests;
+- preserve raw samples, and keep output digests in tests;
 - compare absolute, relative, variability, and guardrail results;
 - test under realistic CPU, memory, network, and destination constraints.
 

@@ -1,17 +1,19 @@
 ---
 name: benchmark-code
-description: Design, implement or assess reproducible code benchmarks with independent correctness checks, representative workloads, fair baselines, clear comments/docs, naming, imports, readable fixtures and honest performance interpretation. Use for measurement or performance claims, not routine code changes without a performance question.
+description: Design, implement or assess reproducible code benchmarks that only measure, with representative workloads, fair baselines, clear comments/docs, naming, imports, readable fixtures and honest performance interpretation. Use for measurement or performance claims, not routine code changes without a performance question.
 ---
 
-# Benchmark behavior that is already correct
+# Measure behavior that tests already cover
 
 Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
 for relevant decisions. Keep one plan and completion verdict across skills.
 
-A benchmark includes correctness, understandable source/fixtures, comments,
-documentation, names, imports, formatting and meaningful evidence. These remain
-obligations even when only this skill is selected. Timings are never an oracle
-for correct outputs, authorization, ordering, cancellation or cleanup.
+A benchmark file has one job: it measures. It has no assertion, no `--check`
+mode and no other second mode. Correct output, authorization, ordering,
+cancellation and cleanup belong to tests of the same operation. Timings are
+never evidence for them. The benchmark still needs understandable source and
+fixtures, comments, documentation, names, imports and formatting, even when only
+this skill is selected.
 
 ## Required reading
 
@@ -24,7 +26,7 @@ read; report any consequential unavailable guidance.
 
 - [Quality obligations](../../guides/software-quality.md): shared scope, source precedence and companion selection.
 - [Benchmarking](../../references/benchmarks.md): the full measurement contract, including memory, scaling, baselines, uncertainty and reporting.
-- [Testing](../../references/testing.md): independent expected results, meaningful assertions, edge/failure cases and actual host behavior.
+- [Testing](../../references/testing.md): where every correctness check lives: independent expected results, edge/failure cases and actual host behavior.
 - [Comments and TSDoc](../../references/comments.md): explain important internal workloads, corpus/seed/cache choices, units, ownership and performance-sensitive invariants.
 - [Documentation](../../references/docs.md) and [readability](../../guides/readability-and-ownership.md): a maintainer must understand and reproduce the claim without the chat; distinguish measurements from proposals.
 
@@ -43,7 +45,7 @@ obligations apply. Select companions when their specialized decisions change.
 Start from the customer question and the decision that measurement can change.
 Use the [experiment method](../../guides/product/experiments.md) and
 [metric scope](../../guides/product/metrics.md). Try the existing operation
-directly before adding a harness. Check correct output first, keep all attempts
+directly before adding a harness. Run the tests of the operation first, keep all attempts
 and failed results, and separate a quick exploratory observation from a
 comparative performance or reliability claim. Measure the larger customer path
 when needed to establish whether the component explains the wait. Share useful
@@ -55,11 +57,11 @@ results as [anchors](../../guides/product/anchors.md).
 2. Inspect the real public API, caller, selected harness and installed version.
    Identify runtime/domain owners and resource requirements. Use the repository
    runner; Mitata is the default where selected, not a second benchmark stack.
-3. Establish an independent correctness oracle before timing. Compare full
-   outputs and meaningful edge cases, including duplicates, order, mutation,
-   errors, cancellation and cleanup where part of the contract. A sum or length
-   can hide changed semantics. Do not compute expected results with the candidate.
-   Reject a failed candidate; do not publish its speed ranking as an optimization.
+3. Find the tests that cover the measured operation and its inputs, and run
+   them. If a case is missing, add it to the test suite: full outputs and
+   meaningful edge cases, with expected results that the candidate did not
+   compute. Never put that check in the benchmark file. Reject a candidate that
+   fails a test; do not publish its speed ranking as an optimization.
 4. Define realistic workload families, sizes, seeds/corpora, concurrency, limits,
    cache and cold/warm state. Name files/functions for what they measure and
    document non-obvious construction. Keep examples and commands reproducible.
@@ -68,8 +70,9 @@ results as [anchors](../../guides/product/anchors.md).
    for each implementation. Consume outputs; guard against constant folding and
    hoisting. Label narrower comparisons; do not imply a cached/precomputed
    lookup measures fresh computation.
-6. Run correctness separately from measurement. Inspect the repository's
-   benchmark tasks and their fixture oracles before choosing commands. For real
+6. Run tests and measurements as separate commands. When you touch a benchmark
+   that asserts results or has a check mode, move each check that no test covers
+   into a test, then remove the mode and the task that runs it. For real
    databases/browser behavior use the owner’s explicit fixtures, never ambient
    production credentials. Check imports and cleanup in the measured host.
 7. Measure with the installed harness API. Treat GC controls, hardware counters
@@ -80,8 +83,8 @@ results as [anchors](../../guides/product/anchors.md).
    cold/warm state, baseline/candidate and attempts. Report distributions, noise,
    plausible physical causes, semantic/memory tradeoffs and uncertainty. Do not
    manufacture timings or tighten CI thresholds beyond a stable owner's budget.
-9. Review source, comments, docs, names, imports, layout and assertions as one
-   artifact. State correctness results separately from timings and unrun checks.
+9. Review source, comments, docs, names, imports and layout as one artifact.
+   Confirm that no assertion or second mode is left. State correctness results separately from timings and unrun checks.
    If the workload is stale or results are unsupported, withdraw the claim.
 
 The [benchmark guide](../../references/benchmarks.md) retains the full source rules;

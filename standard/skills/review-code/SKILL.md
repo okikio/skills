@@ -39,7 +39,7 @@ required by the decision, not optional because another skill could cover them:
 | Formatting, import layout, control flow or explanatory comments | [Formatting](../../guides/code-formatting-guide.md): applying examples, scope, imports, control flow, comments and practical decision table |
 | Types, schemas, exports, host globals or compatibility | [Standards](../../references/standards.md), [TypeScript](../../references/typescript.md), and [general design](../../references/general.md); [base](../../references/base.md) supplies inherited rationale when needed |
 | Tests or assertions supporting the change | [Testing](../../references/testing.md): independent oracles, lifecycle, real runtime proof and role-appropriate imports; follow aliases/helpers before reporting missing assertions |
-| Performance claims or affected measured workloads | [Benchmarking](../../references/benchmarks.md): semantic equivalence, representative work, setup costs, output consumption and uncertainty; use benchmark-code for substantial measurement work |
+| Performance claims or affected measured workloads | [Benchmarking](../../references/benchmarks.md): files that only measure, equivalent and representative work, setup costs, output consumption and uncertainty; use benchmark-code for substantial measurement work |
 | Substantial wording or document restructuring | [Plain technical English](../../guides/writing-technical-docs-in-plain-english-handbook.md): choose the sections for the reader's question; formal STE applies only when requested |
 
 ## Review workflow

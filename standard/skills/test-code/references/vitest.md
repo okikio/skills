@@ -118,8 +118,8 @@ requires the matching filename or an intentional include change. Merely adding
 `{ bench }` to an ordinary test fails. `vitest bench` enables the benchmark
 project; `benchmark.enabled` can include it alongside ordinary tests.
 
-Keep correctness checks outside the timed operation. Define representative
-inputs, an independent expectation and a baseline before claiming improvement.
+Keep correctness checks in an ordinary test file. Define representative
+inputs and a baseline before claiming improvement.
 Consume measured results and keep setup, cleanup and memory behavior explicit.
 Follow the shared [benchmark rules](../../../references/benchmarks.md).
 Vitest's benchmark API remains experimental, so verify its installed version
