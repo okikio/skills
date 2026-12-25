@@ -6,10 +6,15 @@ Historical entrypoints are retained in Git.
 
 | Resource | When to use it |
 | --- | --- |
+| [tools/mise.md](../../../references/tools/mise.md) | Edit `mise.toml`, the lock, the environment or a CI workflow. |
+| [tools/mise-tasks.md](../../../references/tools/mise-tasks.md) | Write a task, run it across packages, or decide its inputs, outputs and cache. |
+| [tools/package-json.md](../../../references/tools/package-json.md) | Create a package, or change its exports, imports, dependencies, scripts or publication. |
+| [tools/pnpm.md](../../../references/tools/pnpm.md) | Change a catalog, a workspace member, an override or the install policy. |
+| [tools/tsdown.md](../../../references/tools/tsdown.md) | Decide if code needs a build, and build a package, a service or a worker. |
 | [references/generated-artifacts.md](generated-artifacts.md) | Define generator ownership, deterministic check/write modes, atomic output, and drift verification. |
 | [references/hygiene.md](hygiene.md) | Review repository contents, ignore rules, generated files, archive size, and safe cleanup. |
 | [tools/lint.md](../../../references/tools/lint.md) | Turn on the style rules, run the repair, answer a finding, or add a rule. |
-| [references/mise-aube.md](mise-aube.md) | Design Mise task ownership and Aube release workflows against the selected versions. |
+| [references/mise-aube.md](mise-aube.md) | Adopt Aube as the package manager, or settle who owns Node when Mise installs it. |
 | [references/packaging.md](packaging.md) | Verify build outputs, export maps, package contents, and clean installed consumers. |
 | [references/performance.md](performance.md) | Measure build, startup, runtime, and packaging costs with reproducible workloads. |
 | [references/releases.md](releases.md) | Design release versions, changelogs, provenance, promotion, and artifact verification. |

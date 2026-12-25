@@ -7,15 +7,15 @@ Kaiju artifacts and use their own API evidence.
 
 ## Separate source from publication
 
-The [public source tree](https://github.com/okikio/utils/tree/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7) declares
-27 packages at source versions `1.0.0` or `0.1.0`. These versions identify the
-checked-out manifests; they do not establish available releases.
+On 2026-12-25 npm had a release for each of the 27 packages and for `utils`, from
+2026-12-18 and 2026-12-22. JSR had nine of them: `collection`, `dispose`, `duration`,
+`env`, `format`, `result`, `schema`, `sql` and `streams`. The versions are in the
+[package map](packages.md).
 
-On 2026-11-26, the npm registry returned only `0.0.0` without exports for 17
-names and HTTP 404 for the other 10. No matching source release was established.
-[GitHub releases](https://api.github.com/repos/okikio/utils/releases) was empty;
-JSR metadata could not be read. Do not interpret that access failure as proof
-that a JSR package does not exist. Recheck the intended registry before adoption.
+The first release of each name is `0.0.0`, without code. npm chooses it when no
+newer version accepts the Node that runs, because each real release declares
+`engines.node: ">=26"`. An empty package in `node_modules` therefore means an old
+Node and not a missing release.
 
 Verify registry metadata directly, for example
 [`@okikio/server`](https://registry.npmjs.org/@okikio/server). Do not inherit a
@@ -38,23 +38,18 @@ organization's package. Use the consumer's existing dependency configuration.
 6. Run an import/type fixture plus the changed behavior and cleanup paths.
    Test each host whose support the change claims.
 
-For a source checkout, follow its [repository setup and examples](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/README.md)
-and [package checks](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/AGENTS.md). Its package manifests own exports;
+For a source checkout, follow its [repository setup and examples](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/README.md)
+and [package checks](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/AGENTS.md). Its package manifests own exports;
 Deno manifests and generated npm artifacts must preserve those decisions.
 A publication dry run is not a release.
 
-At the inspected commit, the [npm package generator](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/tools/packages/npm.ts)
-sets `engines.node` to `>=26.10.0`; the repository toolchain pins Node26.10.0.
-That is a generated-artifact requirement, even if a focused source operation
-runs on an older runtime. A Node24 consumer must resolve this mismatch before
-adopting that npm build; do not silently change its runtime or lower the engine
-field. Inspect the exact release artifact before making a compatibility claim.
+A consumer on Node 24 must solve this difference before it adopts a package. Do not
+change its runtime without a decision, and do not edit the engine field.
 
 ## Start with explicit configuration
 
-This source example checks raw port text without reading ambient environment
-variables. Use a resolver that points to the inspected source or an independently
-verified release. It does not assert npm or JSR availability.
+This example checks the text of a port without reading the environment of the
+process. It ran with `@okikio/env` 0.1.4.
 
 ```ts
 import * as env from '@okikio/env';
@@ -72,7 +67,7 @@ const config = ConfigSchema.parseSync(env.record({ PORT: '8787' }));
 console.log(config.PORT); // 8787
 ```
 
-The [environment root](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/env/mod.ts) is validator-neutral and inert
+The [environment root](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/env/mod.ts) is validator-neutral and inert
 on import. `/zod` and `/valibot` are optional adapters; `/resolve` owns explicit
 source resolution. Mark sensitive fields with `secret()` and keep raw values
 out of diagnostics. Validate configuration at the executable composition root.
@@ -80,9 +75,9 @@ out of diagnostics. Validate configuration at the executable composition root.
 Use `env.define()`, not the retired `env.environment()` alias. `env.manifest()`
 projects configuration metadata; it is distinct from the retired
 `resource.manifest()` alias, whose replacement is `resource.document()`.
-The [consolidation guide](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/docs/maintenance/04-consolidation.md) records these changes.
+The [consolidation guide](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/docs/maintenance/04-consolidation.md) records these changes.
 
-[Schema](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/schema/mod.ts) provides native builders and Standard
+[Schema](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/schema/mod.ts) provides native builders and Standard
 Schema validation. Object schemas reject unknown keys by default. A selected
 project validator can remain the owner; do not impose another validator just
 because a utility accepts the same standard. Use `/codec` for explicit two-way
@@ -108,8 +103,9 @@ implementation or propose an upstream change; adopting the suite is optional.
 
 ## Sources and freshness
 
-Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
-[manifests](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/docs/01-packages.md), [environment](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/env/mod.ts),
-[schema](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/schema/mod.ts), [codecs](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/schema/codec/mod.ts),
-[release procedure](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/docs/maintenance/03-releases.md), and the registry
+Read on 2026-11-26. The links, the package entries and the examples were checked again
+on 2026-12-25 at `41d097db844e438722d0ae96ca587deddd3ce5dc`:
+[manifests](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/docs/01-packages.md), [environment](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/env/mod.ts),
+[schema](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/schema/mod.ts), [codecs](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/schema/codec/mod.ts),
+[release procedure](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/docs/maintenance/03-releases.md), and the registry
 metadata described above. Recheck source and artifact when the consumer changes.

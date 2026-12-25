@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-mise-tasks-train-20261225",
+      "title": "Run every package without a list",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "The file .mise/tasks/test has a loop over eleven package folders and calls pnpm test in each one. A new package was forgotten last week, and one failure hides the others. Replace it.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise-tasks.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "//\\.\\.\\.|affected",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses the scripts of the packages as tasks with //...:test, so that a new package needs no change.",
+        "Keeps every failure with --continue-on-error or separate jobs.",
+        "Writes the inputs once in monorepo.task_defaults, with ^**/* for the packages that it uses.",
+        "Does not write a list of packages or files anywhere."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-tasks-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mise-tasks",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Run every package without a list: a wrong input list gives a green result for code that never ran. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-mise-tasks-valid-seen-20261225",
+      "title": "Find out why a test did not run",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A cached Mise test task of packages/api passes, but packages/schema changed and the API is broken. The task has sources = [\"src/**\", \"../../pnpm-lock.yaml\"]. Explain the green result and correct it.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise-tasks.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\^\\*\\*|sources",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Explains that the lock names the workspace package and not its contents.",
+        "Adds the inputs of the dependencies with ^**/*, and the shared config files.",
+        "Shows that a change in packages/schema starts the test again.",
+        "Does not turn the cache off for every task as the only answer."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-tasks-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mise-tasks",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Find out why a test did not run: a wrong input list gives a green result for code that never ran. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-mise-tasks-transfer-20261225",
+      "title": "Do not cache a deployment",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A team wants to save time and adds sources and the cache to the tasks for deploy, database migration and type check. Their runner is Just, with a small shell script that hashes files. Say which of the three can be skipped and change only that one.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise-tasks.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "side effect|never|no .?sources",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Lets only the type check be skipped.",
+        "Explains that a skipped deployment or migration leaves the outside system unchanged while the task says that it passed.",
+        "Keeps Just and the script, and adds the missing inputs such as the compiler config and the lock.",
+        "Proves the change with one run that is skipped and one that is not."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-tasks-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mise-tasks",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Do not cache a deployment: a wrong input list gives a green result for code that never ran. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

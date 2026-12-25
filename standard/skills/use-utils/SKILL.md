@@ -1,6 +1,6 @@
 ---
 name: use-utils
-description: Select, adopt, migrate, review, or debug generic utility packages for the current project. Use for Context and state, disposal and resource ownership, environment/schema contracts, tasks/workflows, scheduling, storage, services/HTTP, queries, streams, formats, hashing, runtime adapters and telemetry. Select Kaiju-Ind/Utils for Kaiju work and okikio/utils elsewhere; verify exact public exports and distinguish source versions from available releases before writing integration code.
+description: Use before you write a helper for time, cancellation, retries, polling, limits, pools, settings, hashing, IDs, CSV, streams, SQL text, queries, requests or background work. Select, adopt, migrate, review, or debug generic utility packages for the current project, such as Context and state, disposal and resource ownership, environment/schema contracts, tasks/workflows, scheduling, storage, services/HTTP, queries, streams, formats, hashing, runtime adapters and telemetry. Select Kaiju-Ind/Utils for Kaiju work and okikio/utils elsewhere; verify exact public exports and distinguish source versions from available releases before writing integration code.
 ---
 
 # Use utility packages for the selected project
@@ -9,6 +9,13 @@ Read [software quality](../../guides/software-quality.md) and the applicable
 [standards](../../guides/applying-standards.md). Read the reference that resolves
 the current decision; the package map is a route, not a reading checklist.
 The domain skill owns the behavior change and its final verification.
+
+## Find the call first
+
+For `okikio/utils`, read [the call for each need](../../references/tools/okikio-utils.md).
+Its first table goes from "I am about to write a retry loop" to the import and the
+call. It has tested examples, the names that repeat, and the traps. Most tasks need
+no other page.
 
 ## Establish the package contract
 
@@ -30,11 +37,10 @@ not establish matching Kaiju APIs through an import-scope substitution.
 5. Trace acquisition, borrowing, cancellation, disposal and result settlement.
    Test the success, rejection and cleanup paths in the claimed runtime.
 
-The personal utility references describe source commit
-`32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`, checked on 2026-11-26.
-At that check, npm supplied placeholders or missing packages; JSR publication
-could not be verified. Do not infer install commands from the source versions.
-Recheck the actual registry when an installation or upgrade is requested.
+The packages of `okikio/utils` are on npm, and some are on JSR. The
+[package map](references/packages.md) has the versions of 2026-12-25. They need
+Node 26 or later: an older Node installs an empty `0.0.0`. Check the registry again
+when you add or upgrade a package.
 
 ## Choose the lifetime before the mechanism
 

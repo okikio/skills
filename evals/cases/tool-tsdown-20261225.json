@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-tsdown-train-20261225",
+      "title": "Build a service for an image",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A Node service in backend/api uses four workspace packages and postgres. Its image copies the whole repository and is 1.4 GB. Build one folder that can start alone.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/tsdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "deps|alwaysBundle|onlyImport",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Builds the entry with the workspace packages inside, and makes the list of outside packages explicit.",
+        "Leaves native packages outside and installs only them.",
+        "Starts the output from an empty folder without node_modules of the workspace.",
+        "Uses one shared config and a glob for the entries, and not a config for each service."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "tsdown-0-23-12-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-tsdown",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Build a service for an image: a build can succeed and leave a file that starts only on the machine that made it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-tsdown-valid-seen-20261225",
+      "title": "Find the missing worker file",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A tsdown build of a program that calls new Worker(new URL(\"./resize.ts\", import.meta.url)) works in development. In the image the worker stops with a missing module. Correct the build.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/tsdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "entry|new URL",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Adds the worker as its own entry, because the bundler does not follow the URL.",
+        "Makes the path of the worker right for the source and for the output.",
+        "Starts the built program and sends one message to the worker.",
+        "Does not copy the TypeScript file into the image as a repair."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "tsdown-0-23-12-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-tsdown",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Find the missing worker file: a build can succeed and leave a file that starts only on the machine that made it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-tsdown-transfer-20261225",
+      "title": "Refuse a build that nothing needs",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A Deno command in tools/report runs from source in five seconds in CI. The task says \"add tsdown so it is production ready\". Nobody publishes it and it has no other consumer. Decide and act.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/tsdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "no build|without a build|does not need",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Asks what the build must improve, and finds no consumer that needs one.",
+        "Leaves the program as source, and gives the reason in one or two sentences.",
+        "Offers a build only for a named need such as a single file or an image.",
+        "Checks that the command, its permissions and its lock are declared."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "tsdown-0-23-12-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-tsdown",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Refuse a build that nothing needs: a build can succeed and leave a file that starts only on the machine that made it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

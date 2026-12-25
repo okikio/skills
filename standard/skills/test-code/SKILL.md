@@ -1,12 +1,22 @@
 ---
 name: test-code
-description: Design, implement or diagnose meaningful tests and regression fixtures. Use for independent oracles, test isolation, lifecycle, runtime parity and test-container ownership; compose with benchmark-code for performance claims.
+description: Design, implement or diagnose meaningful tests and regression fixtures. Use before you write or change a *.test.ts file, a fixture or a test command, with node:test, @std/expect or Vitest; and for independent oracles, test isolation, lifecycle, runtime parity and test-container ownership; compose with benchmark-code for performance claims.
 ---
 
 # Test code
 
 Apply the shared engineering contract. Consult [software quality](../../guides/software-quality.md)
 for relevant decisions. Keep one plan and completion verdict across skills.
+
+## Read the page of the runner first
+
+| The project uses | Page |
+| --- | --- |
+| `node:test`, in Deno, Node or Bun | [node-test.md](../../references/tools/node-test.md): structure, hooks, mocks, clocks, commands, and what each runtime lacks |
+| `@std/expect` | [std-expect.md](../../references/tools/std-expect.md): what each assertion compares, and the values that it calls equal when they are not |
+| Vitest, for a frontend | [vitest.md](references/vitest.md) |
+
+## Write the test
 
 Read [testing](../../references/testing.md) and use [validation](../../references/validator.md) for a distinct read-only validation pass. Resolve the actual selected runner, aliases and assertion helpers. Name the failed behavior and independently expected result before writing a test; do not mirror the candidate's implementation or settle for length/checksum/positive-only assertions.
 

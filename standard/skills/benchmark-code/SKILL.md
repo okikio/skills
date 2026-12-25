@@ -1,6 +1,6 @@
 ---
 name: benchmark-code
-description: Design, implement or assess reproducible code benchmarks that only measure, with representative workloads, fair baselines, clear comments/docs, naming, imports, readable fixtures and honest performance interpretation. Use for measurement or performance claims, not routine code changes without a performance question.
+description: Design, implement or assess reproducible code benchmarks that only measure, with representative workloads, fair baselines, clear comments/docs, naming, imports, readable fixtures and honest performance interpretation. Use before you write or change a *.bench.ts file or use Mitata, and for measurement or performance claims, not routine code changes without a performance question.
 ---
 
 # Measure behavior that tests already cover
@@ -24,6 +24,9 @@ decision-triggered resources below, find the relevant headings and read
 those sections. A listed filename or truncated output is not a completed
 read; report any consequential unavailable guidance.
 
+- [Mitata](../../references/tools/mitata.md): how to write the file, stop the
+  compiler from removing the work, run it, and read the result. Read it before you
+  touch a `*.bench.ts` file.
 - [Quality obligations](../../guides/software-quality.md): shared scope, source precedence and companion selection.
 - [Benchmarking](../../references/benchmarks.md): the full measurement contract, including memory, scaling, baselines, uncertainty and reporting.
 - [Testing](../../references/testing.md): where every correctness check lives: independent expected results, edge/failure cases and actual host behavior.

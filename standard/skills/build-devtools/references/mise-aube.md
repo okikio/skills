@@ -1,12 +1,9 @@
-# Mise and Aube toolchain architecture
+# Aube, alone and with Mise
 
 ## Contents
 
 - Status and ownership
-- Mise configuration and trust
-- Mise tools, backends, and lockfiles
-- Mise tasks and freshness
-- Mise environments and secrets
+- Mise pages
 - Aube package-manager model
 - Existing lockfiles and migration
 - Aube workspaces, catalogs, and deploys
@@ -42,192 +39,12 @@ classify the current package-manager owner, CI/runtime constraints, lifecycle
 scripts, native dependencies, linker assumptions, workspace filters, Corepack or
 `packageManager` policy, and rollback requirement.
 
-## Mise configuration and trust
+## Mise pages
 
-Mise configuration is hierarchical. A nearer `mise.toml` can override values
-from a parent, user, or system scope. Environment-specific configuration and
-idiomatic version files add more inputs. Before editing, inspect the resolved
-configuration, not one file in isolation:
-
-```sh
-mise config ls
-mise config get
-mise ls --current
-mise doctor
-```
-
-Record which file owns each tool, environment value, setting, and task. In a
-monorepo, state whether subprojects inherit root tools and whether the root is
-marked as the monorepo root.
-
-Set a minimum Mise version when configuration uses newer semantics:
-
-```toml
-min_version = { hard = "2026.7.0", soft = "2026.6.0" }
-```
-
-Choose the real compatibility requirement rather than copying this version.
-
-Mise requires trust before executing configuration in an untrusted project.
-Treat this as a code-execution trust transition: configuration can install tools, render
-templates, load environment values, and run tasks. Do not globally trust an
-arbitrary checkout merely to make automation green. CI should install from the
-reviewed revision and use an explicit trust policy.
-
-Idiomatic version files such as `.node-version`, `.python-version`, `.nvmrc`,
-`rust-toolchain.toml`, and `package.json` can preserve interoperability with
-other tools. Current Mise disables general idiomatic-file discovery by default;
-enable only the required tool names. Decide whether an idiomatic file or
-`mise.toml` owns each version. Two active owners can resolve differently.
-
-## Mise tools, backends, and lockfiles
-
-Example:
-
-```toml
-[tools]
-deno = "2.9"
-node = "24"
-"aqua:astral-sh/uv" = "0.8"
-aube = "1.27"
-
-[settings]
-lockfile = true
-```
-
-Mise supports core tools and multiple backends. Current registry policy prefers
-direct, security-aware backends such as Aqua or GitHub for many standalone
-tools. A registry shorthand can change backend over time; use an explicit
-backend when that identity is part of the reproducibility or security contract.
-Language-package backends such as npm/pipx/gem can bind the installed tool to
-whatever language runtime was active. Make that dependency explicit.
-
-Custom plugin URLs are executable supply-chain inputs. Pin a Git reference where
-supported, verify the plugin type, and review hook behavior. Do not treat an asdf
-or vfox plugin as equivalent to a signed standalone release solely because both
-install a command with the same name.
-
-`mise.lock` can pin resolved URLs and checksums. Current Mise can also record
-verified provenance for supported backends. Run lock generation on every target
-platform needed by CI or release, because cross-platform entries may be derived
-from metadata without downloading and verifying that platform artifact.
-
-```sh
-mise lock
-mise install --locked
-mise ls --current
-```
-
-A loose declaration such as `node = "24"` is not reproducible by itself. If the
-project promises identical versions, commit and enforce the lockfile. If it
-intentionally follows latest compatible releases, state that update policy and
-test upgrades rather than claiming a pin.
-
-## Mise tasks and freshness
-
-Tasks can live in `mise.toml` or executable files under configured task
-directories. For repository commands, prefer small executable shell tasks when
-no explicit multi-command dependency graph is needed. Under `.mise/tasks/`, use
-a `.sh` extension when the repository permits it; an extensionless file with a
-Bash shebang is also supported.
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-exec deno test services/accounts
-```
-
-The repository's selected command is illustrative. A task normally picks one
-real tool or focused project CLI; it does not implement the operation, parse a
-new command language, or dispatch another bespoke task graph. When order or
-parallel dependencies matter, declare them through Mise's own task model.
-Keep substantial reusable TypeScript logic in the owning package or a
-project-owned CLI. Do not grow `.mise/lib/` or a parallel `scripts/` tree into
-another application merely because Mise calls it. Use a TypeScript task only
-when the operation needs its runtime; otherwise keep the shell task as a thin
-invocation of the selected tool.
-
-File tasks retain language-aware editor support and can work for non-Mise
-users. Their `#MISE` or `# [MISE]` directives are syntax: a formatter that
-changes them may silently remove task metadata.
-
-```toml
-[tasks.check]
-description = "Run the repository quality gate"
-depends = ["generate:check"]
-run = [
-  { task = "lint" },
-  { tasks = ["typecheck", "test"] },
-]
-
-[tasks."generate:check"]
-run = "deno run --allow-read tools/generate.ts --check"
-sources = ["schemas/**/*.ts", "tools/generate.ts"]
-outputs = ["generated/manifest.json"]
-tools.deno = "2.9"
-```
-
-Important task properties include:
-
-- `run`, `run_windows`, `file`, and `shell` for execution;
-- `depends`, `depends_post`, and `wait_for` for graph order;
-- structured task references with arguments and environment overrides;
-- `tools`, `env`, `dir`, and `usage` for an execution scope;
-- `sources` and `outputs` for freshness and watch behavior;
-- `timeout`, `confirm`, `hide`, `quiet`, `silent`, `raw`, and `interactive` for
-  control and output behavior.
-
-`depends` can run concurrently. Do not put order-dependent mutations in sibling
-dependencies. `confirm` protects the task's own run body, not dependencies that
-execute first. Put authorization before side effects, or represent the guarded
-action as an explicit task call after confirmation.
-
-`sources`/`outputs` use freshness rules, not semantic content equality. Generated
-artifact checks still need deterministic check mode and a content comparison.
-Glob breadth affects scan time; exclusions and downstream invalidation must be
-tested. An automatically tracked output stamp proves the task ran, not that a
-declared artifact exists or is valid.
-
-`raw` and `interactive` alter I/O scheduling. Prefer `interactive` for exclusive
-terminal ownership. Raw output can break parallel presentation and bypass
-redaction. Stable machine-readable output should normally come from the called
-tool, not Mise's progress UI.
-
-Before adding a permanent script or test launcher, trace `mise -> leaf command`
-and the same command in CI. Name the actual user-facing operation and specific
-failure it protects. The presence of a `scripts/` directory, package script,
-Python driver, or imported `.mise/lib/` module is not proof that a second owner
-is required. Remove redundant layers after all consumers move.
-
-For Mise versions with task plans and execution reports, retain both when
-qualifying a CI graph. `mise tasks plan --json check` describes declared calls,
-arguments, inputs, outputs and unresolved declarations. `mise run
---report-file report.json check` records which calls passed, failed, were
-cached or did not run. Compare the report with the intended coverage and
-preserve the task exit code. The plan does not run tests.
-
-Before replacing affected selection, compare the native graph with actual
-workspace edges and full checks. Include edits to transitive dependencies,
-deletions, generated inputs and lockfiles. For Deno projects, also check
-imports and workspaces that exist only in Deno configuration or source.
-Retain full validation at the existing integration or release gate.
-
-## Mise environments and secrets
-
-Mise can construct environment variables from config, dotenv files, templates,
-paths, and environment-specific overlays. Classify values as public defaults,
-developer-local values, or secrets. Do not commit credentials because Mise can
-load them.
-
-Use redaction declarations for task output, then verify the CI system also masks
-the values. Mise redaction is line-oriented and does not apply to raw task I/O.
-Secrets can still leak through child tools, command arguments, debug logs,
-artifacts, or structured output.
-
-Activation mutates the interactive shell. `mise exec -- command` or task-local
-tools often produce a clearer CI environment than relying on shell startup files.
-Shims do not provide every activation feature. Test the selected mode in clean
-shells on supported platforms.
+[mise.toml](../../../references/tools/mise.md) covers config files, trust, tools,
+the lock, the environment and CI. [Mise tasks](../../../references/tools/mise-tasks.md)
+covers file tasks, workspaces, freshness and the cache. This page starts where Aube
+does.
 
 ## Aube package-manager model
 
@@ -453,8 +270,6 @@ and artifact contents.
 
 ## Sources and freshness
 
-- Mise configuration, tools/backends, lockfile/provenance, tasks, environment,
-  and security documentation at https://mise.jdx.dev/, verified 2026-07-17.
 - Aube getting-started, configuration, workspaces, lifecycle scripts, security,
   and settings documentation at https://aube.jdx.dev/, verified 2026-07-17.
 - `@endevco/aube` npm metadata, version 1.27.0 observed 2026-07-17.

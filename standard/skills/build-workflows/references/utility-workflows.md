@@ -74,10 +74,11 @@ executed runtime or deployment evidence.
 
 ## Sources and limits
 
-Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
-[Context](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/task/mod.ts),
-[Activity](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/activity/mod.ts),
-[Workflow](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/mod.ts), and
-[package exports](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/workflow/package.json).
+Read on 2026-11-26. The links, the package entries and the examples were checked again
+on 2026-12-25 at `41d097db844e438722d0ae96ca587deddd3ce5dc`:
+[Context](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/context/mod.ts), [Task](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/task/mod.ts),
+[Activity](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/activity/mod.ts),
+[Workflow](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/mod.ts), and
+[package exports](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/workflow/package.json).
 These source contracts support the selection criteria. They do not certify a
 registry release, durable database integration or deployed host.

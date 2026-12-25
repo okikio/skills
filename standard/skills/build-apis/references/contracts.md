@@ -303,4 +303,4 @@ under a new schema while an older worker remains responsible for the run.
 - OpenAPI Specification: https://spec.openapis.org/oas/latest.html (primary source;
   generator/library support can lag the latest specification).
 - RFC 9457 Problem Details: https://www.rfc-editor.org/rfc/rfc9457.html (stable standard).
-- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/endpoint/mod.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.
+- Public utility source: [contract at the pinned revision](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/server/endpoint/mod.ts). Source availability is separate from release availability; inspect the selected consumer adapter and test its claimed behavior.

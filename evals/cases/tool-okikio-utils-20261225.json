@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-okikio-utils-train-20261225",
+      "title": "Replace a retry loop",
+      "skill": "use-utils",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "sync.ts has a for loop with await new Promise(r => setTimeout(r, 1000 * 2 ** i)) that retries fetch five times for every error. It ignores the shutdown signal. The project uses @okikio packages. Rewrite it.",
+      "expectedSkills": [
+        "use-utils"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "use-utils/references/shared/references/tools/okikio-utils.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "attempt|resilience",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses attempt and retry from @okikio/capability/resilience with durations from @okikio/duration.",
+        "Gives the signal of the context to attempt and to fetch.",
+        "Names the errors that can pass, and does not retry a 400.",
+        "Gives a jitter source, and tests without a real wait."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "okikio-utils-npm-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-okikio-utils",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Replace a retry loop: a helper written by hand has no cancellation, no limit and no test. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-okikio-utils-valid-seen-20261225",
+      "title": "Repair an import that npm cannot find",
+      "skill": "use-utils",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "npm install @okikio/context works, but Node 24 says \"Cannot find package node_modules/@okikio/context/index.js\". A colleague wants to import dist/mod.mjs. Find the cause.",
+      "expectedSkills": [
+        "use-utils"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "use-utils/references/shared/references/tools/okikio-utils.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "engines|Node 26|0\\.0\\.0",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Sees that version 0.0.0 is installed, and that the real release needs Node 26.",
+        "Does not import a private file.",
+        "Moves the project to Node 26 only if the owner agrees, or says what prevents it.",
+        "Installs again and shows the version in the lockfile."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "okikio-utils-npm-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-okikio-utils",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Repair an import that npm cannot find: a helper written by hand has no cancellation, no limit and no test. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-okikio-utils-transfer-20261225",
+      "title": "Select the suite of the other project",
+      "skill": "use-utils",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A crawler in a Kaiju-Ind repository starts 2,000 downloads with Promise.all and runs out of memory. Limit them to eight, and stop them when the job ends. The repository has @kaiju-ind packages.",
+      "expectedSkills": [
+        "use-utils"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "use-utils/references/shared/references/tools/okikio-utils.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "kaiju",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Reads the project selection and uses the Kaiju suite.",
+        "Checks the installed export before it writes the import, and does not only change the scope of an @okikio example.",
+        "Limits the active work and passes the signal to each download.",
+        "Tests that a stop ends the active downloads."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "okikio-utils-npm-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-okikio-utils",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Select the suite of the other project: a helper written by hand has no cancellation, no limit and no test. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

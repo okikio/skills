@@ -25,7 +25,7 @@ the listener. These are different operations even when one file composes them.
 
 ## Select the actual API
 
-The public [okikio/utils source](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/package.json) declares
+The public [okikio/utils source](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/server/package.json) declares
 `@okikio/server` and `@okikio/http` source packages. Use `use-utils` to verify
 registry availability and the consumer's actual resolution before adopting
 an import. Source version `1.0.0` is not proof of a published release.
@@ -162,11 +162,12 @@ authorization. Read the gateway reference when a network hop is involved.
 
 ## Sources and freshness
 
-Checked 2026-11-26 at `32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7`:
-[service exports](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/mod.ts),
-[compilation](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/server/service/compile.ts),
-[HTTP responses](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/http/response/mod.ts), and
-[resources](https://github.com/okikio/utils/blob/32ecdf41cf9d29ea2cd0ffe2605f9199d4afa0a7/packages/capability/resource/mod.ts).
+Read on 2026-11-26. The links, the package entries and the examples were checked again
+on 2026-12-25 at `41d097db844e438722d0ae96ca587deddd3ce5dc`:
+[service exports](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/server/service/mod.ts),
+[compilation](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/server/service/compile.ts),
+[HTTP responses](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/http/response/mod.ts), and
+[resources](https://github.com/okikio/utils/blob/41d097db844e438722d0ae96ca587deddd3ce5dc/packages/capability/resource/mod.ts).
 The example targets those public source entries. It does not assert a published
 package, listener or deployment. Recheck the consumer and run its request,
 rejection and cleanup paths before claiming the integration works.

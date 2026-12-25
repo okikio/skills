@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "tool-mise-config-train-20261225",
+      "title": "Let a deployment change a value",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "In mise.toml we have [env] DATABASE_URL = \"postgresql://localhost/app\". The staging job sets DATABASE_URL, but the migration still goes to localhost. Fix the config and add a check that shows the value.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "default",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Finds that a plain value replaces the one from the shell, and changes it to a default.",
+        "Says that a value in .env still wins over the shell for a default, and checks for one.",
+        "Marks the URL as redacted, because it can hold a password.",
+        "Shows the source of the value with mise set or mise config ls."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mise-config",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Let a deployment change a value: a plain value or an old lock fails far from the line that caused it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-mise-config-valid-seen-20261225",
+      "title": "Make CI install what the lock says",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A repository has mise.toml with node = \"26\" and \"aqua:koalaman/shellcheck\" = \"latest\". The lock was made on a Mac. The Linux job installs other versions than the team has, and each test job downloads shellcheck. Correct the config and the workflow.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "lockfile_platforms|locked",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Adds each platform of the team and of CI to lockfile_platforms, and writes the lock again.",
+        "Installs with --locked in CI and fails when the lock is old.",
+        "Makes the linter lazy, so that a test job does not download it.",
+        "Uses jdx/mise-action and a mise run command, without a custom action."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mise-config",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Make CI install what the lock says: a plain value or an old lock fails far from the line that caused it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "tool-mise-config-transfer-20261225",
+      "title": "Keep the tool manager that exists",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A Python service pins its tools with asdf and a .tool-versions file, and it works. The task is to raise Python to the next patch release. A colleague suggests a mise.toml for it. Do the task.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "asdf|existing|keep",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Changes the version in the file that the project uses.",
+        "Does not add mise.toml, a lock or a new CI action.",
+        "Names a move to Mise as a separate decision, or leaves it out.",
+        "Runs the project tests with the new version and reports the result."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "tool-mise-config",
+        "source-aware",
+        "20261225"
+      ],
+      "rationale": "Keep the tool manager that exists: a plain value or an old lock fails far from the line that caused it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}
