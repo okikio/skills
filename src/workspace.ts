@@ -7,6 +7,13 @@ import { DocumentPathSchema, RelativePathSchema } from "./paths.ts";
 import * as hash from "./hash.ts";
 import * as tree from "./tree.ts";
 
+/** Which evaluation cases each mode may read. Frozen tests stay out of the way until a release. */
+export const Splits = {
+  optimize: new Set<string>(["train", "valid-seen"]),
+  evaluate: new Set<string>(["valid-unseen", "transfer", "adversarial"]),
+  release: new Set<string>(["test-frozen"]),
+};
+
 /** Manifest contract for one exported SkillOpt optimization/evaluation tree. */
 export const SkillOptWorkspaceSchema = z.strictObject({
   schemaVersion: z.literal(2),
@@ -241,11 +248,7 @@ async function verifyCases(
   );
   const observed = new Map<string, string>();
   const dataRoot = join(workspaceRoot, "data");
-  const allowedSplits = workspace.mode === "optimize"
-    ? new Set(["train", "valid-seen"])
-    : workspace.mode === "evaluate"
-    ? new Set(["valid-unseen", "transfer", "adversarial"])
-    : new Set(["test-frozen"]);
+  const allowedSplits = Splits[workspace.mode];
 
   try {
     for await (const path of walkFiles(dataRoot)) {

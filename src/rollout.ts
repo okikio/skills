@@ -280,9 +280,10 @@ async function scoreTarget(
   const errors = [...targetEvidence.errors];
   let secrets = { ...targetEvidence.secrets };
   const targetError = errors.length > 0 ? errors.join("; ") : undefined;
-  const judgeEvaluation = requiresJudge && options.judgeModel
+  const judgeModel = requiresJudge ? options.judgeModel : undefined;
+  const judgeEvaluation = judgeModel
     ? await qualitative.evaluate({
-      model: options.judgeModel,
+      model: judgeModel,
       runId: options.runId,
       caseId: options.caseRecord.id,
       evaluation: options.evaluation,

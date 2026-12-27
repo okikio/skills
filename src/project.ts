@@ -163,7 +163,8 @@ export async function checkProject(
       sourceExtension.test(path)
     ),
   );
-  const importCandidates = manifestChanges.length && !fullPolicy
+  const needsImports = manifestChanges.length > 0 && !fullPolicy;
+  const importCandidates = needsImports
     ? changes.files.filter((path) =>
       !full.has(path) && !excluded(path, config) &&
       !changes.submodules.includes(path) && SCRIPT.test(path)

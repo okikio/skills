@@ -119,10 +119,12 @@ export function compareGuidance(input: unknown) {
     // Keep failed attempts in the numerator when all charges are available.
     const success = rows.map((r) => r.accepted && r.compliant && !r.regression);
     const passed = success.filter(Boolean).length;
-    const charges = rows.map((r) =>
-      r.modelUsd === null || r.ciUsd === null ? null : r.modelUsd + r.ciUsd
-    );
+    const charges = rows.map(({ modelUsd, ciUsd }) => {
+      if (modelUsd === null || ciUsd === null) return null;
+      return modelUsd + ciUsd;
+    });
     const complete = charges.every((x) => x !== null);
+    const hasCost = complete && passed > 0;
     const measurements = Object.entries(rows[0]).filter(([key]) =>
       key !== "evidence"
     ).map(([key]) => {
@@ -136,7 +138,7 @@ export function compareGuidance(input: unknown) {
       attempts: rows.length,
       passed,
       falseCompletions: rows.filter((r, i) => r.claimed && !success[i]).length,
-      costPerSuccessUsd: passed && complete
+      costPerSuccessUsd: hasCost
         ? charges.reduce((a, b) => a + b, 0) / passed
         : null,
       measurements: Object.fromEntries(measurements),

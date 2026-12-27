@@ -251,6 +251,7 @@ export async function stack(input: unknown, execute: typeof call = call) {
     await verify(execute, path, existing.number, members.slice(0, count));
   }
   const additions = ids.slice(count);
+  const update = additions.length ? "append" : "verified";
   const plan = PlanSchema.parse({
     repo,
     members,
@@ -258,7 +259,7 @@ export async function stack(input: unknown, execute: typeof call = call) {
     stackUrl: existing
       ? `https://github.com/${repo}/stack/${existing.number}`
       : null,
-    operation: !existing ? "create" : additions.length ? "append" : "verified",
+    operation: existing ? update : "create",
     additions,
   });
   const planDigest = await hash.text(JSON.stringify(plan));
@@ -295,11 +296,10 @@ export async function stack(input: unknown, execute: typeof call = call) {
       appliedDigest: planDigest,
     };
   } catch (cause) {
-    const reason = cause instanceof z.ZodError
-      ? "Unexpected response shape."
-      : cause instanceof Error
-      ? cause.message
-      : "Unknown failure.";
+    let reason = "Unknown failure.";
+    if (cause instanceof Error) reason = cause.message;
+    // Its message is the whole list of fields that differ.
+    if (cause instanceof z.ZodError) reason = "Unexpected response shape.";
     throw new Error(
       `${reason} Registration unconfirmed. Inspect without --apply before retrying.`,
     );

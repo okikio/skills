@@ -140,9 +140,8 @@ async function origin(root: string): Promise<string | null> {
 
 /** Only mappings can supply dependencies, jobs or workflow steps. */
 function mapping(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? value as Record<string, unknown>
-    : {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return value as Record<string, unknown>;
 }
 
 /** Retain npm dependency keys and Deno registry names without version strings. */

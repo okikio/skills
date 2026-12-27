@@ -319,12 +319,25 @@ export const namedTypes = {
             : direct.get(from.source.value);
           const last = existing?.specifiers.at(-1);
           const source = context.sourceCode.getText(from.source);
-          const listed = names.map((name) =>
-            values.size && !values.has(name) ? `type ${name}` : name
-          );
+          const listed = names.map((name) => {
+            const isMarked = values.size > 0 && !values.has(name);
+            return isMarked ? `type ${name}` : name;
+          });
           const added = `import ${values.size ? "" : "type "}{ ${
             listed.join(", ")
           } } from ${source};`;
+          /** @param {Deno.lint.Fixer} fixer */
+          const addImport = (fixer) => {
+            if (last) {
+              const more = names.map((name) => `, ${name}`).join("");
+              return fixer.insertTextAfter(last, more);
+            }
+            // The import itself is the first use. Without another one, the namespace can go.
+            if (count(space) === uses.length + 1) {
+              return fixer.replaceText(from, added);
+            }
+            return fixer.insertTextAfter(from, `\n${added}`);
+          };
           context.report({
             node: first.node,
             message: clash.length
@@ -335,15 +348,7 @@ export const namedTypes = {
               } as …\`.`
               : `Import ${names.join(", ")} by name, not through \`${space}\`.`,
             fix: clash.length ? undefined : (fixer) => [
-              last
-                ? fixer.insertTextAfter(
-                  last,
-                  names.map((name) => `, ${name}`).join(""),
-                )
-                // The import itself is the first use. Without another one, the namespace can go.
-                : count(space) === uses.length + 1
-                ? fixer.replaceText(from, added)
-                : fixer.insertTextAfter(from, `\n${added}`),
+              addImport(fixer),
               ...uses.map(({ node, name }) => fixer.replaceText(node, name)),
             ],
           });

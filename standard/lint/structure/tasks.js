@@ -102,9 +102,13 @@ export function taskCache({ mise, tasks }) {
     ...mise.flatMap(({ path, text, value }) =>
       Object.entries(fields(value.tasks)).flatMap(([name, item]) => {
         const task = fields(item);
-        return task.outputs !== undefined && task.sources === undefined
-          ? [{ rule: "task-cache", path, line: lineOf(text, name), message }]
-          : [];
+        if (task.outputs === undefined || task.sources !== undefined) return [];
+        return [{
+          rule: "task-cache",
+          path,
+          line: lineOf(text, name),
+          message,
+        }];
       })
     ),
     ...tasks.filter(({ text }) =>

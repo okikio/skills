@@ -70,10 +70,10 @@ const skipped = new Set([
 /** Return the fields of an object. Anything else has none.
  * @param {unknown} value
  * @returns {Fields} */
-export const fields = (value) =>
-  value && typeof value === "object" && !Array.isArray(value)
-    ? /** @type {Fields} */ (value)
-    : {};
+export function fields(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return /** @type {Fields} */ (value);
+}
 
 /** Return the strings of a value that is one string or a list.
  * @param {unknown} value

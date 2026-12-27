@@ -174,6 +174,75 @@ export const guard = {
   },
 };
 
+/** Names a value directly: `event`, `event.owner`, `rows[0]`, `"open"`.
+ * @param {Deno.lint.Node | null | undefined} node
+ * @returns {boolean} */
+function operand(node) {
+  switch (node?.type) {
+    case "Identifier":
+    case "Literal":
+    case "ThisExpression":
+      return true;
+    case "TemplateLiteral":
+      return node.expressions.every(operand);
+    case "ChainExpression":
+    case "TSNonNullExpression":
+    case "TSAsExpression":
+      return operand(node.expression);
+    case "UnaryExpression":
+      return operand(node.argument);
+    case "MemberExpression":
+      return operand(node.object) &&
+        (!node.computed || operand(node.property));
+    // `index % 2`. A comparison inside a comparison is a second question.
+    case "BinaryExpression":
+      return /^[-+*/%]$/.test(node.operator) && operand(node.left) &&
+        operand(node.right);
+    // `isOpen(event)` says what it asks. A function inside the call does not.
+    case "CallExpression":
+      return operand(node.callee) && node.arguments.every(operand);
+    default:
+      return false;
+  }
+}
+
+/** Whether a condition asks one thing.
+ * @param {Deno.lint.Node} test */
+const plain = (test) =>
+  operand(test) ||
+  test.type === "BinaryExpression" && operand(test.left) &&
+    operand(test.right);
+
+/** Report a ternary that a reader must work out. The condition asks one thing, so
+ * its answer is clear at once, and no answer is another ternary. Give a longer
+ * condition a name, or write `if` or `switch`.
+ * @type {Deno.lint.Rule} */
+export const plainTernary = {
+  create(context) {
+    return {
+      ConditionalExpression(node) {
+        const { test, consequent, alternate } = node;
+        const nested = [test, consequent, alternate].find(({ type }) =>
+          type === "ConditionalExpression"
+        );
+        if (nested) {
+          context.report({
+            node: nested,
+            message:
+              "One ternary inside another is hard to follow. Write `if` or `switch`.",
+          });
+        } else if (!plain(test)) {
+          context.report({
+            node: test,
+            message:
+              "Ask one thing before the `?`. Give this condition a name, or write `if`.",
+          });
+        }
+      },
+    };
+  },
+};
+
 /** Remove `public`, which is the default, and report `private`, which stops nobody
  * when the program runs. `#name` does.
  * @type {Deno.lint.Rule} */
