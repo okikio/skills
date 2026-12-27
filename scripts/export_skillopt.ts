@@ -8,6 +8,7 @@ import {
 import {
   SkillOptWorkspaceSchema,
   type SkillOptWorkspaceType,
+  Splits,
   verifyWorkspace,
 } from "../src/workspace.ts";
 import { collectedArguments, stringArgument } from "../src/args.ts";
@@ -107,11 +108,7 @@ export async function writeWorkspace(options: {
     );
   }
 
-  const allowedSplits = exportMode === "optimize"
-    ? new Set(["train", "valid-seen"])
-    : exportMode === "evaluate"
-    ? new Set(["valid-unseen", "transfer", "adversarial"])
-    : new Set(["test-frozen"]);
+  const allowedSplits = Splits[exportMode];
   const eligibleCases = allCases.filter((item) =>
     allowedSplits.has(item.split) && targetsSkill(item)
   );
@@ -177,13 +174,11 @@ export async function writeWorkspace(options: {
     id: item.id,
     digest: await hash.text(JSON.stringify(item)),
   })));
-  const mutablePaths = exportMode !== "optimize"
-    ? []
-    : references.length === 0
-    ? [`candidate/skills/${targetSkill}/SKILL.md`]
-    : references.map((reference) =>
-      `candidate/skills/${targetSkill}/${reference}`
-    );
+  // Without references the skill itself is what an optimizer may change.
+  const mutableFiles = references.length === 0 ? ["SKILL.md"] : references;
+  const mutablePaths = exportMode === "optimize"
+    ? mutableFiles.map((file) => `candidate/skills/${targetSkill}/${file}`)
+    : [];
   const mutablePathSet = new Set(mutablePaths);
   const immutablePaths: string[] = [];
   const candidateRoot = join(destination, "candidate", "skills", targetSkill);

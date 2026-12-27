@@ -1,4 +1,5 @@
 /** One wrong and one right file for each lint rule, for both engines. */
+import { layout } from "./lint_layout_cases.ts";
 
 /** A rule that must report `bad` once, and stay silent about `good`. */
 export interface LintCase {
@@ -62,36 +63,6 @@ export const cases: LintCase[] = [
       `import { expect } from "@std/expect";\nexpect(row).toEqual({ day: Temporal.PlainDate.from("2026-01-01") });\n`,
     good:
       `import { expect } from "@std/expect";\nexpect(await read(new Response("a"))).toEqual("2026-01-01");\n`,
-  },
-  {
-    rule: "compact",
-    path: "a.ts",
-    bad: `const page = read(id, {\n  signal,\n  limit: 20,\n});\n`,
-    fixed: `const page = read(id, { signal, limit: 20 });\n`,
-    good:
-      `const page = read(id, {\n  // The first page only.\n  limit: 20,\n});\n`,
-  },
-  {
-    rule: "compact",
-    path: "a.ts",
-    bad: `const pair = [\n  "a",\n  "b",\n];\n`,
-    fixed: `const pair = ["a", "b"];\n`,
-    good: `const settings = {\n  port: 80,\n  host: "a",\n  path: "/",\n};\n`,
-  },
-  {
-    rule: "compact",
-    path: "a.ts",
-    bad: `import {\n  one,\n  two,\n} from "./a.ts";\n`,
-    fixed: `import { one, two } from "./a.ts";\n`,
-    good:
-      `import {\n  aVeryLongImportedNameHere,\n  anotherVeryLongImportedNameToo,\n} from "./a.ts";\n`,
-  },
-  {
-    rule: "compact",
-    path: "a.ts",
-    bad: `const all = [\n  ...first,\n  ...second,\n];\n`,
-    fixed: `const all = [...first, ...second];\n`,
-    good: `const all = [...first, ...second];\n`,
   },
   {
     rule: "delay",
@@ -215,14 +186,6 @@ export const cases: LintCase[] = [
     goodPath: "oauth-page.ts",
   },
   {
-    rule: "guard",
-    path: "a.ts",
-    bad: `function a() {\n  if (done) {\n    return;\n  }\n}\n`,
-    fixed: `function a() {\n  if (done) return;\n}\n`,
-    good:
-      `function a() {\n  if (\n    first || second\n  ) {\n    return;\n  }\n  if (done) {\n    close();\n    return;\n  }\n}\n`,
-  },
-  {
     rule: "inert-module",
     path: "a.ts",
     bad: `const port = Deno.env.get("PORT");\n`,
@@ -259,18 +222,6 @@ export const cases: LintCase[] = [
       `import { bench } from "mitata";\nbench("sum", () => sum(rows));\nfunction sum(list) {\n  return list.length;\n}\n`,
     good:
       `import { bench } from "mitata";\nbench("load", () => load());\nasync function load() {\n  await 1;\n}\n`,
-  },
-  {
-    rule: "member-access",
-    path: "a.ts",
-    bad: `class Queue {\n  public size = 0;\n}\n`,
-    fixed: `class Queue {\n  size = 0;\n}\n`,
-    good: `class Queue {\n  #size = 0;\n  private constructor() {}\n}\n`,
-  },
-  {
-    rule: "member-access",
-    path: "a.ts",
-    bad: `class Queue {\n  private size = 0;\n}\n`,
   },
   {
     rule: "name-case",
@@ -488,4 +439,5 @@ export const cases: LintCase[] = [
     good:
       `/** Gets the root, without a slash at its end. */\nexport function getRoot() {}\n`,
   },
+  ...layout,
 ];

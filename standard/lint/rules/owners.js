@@ -41,10 +41,10 @@ function json(path) {
 
 /** @param {unknown} value
  * @returns {Record<string, unknown>} */
-const record = (value) =>
-  value && typeof value === "object"
-    ? /** @type {Record<string, unknown>} */ (value)
-    : {};
+function record(value) {
+  if (!value || typeof value !== "object") return {};
+  return /** @type {Record<string, unknown>} */ (value);
+}
 
 /** @param {string} root
  * @returns {Owner} */
@@ -63,9 +63,8 @@ function read(root) {
     const [, prefix] = /^(#[^*]*\/)\*?$/.exec(name) ?? [];
     const folder = typeof target === "string" &&
       /^(\.\/(?:[^*]*\/)?)\*?$/.exec(target)?.[1];
-    return prefix && folder
-      ? [{ name: prefix, folder: join(root, folder) }]
-      : [];
+    if (!prefix || !folder) return [];
+    return [{ name: prefix, folder: join(root, folder) }];
   }).sort((left, right) => right.folder.length - left.folder.length);
   return {
     root,

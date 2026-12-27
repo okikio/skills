@@ -44,9 +44,8 @@ function exportKeys(
   }
   if (typeof value !== "object") throw new Error("Invalid package exports map");
   const record = value as Record<string, unknown>;
-  return Object.keys(record).some((key) => key.startsWith("."))
-    ? record
-    : { ".": record };
+  const hasPaths = Object.keys(record).some((key) => key.startsWith("."));
+  return hasPaths ? record : { ".": record };
 }
 
 /**
@@ -303,13 +302,13 @@ export function inspectScript(
               `${source} cannot depend on ${denied} through ${specifier}. Move this dependency to an allowed owner.`,
           });
         }
-        const advice = denied || blocked
-          ? "Remove this dependency."
-          : candidates.length === 1 && specifier === relative
-          ? `Verify the dependency and resolver, then import "${
-            candidates[0]
-          }".`
-          : "Choose a declared package export or add a reviewed public entrypoint.";
+        const [only, ...others] = candidates;
+        let advice =
+          "Choose a declared package export or add a reviewed public entrypoint.";
+        if (only && others.length === 0 && specifier === relative) {
+          advice = `Verify the dependency and resolver, then import "${only}".`;
+        }
+        if (denied || blocked) advice = "Remove this dependency.";
         issues.push({
           path,
           line,

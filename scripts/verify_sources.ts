@@ -67,11 +67,9 @@ for (const [artifact, expected] of [...expectedByArtifact].sort()) {
     outputBytes: 8 * 1024 * 1024,
   });
   if (!listing.success || listing.timedOut || listing.stdoutTruncated) {
-    const reason = listing.timedOut
-      ? "archive listing timed out"
-      : listing.stdoutTruncated
-      ? "archive listing exceeded 8 MiB"
-      : listing.stderr.trim();
+    let reason = listing.stderr.trim();
+    if (listing.stdoutTruncated) reason = "archive listing exceeded 8 MiB";
+    if (listing.timedOut) reason = "archive listing timed out";
     failures.push(`${artifact}: cannot inspect archive entries: ${reason}`);
     continue;
   }

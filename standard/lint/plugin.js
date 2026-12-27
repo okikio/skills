@@ -45,6 +45,7 @@ const plugin = {
     "package-import": fixable(imports.packageImport),
     "package-url": imports.packageUrl,
     "plain-comments": fixable(docs.plainComments),
+    "plain-ternary": format.plainTernary,
     "portable-test": fixable(tests.portableTest),
     "root-import": fixable(imports.rootImport),
     "schema-name": names.schemaName,

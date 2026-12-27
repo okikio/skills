@@ -108,9 +108,11 @@ export function catalog(project) {
           }
           if (known.size === 0) return [];
           const [found] = [...known].filter(([, entries]) => name in entries);
-          const owner = found && found[0] !== "default"
-            ? `catalog:${found[0]}`
-            : "catalog:";
+          // The default catalog has no name in a manifest.
+          const catalog = found?.[0] ?? "default";
+          const owner = catalog === "default"
+            ? "catalog:"
+            : `catalog:${catalog}`;
           const same = found?.[1][name] === version;
           return [{
             ...at,
@@ -152,17 +154,17 @@ export function unusedCatalog(project) {
     const [, group] = /^catalog:(.*)$/.exec(String(version)) ?? [];
     if (group !== undefined) used.add(`${group || "default"} ${name}`);
   }
+  // YAML needs quotes around a name with a scope. Without a scope it has none.
+  const written = (/** @type {string} */ name) => {
+    const quoted = `'${name}'`;
+    return workspace.text.includes(quoted) ? quoted : name;
+  };
   return [...catalogs(project)].flatMap(([group, entries]) =>
     Object.keys(entries).filter((name) => !used.has(`${group} ${name}`))
       .map((name) => ({
         rule: "catalog-unused",
         path: workspace.path,
-        line: lineOf(
-          workspace.text,
-          /[@/]/.test(name) && workspace.text.includes(`'${name}'`)
-            ? `'${name}'`
-            : `${name}`,
-        ),
+        line: lineOf(workspace.text, written(name)),
         message:
           `No package uses ${name} from the ${group} catalog. Remove it.`,
       }))
@@ -187,16 +189,16 @@ export function denoImports(project) {
       return [];
     }
     return Object.entries(fields(source.value.imports)).flatMap(
-      ([name, value]) =>
-        typeof value === "string" && isPackage(name, value)
-          ? [{
-            rule: "deno-npm",
-            path: source.path,
-            line: line(source, ["imports", name]),
-            message:
-              `Declare ${name} in the package.json beside this file. Deno reads it from there.`,
-          }]
-          : [],
+      ([name, value]) => {
+        if (typeof value !== "string" || !isPackage(name, value)) return [];
+        return [{
+          rule: "deno-npm",
+          path: source.path,
+          line: line(source, ["imports", name]),
+          message:
+            `Declare ${name} in the package.json beside this file. Deno reads it from there.`,
+        }];
+      },
     );
   });
 }

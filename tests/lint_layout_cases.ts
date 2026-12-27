@@ -1,0 +1,69 @@
+/** Cases for the rules about layout and choices. `lint_cases.ts` has the others. */
+import type { LintCase } from "./lint_cases.ts";
+
+/** Each rule reports `bad`, and accepts `good`. */
+export const layout: LintCase[] = [
+  {
+    rule: "compact",
+    path: "a.ts",
+    bad: `const page = read(id, {\n  signal,\n  limit: 20,\n});\n`,
+    fixed: `const page = read(id, { signal, limit: 20 });\n`,
+    good:
+      `const page = read(id, {\n  // The first page only.\n  limit: 20,\n});\n`,
+  },
+  {
+    rule: "compact",
+    path: "a.ts",
+    bad: `const pair = [\n  "a",\n  "b",\n];\n`,
+    fixed: `const pair = ["a", "b"];\n`,
+    good: `const settings = {\n  port: 80,\n  host: "a",\n  path: "/",\n};\n`,
+  },
+  {
+    rule: "compact",
+    path: "a.ts",
+    bad: `import {\n  one,\n  two,\n} from "./a.ts";\n`,
+    fixed: `import { one, two } from "./a.ts";\n`,
+    good:
+      `import {\n  aVeryLongImportedNameHere,\n  anotherVeryLongImportedNameToo,\n} from "./a.ts";\n`,
+  },
+  {
+    rule: "compact",
+    path: "a.ts",
+    bad: `const all = [\n  ...first,\n  ...second,\n];\n`,
+    fixed: `const all = [...first, ...second];\n`,
+    good: `const all = [...first, ...second];\n`,
+  },
+  {
+    rule: "guard",
+    path: "a.ts",
+    bad: `function a() {\n  if (done) {\n    return;\n  }\n}\n`,
+    fixed: `function a() {\n  if (done) return;\n}\n`,
+    good:
+      `function a() {\n  if (\n    first || second\n  ) {\n    return;\n  }\n  if (done) {\n    close();\n    return;\n  }\n}\n`,
+  },
+  {
+    rule: "member-access",
+    path: "a.ts",
+    bad: `class Queue {\n  public size = 0;\n}\n`,
+    fixed: `class Queue {\n  size = 0;\n}\n`,
+    good: `class Queue {\n  #size = 0;\n  private constructor() {}\n}\n`,
+  },
+  {
+    rule: "member-access",
+    path: "a.ts",
+    bad: `class Queue {\n  private size = 0;\n}\n`,
+  },
+  {
+    rule: "plain-ternary",
+    path: "a.ts",
+    bad: `const a = open && !draft ? 1 : 2;\n`,
+    good:
+      `const a = event.owner?.id === user ? 1 : 2;\nconst b = isOpen(event) ? 1 : 2;\nconst c = index % 2 === 0 ? 1 : 2;\n`,
+  },
+  {
+    rule: "plain-ternary",
+    path: "a.ts",
+    bad: `const a = failed ? 1 : done ? 2 : 3;\n`,
+    good: `const a = !failed ? 1 : 2;\n`,
+  },
+];

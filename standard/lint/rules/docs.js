@@ -40,6 +40,16 @@ function declared(node) {
   }
 }
 
+/** List the names that a statement at the top of a module declares.
+ * @param {Deno.lint.Node} node */
+function named(node) {
+  if (node.type === "VariableDeclaration") {
+    return node.declarations.flatMap(({ id }) => declared(id));
+  }
+  if (!("id" in node)) return [];
+  return declared(/** @type {Deno.lint.Node | null} */ (node.id));
+}
+
 /** Require a TSDoc comment on each public declaration. A later export list can
  * make an earlier declaration public, a destructured variable included.
  * @type {Deno.lint.Rule} */
@@ -64,10 +74,11 @@ export const exportDocs = {
           if (node.type === "ExportNamedDeclaration" && !node.source) {
             return node.specifiers.flatMap(({ local }) => declared(local));
           }
-          return node.type === "ExportDefaultDeclaration" &&
-              node.declaration.type === "Identifier"
-            ? [node.declaration.name]
-            : [];
+          if (
+            node.type !== "ExportDefaultDeclaration" ||
+            node.declaration.type !== "Identifier"
+          ) return [];
+          return [node.declaration.name];
         }));
         for (const node of body) {
           if (node.type === "ExportNamedDeclaration") {
@@ -75,12 +86,7 @@ export const exportDocs = {
           } else if (node.type === "ExportDefaultDeclaration") {
             if (node.declaration.type !== "Identifier") check(node);
           } else {
-            const names = node.type === "VariableDeclaration"
-              ? node.declarations.flatMap(({ id }) => declared(id))
-              : "id" in node
-              ? declared(node.id)
-              : [];
-            if (names.some((name) => later.has(name))) check(node);
+            if (named(node).some((name) => later.has(name))) check(node);
           }
         }
       },
