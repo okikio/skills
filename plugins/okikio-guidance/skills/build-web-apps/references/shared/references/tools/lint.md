@@ -109,6 +109,7 @@ formatter, and they stop at 100.
 | --- | --- |
 | `compact` | A short call, object, array or import on one line. **fix** |
 | `guard` | `if (signal.aborted) return;` without braces. **fix** |
+| `plain-ternary` | One simple question before the `?`, and no ternary inside another. Name a longer condition, or write `if` or `switch` |
 | `member-access` | No `public`, and `#name` in place of `private`. **fix** for `public` |
 
 ### Behavior

@@ -35,7 +35,8 @@ Avoid:
 if (captureResult.failed) return await archiveWriter.recordFailure(captureResult.failure), captureResult;
 ```
 
-Prefer explicit control flow over nested ternaries.
+Keep a ternary to one simple question: `isOpen ? open : closed`. Give a longer
+condition a name first, and write `if` or `switch` in place of a nested one.
 
 ```ts
 if (failed) return failure(reason);

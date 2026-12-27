@@ -3,7 +3,7 @@
 Use this policy when selecting a dependency, designing a crate or binary,
 reviewing portability, or deciding whether a change is ready to deliver.
 Apply the [product method](../product/README.md) and the Rust skill's mandatory
-[contract](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/rust-software/references/contract.md) together.
+[contract](https://github.com/okikio/skills/blob/f0a359cd32dc8c19b7e645ddf5d11ad7be81b45d/standard/skills/rust-software/references/contract.md) together.
 
 ## Every maintained artifact has a declared host contract
 
@@ -15,7 +15,7 @@ placement; they do not establish the artifact's ownership or portability.
 For each artifact, record the customer or operator operation, required native
 and optional Wasm hosts, runtime/version, imports, feature set, permissions,
 entrypoint, error behavior, limits, and proof. Use the
-[support matrix](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/rust-software/assets/support-matrix.md) when useful.
+[support matrix](https://github.com/okikio/skills/blob/f0a359cd32dc8c19b7e645ddf5d11ad7be81b45d/standard/skills/rust-software/assets/support-matrix.md) when useful.
 
 Each required operation must execute with its agreed semantics on every host
 the project claims. Wasm is required when the project contract includes it. A compiled helper library does not prove the full worker works.

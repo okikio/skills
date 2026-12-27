@@ -6,4 +6,4 @@ behavior verification. The former long instructions are retained in Git;
 this file is a route, not a second technical authority.
 
 For application state and Solid Primitives selection, use
-[application integrations](https://github.com/okikio/skills/blob/c9e7840b1eb3fc38715a244ae98eac5a4880d0c5/standard/skills/build-web-apps/references/solid.md).
+[application integrations](https://github.com/okikio/skills/blob/f0a359cd32dc8c19b7e645ddf5d11ad7be81b45d/standard/skills/build-web-apps/references/solid.md).
