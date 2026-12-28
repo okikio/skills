@@ -46,15 +46,15 @@ check_installation() {
   test -f .agents/work-standard/references/comments.md
   test -f .agents/skills/build-apis/../../guides/software-quality.md
   test .agents/skills/build-apis/SKILL.md -ef .claude/skills/build-apis/SKILL.md
-  test tools/lints/plugin.js -ef .agents/work-standard/lint/plugin.js
+  test tools/lints/plugin.ts -ef .agents/work-standard/lint/plugin.ts
 }
 check_installation
 mkdir "$producer/standard/skills/install-probe"
 printf '%s\n' '---' 'name: install-probe' 'description: Verify that the catalog grows without a consumer edit.' '---' > "$producer/standard/skills/install-probe/SKILL.md"
 printf '\nInstall fixture revision.\n' >> "$producer/standard/handbook/playbook.md"
 printf '\nInstall fixture revision.\n' >> "$producer/standard/guides/software-quality.md"
-sed 's/Explain this export/Describe this export/' "$producer/standard/lint/rules/docs.js" > "$fixture/docs.js"
-mv "$fixture/docs.js" "$producer/standard/lint/rules/docs.js"
+sed 's/Explain this export/Describe this export/' "$producer/standard/lint/rules/comments/export-docs.ts" > "$fixture/export-docs.ts"
+mv "$fixture/export-docs.ts" "$producer/standard/lint/rules/comments/export-docs.ts"
 git -C "$producer" add standard
 commit_fixture 2020-01-02T00:00:00Z 'Update guidance, skills, and lint together'
 mise skills upgrade work-standard
@@ -69,7 +69,7 @@ export MISE_DATA_DIR="$fixture/replay-data" MISE_CACHE_DIR="$fixture/replay-cach
 check_installation
 cmp mise.lock ../consumer/mise.lock
 test -f .claude/skills/install-probe/SKILL.md
-printf '%s\n' '{"lint":{"plugins":["./tools/lints/plugin.js"]}}' > deno.json
+printf '%s\n' '{"lint":{"plugins":["./tools/lints/plugin.ts"]}}' > deno.json
 printf '%s\n' '{"extends":["./tools/lints/oxlint.json"]}' > .oxlintrc.json
 printf '%s\n' '/** Describe this file. */' '' 'export function count() { return 1; }' > probe.ts
 for engine in deno oxlint; do

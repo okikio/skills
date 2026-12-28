@@ -112,7 +112,7 @@ export function inspect(path: string, source: string): DocumentReport {
   const lines = source.split(/\r?\n/);
   /** A quote marker alone still separates Markdown blocks with a blank line. */
   function blank(line: string | undefined): boolean {
-    return line === undefined || /^(?:\s*>\s*)*\s*$/u.test(line);
+    return line === undefined || /^[\s>]*$/u.test(line);
   }
   /** Preserve the authored source line when reporting a nested syntax node. */
   function issue(node: Nodes, rule: string, message: string, offset = 0): void {

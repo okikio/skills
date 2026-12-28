@@ -38,7 +38,7 @@ verify_consumer() (
 # must agree with every case of the lint test, before and after a repair.
 (
   source=$PWD
-  archive=$(npm pack ./standard/lint --ignore-scripts --pack-destination "$fixture")
+  archive=$(npm pack "$distribution/lint" --ignore-scripts --pack-destination "$fixture")
   mkdir "$fixture/lint"
   cd "$fixture/lint"
   echo '{"private":true,"type":"module"}' > package.json
@@ -59,10 +59,10 @@ verify_consumer() (
     cases "$PWD/cases"
     # Each run ends with an error, because the cases are wrong on purpose.
     "${command[@]}" cases > found.json || true
-    cases compare found < found.json
+    cases "$PWD/cases" found < found.json
     "${command[@]}" --fix cases > /dev/null || true
     "${command[@]}" cases > repaired.json || true
-    cases compare repaired < repaired.json
+    cases "$PWD/cases" repaired < repaired.json
   done
   # The structure checker comes with the same package.
   "$node_bin" node_modules/.bin/okikio-structure .

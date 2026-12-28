@@ -1,5 +1,6 @@
 /** One wrong and one right file for each lint rule, for both engines. */
 import { layout } from "./lint_layout_cases.ts";
+import { traps } from "./lint_trap_cases.ts";
 
 /** A rule that must report `bad` once, and stay silent about `good`. */
 export interface LintCase {
@@ -440,4 +441,5 @@ export const cases: LintCase[] = [
       `/** Gets the root, without a slash at its end. */\nexport function getRoot() {}\n`,
   },
   ...layout,
+  ...traps,
 ];

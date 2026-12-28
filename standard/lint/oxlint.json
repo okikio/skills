@@ -1,11 +1,12 @@
 {
-  "jsPlugins": ["./plugin.js"],
+  "jsPlugins": ["./plugin.ts"],
   "rules": {
     "okikio/bare-import": "error",
     "okikio/benchmark-only": "error",
     "okikio/blind-equal": "error",
     "okikio/compact": "error",
     "okikio/delay": "error",
+    "okikio/every-row": "error",
     "okikio/exact-name": "error",
     "okikio/export-docs": "error",
     "okikio/file-extension": "error",

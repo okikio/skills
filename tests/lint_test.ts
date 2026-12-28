@@ -2,9 +2,12 @@
 import { join } from "node:path";
 import { test } from "node:test";
 import { expect } from "@std/expect";
-import plugin from "@okikio/engineering-lint";
+import engineering from "@okikio/engineering-lint";
 import { cases } from "./lint_cases.ts";
 import { write } from "./lint_project.ts";
+
+// The rules use the tree types of Oxlint. Deno has its own for the same tree.
+const plugin = engineering as unknown as Deno.lint.Plugin;
 
 /** Replace the parts that a rule repairs, from the end to the start. */
 function repair(source: string, found: Deno.lint.Diagnostic[]): string {
@@ -28,6 +31,15 @@ test("each lint rule has a case, and a place in the preset", async () => {
   expect(Object.keys(preset.rules).sort()).toEqual(
     rules.map((rule) => `okikio/${rule}`),
   );
+});
+
+test("the lint reference lists each rule, and says which ones repair", async () => {
+  const text = await Deno.readTextFile("standard/references/tools/lint.md");
+  const rows = text.split("\n").filter((line) => line.startsWith("| `"));
+  for (const [name, { meta }] of Object.entries(engineering.rules)) {
+    const row = rows.find((line) => line.startsWith(`| \`${name}\` |`));
+    expect([name, row?.includes("**fix**")]).toEqual([name, !!meta.fixable]);
+  }
 });
 
 test("each lint rule reports wrong code, repairs it, and accepts right code", async (t) => {

@@ -36,6 +36,18 @@ interface Output {
   diagnostics: { code: string; filename: string }[];
 }
 
+/** Compare each file with what its case expects after `--fix`. Both engines must
+ * write the same text, so nobody gets another repair in the other linter. */
+export async function differences(root: string): Promise<string[]> {
+  const found = await Promise.all(cases.map(async (item, index) => {
+    const id = `${index}-${item.rule}`;
+    const text = await Deno.readTextFile(join(root, "bad", id, item.path));
+    const expected = item.fixed ?? item.bad;
+    return text === expected ? [] : [`${id}: wrote ${text}`];
+  }));
+  return found.flat();
+}
+
 /** Compare the output of one engine with the cases. It returns one line for each
  * difference. After `--fix`, a case with a repair must be quiet. */
 export function compare(output: Output, repaired: boolean): string[] {
@@ -64,7 +76,9 @@ if (import.meta.main) {
   if (!state) await write(root);
   else {
     const output = JSON.parse(await new Response(Deno.stdin.readable).text());
-    const wrong = compare(output, state === "repaired");
+    const isRepaired = state === "repaired";
+    const wrong = compare(output, isRepaired);
+    if (isRepaired) wrong.push(...await differences(root));
     if (wrong.length) throw new Error(wrong.join("\n"));
   }
 }
