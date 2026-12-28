@@ -78,5 +78,6 @@ and repository facts control the task; archived examples do not create authority
   installed skills. Report what each check establishes and what did not run.
   A structural pass, case count or push does not prove model behavior or CI.
 - Test the complete portable catalog with `mise run distribution`. Verify both
-  installers, the shared router and lint diagnostics from a separate packed dependency.
+  installers and the shared router. Run `mise run standard:install-test` for the lint
+  rules: they come with the skills, for agents, and are never installed apart.
   Consumer projects own startup instructions, task definitions and lint activation.

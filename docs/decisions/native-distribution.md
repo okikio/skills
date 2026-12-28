@@ -19,13 +19,10 @@ removal of the embedded plugin. Re-pin after a successful publication and
 verify the installed catalog again. This audit cannot identify private
 consumers outside the supplied checkouts.
 
-The independent npm package supplies the shared rules to both engines. Its source is
-TypeScript in `standard/lint/`, and the distribution puts the build in `lint/`. Pack that
-one with `npm pack ./lint --ignore-scripts`. Utils locks the archive
-as a development dependency and uses local adapters for public imports.
-Bump its version when changing the package. Review the unpacked contents,
-replace the archive, refresh the consumer lock and test without agent files.
-The guidance release and lint package have independent version histories.
+Until 2026-12-28 an independent npm package supplied the lint rules. The owner decided
+that they come with the skills only: they are for agents, so a project without the skills
+has no use for them. Both now have one revision and one lock entry. Utils still locks an
+older archive as a development dependency.
 
 ## Installer retirement and proof
 

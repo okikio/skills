@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exercise both native installers and both lint engines in isolated projects.
+# Exercise both native installers in isolated projects.
 set -euo pipefail
 
 plugin_path=plugins/okikio-guidance
@@ -13,7 +13,6 @@ mkdir -p "$producer/$plugin_path" "$consumer" "$fixture/home"
 cp -R "$distribution/$skills_path" "$producer/$plugin_path/"
 tools="$(cd -- "$(dirname "$0")/node_modules/.bin" && pwd -P)"
 # Resolve runtimes before isolating the package manager's home.
-deno_bin="$(mise which deno)"
 node_bin="$(mise which node)"
 PATH="$(dirname "$node_bin"):$PATH"
 export PATH
@@ -32,47 +31,6 @@ verify_consumer() (
   test ! -e .agents/mise.toml
   test ! -e .github/workflows/guidance.yml
   test ! -e .agents/skills/build-devtools/assets/lint
-)
-
-# Load lint from a packed dependency in a project without agent files. Both engines
-# must agree with every case of the lint test, before and after a repair.
-(
-  source=$PWD
-  archive=$(npm pack "$distribution/lint" --ignore-scripts --pack-destination "$fixture")
-  mkdir "$fixture/lint"
-  cd "$fixture/lint"
-  echo '{"private":true,"type":"module"}' > package.json
-  npm install --prefer-offline --ignore-scripts --no-audit --no-fund "../$archive"
-  echo '{"lint":{"plugins":["./node_modules/@okikio/engineering-lint/plugin.js"]}}' > deno.json
-  echo '{"extends":["./node_modules/@okikio/engineering-lint/oxlint.json"]}' > .oxlintrc.json
-  cases() {
-    "$deno_bin" run --quiet --config "$source/deno.json" --allow-read --allow-write \
-      "$source/tests/lint_project.ts" "$@"
-  }
-  for engine in deno oxlint; do
-    if [[ "$engine" == deno ]]; then
-      command=("$deno_bin" lint --json)
-    else
-      command=("$tools/oxlint" --format json)
-    fi
-    rm -rf cases
-    cases "$PWD/cases"
-    # Each run ends with an error, because the cases are wrong on purpose.
-    "${command[@]}" cases > found.json || true
-    cases "$PWD/cases" found < found.json
-    "${command[@]}" --fix cases > /dev/null || true
-    "${command[@]}" cases > repaired.json || true
-    cases "$PWD/cases" repaired < repaired.json
-  done
-  # The structure checker comes with the same package.
-  "$node_bin" node_modules/.bin/okikio-structure .
-  mkdir -p .github/actions/setup
-  echo 'name: setup' > .github/actions/setup/action.yml
-  if "$node_bin" node_modules/.bin/okikio-structure . > structure.log; then
-    echo "The structure checker missed an action" >&2
-    exit 1
-  fi
-  grep -q '^.github/actions/setup/action.yml:1: own-action: ' structure.log
 )
 
 mkdir "$fixture/copied"

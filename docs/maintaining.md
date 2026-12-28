@@ -48,14 +48,14 @@ to write one, and why.
 | `project/` | What a rule reads around a file: manifests, folders and the line width |
 | `structure/` | The checker for manifests, tasks and workflows |
 
-`deno task lint:build --out <folder>` builds the package that others install, because
-nothing removes types from a file in `node_modules`. `mise run distribution` puts it in
-`lint/` of the `install` branch. The imports in the source are relative: Deno loads the
-plugin from a folder of skills, and there it reads no `imports` of a manifest.
+The rules come with the skills and nowhere else. They are for agents, and there is no build
+and no package to install. `package.json` is private: it only names the parsers that
+`structure/` needs. The imports are relative, because Deno reads no `imports` of a manifest
+in a folder of skills.
 [The Oxlint preset](../standard/lint/oxlint.json) turns on every rule.
 
 Keep a rule tied to something that the syntax, a file name or a manifest can
-prove. For example, a lint can find an exported declaration with no descriptive
+prove. A rule that is often wrong costs an agent time, and makes it write strange code. For example, a lint can find an exported declaration with no descriptive
 comment. Review is still needed to tell whether the comment explains why an
 endpoint rejects stale input. Give a rule a repair only when there is one right
 answer.
@@ -65,8 +65,8 @@ answer.
 2. Write the rule, and add it to the plugin, the preset and the
    [lint reference](../standard/references/tools/lint.md).
 3. Run `deno task test`. It fails when a rule has no case.
-4. Run `mise run distribution`. It packs the lint, and compares both engines with
-   every case, before and after a repair.
+4. Run `mise run standard:install-test`. It installs the skills as an agent has them, and
+   compares both engines with every case, before and after a repair.
 5. Run the rule on a real project before you ask others to use it. Read a sample
    of the findings, and remove what is wrong.
 

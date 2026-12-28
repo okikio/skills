@@ -4,6 +4,7 @@ set -euo pipefail
 fixture=$(mktemp -d)
 trap 'rm -rf -- "$fixture"' EXIT
 producer="$fixture/upstream"
+source=$PWD
 deno_bin=$(mise which deno)
 oxlint_bin=$(realpath .dist/tools/node_modules/.bin/oxlint)
 mkdir "$producer" "$fixture/consumer" "$fixture/replay"
@@ -38,15 +39,14 @@ mise lock
 check_installation() {
   mise install --locked
   mise skills sync
-  mkdir -p .claude tools
+  mkdir -p .claude
   ln -s work-standard/skills .agents/skills
   ln -s ../.agents/skills .claude/skills
-  ln -s ../.agents/work-standard/lint tools/lints
   test -f .agents/work-standard/handbook/playbook.md
   test -f .agents/work-standard/references/comments.md
   test -f .agents/skills/build-apis/../../guides/software-quality.md
   test .agents/skills/build-apis/SKILL.md -ef .claude/skills/build-apis/SKILL.md
-  test tools/lints/plugin.ts -ef .agents/work-standard/lint/plugin.ts
+  test -f .agents/work-standard/lint/plugin.ts
 }
 check_installation
 mkdir "$producer/standard/skills/install-probe"
@@ -69,8 +69,8 @@ export MISE_DATA_DIR="$fixture/replay-data" MISE_CACHE_DIR="$fixture/replay-cach
 check_installation
 cmp mise.lock ../consumer/mise.lock
 test -f .claude/skills/install-probe/SKILL.md
-printf '%s\n' '{"lint":{"plugins":["./tools/lints/plugin.ts"]}}' > deno.json
-printf '%s\n' '{"extends":["./tools/lints/oxlint.json"]}' > .oxlintrc.json
+printf '%s\n' '{"lint":{"plugins":["./.agents/work-standard/lint/plugin.ts"]}}' > deno.json
+printf '%s\n' '{"extends":["./.agents/work-standard/lint/oxlint.json"]}' > .oxlintrc.json
 printf '%s\n' '/** Describe this file. */' '' 'export function count() { return 1; }' > probe.ts
 for engine in deno oxlint; do
   if [[ "$engine" == deno ]]; then
@@ -87,3 +87,41 @@ done
 printf '%s\n' '/** Return the number of staged rows in the fixture. */' 'export function count() { return 1; }' > probe.ts
 "$deno_bin" lint probe.ts
 "$oxlint_bin" probe.ts
+
+# Both engines must agree with every case of the lint test, before and after a repair.
+# They read the rules from the skills, as an agent does. Nothing is installed.
+cases() {
+  "$deno_bin" run --quiet --config "$source/deno.json" --allow-read --allow-write \
+    "$source/tests/lint_project.ts" "$@"
+}
+for engine in deno oxlint; do
+  if [[ "$engine" == deno ]]; then
+    command=("$deno_bin" lint --json)
+  else
+    command=("$oxlint_bin" --format json)
+  fi
+  rm -rf cases
+  cases "$PWD/cases"
+  # Each run ends with an error, because the cases are wrong on purpose.
+  "${command[@]}" cases > found.json 2> lint.log || true
+  cases "$PWD/cases" found < found.json
+  "${command[@]/--json/--fix}" cases > /dev/null 2>&1 || true
+  if [[ "$engine" == oxlint ]]; then "$oxlint_bin" --fix cases > /dev/null 2>&1 || true; fi
+  "${command[@]}" cases > repaired.json 2> lint.log || true
+  cases "$PWD/cases" repaired < repaired.json
+done
+
+# The checker for manifests and tasks takes its parsers from the package.json beside it.
+printf '%s\n' '{ "name": "demo", "type": "module" }' > package.json
+structure() {
+  "$deno_bin" run --quiet --no-lock --node-modules-dir=none --allow-env --allow-read \
+    .agents/work-standard/lint/structure/cli.ts --off tool-version .
+}
+structure
+mkdir -p .github/actions/setup
+echo 'name: setup' > .github/actions/setup/action.yml
+if structure > structure.log; then
+  echo "The structure checker missed an action" >&2
+  exit 1
+fi
+grep -q '^.github/actions/setup/action.yml:1: own-action: ' structure.log

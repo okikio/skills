@@ -3,73 +3,63 @@
 Read this before you write a check, turn on a rule or answer a finding. A rule in
 a guide is advice. A lint makes it stick, and `--fix` does the work for you.
 
-The package `@okikio/engineering-lint` has three parts. A project chooses which
-ones it turns on.
+**These rules are for agents.** An agent writes much code, has no taste of its own, and
+does not remember the last review. The rules give it one. A person has taste and can decide
+otherwise, and a rule that is wrong one time in ten is in the way. So keep the rules out of
+the command that people and CI run, until a person asks for them there.
 
-| Part | Reads | Command |
+The rules come with the skills, in `lint/` beside the guides. Without the skills there are no
+rules, and nothing installs them apart. The two then always have one revision.
+
+| Part of `lint/` | Reads | Runs in |
 | --- | --- | --- |
-| `plugin.ts`, preset `oxlint.json` | TypeScript, TSX and Astro scripts, file names and folder names | `oxlint` or `deno lint` |
-| `strict.json` | The public Oxlint rules for likely bugs and for one way to write a thing | `oxlint` |
-| `okikio-structure` | `package.json`, `pnpm-workspace.yaml`, `deno.jsonc`, `mise.toml`, `.mise/tasks/`, workflows | `okikio-structure` |
+| `plugin.ts`, preset `oxlint.json` | TypeScript, TSX and Astro scripts, file names and folder names | Oxlint or Deno lint |
+| `structure/cli.ts` | `package.json`, `pnpm-workspace.yaml`, `deno.jsonc`, `mise.toml`, `.mise/tasks/`, workflows | Deno |
+| `strict.json` | The public Oxlint rules for likely bugs and for one way to write a thing. It fits people too | Oxlint |
 
 ## Turn it on
 
-The rules are TypeScript, and both linters read a `.ts` plugin as it is. That works
-for a plugin in your own repository and for the one in a folder of skills. It does not
-work in `node_modules`: Node and Deno both refuse to remove the types there. So the
-package has a build, and the `install` branch holds the result.
-
-The package is not on npm. In a pnpm workspace, take it from that branch. The lock file
-keeps the commit:
-
-```yaml
-# pnpm-workspace.yaml
-catalog:
-  "@okikio/engineering-lint": github:okikio/skills#install&path:/lint
-```
-
-Oxlint reads both presets. `strict.json` has rules that need types, so the project
-also needs `oxlint-tsgolint`:
+`mise install` and `mise skills sync` put the skills in `.agents/work-standard`. Both linters
+read `plugin.ts` there as it is, without a build. Give the agents a config of their own at
+the root:
 
 ```jsonc
-// .oxlintrc.jsonc
+// oxlint.agents.jsonc
 {
-  "extends": [
-    "./node_modules/@okikio/engineering-lint/oxlint.json",
-    "./node_modules/@okikio/engineering-lint/strict.json"
-  ]
-}
-```
-
-Deno lint takes the plugin and turns on every rule. Leave one out by its name:
-
-```jsonc
-// deno.jsonc
-{
-  "lint": {
-    "plugins": ["./node_modules/@okikio/engineering-lint/plugin.js"],
-    "rules": { "exclude": ["okikio/no-program"] }
+  "extends": ["./.agents/work-standard/lint/oxlint.json"],
+  "categories": { "correctness": "off" },
+  "ignorePatterns": [".agents/**"],
+  "rules": {
+    // Say why a rule is off.
+    "okikio/std-expect": "off"
   }
 }
 ```
 
-One Mise task runs them all, so a person and CI use the same command:
+One Mise task runs both parts. It says what to do when the skills are absent:
 
 ```sh
 #!/usr/bin/env bash
-#MISE description="Check the style, and repair what has one right answer"
-#USAGE flag "--fix" help="Repair the findings"
-set -euo pipefail
-oxlint ${usage_fix:+--fix} .
-okikio-structure ${usage_fix:+--fix} .
+#MISE description="The engineering style, for agents. Its rules come with the skills"
+#USAGE flag "--fix" help="Repair every finding that has one right answer"
+set -uo pipefail
+rules=.agents/work-standard/lint
+if [[ ! -e $rules/plugin.ts ]]; then
+  echo "The rules come with the skills. Run: mise install" >&2
+  exit 1
+fi
+failed=0
+deno run --no-lock --node-modules-dir=none --allow-env --allow-read --allow-write=. "$rules/structure/cli.ts" ${usage_fix:+--fix} || failed=1
+oxlint --config oxlint.agents.jsonc ${usage_fix:+--fix} . || failed=1
+exit "$failed"
 ```
 
-`gitHead` in its `package.json` is the commit of the source. Use the same one for the
-skills in `mise.toml`, so the rules and the guidance say the same.
+`--node-modules-dir=none` lets Deno take the parsers of the checker from its own cache. A
+project needs no `node_modules` for it, and the first run needs the npm registry.
 
-A skill installation has the source under `.agents/work-standard/lint/`. The plugin has
-no dependency, so `plugin.ts` runs from there. `okikio-structure` needs its three
-parsers, so install the package for it.
+Name this task in `AGENTS.md`, as a step before the normal lint. In a project with Deno lint,
+add the plugin to a second Deno config in place of the Oxlint one. Deno turns on every rule of
+a plugin, and `rules.exclude` leaves one out.
 
 ## Rules for code
 
@@ -173,7 +163,7 @@ right. In one repository `eslint-plugin-drizzle`, without its option for the nam
 
 ## Rules for the repository
 
-`okikio-structure --fix` repairs a finding that has one right answer. `--off <rule>`
+`structure/cli.ts --fix` repairs a finding that has one right answer. `--off <rule>`
 leaves a rule out. The exit code is 1 when something is left.
 
 | Rule | What it asks |
@@ -203,9 +193,11 @@ leaves a rule out. The exit code is 1 when something is left.
    formatter and the tests.
 2. Repair the cause of what is left. Move the file or rename the export, and update
    each caller.
-3. If the rule is wrong for one place, turn it off there, with the reason in the
+3. Never write strange code to please a rule. If you think that a rule is wrong, tell the
+   person what it asks and why it does not fit.
+4. When the person agrees that it is wrong for one place, turn it off there, with the reason in the
    same comment. If it is wrong for a kind of file, use an override in the config.
-4. If a rule is wrong everywhere, change the rule and its cases. Do not teach
+5. If a rule is wrong everywhere, change the rule and its cases. Do not teach
    people to ignore it. [Write a lint rule](write-a-lint.md) says how.
 
 A first run on an old project finds hundreds of things. Turn on the rules with a
