@@ -196,6 +196,8 @@ advice. So there is nothing to configure.
 | `abort-timeout` | `AbortSignal.timeout(ms)` in place of a controller and a timer |
 | `kept-format` | A formatter of `Intl` at the top of the file. To make one takes 20 µs, and to use it 0.4 µs |
 | `bench-setup` | Test data outside the measured function of a benchmark |
+| `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **fix** for `throw` |
+| `plain-bench` | Register Mitata measurements outside loops and branches in `*.bench.ts`. Use `.args()` for several sizes. A measured callback can still loop over its input. |
 
 ### Comments
 
