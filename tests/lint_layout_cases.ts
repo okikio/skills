@@ -104,4 +104,29 @@ export const layout: LintCase[] = [
     goodPath: "open.handler.ts",
     files: { "open.definition.ts": `const a = 1;\n` },
   },
+  {
+    rule: "one-operation",
+    path: "send.definition.ts",
+    bad: "job.define(a);\njob.define(b);\n",
+    good: "job.define(a);\nother.define(b);\n",
+  },
+  {
+    rule: "one-operation",
+    path: "send.handler.ts",
+    bad: "endpoint.post(a);\n",
+    good: "job.handler(a);\n",
+  },
+  {
+    rule: "one-operation",
+    path: "read.handler.ts",
+    bad: 'job.handler(read);\nendpoint["handle"](write);\n',
+    good: "job.handler(read);\n// endpoint.handle(write);\n",
+  },
+  {
+    rule: "one-operation",
+    path: "read.definition.ts",
+    bad: "job.handler(read);\n",
+    goodPath: "read.definition.test.ts",
+    good: "job.define(read);\njob.handler(read);\n",
+  },
 ];
