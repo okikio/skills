@@ -18,6 +18,7 @@ import { fileSize } from "./rules/files/file-size.ts";
 import { folderName } from "./rules/files/folder-name.ts";
 import { folderPrefix } from "./rules/files/folder-prefix.ts";
 import { handlerPair } from "./rules/files/handler-pair.ts";
+import { oneOperation } from "./rules/files/one-operation.ts";
 import { typescript } from "./rules/files/typescript.ts";
 import { bareImport } from "./rules/imports/bare-import.ts";
 import { fileExtension } from "./rules/imports/file-extension.ts";
@@ -111,6 +112,7 @@ const rules: Record<string, Rule> = {
   "no-skill-import": noSkillImport,
   "option-order": optionOrder,
   "outer-database": outerDatabase,
+  "one-operation": oneOperation,
   "package-import": packageImport,
   "package-url": packageUrl,
   "plain-comments": plainComments,
