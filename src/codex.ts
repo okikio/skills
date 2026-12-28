@@ -20,7 +20,7 @@ const CommandItemSchema = z.strictObject({
   type: z.literal("command_execution"),
   command: z.string(),
   aggregated_output: z.string(),
-  exit_code: z.number().int().nullable(),
+  exit_code: z.int().nullable(),
   status: z.string(),
 });
 const MessageItemSchema = z.strictObject({
@@ -28,9 +28,18 @@ const MessageItemSchema = z.strictObject({
   type: z.literal("agent_message"),
   text: z.string(),
 });
+/** An item that only its type tells apart, such as a changed file. */
+const NativeItemSchema = z.object({ type: z.string() });
+/** The line that the fixed reader prints for each file it reads. */
+const ReadSchema = z.strictObject({ path: z.string(), sha256: z.string() });
+const RequestSchema = z.union([RolloutRequestSchema, JudgeRequestSchema]);
+/** What a judge writes. The adapter adds the identity of the run. */
+const JudgeOutputSchema = z.strictObject({
+  results: JudgeResponseSchema.shape.results,
+});
 const UsageSchema = z.object({
-  input_tokens: z.number().int().nonnegative(),
-  output_tokens: z.number().int().nonnegative(),
+  input_tokens: z.int().nonnegative(),
+  output_tokens: z.int().nonnegative(),
 });
 const EventSchema = z.object({
   type: z.string(),
@@ -73,7 +82,7 @@ export function parseEvents(source: string) {
       }
     }
     if (event.type === "item.completed") {
-      const native = z.object({ type: z.string() }).safeParse(event.item);
+      const native = NativeItemSchema.safeParse(event.item);
       if (
         native.success &&
         ["file_change", "mcp_tool_call", "web_search"].includes(
@@ -114,8 +123,9 @@ export async function observedReads(
     if (!invocation.includes(readerPath)) continue;
     for (const line of entry.stdout.split("\n")) {
       if (!line.startsWith("SKILLOPT_READ ")) continue;
-      const record = z.strictObject({ path: z.string(), sha256: z.string() })
-        .parse(JSON.parse(line.slice("SKILLOPT_READ ".length)));
+      const record = ReadSchema.parse(
+        JSON.parse(line.slice("SKILLOPT_READ ".length)),
+      );
       if (
         !invocation.includes(record.path) ||
         record.path.split("/").includes("..")
@@ -214,7 +224,7 @@ export async function run(
   model: string,
 ): Promise<void> {
   const input: unknown = JSON.parse(await Deno.readTextFile(requestPath));
-  const request = z.union([RolloutRequestSchema, JudgeRequestSchema]).parse(
+  const request = RequestSchema.parse(
     input,
   );
   const runtime = await Deno.makeTempDir({ prefix: "skillopt-native-" });
@@ -380,10 +390,9 @@ export async function run(
       })
       : JudgeResponseSchema.parse({
         ...identity,
-        results:
-          z.strictObject({ results: JudgeResponseSchema.shape.results }).parse(
-            JSON.parse(output),
-          ).results,
+        results: JudgeOutputSchema.parse(
+          JSON.parse(output),
+        ).results,
         ...(events.toolCalls.length
           ? { error: "Judge used tools despite the evidence-only contract" }
           : {}),

@@ -7,7 +7,7 @@ export const MetricSchema = z.strictObject({
   /** Normalized metric value. Rates and case scores remain in the 0..1 range. */
   value: z.number().min(0).max(1),
   /** Number of concrete observations used to compute `value`. */
-  samples: z.number().int().positive(),
+  samples: z.int().positive(),
 });
 /** Parsed normalized score or rate with its observation count preserved. */
 export type MetricType = z.infer<typeof MetricSchema>;
@@ -17,7 +17,7 @@ export const MeanSchema = z.strictObject({
   /** Arithmetic mean over the observations represented by this field. */
   value: z.number().nonnegative(),
   /** Number of concrete observations contributing to the mean. */
-  samples: z.number().int().positive(),
+  samples: z.int().positive(),
 });
 /** Parsed nonnegative mean; its containing field supplies the measurement unit. */
 export type MeanType = z.infer<typeof MeanSchema>;
@@ -29,18 +29,18 @@ export const SelectionMetricSchema = z.strictObject({
   /** Observed expected selections divided by all expectations; 1 if empty. */
   recall: z.number().min(0).max(1),
   /** Expected selections observed, summed across rollout selection sets. */
-  truePositive: z.number().int().nonnegative(),
+  truePositive: z.int().nonnegative(),
   /** Observed selections absent from their rollout's expected set. */
-  falsePositive: z.number().int().nonnegative(),
+  falsePositive: z.int().nonnegative(),
   /** Expected selections missing from their rollout's observed set. */
-  falseNegative: z.number().int().nonnegative(),
+  falseNegative: z.int().nonnegative(),
 });
 /** Parsed routing quality with the counts needed to interpret both ratios. */
 export type SelectionMetricType = z.infer<typeof SelectionMetricSchema>;
 
 /** Required-read coverage with optional supporting reads counted separately. */
 export const ReferenceMetricSchema = SelectionMetricSchema.extend({
-  supportingRead: z.number().int().nonnegative(),
+  supportingRead: z.int().nonnegative(),
 });
 /** Read precision and recall with the separate count of optional supporting reads. */
 export type ReferenceMetricType = z.infer<typeof ReferenceMetricSchema>;
@@ -110,7 +110,7 @@ export const ReportCostSchema = z.strictObject({
   /** Mean deleted lines reported by the fixture comparison. */
   deletedLines: MeanSchema,
   /** Complete file bytes in the installed target skill tree. Zero for a no-skill baseline. */
-  targetSkillBytes: z.number().int().nonnegative(),
+  targetSkillBytes: z.int().nonnegative(),
 });
 /** Parsed cost evidence whose sample counts distinguish partial telemetry. */
 export type ReportCostType = z.infer<typeof ReportCostSchema>;
@@ -118,9 +118,9 @@ export type ReportCostType = z.infer<typeof ReportCostSchema>;
 /** Exact seed/repetition pair executed for every case in one aggregate report. */
 export const RunKeySchema = z.strictObject({
   /** Requested provider seed; the provider still determines repeatability. */
-  seed: z.number().int(),
+  seed: z.int(),
   /** Zero-based repetition identity paired across compared variants. */
-  repetition: z.number().int().nonnegative(),
+  repetition: z.int().nonnegative(),
 });
 /** One seed/repetition identity required for every case in a complete report. */
 export type RunKeyType = z.infer<typeof RunKeySchema>;
@@ -170,7 +170,7 @@ export const AggregateReportSchema = z.strictObject({
   caseIds: z.array(z.string()).min(1),
   /** Exact run matrix. Every case must have every key exactly once. */
   runKeys: z.array(RunKeySchema).min(1),
-  runCount: z.number().int().positive(),
+  runCount: z.int().positive(),
   metrics: ReportMetricsSchema,
   cost: ReportCostSchema,
 }).superRefine((value, context) => {

@@ -37,7 +37,7 @@ export const ModelAdapterSchema = z.strictObject({
   /** Allowed environment names whose values must be redacted from evidence. */
   secretEnv: z.array(z.string()).default([]),
   /** Adapter deadline in milliseconds; defaults to ten minutes, at most one hour. */
-  timeoutMs: z.number().int().positive().max(3_600_000).default(600_000),
+  timeoutMs: z.int().positive().max(3_600_000).default(600_000),
   notes: z.string().optional(),
 }).superRefine((value, context) => {
   if (new Set(value.requests).size !== value.requests.length) {
