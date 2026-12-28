@@ -1,4 +1,5 @@
 /** One wrong and one right file for each lint rule, for both engines. */
+import { frameworks } from "./lint_framework_cases.ts";
 import { layout } from "./lint_layout_cases.ts";
 import { traps } from "./lint_trap_cases.ts";
 
@@ -442,4 +443,5 @@ export const cases: LintCase[] = [
   },
   ...layout,
   ...traps,
+  ...frameworks,
 ];

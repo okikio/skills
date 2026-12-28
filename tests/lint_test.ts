@@ -33,6 +33,16 @@ test("each lint rule has a case, and a place in the preset", async () => {
   );
 });
 
+test("a mistake is an error, and taste is a warning", async () => {
+  const preset = JSON.parse(
+    await Deno.readTextFile("standard/lint/oxlint.json"),
+  );
+  for (const [name, { meta }] of Object.entries(engineering.rules)) {
+    const level = meta.type === "problem" ? "error" : "warn";
+    expect([name, preset.rules[`okikio/${name}`]]).toEqual([name, level]);
+  }
+});
+
 test("the lint reference lists each rule, and says which ones repair", async () => {
   const text = await Deno.readTextFile("standard/references/tools/lint.md");
   const rows = text.split("\n").filter((line) => line.startsWith("| `"));

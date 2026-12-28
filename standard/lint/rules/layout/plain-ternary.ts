@@ -3,6 +3,30 @@ import type { Node, Rule } from "../../engine/rule.ts";
 
 const arithmetic = new Set(["+", "-", "*", "/", "%"]);
 
+/** Conditions that ask more than one thing, or hide what they ask. A type that is not
+ * here, such as one that the language gets later, is no reason to complain. */
+const asks = new Set<string>([
+  "ArrayExpression",
+  "ArrowFunctionExpression",
+  "AssignmentExpression",
+  "AwaitExpression",
+  "BinaryExpression",
+  "CallExpression",
+  "ClassExpression",
+  "FunctionExpression",
+  "ImportExpression",
+  "LogicalExpression",
+  "MemberExpression",
+  "NewExpression",
+  "ObjectExpression",
+  "SequenceExpression",
+  "TaggedTemplateExpression",
+  "TemplateLiteral",
+  "UnaryExpression",
+  "UpdateExpression",
+  "YieldExpression",
+]);
+
 /** Whether a node names a value directly: `event`, `event.owner`, `rows[0]`, `"open"`. */
 function isOperand(node: Node | null | undefined): boolean {
   switch (node?.type) {
@@ -29,7 +53,7 @@ function isOperand(node: Node | null | undefined): boolean {
     case "CallExpression":
       return isOperand(node.callee) && node.arguments.every(isOperand);
     default:
-      return false;
+      return !!node && !asks.has(node.type);
   }
 }
 

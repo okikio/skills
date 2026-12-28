@@ -72,18 +72,15 @@ test -f .claude/skills/install-probe/SKILL.md
 printf '%s\n' '{"lint":{"plugins":["./.agents/work-standard/lint/plugin.ts"]}}' > deno.json
 printf '%s\n' '{"extends":["./.agents/work-standard/lint/oxlint.json"]}' > .oxlintrc.json
 printf '%s\n' '/** Describe this file. */' '' 'export function count() { return 1; }' > probe.ts
-for engine in deno oxlint; do
-  if [[ "$engine" == deno ]]; then
-    command=("$deno_bin" lint)
-  else
-    command=("$oxlint_bin")
-  fi
-  if "${command[@]}" probe.ts > lint.log 2>&1; then
-    echo "Expected the synced lint plugin to reject an undocumented export" >&2
-    exit 1
-  fi
-  grep -q 'Describe this export' lint.log
-done
+# A missing comment is a warning. Oxlint prints it and succeeds, and Deno lint has no
+# warnings, so there each finding is an error.
+if "$deno_bin" lint probe.ts > lint.log 2>&1; then
+  echo "Expected the synced lint plugin to reject an undocumented export" >&2
+  exit 1
+fi
+grep -q 'Describe this export' lint.log
+"$oxlint_bin" probe.ts > lint.log 2>&1
+grep -q 'Describe this export' lint.log
 printf '%s\n' '/** Return the number of staged rows in the fixture. */' 'export function count() { return 1; }' > probe.ts
 "$deno_bin" lint probe.ts
 "$oxlint_bin" probe.ts
@@ -114,10 +111,15 @@ done
 # The checker for manifests and tasks takes its parsers from the package.json beside it.
 printf '%s\n' '{ "name": "demo", "type": "module" }' > package.json
 structure() {
-  "$deno_bin" run --quiet --no-lock --node-modules-dir=none --allow-env --allow-read \
+  "$deno_bin" run --quiet --no-lock --node-modules-dir=none --allow-env --allow-read --allow-ffi \
     .agents/work-standard/lint/structure/cli.ts --off tool-version .
 }
 structure
+# A warning is printed, and the command still succeeds.
+printf '%s\n' '---' 'import Row from "./Row.tsx";' '---' '{rows.map((row) => <Row client:load row={row} />)}' > list.astro
+structure > structure.log
+grep -q '^list.astro:4: warning: island-list: ' structure.log
+rm list.astro
 mkdir -p .github/actions/setup
 echo 'name: setup' > .github/actions/setup/action.yml
 if structure > structure.log; then
