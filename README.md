@@ -77,7 +77,6 @@ the lint checks, create these relative links once:
 | --- | --- |
 | `.agents/skills` | `work-standard/skills` |
 | `.claude/skills` | `../.agents/skills` |
-| `tools/lints` | `../.agents/work-standard/lint` |
 
 Review existing destinations before creating links. The consumer owns those
 links. Mise owns the machine-local `.agents/work-standard` link. In the project's root instructions, require agents to read the shared
@@ -92,9 +91,9 @@ install and sync to roll back.
 
 ### Enable linting
 
-Add `./tools/lints/plugin.ts` to Deno's `lint.plugins` and extend
-`./tools/lints/oxlint.json` in Oxlint. Run the restore before lint in CI. Keep
-the installed guidance outside the consumer's source scan.
+The lint rules are for agents, and they come with the skills. Give the agents a lint
+task of their own, which reads `.agents/work-standard/lint`, and leave it out of the lint
+that people and CI run. Keep the installed guidance outside the consumer's source scan.
 
 The [lint reference](standard/references/tools/lint.md) lists every rule, which
 ones repair themselves, the preset with the public Oxlint rules, and the checker

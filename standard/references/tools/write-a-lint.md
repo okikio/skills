@@ -85,8 +85,8 @@ Differences that cost time:
 If a rule needs scopes or tokens, write it for Oxlint alone, and say so in its comment. That
 is better than a guess in both.
 
-**A plugin in `node_modules` needs JavaScript.** Node and Deno do not remove types there.
-Build it with tsdown. A plugin in the repository needs no build.
+**Keep a plugin out of `node_modules`.** Node and Deno do not remove types there, so a plugin
+in TypeScript does not load. In a repository, or in the folder of a skill, it needs no build.
 
 **Rust is not a choice for a project.** Oxlint has no way to load a rule in Rust, and its
 linter crate is not published. A rule in Rust means a pull request to Oxlint, for a rule

@@ -2502,7 +2502,7 @@
       "id": "engineering-lint-20261225",
       "artifact": "https://github.com/okikio/skills/tree/main/standard/lint",
       "kind": "codebase",
-      "role": "Rules, repairs and cases of @okikio/engineering-lint 0.3.0 for Deno lint, Oxlint and repository files",
+      "role": "Rules, repairs and cases of @okikio/engineering-lint 0.4.0 for Deno lint, Oxlint and repository files",
       "notes": "Each rule has a wrong and a right case that ran in Deno 2.9.8 and Oxlint 1.99.0 before and after its repair, with the same text from both."
     },
     {
