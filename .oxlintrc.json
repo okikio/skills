@@ -12,6 +12,6 @@
     "typescript/no-explicit-any": "error",
     "okikio/file-name": "off",
     "okikio/no-program": "off",
-    "okikio/typescript": "off"
+    "okikio/root-import": "off"
   }
 }

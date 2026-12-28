@@ -37,12 +37,22 @@ builder rewrites links for standalone skills and records their source in
 
 ## Work on a lint rule
 
-The [plugin](../standard/lint/plugin.js) uses one visitor implementation for
-Deno and Oxlint. It is ESM JavaScript with checked JSDoc, because Node does not
-remove types from a file in `node_modules`. The rules are in `standard/lint/rules/`,
-one file for each subject. [The Oxlint preset](../standard/lint/oxlint.json) turns
-on every rule. The checker for manifests, tasks and workflows is in
-`standard/lint/structure/`.
+The [plugin](../standard/lint/plugin.ts) has one set of rules for Deno lint and Oxlint,
+in TypeScript. [Write a lint rule](../standard/references/tools/write-a-lint.md) says how
+to write one, and why.
+
+| Folder of `standard/lint/` | What it has |
+| --- | --- |
+| `rules/` | One file for each rule, in a folder for its subject |
+| `engine/` | What the rules share: the type of a rule, the tree, names, comments and reports |
+| `project/` | What a rule reads around a file: manifests, folders and the line width |
+| `structure/` | The checker for manifests, tasks and workflows |
+
+`deno task lint:build --out <folder>` builds the package that others install, because
+nothing removes types from a file in `node_modules`. `mise run distribution` puts it in
+`lint/` of the `install` branch. The imports in the source are relative: Deno loads the
+plugin from a folder of skills, and there it reads no `imports` of a manifest.
+[The Oxlint preset](../standard/lint/oxlint.json) turns on every rule.
 
 Keep a rule tied to something that the syntax, a file name or a manifest can
 prove. For example, a lint can find an exported declaration with no descriptive
@@ -51,7 +61,7 @@ endpoint rejects stale input. Give a rule a repair only when there is one right
 answer.
 
 1. Add a wrong and a right example to `tests/lint_cases.ts`, with the text after
-   the repair. A rule for a manifest gets a defect in `tests/lint_structure_test.ts`.
+   the repair. Add what could mislead the rule to `tests/lint_trap_cases.ts`. A rule for a manifest gets a defect in `tests/lint_structure_test.ts`.
 2. Write the rule, and add it to the plugin, the preset and the
    [lint reference](../standard/references/tools/lint.md).
 3. Run `deno task test`. It fails when a rule has no case.
@@ -60,13 +70,11 @@ answer.
 5. Run the rule on a real project before you ask others to use it. Read a sample
    of the findings, and remove what is wrong.
 
-The engines differ in a few places. `rules/report.js` hides them: Deno reads
-`range` and Oxlint reads `loc`. Deno also ends the range of `...rows` after its
-dots, and it does not know the selector `:function`.
+The engines differ in a few places. `engine/` hides them, and the reference lists them.
 
 This repository turns off three rules for itself: `file-name`, because its scripts
 use the snake_case of Deno's standard library, `no-program`, because the evaluation
-starts agents, and `typescript`, because of the plugin.
+starts agents, and `root-import`, because of the plugin.
 
 ## Work on an evaluation
 

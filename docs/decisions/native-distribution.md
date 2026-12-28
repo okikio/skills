@@ -19,8 +19,9 @@ removal of the embedded plugin. Re-pin after a successful publication and
 verify the installed catalog again. This audit cannot identify private
 consumers outside the supplied checkouts.
 
-The independent npm package in `lint/` supplies the shared visitor to both
-engines. Pack with `npm pack ./lint --ignore-scripts`. Utils locks the archive
+The independent npm package supplies the shared rules to both engines. Its source is
+TypeScript in `standard/lint/`, and the distribution puts the build in `lint/`. Pack that
+one with `npm pack ./lint --ignore-scripts`. Utils locks the archive
 as a development dependency and uses local adapters for public imports.
 Bump its version when changing the package. Review the unpacked contents,
 replace the archive, refresh the consumer lock and test without agent files.

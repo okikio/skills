@@ -4,6 +4,7 @@ import { strictOptions } from "../src/args.ts";
 import { type BundleResult, materializePack } from "../src/bundle.ts";
 import { walkFiles } from "../src/files.ts";
 import { safeOutput } from "../src/guidance.ts";
+import { buildLint } from "./build_lint.ts";
 
 /** Source checkout, separate from the generated installation branch. */
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -94,6 +95,7 @@ try {
     { sourceRef: options.ref },
   );
   await checkCoverage(bundles);
+  await buildLint(join(output, "lint"));
   await write("skills.sh.json", {
     $schema: "https://skills.sh/schemas/skills.sh.schema.json",
     paths: [`./${pluginPath}/skills`],
@@ -136,7 +138,7 @@ try {
   );
   await Deno.writeTextFile(
     join(output, "README.md"),
-    `# Okikio guidance installation\n\nGenerated from [${options.ref}](https://github.com/okikio/skills/tree/${options.ref}). Do not edit generated skills. See the [source installation instructions](https://github.com/okikio/skills/blob/${options.ref}/README.md#install-the-complete-collection).\n`,
+    `# Okikio guidance installation\n\nGenerated from [${options.ref}](https://github.com/okikio/skills/tree/${options.ref}). Do not edit generated files. \`lint/\` is the package @okikio/engineering-lint. See the [source installation instructions](https://github.com/okikio/skills/blob/${options.ref}/README.md#install-the-complete-collection).\n`,
     { createNew: true },
   );
   console.log(`Built ${bundles.length} portable skills from ${options.ref}`);

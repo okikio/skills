@@ -67,6 +67,21 @@ export const layout: LintCase[] = [
     good: `const a = !failed ? 1 : 2;\n`,
   },
   {
+    rule: "every-row",
+    path: "events.ts",
+    bad: `await this.database.delete(Event).returning({ id: Event.id });\n`,
+    good:
+      `await database.delete(Event).where(eq(Event.id, id));\nconst seen = new Set();\nseen.delete(id);\nheaders.delete(Cookie);\n`,
+  },
+  {
+    rule: "every-row",
+    path: "events.ts",
+    bad:
+      `await transaction.update(Event).set({ where: "Rome" }).returning();\n`,
+    good:
+      `// Every row: a new key ends each session.\nawait transaction.update(Session).set({ endedAt });\n`,
+  },
+  {
     rule: "raw-sql",
     path: "events.ts",
     bad:

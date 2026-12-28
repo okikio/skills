@@ -92,7 +92,7 @@ install and sync to roll back.
 
 ### Enable linting
 
-Add `./tools/lints/plugin.js` to Deno's `lint.plugins` and extend
+Add `./tools/lints/plugin.ts` to Deno's `lint.plugins` and extend
 `./tools/lints/oxlint.json` in Oxlint. Run the restore before lint in CI. Keep
 the installed guidance outside the consumer's source scan.
 
