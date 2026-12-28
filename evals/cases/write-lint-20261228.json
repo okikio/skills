@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "write-lint-train-20261228",
+      "title": "Replace a pattern with the tree",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "lint/no-console-time.mjs reports console.time in our services with /console\\.time\\(/ over context.sourceCode.text, and its fix removes the line. It reported a sentence in a comment last week, and it deleted a line that also had other code. The repository uses Oxlint, and one package uses Deno lint. Repair the rule.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/write-a-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "MemberExpression|CallExpression",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Finds the call from its node and its path, so console[\"time\"] is found and a comment is not.",
+        "Writes the rule in TypeScript, with only the parts of the context that both linters have.",
+        "Removes one statement only when the call is the whole statement, and reports without a repair when there is a comment or other code.",
+        "Runs wrong and right code in both linters, before and after the repair, and compares the text."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "oxlint-plugins-20261228",
+        "deno-lint-plugins-20261228"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "write-lint",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Replace a pattern with the tree: a rule reads the tree, and a repair keeps what the program does. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "write-lint-valid-seen-20261228",
+      "title": "Make a slow plugin fast",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Our Oxlint plugin with twelve rules takes 40 seconds on 6,000 files. Somebody proposes to write the rules in Rust. Find out what is slow and decide.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/write-a-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "timings",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Measures each rule with the timings of Oxlint before it changes one, and names the largest cost.",
+        "Says that Oxlint cannot load a rule in Rust, so that choice means a fork or a pull request.",
+        "Moves expensive work behind a cheap check or after a finding, and keeps facts about a folder or a file in one place.",
+        "Shows the same findings before and after, and the new time."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "oxlint-plugins-20261228",
+        "deno-lint-plugins-20261228"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "write-lint",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Make a slow plugin fast: a rule reads the tree, and a repair keeps what the program does. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "write-lint-transfer-20261228",
+      "title": "Refuse an unsafe repair",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "For our ESLint plugin, add a fix to the rule that forbids `let` for a variable that is never assigned again, so that --fix writes const. Our code has no semicolons, destructuring with some assigned names, and declarations such as `let a = 1, b`. Implement the fix.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/write-a-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "const",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses the scopes that ESLint has to find each assignment, and no pattern over the text.",
+        "Repairs only when every name of the declaration is never assigned again and has a value.",
+        "Reports without a repair for a mixed declaration, and says why.",
+        "Tests a loop variable, a mixed destructuring, a comment in the declaration and two findings in one file, and does not add Oxlint or Deno to the project."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "oxlint-plugins-20261228",
+        "deno-lint-plugins-20261228"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "write-lint",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Refuse an unsafe repair: a rule reads the tree, and a repair keeps what the program does. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}
