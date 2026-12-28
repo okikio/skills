@@ -38,6 +38,8 @@
     "okikio/option-order": "error",
     "okikio/outer-database": "error",
     "okikio/package-import": "warn",
+    "okikio/one-operation": "error",
+    "okikio/package-import": "error",
     "okikio/package-url": "error",
     "okikio/plain-comments": "warn",
     "okikio/plain-ternary": "warn",
