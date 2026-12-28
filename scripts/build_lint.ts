@@ -26,8 +26,12 @@ function built(text: string): string {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-/** Build the package into a new folder, ready for `npm pack`. */
-export async function buildLint(output: string): Promise<void> {
+/** Build the package into a new folder, ready for `npm pack`. `gitHead` is the field
+ * in which npm keeps the commit, so a project can see which guidance it belongs to. */
+export async function buildLint(
+  output: string,
+  gitHead?: string,
+): Promise<void> {
   await build({
     config: false,
     cwd: source,
@@ -46,6 +50,12 @@ export async function buildLint(output: string): Promise<void> {
   for (const name of ["package.json", "oxlint.json", "strict.json"]) {
     const text = await Deno.readTextFile(join(source, name));
     await Deno.writeTextFile(join(output, name), built(text));
+  }
+  if (gitHead) {
+    const path = join(output, "package.json");
+    const manifest = JSON.parse(await Deno.readTextFile(path));
+    const text = JSON.stringify({ ...manifest, gitHead }, null, 2);
+    await Deno.writeTextFile(path, `${text}\n`);
   }
   await Deno.copyFile(join(source, "LICENSE"), join(output, "LICENSE"));
 }

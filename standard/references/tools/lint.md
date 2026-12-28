@@ -64,6 +64,9 @@ oxlint ${usage_fix:+--fix} .
 okikio-structure ${usage_fix:+--fix} .
 ```
 
+`gitHead` in its `package.json` is the commit of the source. Use the same one for the
+skills in `mise.toml`, so the rules and the guidance say the same.
+
 A skill installation has the source under `.agents/work-standard/lint/`. The plugin has
 no dependency, so `plugin.ts` runs from there. `okikio-structure` needs its three
 parsers, so install the package for it.
@@ -163,8 +166,9 @@ pattern itself, and it finds the ones that a long text makes slow:
 }
 ```
 
-Its other rules are about taste. Try a package on the whole project before you turn it on,
-and count what is right. In one repository `eslint-plugin-drizzle`, without its option for the name of the database, reported 84 calls of
+Its other rules are about taste. A rule about taste is worth it only when it repairs what
+it finds. Try a package on the whole project before you turn it on, and count what is
+right. In one repository `eslint-plugin-drizzle`, without its option for the name of the database, reported 84 calls of
 `delete`, nearly all of them of a `Map` or of headers.
 
 ## Rules for the repository
