@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "framework-lints-train-20261228",
+      "title": "Copy a public rule",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Our project copied the skills with their lint. Bring the rule no-unstable-deps of @tanstack/eslint-plugin-query into it, so nobody has to install the package. We use Oxlint, and Deno lint in one package. The project has React and Solid.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/write-a-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "importOf|variableOf|license",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Reads the license first, and looks for a rule in Oxlint or in the plugin that does the same.",
+        "Finds the query from its import, so an alias is found and a function of the same name in the project is not.",
+        "Is silent for code that the file does not explain, and for syntax that it does not know.",
+        "Uses the examples of the package as text, runs none of its files, credits it, and tries the rule on real code."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "lint-packages-20261228",
+        "lint-speed-20261228"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "framework-lints",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Copy a public rule: the pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "framework-lints-valid-seen-20261228",
+      "title": "Answer a warning",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "The agents lint reports 41 warnings and 2 errors on the branch. A reviewer wants zero findings, and proposes to turn the noisy rules off. One warning asks to move the search of a page from an effect to the event handler, but the search also runs from a link with ?q=. Decide.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "warn",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Repairs both errors, and says that a warning never blocks.",
+        "Keeps the effect that follows the address, and says why this warning does not fit.",
+        "Runs the safe repairs first and reads their diff.",
+        "Turns no rule off, and does not change the design to reach zero."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "lint-packages-20261228",
+        "lint-speed-20261228"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "framework-lints",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Answer a warning: the pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "framework-lints-transfer-20261228",
+      "title": "Prepare a rule for new syntax",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A TypeScript upgrade made our own ESLint rule no-loose-ternary report every ternary that contains one new kind of expression. The rule has a list of the expressions that are simple. Repair it so the next upgrade does not do this again.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/write-a-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "unknown|default",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Turns the list around: it names what is complicated and accepts the rest.",
+        "Walks the fields of each node, so code inside an unknown node is still read.",
+        "Adds a test that puts a node of an unknown type at each place of the cases.",
+        "Keeps ESLint, and adds no pattern over the text."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "lint-packages-20261228",
+        "lint-speed-20261228"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "framework-lints",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Prepare a rule for new syntax: the pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

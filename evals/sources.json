@@ -2621,6 +2621,24 @@
       "kind": "codebase",
       "role": "Public packages of okikio/utils at the versions on npm",
       "notes": "The examples ran from npm in Node 26.15.1, Deno 2.9.10 and Bun 1.4.5."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-28",
+      "id": "lint-packages-20261228",
+      "artifact": "https://github.com/okikio/skills/blob/main/standard/lint/THIRD_PARTY.md",
+      "kind": "codebase",
+      "role": "Public lint packages for React, Solid, TanStack, Zod and Astro, read from source with their tests and licenses",
+      "notes": "Their literal test samples were linted with our rules. No test file of a package was run. SonarJS and react-doctor were left out for their licenses."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-28",
+      "id": "lint-speed-20261228",
+      "artifact": "https://oxc.rs/docs/guide/usage/linter/writing-js-plugins.html",
+      "kind": "official-docs",
+      "role": "How a plugin of Oxlint runs, and what makes a lint rule slow",
+      "notes": "Read with parts 3 and 13 of the series by Marvin Hagemeister on marvinh.dev, for selectors, scopes, tokens and questions to the disk."
     }
   ]
 }

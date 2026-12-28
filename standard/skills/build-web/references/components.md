@@ -156,7 +156,7 @@ Define:
 - SSR output and hydration behavior;
 - cleanup and exit behavior.
 
-Avoid boolean-prop explosions. Use variants or composed subcomponents when multiple independent behaviors produce incoherent combinations. Do not hide authorization inside a visual `disabled` prop; server policy remains authoritative.
+Avoid boolean-prop explosions; the lint rule [`boolean-props`](../../../references/tools/lint.md#components-and-pages) counts them. Use variants or composed subcomponents when multiple independent behaviors produce incoherent combinations. Do not hide authorization inside a visual `disabled` prop; server policy remains authoritative.
 
 ## Styling and token ownership
 
