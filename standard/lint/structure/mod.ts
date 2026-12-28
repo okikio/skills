@@ -8,6 +8,7 @@ import * as packages from "./packages.ts";
 import { type Finding, read } from "./project.ts";
 import * as tasks from "./tasks.ts";
 
+export { checkIslands } from "./islands.ts";
 export type { Finding };
 
 /** What to leave out. */

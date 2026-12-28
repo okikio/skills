@@ -2,7 +2,7 @@
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { expect } from "@std/expect";
-import { check, fix } from "@okikio/engineering-lint/structure";
+import { check, checkIslands, fix } from "@okikio/engineering-lint/structure";
 
 /** A repository that every rule accepts. Each test replaces a few files. */
 const clean = {
@@ -243,4 +243,54 @@ test("a repair keeps the text around it, and leaves decisions to a person", asyn
   ).toBe(
     `{\n\t"name": "@demo/db",\n\t"private": true,\n\t"type": "module"\n}\n`,
   );
+});
+
+const script = `import Panel from "./Panel.tsx";
+import Card from "./Card.astro";
+const save = () => {};
+const rows = ["é", "😀"];`;
+
+/** One template with one wrong line, the sixth of its file. */
+const templates = [
+  ["island-directive", `<Panel client:only><p slot="fallback">…</p></Panel>`],
+  ["island-directive", `<Card client:load />`],
+  ["island-directive", `<Panel server:defer />`],
+  ["island-fallback", `<Panel client:only="react" />`],
+  ["island-fallback", `<Card server:defer />`],
+  ["island-list", `{rows.map((row) => <Panel client:load row={row} />)}`],
+  ["island-props", `<Panel client:load onSave={save} />`],
+  ["island-props", `<Panel client:load actions={{ save: () => 1 }} />`],
+  ["island-content", `<p set:html={rows[0]}>é</p>`],
+  ["island-content", `<p set:html={rows[0]} set:text={rows[1]} />`],
+] as const;
+
+test("the structure checker reads the islands of a template", async (t) => {
+  for (const [index, [rule, line]] of templates.entries()) {
+    await t.test(`${rule} ${index}`, async () => {
+      await using project = await repository({
+        "packages/app/page.astro": `---\n${script}\n---\n${line}\n`,
+      });
+      const found = await checkIslands(project.root);
+      expect(found.map((item) => `${item.rule} ${item.path}:${item.line}`))
+        .toEqual([`${rule} packages/app/page.astro:7`]);
+      expect(await checkIslands(project.root, { off: [rule] })).toEqual([]);
+    });
+  }
+});
+
+test("the structure checker accepts islands that are right", async () => {
+  await using project = await repository({
+    "packages/app/page.astro": `---
+${script}
+---
+<!-- <Card client:load /> -->
+<Panel client:visible={{ rootMargin: "200px" }} rows={rows} />
+<Panel client:only="react"><p slot="fallback">Loading…</p></Panel>
+<Card server:defer><p slot="fallback">Loading…</p></Card>
+{rows.map((row) => <Card row={row} onSave={save} />)}
+<p set:html={rows[0]} />
+<script>document.querySelector("p")?.addEventListener("click", () => {});</script>
+`,
+  });
+  expect(await checkIslands(project.root)).toEqual([]);
 });

@@ -8,7 +8,11 @@ import { exportDocs } from "./rules/comments/export-docs.ts";
 import { plainComments } from "./rules/comments/plain-comments.ts";
 import { usefulDocs } from "./rules/comments/useful-docs.ts";
 import { everyRow } from "./rules/data/every-row.ts";
+import { outerDatabase } from "./rules/data/outer-database.ts";
 import { rawSql } from "./rules/data/raw-sql.ts";
+import { schemaPlace } from "./rules/data/schema-place.ts";
+import { zodForm } from "./rules/data/zod-form.ts";
+import { zodTrap } from "./rules/data/zod-trap.ts";
 import { fileName } from "./rules/files/file-name.ts";
 import { fileSize } from "./rules/files/file-size.ts";
 import { folderName } from "./rules/files/folder-name.ts";
@@ -27,14 +31,43 @@ import { compact } from "./rules/layout/compact.ts";
 import { guard } from "./rules/layout/guard.ts";
 import { memberAccess } from "./rules/layout/member-access.ts";
 import { plainTernary } from "./rules/layout/plain-ternary.ts";
+import { abortTimeout } from "./rules/modules/abort-timeout.ts";
 import { delay } from "./rules/modules/delay.ts";
 import { inertModule } from "./rules/modules/inert-module.ts";
+import { keptFormat } from "./rules/modules/kept-format.ts";
 import { noEnum } from "./rules/modules/no-enum.ts";
 import { noProgram } from "./rules/modules/no-program.ts";
+import { usingEscape } from "./rules/modules/using-escape.ts";
 import { exactName } from "./rules/names/exact-name.ts";
 import { nameCase } from "./rules/names/name-case.ts";
 import { schemaName } from "./rules/names/schema-name.ts";
 import { shortName } from "./rules/names/short-name.ts";
+import { booleanProps } from "./rules/react/boolean-props.ts";
+import { effectCleanup } from "./rules/react/effect/cleanup.ts";
+import { effectEvent } from "./rules/react/effect/event.ts";
+import { effectParent } from "./rules/react/effect/parent.ts";
+import { effectStore } from "./rules/react/effect/store.ts";
+import { lateEvent } from "./rules/react/late-event.ts";
+import { modernReact } from "./rules/react/modern-react.ts";
+import { renderedZero } from "./rules/react/rendered-zero.ts";
+import { solidAccessor } from "./rules/solid/accessor.ts";
+import { solidAttribute } from "./rules/solid/attribute.ts";
+import { solidDeps } from "./rules/solid/deps.ts";
+import { solidFor } from "./rules/solid/for.ts";
+import { solidProps } from "./rules/solid/props.ts";
+import { solidReturn } from "./rules/solid/return.ts";
+import { solidSnapshot } from "./rules/solid/snapshot.ts";
+import { solidWrite } from "./rules/solid/write.ts";
+import { optionOrder } from "./rules/tanstack/option-order.ts";
+import { queryClient } from "./rules/tanstack/query/client.ts";
+import { queryDeps } from "./rules/tanstack/query/deps.ts";
+import { queryKey } from "./rules/tanstack/query/key.ts";
+import { queryOptions } from "./rules/tanstack/query/options.ts";
+import { queryRest } from "./rules/tanstack/query/rest.ts";
+import { queryResult } from "./rules/tanstack/query/result.ts";
+import { stableRows } from "./rules/tanstack/stable-rows.ts";
+import { stateSelect } from "./rules/tanstack/state-select.ts";
+import { benchSetup } from "./rules/tests/bench-setup.ts";
 import { benchmarkOnly } from "./rules/tests/benchmark-only.ts";
 import { blindEqual } from "./rules/tests/blind-equal.ts";
 import { keptResult } from "./rules/tests/kept-result.ts";
@@ -42,11 +75,18 @@ import { portableTest } from "./rules/tests/portable-test.ts";
 import { stdExpect } from "./rules/tests/std-expect.ts";
 
 const rules: Record<string, Rule> = {
+  "abort-timeout": abortTimeout,
   "bare-import": bareImport,
+  "bench-setup": benchSetup,
   "benchmark-only": benchmarkOnly,
   "blind-equal": blindEqual,
+  "boolean-props": booleanProps,
   "compact": compact,
   "delay": delay,
+  "effect-cleanup": effectCleanup,
+  "effect-event": effectEvent,
+  "effect-parent": effectParent,
+  "effect-store": effectStore,
   "every-row": everyRow,
   "exact-name": exactName,
   "export-docs": exportDocs,
@@ -58,26 +98,52 @@ const rules: Record<string, Rule> = {
   "guard": guard,
   "handler-pair": handlerPair,
   "inert-module": inertModule,
+  "kept-format": keptFormat,
   "kept-result": keptResult,
+  "late-event": lateEvent,
   "member-access": memberAccess,
+  "modern-react": modernReact,
   "name-case": nameCase,
   "named-types": namedTypes,
   "namespace-export": namespaceExport,
   "no-enum": noEnum,
   "no-program": noProgram,
   "no-skill-import": noSkillImport,
+  "option-order": optionOrder,
+  "outer-database": outerDatabase,
   "package-import": packageImport,
   "package-url": packageUrl,
   "plain-comments": plainComments,
   "plain-ternary": plainTernary,
   "portable-test": portableTest,
+  "query-client": queryClient,
+  "query-deps": queryDeps,
+  "query-key": queryKey,
+  "query-options": queryOptions,
+  "query-rest": queryRest,
+  "query-result": queryResult,
   "raw-sql": rawSql,
+  "rendered-zero": renderedZero,
   "root-import": rootImport,
   "schema-name": schemaName,
+  "schema-place": schemaPlace,
   "short-name": shortName,
+  "solid-accessor": solidAccessor,
+  "solid-attribute": solidAttribute,
+  "solid-deps": solidDeps,
+  "solid-for": solidFor,
+  "solid-props": solidProps,
+  "solid-return": solidReturn,
+  "solid-snapshot": solidSnapshot,
+  "solid-write": solidWrite,
+  "stable-rows": stableRows,
+  "state-select": stateSelect,
   "std-expect": stdExpect,
   "typescript": typescript,
   "useful-docs": usefulDocs,
+  "using-escape": usingEscape,
+  "zod-form": zodForm,
+  "zod-trap": zodTrap,
 };
 
 /** What each linter reads: Deno the `name`, and Oxlint the one in `meta`. */

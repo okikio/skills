@@ -29,6 +29,8 @@ export interface Finding {
   path: string;
   line: number;
   message: string;
+  /** A better way, and no mistake. It is printed, and the command still succeeds. */
+  isWarning?: boolean;
   fix?: Edit | undefined;
 }
 

@@ -20,7 +20,7 @@ const isFile = (path: string): boolean =>
 /** Write the real file in a relative import: `./rows.ts`, not `./rows` or
  * `./rows.js`. Deno, Node and a bundler then find the same file without a search. */
 export const fileExtension: Rule = {
-  meta: { type: "suggestion", fixable: "code" },
+  meta: { type: "problem", fixable: "code" },
   create(context) {
     const folder = dirname(context.filename);
     return eachImport((source) => {

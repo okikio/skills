@@ -7,7 +7,9 @@
     "mdast-util-to-markdown": "npm:mdast-util-to-markdown@2.2.4",
     "mdast": "npm:@types/mdast@4.0.4",
     "@okikio/engineering-lint": "./standard/lint/plugin.ts",
+    "@okikio/engineering-lint/engine": "./standard/lint/engine/mod.ts",
     "@okikio/engineering-lint/structure": "./standard/lint/structure/mod.ts",
+    "@astrojs/compiler-rs": "npm:@astrojs/compiler-rs@0.6.0",
     "@oxlint/plugins": "npm:@oxlint/plugins@1.99.0",
     "yaml": "npm:yaml@2.9.1",
     "smol-toml": "npm:smol-toml@1.9.1",
@@ -56,7 +58,7 @@
         "types"
       ]
     },
-    "test": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,__MINIMATCH_TESTING_PLATFORM__,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/",
+    "test": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-ffi --allow-env=NAPI_RS_*,PATH,__MINIMATCH_TESTING_PLATFORM__,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/",
     "validate": "deno run --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS --allow-read scripts/validate.ts",
     "docs:check": "deno run --allow-env=LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS --allow-read scripts/check_documentation.ts",
     "sources:verify": "deno run --allow-read --allow-run=unzip scripts/verify_sources.ts",
@@ -76,7 +78,7 @@
     "stack": "deno run --allow-run=gh scripts/stack.ts",
     "eval:compare": "deno run --allow-read scripts/compare_guidance.ts",
     "skillopt:behavior": "deno run --allow-read --allow-write --allow-run --allow-env scripts/run_behavioral.ts",
-    "evals:check": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-env=PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/behavior_test.ts",
+    "evals:check": "deno test --frozen-lockfile --allow-read --allow-write --allow-run --allow-ffi --allow-env=NAPI_RS_*,PATH,HOME,TMPDIR,TEMP,TMP,SYSTEMROOT,WINDIR,COMSPEC,DENO_DIR,SKILLOPT_TEST_SECRET,LOG_TOKENS,LOG_STREAM,TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS tests/behavior_test.ts",
     "sources:local": "deno run --allow-read scripts/verify_sources.ts --local"
   }
 }

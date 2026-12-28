@@ -21,17 +21,53 @@ const plain = new Map([
   ["seamlessly", ""],
 ]);
 
-/** Prose has no tree, so this reads letters. It is a fixed list of words without a
- * repeat, so its time grows with the length of the comment and not faster. */
-const pattern = new RegExp(`\\b(?:${[...plain.keys()].join("|")})\\b`, "gi");
+/** One word of a comment, and where it stands. */
+interface Word {
+  text: string;
+  start: number;
+}
+
+/** Phrases by their first word, so most words need one look. */
+const phrases = Map.groupBy(plain.keys(), (phrase) => phrase.split(" ")[0]);
+
+/** Read the words of a comment. Prose has no tree, so this reads letters. A character is
+ * a letter when it has a large and a small form. */
+function* wordsIn(text: string): Generator<Word> {
+  let start = -1;
+  for (let at = 0; at <= text.length; at++) {
+    const letter = text[at] ?? "";
+    const isLetter = letter.toLowerCase() !== letter.toUpperCase();
+    if (isLetter && start < 0) start = at;
+    if (isLetter || start < 0) continue;
+    yield { text: text.slice(start, at), start };
+    start = -1;
+  }
+}
+
+/** Return each long phrase of a comment, as it stands there. */
+function* found(text: string): Generator<Word> {
+  let end = 0;
+  for (const word of wordsIn(text)) {
+    if (word.start < end) continue;
+    const phrase = phrases.get(word.text.toLowerCase())?.find((item) => {
+      const place = text.slice(word.start, word.start + item.length);
+      const next = text[word.start + item.length] ?? "";
+      return place.toLowerCase() === item &&
+        next.toLowerCase() === next.toUpperCase();
+    });
+    if (!phrase) continue;
+    end = word.start + phrase.length;
+    yield { text: text.slice(word.start, end), start: word.start };
+  }
+}
 
 /** Whether a place is between two backticks. A name there is code. */
 const isInCode = (text: string, place: number): boolean =>
   text.slice(0, place).split("`").length % 2 === 0;
 
 /** Keep the first letter large when it was. */
-const likeFirst = (found: string, word: string): string =>
-  found[0] === found[0]?.toLowerCase()
+const likeFirst = (old: string, word: string): string =>
+  old[0] === old[0]?.toLowerCase()
     ? word
     : `${word[0]?.toUpperCase()}${word.slice(1)}`;
 
@@ -49,18 +85,18 @@ export const plainComments: Rule = {
         for (const comment of sourceCode.getAllComments()) {
           if (comment.type === "Shebang") continue;
           const first = comment.range[0] + 2;
-          for (const { 0: found, index } of comment.value.matchAll(pattern)) {
-            if (isInCode(comment.value, index)) continue;
-            const phrase = found.toLowerCase();
+          for (const { text, start } of found(comment.value)) {
+            if (isInCode(comment.value, start)) continue;
+            const phrase = text.toLowerCase();
             const word = plain.get(phrase);
-            const where = at(first + index, found.length);
+            const where = at(first + start, text.length);
             report(context, {
               at: where,
               message: word
                 ? `Write "${word}", not "${phrase}".`
                 : `Leave out "${phrase}".`,
               edits: word
-                ? [{ ...where, text: likeFirst(found, word) }]
+                ? [{ ...where, text: likeFirst(text, word) }]
                 : undefined,
             });
           }

@@ -17,7 +17,7 @@ const starters = new Set([
 /** Report code that starts another program. A library call has types, errors and
  * cancellation; a command line has text. A task starts programs. */
 export const noProgram: Rule = {
-  meta: { type: "suggestion" },
+  meta: { type: "problem" },
   create(context) {
     const add = (at: Node) =>
       report(context, {
