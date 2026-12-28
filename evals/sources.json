@@ -1728,7 +1728,7 @@
       "status": "normative",
       "role": "Short selection model and decision ownership for the requested integration.",
       "verifiedDate": "2026-12-25",
-      "sha256": "8b8ec77bdb219d10a2991de87eda5ce624027e6855d81cbdd4c9661da48efe50"
+      "sha256": "c1d0e6dc83be627ec69982f8af2a59ec8e3bff2347137e2eec79b20d1591811b"
     },
     {
       "id": "guide-applying-standards",
@@ -2498,12 +2498,30 @@
     },
     {
       "status": "observed-source",
-      "verifiedDate": "2026-12-25",
+      "verifiedDate": "2026-12-28",
       "id": "engineering-lint-20261225",
       "artifact": "https://github.com/okikio/skills/tree/main/standard/lint",
       "kind": "codebase",
-      "role": "Rules, repairs and cases of @okikio/engineering-lint 0.2.0 for Deno lint, Oxlint and repository files",
-      "notes": "Each rule has a wrong and a right case that ran in Deno 2.9.10 and Oxlint 1.98.0 before and after its repair."
+      "role": "Rules, repairs and cases of @okikio/engineering-lint 0.3.0 for Deno lint, Oxlint and repository files",
+      "notes": "Each rule has a wrong and a right case that ran in Deno 2.9.8 and Oxlint 1.99.0 before and after its repair, with the same text from both."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-28",
+      "id": "oxlint-plugins-20261228",
+      "artifact": "https://github.com/oxc-project/oxc/tree/986827e1/apps/oxlint/src-js/plugins",
+      "kind": "codebase",
+      "role": "How Oxlint 1.100.0 loads a plugin, walks a file, reports and repairs",
+      "notes": "Read with crates/oxc_linter/src/fixer and the built-in rules. A plugin in TypeScript was loaded from a repository and refused in node_modules."
+    },
+    {
+      "status": "observed-source",
+      "verifiedDate": "2026-12-28",
+      "id": "deno-lint-plugins-20261228",
+      "artifact": "https://github.com/denoland/deno/blob/6f5e8eb1/cli/js/40_lint.js",
+      "kind": "codebase",
+      "role": "How Deno lint loads a plugin, walks a file, reports and repairs",
+      "notes": "Read with cli/tools/lint and the rules of denoland/deno_lint at e9ae6b7."
     },
     {
       "status": "observed-source",

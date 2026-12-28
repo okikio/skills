@@ -15993,6 +15993,38 @@
       ]
     },
     {
+      "id": "cap-write-lint",
+      "skill": "build-devtools",
+      "reference": "references/shared/references/tools/write-a-lint.md",
+      "capability": "Write a lint rule and its repair for Oxlint and Deno lint",
+      "ownership": "build-devtools owns how a rule reads code, when it may repair, how it stays fast and how it is tested. The lint reference owns the list of rules.",
+      "status": "observed-source",
+      "sourceIds": [
+        "oxlint-plugins-20261228",
+        "deno-lint-plugins-20261228",
+        "engineering-lint-20261225"
+      ],
+      "evalIds": [
+        "write-lint-train-20261228",
+        "write-lint-valid-seen-20261228",
+        "write-lint-transfer-20261228"
+      ],
+      "decisionQuestions": [
+        "Does the tree prove this, does a public rule exist, and is there one repair that keeps what the program does?"
+      ],
+      "failureSignatures": [
+        "A rule searches the source text with a pattern, or builds a pattern from a name in the file.",
+        "A repair drops a comment, uses a name that is taken, or changes the program in code without semicolons.",
+        "A plugin for node_modules ships TypeScript, or a rule uses scopes and is called portable."
+      ],
+      "exclusions": [
+        "Do not write a rule for what the type checker or a public rule already finds, and do not write one in Rust for a single project."
+      ],
+      "verification": [
+        "Run each case in both linters, before and after the repair, and compare the text. Then run the rule on a real project and read what it finds."
+      ]
+    },
+    {
       "id": "cap-tool-mise-config",
       "skill": "build-devtools",
       "reference": "references/shared/references/tools/mise.md",

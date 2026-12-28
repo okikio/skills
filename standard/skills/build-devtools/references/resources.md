@@ -13,7 +13,8 @@ Historical entrypoints are retained in Git.
 | [tools/tsdown.md](../../../references/tools/tsdown.md) | Decide if code needs a build, and build a package, a service or a worker. |
 | [references/generated-artifacts.md](generated-artifacts.md) | Define generator ownership, deterministic check/write modes, atomic output, and drift verification. |
 | [references/hygiene.md](hygiene.md) | Review repository contents, ignore rules, generated files, archive size, and safe cleanup. |
-| [tools/lint.md](../../../references/tools/lint.md) | Turn on the style rules, run the repair, answer a finding, or add a rule. |
+| [tools/lint.md](../../../references/tools/lint.md) | Turn on the style rules, run the repair, or answer a finding. |
+| [tools/write-a-lint.md](../../../references/tools/write-a-lint.md) | Write a rule or a repair for Oxlint and Deno lint, in TypeScript, or make one faster. |
 | [references/mise-aube.md](mise-aube.md) | Adopt Aube as the package manager, or settle who owns Node when Mise installs it. |
 | [references/packaging.md](packaging.md) | Verify build outputs, export maps, package contents, and clean installed consumers. |
 | [references/performance.md](performance.md) | Measure build, startup, runtime, and packaging costs with reproducible workloads. |
