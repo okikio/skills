@@ -1,7 +1,9 @@
 /** Read the places that name a module, and the name itself.
  * @module
  */
-import type { ESTree, Visitor } from "./rule.ts";
+import { importOf } from "./calls.ts";
+import { usesOf } from "./names.ts";
+import type { Context, Edit, ESTree, Visitor } from "./rule.ts";
 
 /** Visit every place that names a module, `import type` and `import()` included. */
 export const eachImport = (
@@ -60,4 +62,38 @@ export function specifierOf(value: string): Specifier {
     version: at < 0 ? "" : own.slice(at + 1),
     path: below.map((part) => `/${part}`).join(""),
   };
+}
+
+/** Return the edits that make a name of a module available, or nothing when the file
+ * uses the name for something else. The list is empty when the import is there. */
+export function addImport(
+  context: Context,
+  module: string,
+  name: string,
+): Edit[] | undefined {
+  const own = usesOf(context, name);
+  if (own.length > 0) {
+    const isSame = own.every((use) => {
+      const found = importOf(context, use);
+      return found?.module === module && found.name === name;
+    });
+    return isSame ? [] : undefined;
+  }
+  const { ast } = context.sourceCode;
+  const imports = ast.body.filter((item) => item.type === "ImportDeclaration");
+  const list = imports.find((item) =>
+    item.source.value === module && item.importKind !== "type" &&
+    item.specifiers.at(-1)?.type === "ImportSpecifier"
+  );
+  const last = list?.specifiers.at(-1);
+  if (last) {
+    return [{ range: [last.range[1], last.range[1]], text: `, ${name}` }];
+  }
+  const [first] = imports;
+  if (!first) return;
+  const quote = first.source.raw?.[0] ?? '"';
+  return [{
+    range: [first.range[0], first.range[0]],
+    text: `import { ${name} } from ${quote}${module}${quote};\n`,
+  }];
 }

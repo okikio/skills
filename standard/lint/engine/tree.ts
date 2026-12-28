@@ -89,7 +89,7 @@ export function isExported(node: Node): boolean {
 export function onlyStep(node: Node | undefined): Node | undefined {
   if (
     node?.type !== "ArrowFunctionExpression" &&
-    node?.type !== "FunctionExpression"
+    node?.type !== "FunctionDeclaration" && node?.type !== "FunctionExpression"
   ) return;
   const { body } = node;
   if (body?.type !== "BlockStatement") return body ?? undefined;

@@ -8,6 +8,10 @@ does not remember the last review. The rules give it one. A person has taste and
 otherwise, and a rule that is wrong one time in ten is in the way. So keep the rules out of
 the command that people and CI run, until a person asks for them there.
 
+**An error is a mistake, and a warning is taste.** An error stops the command: the code does
+something wrong, or a tool cannot run it. A warning is a better way to write it, and it never
+stops anything. A person can ignore each warning.
+
 The rules come with the skills, in `lint/` beside the guides. Without the skills there are no
 rules, and nothing installs them apart. The two then always have one revision.
 
@@ -16,6 +20,7 @@ rules, and nothing installs them apart. The two then always have one revision.
 | `plugin.ts`, preset `oxlint.json` | TypeScript, TSX and Astro scripts, file names and folder names | Oxlint or Deno lint |
 | `structure/cli.ts` | `package.json`, `pnpm-workspace.yaml`, `deno.jsonc`, `mise.toml`, `.mise/tasks/`, workflows | Deno |
 | `strict.json` | The public Oxlint rules for likely bugs and for one way to write a thing. It fits people too | Oxlint |
+| `react.json`, `pages.json` | The public Oxlint rules for React, and for accessible elements in any JSX | Oxlint |
 
 ## Turn it on
 
@@ -26,6 +31,7 @@ the root:
 ```jsonc
 // oxlint.agents.jsonc
 {
+  // Add `react.json` and `pages.json` for a frontend with React.
   "extends": ["./.agents/work-standard/lint/oxlint.json"],
   "categories": { "correctness": "off" },
   "ignorePatterns": [".agents/**"],
@@ -49,13 +55,14 @@ if [[ ! -e $rules/plugin.ts ]]; then
   exit 1
 fi
 failed=0
-deno run --no-lock --node-modules-dir=none --allow-env --allow-read --allow-write=. "$rules/structure/cli.ts" ${usage_fix:+--fix} || failed=1
+deno run --no-lock --node-modules-dir=none --allow-env --allow-read --allow-ffi --allow-write=. "$rules/structure/cli.ts" ${usage_fix:+--fix} || failed=1
 oxlint --config oxlint.agents.jsonc ${usage_fix:+--fix} . || failed=1
 exit "$failed"
 ```
 
 `--node-modules-dir=none` lets Deno take the parsers of the checker from its own cache. A
-project needs no `node_modules` for it, and the first run needs the npm registry.
+project needs no `node_modules` for it, and the first run needs the npm registry. `--allow-ffi`
+is for the compiler of Astro, which is a native module. Without `.astro` files, leave it out.
 
 Name this task in `AGENTS.md`, as a step before the normal lint. In a project with Deno lint,
 add the plugin to a second Deno config in place of the Oxlint one. Deno turns on every rule of
@@ -127,6 +134,63 @@ formatter, and they stop at 100.
 | `kept-result` | `do_not_optimize` around the result of a synchronous benchmark |
 | `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **fix** for `throw` |
 
+### Components and pages
+
+Each of these finds out itself what a file uses: from its imports, from `@jsxImportSource`, or
+from the manifest. In a project with React and Solid, a file that does not tell gets no
+advice. So there is nothing to configure.
+
+| Rule | What it asks |
+| --- | --- |
+| `effect-cleanup` | A stop for each timer, listener, observer and socket of an effect. It reads React, Solid and `astro:page-load` |
+| `effect-event` | Work in the event handler, not in an effect that waits for its state |
+| `effect-parent` | No effect that copies state to the parent |
+| `effect-store` | `useSyncExternalStore` for a store of the browser or a library |
+| `boolean-props` | At most four switches such as `isCompact` in one component. Write one component for each real case. States such as `disabled` do not count |
+| `rendered-zero` | `rows.length > 0 && …` in JSX. Without `> 0`, the page shows a 0. **fix** |
+| `late-event` | `currentTarget` and `preventDefault()` before the first `await` |
+| `modern-react` | `<Theme value>`, `use(Theme)` and `ref` as a prop, from React 19 on. **fix** for the first two |
+
+### Solid
+
+| Rule | What it asks |
+| --- | --- |
+| `solid-props` | `props.name` where it is used, and no `({ name })`. **fix** without a default or a rest |
+| `solid-return` | One `return`, with the choice in the JSX. **fix** for a choice in the `return` |
+| `solid-snapshot` | `const total = () => props.price * 2`, when the page shows it |
+| `solid-accessor` | `count()` where a value is needed. `count > 3` compares a function. **fix** |
+| `solid-write` | Changes of a store through its setter, and none in a memo |
+| `solid-deps` | No list of dependencies. **fix** |
+| `solid-for` | `<For>` in place of `.map()` in the JSX. **fix** without an index |
+| `solid-attribute` | `class` and `for`, and no `key`. **fix** |
+
+### TanStack
+
+| Rule | What it asks |
+| --- | --- |
+| `query-key` | Each input of `queryFn` in the key. Without it, one account can see the answer of another |
+| `query-options` | The key and the function together in `queryOptions` |
+| `query-client` | One `QueryClient`, not a new one in each render |
+| `query-deps` | A field of a query in a dependency list, not the whole result |
+| `query-rest` | The fields that a component uses, not `...rest` |
+| `query-result` | A `queryFn` that returns something, or `null` |
+| `option-order` | The order in which TypeScript reads the types of a route, an infinite query and a mutation. **fix** |
+| `state-select` | `select` for the router and a store, so a component renders for its own part only |
+| `stable-rows` | One `data` and one `columns` for a table across renders |
+
+### Data and resources
+
+| Rule | What it asks |
+| --- | --- |
+| `zod-trap` | No `z.coerce.boolean()` for text, no `throw` in `refine`, no `pick` after `refine`, no `trim` in a record key |
+| `zod-form` | The form of Zod 4: `z.email()`, `z.int()`, `z.strictObject()`. **fix** |
+| `schema-place` | A schema at the top of the file, unless it needs a value of its function |
+| `outer-database` | The transaction inside a transaction, and not the database around it |
+| `using-escape` | No `return` of something that `using` closes |
+| `abort-timeout` | `AbortSignal.timeout(ms)` in place of a controller and a timer |
+| `kept-format` | A formatter of `Intl` at the top of the file. To make one takes 20 µs, and to use it 0.4 µs |
+| `bench-setup` | Test data outside the measured function of a benchmark |
+
 ### Comments
 
 | Rule | What it asks |
@@ -136,6 +200,11 @@ formatter, and they stop at 100.
 | `plain-comments` | `use` in place of `utilize`, and no em dash. A name between backticks stays. **fix** for the words |
 
 ## Rules that others wrote
+
+Nobody installs a package to get our rules. We copy a good rule into the plugin, in
+TypeScript and with its cases. `lint/THIRD_PARTY.md` says where each one comes from.
+[Copy a rule](write-a-lint.md#copy-a-rule-from-a-package) says how, and which packages may not
+be copied.
 
 Look for a public rule before you write one. `oxlint --rules` lists the ones that are
 built in. They are in Rust, so they cost almost nothing, and `strict.json` turns on the
@@ -186,7 +255,21 @@ leaves a rule out. The exit code is 1 when something is left.
 | `job-timeout`, `workflow-permissions` | A time limit for each job, and listed rights |
 | `bench-types` | `**/*.bench.ts` outside the type check |
 
+Oxlint and Deno lint read only the script of an `.astro` file. These checks read the
+template, with the compiler of Astro:
+
+| Rule | What it asks |
+| --- | --- |
+| `island-directive` | `client:only="react"` with its name, `client:*` on a component that has a script, and `server:defer` on an Astro component |
+| `island-props` | No function in the props of an island. It arrives empty in the browser |
+| `island-content` | `set:html` or content, not both |
+| `island-fallback` | Something in the place of `client:only` and `server:defer` while it loads. A warning |
+| `island-list` | One island for a list, not one for each row. A warning |
+
 ## Answer a finding
+
+Repair each error. Read each warning, repair it when it is right for this code, and leave it
+when it is not. Never turn a rule off, and never change a design, only to silence a warning.
 
 1. Run the command with `--fix` first. Oxlint repairs a file once in a run, and skips a
    repair that touches another one, so repeat it until nothing changes. Then run the

@@ -1,15 +1,17 @@
 {
   "name": "@okikio/engineering-lint",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "description": "Engineering rules for agents: for Oxlint, Deno lint, and the manifests and tasks of a repository. They come with the skills.",
   "exports": {
     ".": "./plugin.ts",
-    "./structure": "./structure/mod.ts"
+    "./structure": "./structure/mod.ts",
+    "./engine": "./engine/mod.ts"
   },
   "dependencies": {
+    "@astrojs/compiler-rs": "0.6.0",
     "jsonc-parser": "3.3.1",
     "smol-toml": "1.9.1",
     "yaml": "2.9.1"

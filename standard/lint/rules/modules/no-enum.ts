@@ -4,7 +4,7 @@ import type { Rule } from "../../engine/rule.ts";
 /** Report an `enum`. It adds code that no type checker can remove, and a value from
  * JSON does not fit it. An object with `as const` gives the names and the type. */
 export const noEnum: Rule = {
-  meta: { type: "suggestion" },
+  meta: { type: "problem" },
   create(context) {
     return {
       TSEnumDeclaration(node) {

@@ -41,7 +41,7 @@ function isPiece(node: Node): boolean {
  * runs. When the builder cannot say it, write why above: `Only raw SQL can do
  * this: Drizzle has no full-text search.` */
 export const rawSql: Rule = {
-  meta: { type: "suggestion" },
+  meta: { type: "problem" },
   create(context) {
     if (isSupport(context.filename)) return {};
     const found: Node[] = [];
