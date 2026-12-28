@@ -2,7 +2,7 @@
 
 Read this before you write a test, a fixture or a test command. [Testing](../testing.md) says
 what a good test proves, and [@std/expect](std-expect.md) has the assertions. A frontend that
-runs in Vitest keeps [Vitest](https://github.com/okikio/skills/blob/f0a359cd32dc8c19b7e645ddf5d11ad7be81b45d/standard/skills/test-code/references/vitest.md).
+runs in Vitest keeps [Vitest](https://github.com/okikio/skills/blob/461b89062a491ea61b982e3dd5c59ce064afe13f/standard/skills/test-code/references/vitest.md).
 
 `node:test` is in every runtime, so a test needs no runner and no configuration. The same
 file runs with three commands:

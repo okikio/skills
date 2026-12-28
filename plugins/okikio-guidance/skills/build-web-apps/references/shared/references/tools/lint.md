@@ -74,6 +74,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 | `file-name` | kebab-case, one concept, no `utils` or `helpers`, no copy of the folder's name, `.test.ts` and not `.spec.ts`. An Astro component keeps its component name |
 | `folder-name` | One capability in each folder, at most four levels in a package, no `utils/`, `classes/` or `__tests__/`, and no copy of the source tree under `tests/` |
 | `folder-prefix` | A folder `preview/` in place of `preview-page.ts`, `preview-size.ts` and `preview-theme.ts`. `oauth-*` and `use-*` may stay |
+| `handler-pair` | `pay.definition.ts` beside `pay.handler.ts`. The definition says what goes in and out, and the handler does the work |
 | `file-size` | At most 500 lines. From about 300 lines, look for a second responsibility |
 | `typescript` | TypeScript in place of a `.js` or `.mjs` file |
 
@@ -86,7 +87,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 | `package-url` | No `new URL("../other/file", import.meta.url)` that leaves the package |
 | `file-extension` | The real file in a relative import, such as `./rows.ts`. **fix** |
 | `bare-import` | `zod` in place of `npm:zod@4`. The manifest or the catalog has the version. **fix** |
-| `named-types` | `import type { Store }` in place of `storage.Store`. A namespace is for operations: `storage.open()`. **fix** |
+| `named-types` | `import type { Store }` in place of `storage.Store`. The same for a schema, also in `typeof rows.RowSchema`. A namespace is for operations: `storage.open()`. **fix** |
 | `namespace-export` | `export * as pool from "./pool.ts"` in place of an import and an export. **fix** |
 | `no-skill-import` | No import from an installed skill |
 
@@ -95,7 +96,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 | Rule | What it asks |
 | --- | --- |
 | `short-name` | At most four words in an exported name. One is best. The file and the namespace carry the rest |
-| `exact-name` | No `Manager`, `Helper`, `Utils` or `Processor`, no `I` before an interface, no `res`, `tmp` or `cb` |
+| `exact-name` | No `Manager`, `Helper`, `Utils` or `Processor`, no `I` before an interface, no `res`, `tmp`, `tx` or `cb`, also not as a parameter |
 | `name-case` | `camelCase` for values and `PascalCase` for types. `UPPER_CASE` only for a fixed constant |
 | `schema-name` | `RowSchema`, `RowCodec` and `RowType` for Zod, and no interface that repeats the shape |
 
@@ -118,6 +119,7 @@ formatter, and they stop at 100.
 | --- | --- |
 | `inert-module` | No setting, connection, timer or worker at import time. A program or a config may start work |
 | `no-program` | No child process in TypeScript. Call the library, or let a Mise task run the command |
+| `raw-sql` | No SQL text without a reason. Write the query with its builder. Where the builder cannot, write `Only raw SQL can do this: …` above it. A file that declares tables is free |
 | `no-enum` | An object with `as const` |
 | `delay` | A wait that takes a signal |
 | `portable-test` | `node:test`, so Deno, Node and Bun run one file. No `test.only`. **fix** for `Deno.test` and `@std/testing/bdd` |

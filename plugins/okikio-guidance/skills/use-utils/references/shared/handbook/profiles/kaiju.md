@@ -50,6 +50,6 @@ For CI use Ubicloud where the existing project selects it, or GitHub-hosted
 runners when that is the verified contract. Inspect actual runner labels, prices,
 queue times, machine limits and shared workflows. Do not change runner or cache
 policy merely to match this profile. Use native GitHub PR stacks, favor rebase
-merge where permitted, and follow the [PR delivery procedure](https://github.com/okikio/skills/blob/f0a359cd32dc8c19b7e645ddf5d11ad7be81b45d/standard/skills/prepare-pull-requests/references/pulls.md).
+merge where permitted, and follow the [PR delivery procedure](https://github.com/okikio/skills/blob/461b89062a491ea61b982e3dd5c59ce064afe13f/standard/skills/prepare-pull-requests/references/pulls.md).
 Keep private environment details and credential locations in the project-owned
 record, not in public guidance.
