@@ -117,6 +117,7 @@ formatter, and they stop at 100.
 | `compact` | A short call, object, array or import on one line. **fix** |
 | `guard` | `if (signal.aborted) return;` without braces. **fix** |
 | `plain-ternary` | One simple question before the `?`, and no ternary inside another. Name a longer condition, or write `if` or `switch` |
+| `hover-only` | Give hover-revealed controls keyboard and touch alternatives. JSX checks cover literal utility classes for opacity, visibility and display. Verify focus and tapping in the rendered UI. |
 | `member-access` | No `public`, `#name` in place of `private`, and a declared field in place of `constructor(public name)`. **fix** for `public` |
 
 ### Behavior

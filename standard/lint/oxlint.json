@@ -16,6 +16,7 @@
     "okikio/folder-prefix": "error",
     "okikio/guard": "error",
     "okikio/handler-pair": "error",
+    "okikio/hover-only": "error",
     "okikio/inert-module": "error",
     "okikio/kept-result": "error",
     "okikio/member-access": "error",

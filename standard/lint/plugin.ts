@@ -26,6 +26,7 @@ import { packageUrl } from "./rules/imports/package-url.ts";
 import { rootImport } from "./rules/imports/root-import.ts";
 import { compact } from "./rules/layout/compact.ts";
 import { guard } from "./rules/layout/guard.ts";
+import { hoverOnly } from "./rules/layout/hover-only.ts";
 import { memberAccess } from "./rules/layout/member-access.ts";
 import { plainTernary } from "./rules/layout/plain-ternary.ts";
 import { delay } from "./rules/modules/delay.ts";
@@ -59,6 +60,7 @@ const rules: Record<string, Rule> = {
   "folder-prefix": folderPrefix,
   "guard": guard,
   "handler-pair": handlerPair,
+  "hover-only": hoverOnly,
   "inert-module": inertModule,
   "kept-result": keptResult,
   "member-access": memberAccess,
