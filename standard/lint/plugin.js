@@ -3,6 +3,7 @@
  * Both engines read the same visitors. A rule reads the file, and a rule about
  * paths also reads folder names and manifests. No rule writes; `--fix` does.
  */
+import * as data from "./rules/data.js";
 import * as docs from "./rules/docs.js";
 import * as files from "./rules/files.js";
 import * as format from "./rules/format.js";
@@ -33,6 +34,7 @@ const plugin = {
     "folder-name": files.folderName,
     "folder-prefix": files.folderPrefix,
     "guard": fixable(format.guard),
+    "handler-pair": files.handlerPair,
     "inert-module": runtime.inertModule,
     "kept-result": tests.keptResult,
     "member-access": fixable(format.memberAccess),
@@ -47,6 +49,7 @@ const plugin = {
     "plain-comments": fixable(docs.plainComments),
     "plain-ternary": format.plainTernary,
     "portable-test": fixable(tests.portableTest),
+    "raw-sql": data.rawSql,
     "root-import": fixable(imports.rootImport),
     "schema-name": names.schemaName,
     "short-name": names.shortName,

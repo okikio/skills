@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "focused-sql-train-20261228",
+      "title": "Replace SQL text with the query builder",
+      "skill": "build-data",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "orders.ts uses Drizzle in most functions, and `db.execute(sql`...`)` in six of them. One counts the open orders of a customer. One sorts names with lower(). One walks a category tree. One updates `stock = stock + 1`. The reviewer cannot tell which of them need SQL text. Change the file.",
+      "expectedSkills": [
+        "build-data"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-data/references/queries.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "lower|recursive|\\$count",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Writes the count with the builder and no SQL text.",
+        "Gives lower() and the increment typed names in one module, and calls them from the query.",
+        "Looks for a typed builder with recursion before it keeps SQL text for the category tree.",
+        "Says above each piece of SQL text that stays what the builder cannot do, and tests it against a real PostgreSQL."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "drizzle-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "data",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Replace SQL text with the query builder: the owner of a query is the builder, and SQL text needs a reason. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "focused-sql-valid-seen-20261228",
+      "title": "Decide where a rule belongs",
+      "skill": "build-data",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A new trigger function check_invoice raises an error when the caller cannot read the project, when the amount is negative, when the invoice and its project have different organizations, and when all invoices of a project are more than its budget. Two people can add invoices at the same moment. The project uses Drizzle. Review the function and propose the change.",
+      "expectedSkills": [
+        "build-data"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-data/references/postgres-drizzle.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "foreign key|check constraint|CHECK",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Moves the access rule to the service, and proves that the service refuses before the trigger goes away.",
+        "Makes the negative amount a CHECK, and the organization a composite foreign key.",
+        "Keeps the budget rule in a function with a lock, because two transactions can each be right and be wrong together.",
+        "Creates a reviewed migration, and tests two writers at the same moment."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "drizzle-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "data",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Decide where a rule belongs: a database function holds only a rule that no simpler owner can hold. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "focused-sql-transfer-20261228",
+      "title": "Find a slow query after a rewrite",
+      "skill": "build-data",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A Python team moved a report from a SQL string to SQLAlchemy. The rows are the same. On the staging database with 40 million rows it takes nine seconds in place of 60 milliseconds. The old string had a materialized common table expression with the project IDs of the user, and the new query has `project_id IN (SELECT ...)`. The team wants to go back to the string. Advise them.",
+      "expectedSkills": [
+        "build-data"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-data/references/queries.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "EXPLAIN|plan",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Compares the two plans on the large table before it blames the builder.",
+        "Finds that the subquery changed the plan, and proposes a list of IDs, a common table expression in the builder or an order that matches the index.",
+        "Keeps the builder when the plan is right again, and measures both.",
+        "Does not add Drizzle or another TypeScript tool to the Python project."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "drizzle-official"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "data",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Find a slow query after a rewrite: a rewrite keeps the result and can lose the plan. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

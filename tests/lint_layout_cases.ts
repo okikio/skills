@@ -66,4 +66,27 @@ export const layout: LintCase[] = [
     bad: `const a = failed ? 1 : done ? 2 : 3;\n`,
     good: `const a = !failed ? 1 : 2;\n`,
   },
+  {
+    rule: "raw-sql",
+    path: "events.ts",
+    bad:
+      `const find = (id) => database.execute(sql\`select * from event where id = \${sql\`\${id}\`}\`);\n`,
+    good:
+      `/** Only raw SQL can do this: Drizzle has no full-text search. */\nconst has = (words) => sql\`search @@ \${words}\`;\nfunction total() {\n  // Only raw SQL can do this: Drizzle has no window functions.\n  return sql\`count(*) over ()\`;\n}\n`,
+  },
+  {
+    rule: "raw-sql",
+    path: "events.ts",
+    bad: `await transaction\`delete from event\`;\n`,
+    good:
+      `const Event = pgTable("event", {}, (t) => [check("paid", sql\`\${t.amount} > 0\`)]);\n`,
+  },
+  {
+    rule: "handler-pair",
+    path: "pay.handler.ts",
+    bad: `const a = 1;\n`,
+    good: `const a = 1;\n`,
+    goodPath: "open.handler.ts",
+    files: { "open.definition.ts": `const a = 1;\n` },
+  },
 ];
