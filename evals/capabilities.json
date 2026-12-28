@@ -3493,7 +3493,8 @@
         "authority-database-heldout",
         "remediation-database-train",
         "remediation-database-valid-seen",
-        "remediation-database-heldout"
+        "remediation-database-heldout",
+        "focused-sql-valid-seen-20261228"
       ],
       "decisionQuestions": [
         "When PostgreSQL and Drizzle operational design applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -3550,7 +3551,8 @@
         "utility-workspace-packages-server-problems-ts",
         "utility-workspace-packages-server-gateway-readme-md",
         "utility-workspace-packages-csv-mod-ts",
-        "utility-workspace-packages-query-mod-ts"
+        "utility-workspace-packages-query-mod-ts",
+        "drizzle-official"
       ],
       "evalIds": [
         "system-data-query-compiler-train",
@@ -3561,7 +3563,9 @@
         "integration-build-data-queries-adversarial",
         "authority-query-train",
         "authority-query-valid-seen",
-        "authority-query-heldout"
+        "authority-query-heldout",
+        "focused-sql-train-20261228",
+        "focused-sql-transfer-20261228"
       ],
       "decisionQuestions": [
         "When Query execution, safety, pagination, and count semantics applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"

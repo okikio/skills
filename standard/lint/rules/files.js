@@ -154,3 +154,25 @@ export const fileSize = {
     };
   },
 };
+
+/** Report `pay.handler.ts` without `pay.definition.ts`. The definition says what
+ * comes in and goes out, and the handler does the work. A reader who has one looks
+ * for the other in the same folder, under the same name.
+ * @type {Deno.lint.Rule} */
+export const handlerPair = {
+  create(context) {
+    return {
+      Program() {
+        const [concept, role] = basename(context.filename).split(".");
+        if (role !== "handler") return;
+        const wanted = `${concept}.definition`;
+        const near = siblings(dirname(context.filename));
+        if (near.some((name) => name.startsWith(`${wanted}.`))) return;
+        file(
+          context,
+          `Put ${wanted}.ts beside it. It says what the handler takes and gives.`,
+        );
+      },
+    };
+  },
+};

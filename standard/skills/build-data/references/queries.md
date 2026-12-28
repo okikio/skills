@@ -184,6 +184,15 @@ Compile normalized operators to the installed query builder/dialect:
 | contains | escaped `LIKE`/`ILIKE` or full-text | wildcard escaping, collation, index support |
 | null | `IS NULL` / `IS NOT NULL` | no client value |
 
+Write the query with the project's builder. It knows the tables and columns, so the type checker finds a renamed one.
+Text fails on the day that it runs. When the builder has no form for a function such as `lower()`, give it a typed name in
+one module and call that: `fn.lower(event.title)`. For recursion or another complete statement, look for a second typed
+builder before you write text. SQL text is last. Say above it what the builder cannot do, and test it against the real
+database. The `raw-sql` lint rule asks for that comment.
+
+Before you replace working SQL with a builder, compare the plans on a large table. `IN (subquery)` can lose an index that
+a materialized query used. A list of IDs, or an `ORDER BY` that matches a partial index, often brings it back.
+
 Use parameters for values. Registry-owned identifiers/expressions can be composed through the query builder. Do not interpolate arbitrary public fields, operators, sort fragments, table names, or loader column lists.
 
 Inspect generated SQL and parameter order. Test query plans for representative filter/sort combinations. Type compatibility does not prove an index is usable or that a cast avoids it.

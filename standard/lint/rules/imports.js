@@ -4,6 +4,7 @@
 import { existsSync, statSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
 import { own, owner } from "./owners.js";
+import { outer } from "./report.js";
 
 /** @typedef {Deno.lint.RuleContext} Context */
 
@@ -290,11 +291,12 @@ export const namedTypes = {
         }
       },
       TSQualifiedName(node) {
-        // `typeof storage.open` asks for a value.
+        // `typeof storage.open` asks for a value. `typeof storage.RowSchema` is a type all the same.
         /** @type {Deno.lint.Node | undefined} */
         let up = node.parent;
         while (up?.type === "TSQualifiedName") up = up.parent;
-        if (up?.type === "TSTypeQuery") return;
+        const isValue = up?.type === "TSTypeQuery";
+        if (isValue && !/^[A-Z]\w*Schema$/.test(node.right.name)) return;
         if (/^[A-Z]/.test(node.right.name)) {
           use(node.left, node.right.name, node);
         }
@@ -311,8 +313,10 @@ export const namedTypes = {
           const names = [...new Set(uses.map(({ name }) => name))].sort();
           const clash = names.filter((name) => count(name) > 0);
           const values = new Set(
-            uses.filter(({ node }) => node.type === "MemberExpression")
-              .map(({ name }) => name),
+            uses.filter(({ node }) =>
+              node.type === "MemberExpression" ||
+              outer(node)?.type === "TSTypeQuery"
+            ).map(({ name }) => name),
           );
           const existing = values.size
             ? undefined

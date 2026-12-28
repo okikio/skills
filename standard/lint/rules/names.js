@@ -8,7 +8,8 @@ import { outer } from "./report.js";
 /** Roles that hide what the thing is. */
 const roles = /(?:Manager|Helpers?|Utils?|Processor|Thing|Stuff|Misc)$/;
 /** Shortened names that make the reader look up. */
-const locals = /^(?:res|resp|tmp|obj|arr|str|val|cb|foo|stuff|thing)\d*$/;
+const locals =
+  /^(?:res|resp|tmp|obj|arr|str|val|cb|tx|txn|foo|stuff|thing)\d*$/;
 
 /** Count the words of a name. An acronym and a product name are one word each, and
  * a role suffix is free.
@@ -46,15 +47,23 @@ export const exactName = {
         report(id, `Leave out the "I". The reader sees that it is a type.`);
       }
     }
+    /** @param {Deno.lint.Node} id */
+    const local = (id) => {
+      if (id.type === "Identifier" && locals.test(id.name)) {
+        report(id, `Write what "${id.name}" holds.`);
+      }
+    };
+    /** @param {{ params: unknown[] }} node */
+    const parameters = ({ params }) =>
+      params.forEach((item) => local(/** @type {Deno.lint.Node} */ (item)));
     return {
       ClassDeclaration: type,
       TSInterfaceDeclaration: type,
       TSTypeAliasDeclaration: type,
-      VariableDeclarator({ id }) {
-        if (id.type === "Identifier" && locals.test(id.name)) {
-          report(id, `Write what "${id.name}" holds.`);
-        }
-      },
+      VariableDeclarator: ({ id }) => local(id),
+      ArrowFunctionExpression: parameters,
+      FunctionDeclaration: parameters,
+      FunctionExpression: parameters,
     };
   },
 };

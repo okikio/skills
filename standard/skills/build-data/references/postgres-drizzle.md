@@ -60,6 +60,21 @@ Put concurrency-sensitive invariants in PostgreSQL when it is the authority:
 
 Application validation improves errors but does not replace database constraints under concurrency.
 
+Keep the rules in functions and triggers few. Each one needs a migration to change, and nobody sees it from the code
+that it stops. Take the first owner that can hold the rule:
+
+| Rule | Owner |
+|---|---|
+| who may read or change a row | the service, and a server-owned predicate in its query |
+| one value or one row | column type, `NOT NULL`, `CHECK` |
+| a row that must exist or share an owner | foreign key, also over two columns |
+| only one of something | `UNIQUE` |
+| a sum, a tree or a history that two transactions together can break | trigger function, with the lock that makes it true |
+| anything that a new product version can change | the service |
+
+A trigger that checks access hides a missing check in the service. Move the check first, prove that the service refuses
+in the same way as for an absent record, and then remove the trigger.
+
 Choose schemas, precision, state checks, and tenant keys from the application's domain. No fixed schema names, money precision, or organization hierarchy apply to every database.
 
 ## Tenant and cross-schema design
