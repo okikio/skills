@@ -59,7 +59,7 @@ same ownership questions to Kaiju work, then verify its exact implementation.
   Neither an Observable nor an in-memory emitter supplies durable delivery.
 
 Keep standalone libraries such as `@okikio/observables`, Undent, SPARQL,
-Wikitext and OPFS under [use-okikio](https://github.com/okikio/skills/blob/461b89062a491ea61b982e3dd5c59ce064afe13f/standard/skills/use-okikio/SKILL.md). Context and Input
+Wikitext and OPFS under [use-okikio](https://github.com/okikio/skills/blob/65110bfb62f2747114c2cc096d8162c14ecd6c0e/standard/skills/use-okikio/SKILL.md). Context and Input
 reuse Observables; do not invent a replacement `utils/observables` entry.
 
 ## References and completion

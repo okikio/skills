@@ -32,6 +32,7 @@ you edit the file, and do not answer from memory: these tools changed this year.
 | `pnpm-workspace.yaml`: members, `catalog:`, `workspace:`, install policy | [pnpm.md](references/shared/references/tools/pnpm.md) |
 | `tsdown.config.ts`: a package, a service, a worker | [tsdown.md](references/shared/references/tools/tsdown.md) |
 | Style, names, file structure, `.oxlintrc.json` | [lint.md](references/shared/references/tools/lint.md) |
+| A lint rule of your own, its repair or its speed | [write-a-lint.md](references/shared/references/tools/write-a-lint.md) |
 | `deno.json`, `deno.jsonc` | [deno-json.md](references/shared/references/tools/deno-json.md) |
 
 The pages show the setup for a TypeScript workspace with Mise, pnpm and Deno.

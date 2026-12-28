@@ -8,19 +8,24 @@ ones it turns on.
 
 | Part | Reads | Command |
 | --- | --- | --- |
-| `plugin.js`, preset `oxlint.json` | TypeScript, TSX and Astro scripts, file names and folder names | `oxlint` or `deno lint` |
+| `plugin.ts`, preset `oxlint.json` | TypeScript, TSX and Astro scripts, file names and folder names | `oxlint` or `deno lint` |
 | `strict.json` | The public Oxlint rules for likely bugs and for one way to write a thing | `oxlint` |
 | `okikio-structure` | `package.json`, `pnpm-workspace.yaml`, `deno.jsonc`, `mise.toml`, `.mise/tasks/`, workflows | `okikio-structure` |
 
 ## Turn it on
 
-The package is not on npm. In a pnpm workspace, take it from a reviewed revision.
-Name the same revision as the skills in `mise.toml`:
+The rules are TypeScript, and both linters read a `.ts` plugin as it is. That works
+for a plugin in your own repository and for the one in a folder of skills. It does not
+work in `node_modules`: Node and Deno both refuse to remove the types there. So the
+package has a build, and the `install` branch holds the result.
+
+The package is not on npm. In a pnpm workspace, take it from that branch. The lock file
+keeps the commit:
 
 ```yaml
 # pnpm-workspace.yaml
 catalog:
-  "@okikio/engineering-lint": github:okikio/skills#<commit>&path:/standard/lint
+  "@okikio/engineering-lint": github:okikio/skills#install&path:/lint
 ```
 
 Oxlint reads both presets. `strict.json` has rules that need types, so the project
@@ -59,8 +64,8 @@ oxlint ${usage_fix:+--fix} .
 okikio-structure ${usage_fix:+--fix} .
 ```
 
-A skill installation has the same files under `.agents/work-standard/lint/`. The
-plugin has no dependency and runs from there. `okikio-structure` needs its three
+A skill installation has the source under `.agents/work-standard/lint/`. The plugin has
+no dependency, so `plugin.ts` runs from there. `okikio-structure` needs its three
 parsers, so install the package for it.
 
 ## Rules for code
@@ -111,7 +116,7 @@ formatter, and they stop at 100.
 | `compact` | A short call, object, array or import on one line. **fix** |
 | `guard` | `if (signal.aborted) return;` without braces. **fix** |
 | `plain-ternary` | One simple question before the `?`, and no ternary inside another. Name a longer condition, or write `if` or `switch` |
-| `member-access` | No `public`, and `#name` in place of `private`. **fix** for `public` |
+| `member-access` | No `public`, `#name` in place of `private`, and a declared field in place of `constructor(public name)`. **fix** for `public` |
 
 ### Behavior
 
@@ -119,6 +124,7 @@ formatter, and they stop at 100.
 | --- | --- |
 | `inert-module` | No setting, connection, timer or worker at import time. A program or a config may start work |
 | `no-program` | No child process in TypeScript. Call the library, or let a Mise task run the command |
+| `every-row` | No `delete` and no `update` of a database without `where`. When every row is the plan, write `Every row: …` above it |
 | `raw-sql` | No SQL text without a reason. Write the query with its builder. Where the builder cannot, write `Only raw SQL can do this: …` above it. A file that declares tables is free |
 | `no-enum` | An object with `as const` |
 | `delay` | A wait that takes a signal |
@@ -134,7 +140,32 @@ formatter, and they stop at 100.
 | --- | --- |
 | `export-docs` | TSDoc on each public declaration |
 | `useful-docs` | More than the name again. "Gets the root" above `getRoot` tells nothing |
-| `plain-comments` | `use` in place of `utilize`, and no em dash. **fix** for the words |
+| `plain-comments` | `use` in place of `utilize`, and no em dash. A name between backticks stays. **fix** for the words |
+
+## Rules that others wrote
+
+Look for a public rule before you write one. `oxlint --rules` lists the ones that are
+built in. They are in Rust, so they cost almost nothing, and `strict.json` turns on the
+ones that find mistakes. A package for ESLint also works in Oxlint, through `jsPlugins`.
+
+`eslint-plugin-regexp` is worth its place in a project that has patterns. It reads the
+pattern itself, and it finds the ones that a long text makes slow:
+
+```jsonc
+{
+  "jsPlugins": [{ "name": "regexp", "specifier": "eslint-plugin-regexp" }],
+  "rules": {
+    "regexp/no-super-linear-backtracking": "error",
+    "regexp/no-super-linear-move": "error",
+    "regexp/no-dupe-characters-character-class": "error",
+    "regexp/no-contradiction-with-assertion": "error"
+  }
+}
+```
+
+Its other rules are about taste. Try a package on the whole project before you turn it on,
+and count what is right. In one repository `eslint-plugin-drizzle`, without its option for the name of the database, reported 84 calls of
+`delete`, nearly all of them of a `Map` or of headers.
 
 ## Rules for the repository
 
@@ -163,13 +194,15 @@ leaves a rule out. The exit code is 1 when something is left.
 
 ## Answer a finding
 
-1. Run the command with `--fix` first. Then run the formatter and the tests.
+1. Run the command with `--fix` first. Oxlint repairs a file once in a run, and skips a
+   repair that touches another one, so repeat it until nothing changes. Then run the
+   formatter and the tests.
 2. Repair the cause of what is left. Move the file or rename the export, and update
    each caller.
 3. If the rule is wrong for one place, turn it off there, with the reason in the
    same comment. If it is wrong for a kind of file, use an override in the config.
 4. If a rule is wrong everywhere, change the rule and its cases. Do not teach
-   people to ignore it.
+   people to ignore it. [Write a lint rule](write-a-lint.md) says how.
 
 A first run on an old project finds hundreds of things. Turn on the rules with a
 fix first, and commit the result alone. Then turn on the others one at a time.
@@ -184,6 +217,5 @@ reason. A review owns those questions.
 
 The rules and their cases are in the
 [plugin source](https://github.com/okikio/skills/tree/main/standard/lint) and in
-`tests/lint_cases.ts` there. Each case ran on 2026-12-25 with Deno 2.9.10 and
-Oxlint 1.98.0, before and after a repair. The repairs were also applied to 437
-files of one TypeScript monorepo, and its type check passed afterwards.
+`tests/lint_cases.ts` there. Each case ran on 2026-12-28 with Deno 2.9.8 and
+Oxlint 1.99.0, before and after a repair, and both wrote the same text.

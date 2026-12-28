@@ -1,0 +1,43 @@
+{
+  "jsPlugins": [
+    "./plugin.js"
+  ],
+  "rules": {
+    "okikio/bare-import": "error",
+    "okikio/benchmark-only": "error",
+    "okikio/blind-equal": "error",
+    "okikio/compact": "error",
+    "okikio/delay": "error",
+    "okikio/every-row": "error",
+    "okikio/exact-name": "error",
+    "okikio/export-docs": "error",
+    "okikio/file-extension": "error",
+    "okikio/file-name": "error",
+    "okikio/file-size": "error",
+    "okikio/folder-name": "error",
+    "okikio/folder-prefix": "error",
+    "okikio/guard": "error",
+    "okikio/handler-pair": "error",
+    "okikio/inert-module": "error",
+    "okikio/kept-result": "error",
+    "okikio/member-access": "error",
+    "okikio/name-case": "error",
+    "okikio/named-types": "error",
+    "okikio/namespace-export": "error",
+    "okikio/no-enum": "error",
+    "okikio/no-program": "error",
+    "okikio/no-skill-import": "error",
+    "okikio/package-import": "error",
+    "okikio/package-url": "error",
+    "okikio/plain-comments": "error",
+    "okikio/plain-ternary": "error",
+    "okikio/portable-test": "error",
+    "okikio/raw-sql": "error",
+    "okikio/root-import": "error",
+    "okikio/schema-name": "error",
+    "okikio/short-name": "error",
+    "okikio/std-expect": "error",
+    "okikio/typescript": "error",
+    "okikio/useful-docs": "error"
+  }
+}

@@ -70,6 +70,7 @@ another tool keeps it.
 | `pnpm-workspace.yaml`, a catalog, `pnpm-lock.yaml` | [pnpm](references/tools/pnpm.md) | `build-devtools` |
 | `tsdown.config.ts`, a build, a Docker image of a service | [tsdown](references/tools/tsdown.md) | `build-devtools` |
 | A lint config, a style rule, a review comment that repeats | [Lint rules](references/tools/lint.md) | `build-devtools` |
+| A new lint rule, its repair or its speed | [Write a lint rule](references/tools/write-a-lint.md) | `build-devtools` |
 | `deno.json`, `deno.jsonc` | [deno.jsonc](references/tools/deno-json.md) | `deno-software` |
 | `*.test.ts`, a fixture, a test command | [node:test](references/tools/node-test.md) and [@std/expect](references/tools/std-expect.md) | `test-code` |
 | `*.bench.ts`, a number about speed | [Mitata](references/tools/mitata.md) | `benchmark-code` |

@@ -204,7 +204,7 @@ await using api = service.create(service.compile(ApiLive), { host: {} });
 `api.fetch(request)` runs it without a network, which is how a test calls it. An
 empty title gives status 400 with a problem body that names `json.title`. The
 handler never sees it. For resources, middleware and clients, read the
-[service recipes](https://github.com/okikio/skills/blob/461b89062a491ea61b982e3dd5c59ce064afe13f/standard/skills/use-utils/references/services.md).
+[service recipes](https://github.com/okikio/skills/blob/65110bfb62f2747114c2cc096d8162c14ecd6c0e/standard/skills/use-utils/references/services.md).
 
 ## Names that repeat
 
