@@ -158,4 +158,31 @@ export const layout: LintCase[] = [
     good:
       'import { bench } from "mitata";\nbench("read", () => ready && read());\n',
   },
+  {
+    rule: "hover-only",
+    path: "menu.tsx",
+    bad: '<button className="opacity-0 group-hover:opacity-100" />;\n',
+    good:
+      '<button className="opacity-0 group-hover:opacity-100 focus:opacity-100 touch:opacity-100" />;\n',
+  },
+  {
+    rule: "hover-only",
+    path: "tools.tsx",
+    bad: "<div class={`invisible group-hover:visible ${size}`} />;\n",
+    good: "<div class={`hidden${suffix} group-hover:flex`} />;\n",
+  },
+  {
+    rule: "hover-only",
+    path: "row.tsx",
+    bad: '<div class="hidden group-hover:flex group-focus-within:flex" />;\n',
+    good:
+      '<div class="hidden group-hover:flex group-focus-within:flex pointer-coarse:flex" />;\n',
+  },
+  {
+    rule: "hover-only",
+    path: "edit.tsx",
+    bad:
+      '<button className={"opacity-0 hover:opacity-100 touch:opacity-100"} />;\n',
+    good: '<button title="opacity-0 hover:opacity-100" className={style} />;\n',
+  },
 ];
