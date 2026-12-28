@@ -182,7 +182,7 @@ export const layout: LintCase[] = [
     rule: "hover-only",
     path: "edit.tsx",
     bad:
-      '<button className={"opacity-0 hover:opacity-100 touch:opacity-100"} />;\n',
+      '<button className="opacity-0 hover:opacity-100 touch:opacity-100" />;\n',
     good: '<button title="opacity-0 hover:opacity-100" className={style} />;\n',
   },
 ];
