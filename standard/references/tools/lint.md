@@ -22,6 +22,11 @@ rules, and nothing installs them apart. The two then always have one revision.
 | `strict.json` | The public Oxlint rules for likely bugs and for one way to write a thing. It fits people too | Oxlint |
 | `react.json`, `pages.json` | The public Oxlint rules for React, and for accessible elements in any JSX | Oxlint |
 
+`pages.json` leaves out five rules on purpose, such as `control-has-associated-label` and
+`label-has-associated-control`. They read one element, and a component gives it the name or
+the control: `<Row render={<button />}>Groceries</Row>`. A browser test with
+`getByRole("button", { name })` proves the name.
+
 ## Turn it on
 
 `mise install` and `mise skills sync` put the skills in `.agents/work-standard`. Both linters
