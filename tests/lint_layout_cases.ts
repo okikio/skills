@@ -129,4 +129,33 @@ export const layout: LintCase[] = [
     goodPath: "read.definition.test.ts",
     good: "job.define(read);\njob.handler(read);\n",
   },
+  {
+    rule: "plain-bench",
+    path: "rows.bench.ts",
+    bad:
+      'import { bench as measure } from "mitata";\nfor (const n of sizes) measure("rows", () => load(n));\n',
+    good:
+      'import { bench } from "mitata";\nbench("rows", () => { for (const row of rows) read(row); });\n',
+  },
+  {
+    rule: "plain-bench",
+    path: "save.bench.ts",
+    bad: 'import { bench } from "mitata";\nif (ready) bench("save", save);\n',
+    good: 'import { bench } from "other";\nif (ready) bench("save", save);\n',
+  },
+  {
+    rule: "plain-bench",
+    path: "select.bench.ts",
+    bad:
+      'import * as m from "npm:mitata@1";\nsizes.forEach(n => m.bench("read", () => read(n)));\n',
+    good:
+      'import * as m from "mitata";\nm.bench("read", () => sizes.map(read));\n',
+  },
+  {
+    rule: "plain-bench",
+    path: "choice.bench.ts",
+    bad: 'import { bench } from "mitata";\nready && bench("read", read);\n',
+    good:
+      'import { bench } from "mitata";\nbench("read", () => ready && read());\n',
+  },
 ];

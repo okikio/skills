@@ -134,6 +134,7 @@ formatter, and they stop at 100.
 | `blind-equal` | No `toEqual` with a `Temporal` value, a `Response` or a `Blob`. It passes for different values |
 | `kept-result` | `do_not_optimize` around the result of a synchronous benchmark |
 | `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **fix** for `throw` |
+| `plain-bench` | Register Mitata measurements outside loops and branches in `*.bench.ts`. Use `.args()` for several sizes. A measured callback can still loop over its input. |
 
 ### Comments
 

@@ -39,6 +39,7 @@ import { shortName } from "./rules/names/short-name.ts";
 import { benchmarkOnly } from "./rules/tests/benchmark-only.ts";
 import { blindEqual } from "./rules/tests/blind-equal.ts";
 import { keptResult } from "./rules/tests/kept-result.ts";
+import { plainBench } from "./rules/tests/plain-bench.ts";
 import { portableTest } from "./rules/tests/portable-test.ts";
 import { stdExpect } from "./rules/tests/std-expect.ts";
 
@@ -70,6 +71,7 @@ const rules: Record<string, Rule> = {
   "one-operation": oneOperation,
   "package-import": packageImport,
   "package-url": packageUrl,
+  "plain-bench": plainBench,
   "plain-comments": plainComments,
   "plain-ternary": plainTernary,
   "portable-test": portableTest,

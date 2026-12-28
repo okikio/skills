@@ -28,6 +28,7 @@
     "okikio/one-operation": "error",
     "okikio/package-import": "error",
     "okikio/package-url": "error",
+    "okikio/plain-bench": "error",
     "okikio/plain-comments": "error",
     "okikio/plain-ternary": "error",
     "okikio/portable-test": "error",
