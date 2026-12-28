@@ -135,11 +135,11 @@ export const AssertionSchema = z.discriminatedUnion("kind", [
     kind: z.literal("command"),
     /** Executable and argument vector; the evaluator does not invent shell syntax. */
     command: z.array(z.string()).min(1),
-    expectedExitCode: z.number().int().default(0),
+    expectedExitCode: z.int().default(0),
     stdout: z.string().optional(),
     stderr: z.string().optional(),
     /** Command deadline in milliseconds; defaults to two minutes, at most five. */
-    timeoutMs: z.number().int().positive().max(300_000).default(120_000),
+    timeoutMs: z.int().positive().max(300_000).default(120_000),
   }),
 ]);
 

@@ -64,6 +64,8 @@ const GithubSchema = z.strictObject({
   /** Latest default branch commit, distinct from a pinned dependency. */
   head: RevisionSchema.nullable(),
 });
+const IdentitySchema = z.strictObject({ login: GithubSchema.shape.login });
+const HeadSchema = z.strictObject({ head: RevisionSchema });
 
 /** Serializable evidence for selecting the next source to inspect. */
 export const DiscoverySchema = z.strictObject({
@@ -262,7 +264,7 @@ async function inspectGithub(
     githubRead(
       "user",
       "{login:.login}",
-      z.strictObject({ login: GithubSchema.shape.login }),
+      IdentitySchema,
     ),
     githubRead(
       endpoint,
@@ -295,7 +297,7 @@ async function inspectGithub(
   const commit = await githubRead(
     `${endpoint}/commits?per_page=1`,
     "{head:.[0].sha}",
-    z.strictObject({ head: RevisionSchema }),
+    HeadSchema,
   );
   report.head = commit.data?.head ?? null;
   return report;
