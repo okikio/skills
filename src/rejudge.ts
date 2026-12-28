@@ -14,6 +14,15 @@ import * as hash from "./hash.ts";
 import * as rollout from "./rollout_resources.ts";
 import { verifyWorkspace } from "./workspace.ts";
 
+/** Why a stored answer was judged again, and what it was before. */
+const AuditSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  reason: z.literal("infrastructure-failed-judge"),
+  originalResultDigest: z.string().regex(/^[a-f0-9]{64}$/),
+  originalTraceDigest: z.string().regex(/^[a-f0-9]{64}$/),
+  targetRerun: z.literal(false),
+  priorJudgeDurationMs: z.number().optional(),
+});
 const TraceSchema = z.strictObject({
   schemaVersion: z.literal(2),
   runId: z.string(),
@@ -143,14 +152,7 @@ export async function retry(
       passed: passedChecks === total,
       score: passedChecks / total,
     });
-    const audit = z.strictObject({
-      schemaVersion: z.literal(1),
-      reason: z.literal("infrastructure-failed-judge"),
-      originalResultDigest: z.string().regex(/^[a-f0-9]{64}$/),
-      originalTraceDigest: z.string().regex(/^[a-f0-9]{64}$/),
-      targetRerun: z.literal(false),
-      priorJudgeDurationMs: z.number().optional(),
-    }).parse({
+    const audit = AuditSchema.parse({
       schemaVersion: 1,
       reason: "infrastructure-failed-judge",
       originalResultDigest: await hash.text(originalResult),

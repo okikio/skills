@@ -12,7 +12,7 @@ const scenarios = z.strictObject({
 
 /** One independent environment per arm and repetition. */
 const arms = ["native", "existing", "candidate"] as const;
-const CountSchema = z.number().int().nonnegative();
+const CountSchema = z.int().nonnegative();
 const DigestSchema = z.string().regex(/^[a-f0-9]{64}$/);
 const RevisionSchema = z.string().regex(/^[a-f0-9]{40}$/);
 

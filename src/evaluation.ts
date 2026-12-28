@@ -17,7 +17,7 @@ export type AssertionResultType = z.infer<typeof AssertionResultSchema>;
 /** One qualitative judge decision tied to a source rubric index. */
 export const RubricResultSchema = z.strictObject({
   /** Stable zero-based rubric index from the source evaluation case. */
-  index: z.number().int().nonnegative(),
+  index: z.int().nonnegative(),
   /** Whether the supplied target evidence satisfies this criterion. */
   passed: z.boolean(),
   /** Concrete explanation supporting the judge decision. */
@@ -62,8 +62,8 @@ export const EvalResultSchema = z.strictObject({
     SkillIdSchema,
     z.string().regex(/^[a-f0-9]{64}$/),
   ),
-  seed: z.number().int(),
-  repetition: z.number().int().nonnegative(),
+  seed: z.int(),
+  repetition: z.int().nonnegative(),
   /** True only when required checks pass and no run-integrity error remains. */
   passed: z.boolean(),
   /** Fraction of scored checks passed; this does not override an invalid run. */
@@ -71,20 +71,20 @@ export const EvalResultSchema = z.strictObject({
   /** Target-adapter invocation time in milliseconds, excluding the judge call. */
   durationMs: z.number().nonnegative(),
   /** Final target-answer string length in UTF-16 code units. */
-  outputCharacters: z.number().int().nonnegative(),
+  outputCharacters: z.int().nonnegative(),
   /** Provider-reported target usage; omitted telemetry is not a zero measurement. */
-  inputTokens: z.number().int().nonnegative().optional(),
-  outputTokens: z.number().int().nonnegative().optional(),
-  judgeInputTokens: z.number().int().nonnegative().optional(),
-  judgeOutputTokens: z.number().int().nonnegative().optional(),
-  toolCalls: z.number().int().nonnegative(),
-  commands: z.number().int().nonnegative(),
+  inputTokens: z.int().nonnegative().optional(),
+  outputTokens: z.int().nonnegative().optional(),
+  judgeInputTokens: z.int().nonnegative().optional(),
+  judgeOutputTokens: z.int().nonnegative().optional(),
+  toolCalls: z.int().nonnegative(),
+  commands: z.int().nonnegative(),
   /** Provider-reported reference paths checked against the installed skill tree. */
   referencesRead: z.array(z.string()),
   /** Fixture-relative paths whose before/after content or presence differs. */
   changedFiles: z.array(z.string()),
-  addedLines: z.number().int().nonnegative(),
-  deletedLines: z.number().int().nonnegative(),
+  addedLines: z.int().nonnegative(),
+  deletedLines: z.int().nonnegative(),
   /** Fixture tree identities surrounding the target work, when available. */
   fixtureDigestBefore: z.string().optional(),
   fixtureDigestAfter: z.string().optional(),

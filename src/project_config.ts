@@ -77,9 +77,9 @@ export const ProjectConfigSchema = z.strictObject({
     "dist",
   ]),
   /** Upper review threshold; smaller cohesive files remain valid. @default 500 */
-  maxLines: z.number().int().positive().max(500).default(500),
+  maxLines: z.int().positive().max(500).default(500),
   /** Maximum nested directory count inside a named package; absent during adoption until reviewed. */
-  maxPackageDepth: z.number().int().nonnegative().max(4).optional(),
+  maxPackageDepth: z.int().nonnegative().max(4).optional(),
   /** Optional filename convention. Each dot-separated script segment is checked separately. */
   scriptNaming: z.enum(["kebab-case", "snake_case"]).optional(),
   /** Required project text files, such as a root configuration or a package README. */

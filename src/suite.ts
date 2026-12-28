@@ -12,7 +12,7 @@ export const BehavioralSuiteSchema = z.strictObject({
   companions: z.array(SkillIdSchema),
   evaluateCases: z.array(CaseIdSchema).min(1),
   releaseCases: z.array(CaseIdSchema),
-  seeds: z.array(z.number().int()).min(3),
+  seeds: z.array(z.int()).min(3),
 }).superRefine((value, context) => {
   for (
     const key of [

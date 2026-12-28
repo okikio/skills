@@ -34,8 +34,8 @@ export const RolloutRequestSchema = z.strictObject({
   targetSkill: SkillIdSchema.optional(),
   /** Exact guidance inventory made available for this run. */
   installedSkills: z.array(RolloutSkillSchema),
-  seed: z.number().int(),
-  repetition: z.number().int().nonnegative(),
+  seed: z.int(),
+  repetition: z.int().nonnegative(),
 });
 /** Target-adapter input that omits evaluator assertions and rubric criteria. */
 export type RolloutRequestType = z.infer<typeof RolloutRequestSchema>;
@@ -63,7 +63,7 @@ export const RolloutCommandSchema = z.strictObject({
   /** Provider-reported executable and arguments, kept as separate strings. */
   command: z.array(z.string()).min(1),
   /** Observed process status when available; omission is not a success code. */
-  exitCode: z.number().int().optional(),
+  exitCode: z.int().optional(),
   stdout: z.string().optional(),
   stderr: z.string().optional(),
 });
@@ -86,9 +86,9 @@ export const RolloutResponseSchema = z.strictObject({
   toolCalls: z.array(RolloutToolCallSchema).default([]),
   commands: z.array(RolloutCommandSchema).default([]),
   /** Target usage when reported; omitted telemetry is not zero usage. */
-  inputTokens: z.number().int().nonnegative().optional(),
+  inputTokens: z.int().nonnegative().optional(),
   /** Target output usage when reported, independent of any judge call. */
-  outputTokens: z.number().int().nonnegative().optional(),
+  outputTokens: z.int().nonnegative().optional(),
   /** A declared provider failure invalidates the run even when output exists. */
   error: z.string().optional(),
 });
@@ -98,7 +98,7 @@ export type RolloutResponseType = z.infer<typeof RolloutResponseSchema>;
 /** One qualitative criterion exposed only to the judge adapter. */
 export const JudgeCriterionSchema = z.strictObject({
   /** Stable zero-based index matching the source evaluation rubric. */
-  index: z.number().int().nonnegative(),
+  index: z.int().nonnegative(),
   /** Human-readable criterion the judge must evaluate independently. */
   criterion: z.string().min(1),
 });
@@ -143,7 +143,7 @@ export const ArtifactFileSchema = z.strictObject({
 export const ArtifactEvidenceSchema = z.strictObject({
   schemaVersion: z.literal(1),
   files: z.array(ArtifactFileSchema).max(100),
-  omittedFiles: z.number().int().nonnegative(),
+  omittedFiles: z.int().nonnegative(),
 }).superRefine((value, context) => {
   if (
     new Set(value.files.map((file) => file.path)).size !== value.files.length
@@ -196,8 +196,8 @@ export const JudgeRequestSchema = z.strictObject({
   prompt: z.string().min(8),
   criteria: z.array(JudgeCriterionSchema).min(1),
   evidence: JudgeEvidenceSchema,
-  seed: z.number().int(),
-  repetition: z.number().int().nonnegative(),
+  seed: z.int(),
+  repetition: z.int().nonnegative(),
 });
 /** Judge-adapter input with source criteria and redacted target evidence. */
 export type JudgeRequestType = z.infer<typeof JudgeRequestSchema>;
@@ -211,8 +211,8 @@ export const JudgeResponseSchema = z.strictObject({
   adapterVersion: z.string().min(1),
   /** Unique rubric indexes; the judge caller separately verifies full coverage. */
   results: z.array(RubricResultSchema).min(1),
-  inputTokens: z.number().int().nonnegative().optional(),
-  outputTokens: z.number().int().nonnegative().optional(),
+  inputTokens: z.int().nonnegative().optional(),
+  outputTokens: z.int().nonnegative().optional(),
   error: z.string().optional(),
 }).superRefine((value, context) => {
   const seen = new Set<number>();

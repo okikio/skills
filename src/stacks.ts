@@ -3,7 +3,7 @@ import { call } from "./command.ts";
 import * as hash from "./hash.ts";
 
 /** GitHub assigns positive integer PR and stack numbers within the repository. */
-const NumberSchema = z.number().int().positive();
+const NumberSchema = z.int().positive();
 
 /** Keep CLI values textual until the entire ordered selection has been checked. */
 const OptionsSchema = z.strictObject({
