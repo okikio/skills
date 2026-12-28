@@ -25,6 +25,7 @@
     "okikio/no-enum": "error",
     "okikio/no-program": "error",
     "okikio/no-skill-import": "error",
+    "okikio/one-operation": "error",
     "okikio/package-import": "error",
     "okikio/package-url": "error",
     "okikio/plain-comments": "error",

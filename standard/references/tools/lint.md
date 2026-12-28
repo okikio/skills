@@ -80,6 +80,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 | `folder-name` | One capability in each folder, at most four levels in a package, no `utils/`, `classes/` or `__tests__/`, and no copy of the source tree under `tests/` |
 | `folder-prefix` | A folder `preview/` in place of `preview-page.ts`, `preview-size.ts` and `preview-theme.ts`. `oauth-*` and `use-*` may stay |
 | `handler-pair` | `pay.definition.ts` beside `pay.handler.ts`. The definition says what goes in and out, and the handler does the work |
+| `one-operation` | Keep one job or endpoint declaration in `*.definition.ts` and one handler in `*.handler.ts`. Split a second operation into its own pair. |
 | `file-size` | At most 500 lines. From about 300 lines, look for a second responsibility |
 | `typescript` | TypeScript in place of a `.js` or `.mjs` file |
 
