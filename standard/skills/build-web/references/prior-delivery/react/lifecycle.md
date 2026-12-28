@@ -12,6 +12,9 @@ before using a React-specific API or server/client pattern.
 
 ## Use effects only for external systems
 
+The [lint rules for components](../../../../../references/tools/lint.md#components-and-pages)
+find an effect that belongs in an event handler, and an effect without its cleanup.
+
 Effects are for synchronization with systems outside React:
 
 - DOM APIs not expressible in JSX.

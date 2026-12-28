@@ -82,8 +82,11 @@ Differences that cost time:
   fastest key.
 - Deno runs a plugin with permission to read files and the environment, and nothing else.
 
-If a rule needs scopes or tokens, write it for Oxlint alone, and say so in its comment. That
-is better than a guess in both.
+Deno has no scopes, so the plugin reads them from the tree: `variableOf` in `engine/scopes.ts`
+returns the declaration and the uses of a name, and `importOf` in `engine/calls.ts` returns the
+module behind it. Compared with the scopes of Oxlint on 24,769 files, one of 2.3 million names
+was different. If a rule needs tokens, write it for Oxlint alone, and say so in its comment.
+That is better than a guess in both.
 
 **Keep a plugin out of `node_modules`.** Node and Deno do not remove types there, so a plugin
 in TypeScript does not load. In a repository, or in the folder of a skill, it needs no build.
@@ -115,6 +118,56 @@ other names. These are real mistakes of patterns that we replaced:
 
 A pattern is also a cost. `^\s*\*` over a comment with 50,000 empty lines took five seconds,
 because each line start reads all lines after it. The same comment took 15 ms without it.
+
+## Ask what a name really is
+
+`useQuery` can be a function of the project itself. `Query.useQuery` and `useQuery as query`
+are the one of TanStack. A name in a list of names is a guess.
+
+- Ask `importOf` for the module and the name in it. It follows an alias and a namespace, and
+  it leaves out `import type`.
+- Ask `variableOf` if two names are one variable. An inner `row` is not the outer `row`.
+- Ask `valueOf` for the function behind `const load = () => …`. A name that changes has none.
+- When a name has no declaration in the file, the rule does not know it. Then be silent.
+- React and Solid need opposite advice for the same JSX. Ask `frameworkOf`, and be silent when
+  it has no answer.
+
+## Be ready for new syntax
+
+The language grows, and a rule should outlive it. TC39 has `throw` expressions, the pipe
+operator and extractors at stage 2, and TypeScript follows. A new node must not break a rule,
+and it must not make one wrong.
+
+- Walk with `childrenOf`. It reads every field, so it finds code inside a node that nobody
+  knew when the rule was written.
+- List what is wrong, and accept the rest. A rule that lists what is right complains about
+  everything new.
+- Give `default:` in a `switch` over node types the silent answer.
+- Ask for the meaning and not for one spelling: `using` is a declaration too, and `a?.b()` is a
+  call.
+
+`tests/lint_syntax_test.ts` checks this for every rule. It puts a node of an unknown type at
+each place of each case where a value can stand. No rule may fail, and none may find something
+new.
+
+## Copy a rule from a package
+
+1. **Read the license first.** MIT, Apache 2.0, BSD and ISC allow a copy with a notice. On
+   2026-12-28 two packages did not: SonarJS forbids a competing use, and `react-doctor` forbids
+   the use of its code to evaluate or improve an AI. Do not read their source for a rule.
+2. **Look in Oxlint before you copy.** 889 rules are in it already, and they need no code.
+3. **Run the claim.** A rule repeats what its author believed. `.optional().default()` was
+   called a mistake, and Zod 4 does the right thing.
+4. **Write it again for both linters,** with the names of the engine. Say in its comment where it
+   comes from and what is different, and add the package to `lint/THIRD_PARTY.md`.
+5. **Take the examples of its tests as text.** Lint them, and compare: silence for what the
+   package accepts, and a reason for each finding that you miss. Do not run the test files of
+   somebody else.
+6. **Run it on real projects.** The first version of `late-event` reported a helper that runs at
+   once, and only a real project showed it.
+
+A type in the package's rule often needs the type checker. Keep the part that the code itself
+proves, and say what is left out.
 
 ## Write a repair
 
@@ -150,6 +203,17 @@ Set `meta.fixable: "code"`. Oxlint stops with an error when a rule repairs witho
   file in a `WeakMap` with `sourceCode.ast` as the key. Oxlint uses one `sourceCode` object
   for all files, so that object is a wrong key.
 - Never call something that reads all comments or the whole text for each node.
+- Use a plain node type as the key, and compare in the function. A selector such as
+  `CallExpression[callee.name="x"]` is a second language that something must run. One
+  measurement had a plain function 20 times faster than the best selector engine.
+- Ask the imports first. `hasImport` reads only the top of the file, so a rule about TanStack
+  costs nothing in the files without it. Give `importOf` the module that you want for the same
+  reason. The first version of one rule asked about every member of an object, and so it made
+  the engine read the scopes of 1,514 files. After the change it was 42 of 2,480.
+- Each question to the disk is slow, also `existsSync`. Ask once for each folder.
+
+`createOnce` of Oxlint calls a rule once for all files. Its documentation says that this is not
+faster yet, and Deno does not have it, so the plugin uses `create`.
 
 Measure with `oxlint -f default --debug=timings`. It prints the time and the calls of each
 rule. Look at the largest number first; it is often a rule of somebody else.
@@ -173,6 +237,14 @@ in ten teaches people to ignore it.
 
 ## Sources and limits
 
+- Marvin Hagemeister on [ESLint](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-3/)
+  and on [Oxlint](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-13/), for
+  selectors and questions to the disk.
+- Oxlint on [JavaScript plugins](https://oxc.rs/docs/guide/usage/linter/writing-js-plugins.html),
+  for `createOnce`.
+- The [proposals of TC39](https://github.com/tc39/proposals) and
+  [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/), for
+  syntax that comes next.
 - Oxlint 1.100.0: `apps/oxlint/src-js/plugins`, `crates/oxc_linter/src/fixer` and
   `crates/oxc_linter/src/rules` in [oxc](https://github.com/oxc-project/oxc).
 - Deno: `cli/js/40_lint.js` and `cli/tools/lint` in [deno](https://github.com/denoland/deno),

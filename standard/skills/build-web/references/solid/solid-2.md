@@ -119,6 +119,9 @@ stream closure, or server-side cancellation. Test those separately.
 
 ## Migrate the web integration as a set
 
+The [Solid lint rules](../../../../references/tools/lint.md#solid) read both versions, and they
+accept what only Solid 2 has.
+
 | Solid 1 surface | Solid 2 selection |
 | --- | --- |
 | `solid-js/web`, web JSX types from `solid-js` | `@solidjs/web`, including DOM JSX types |

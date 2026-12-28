@@ -15971,12 +15971,15 @@
       "ownership": "build-devtools owns which rules a project turns on, how it runs them in one command, and how a finding is answered.",
       "status": "observed-source",
       "sourceIds": [
-        "engineering-lint-20261225"
+        "engineering-lint-20261225",
+        "lint-packages-20261228",
+        "lint-speed-20261228"
       ],
       "evalIds": [
         "style-lints-train-20261225",
         "style-lints-valid-seen-20261225",
-        "style-lints-transfer-20261225"
+        "style-lints-transfer-20261225",
+        "framework-lints-valid-seen-20261228"
       ],
       "decisionQuestions": [
         "Which rule can prove this demand from syntax, a file name or a manifest, and is there one right repair?"
@@ -16002,12 +16005,16 @@
       "sourceIds": [
         "oxlint-plugins-20261228",
         "deno-lint-plugins-20261228",
-        "engineering-lint-20261225"
+        "engineering-lint-20261225",
+        "lint-packages-20261228",
+        "lint-speed-20261228"
       ],
       "evalIds": [
         "write-lint-train-20261228",
         "write-lint-valid-seen-20261228",
-        "write-lint-transfer-20261228"
+        "write-lint-transfer-20261228",
+        "framework-lints-train-20261228",
+        "framework-lints-transfer-20261228"
       ],
       "decisionQuestions": [
         "Does the tree prove this, does a public rule exist, and is there one repair that keeps what the program does?"
@@ -16015,7 +16022,9 @@
       "failureSignatures": [
         "A rule searches the source text with a pattern, or builds a pattern from a name in the file.",
         "A repair drops a comment, uses a name that is taken, or changes the program in code without semicolons.",
-        "A plugin for node_modules ships TypeScript, or a rule uses scopes and is called portable."
+        "A plugin for node_modules ships TypeScript, or a rule uses scopes and is called portable.",
+        "A rule for one library reports a function of the project with the same name.",
+        "A rule lists what is right, and reports syntax that is newer than the rule."
       ],
       "exclusions": [
         "Do not write a rule for what the type checker or a public rule already finds, and do not write one in Rust for a single project."

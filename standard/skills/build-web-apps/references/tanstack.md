@@ -6,6 +6,9 @@ they do not establish maintained APIs or executed evidence for this project.
 Trace the active consumer, verify public package sources for the installed
 version, and run the relevant checks before adoption.
 
+The [TanStack lint rules](../../../references/tools/lint.md#tanstack) check what a file can prove:
+the key of a query, one client, the order of options and `select`.
+
 ## Contents
 
 - Ecosystem ownership

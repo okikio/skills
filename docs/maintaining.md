@@ -43,16 +43,19 @@ to write one, and why.
 
 | Folder of `standard/lint/` | What it has |
 | --- | --- |
-| `rules/` | One file for each rule, in a folder for its subject |
+| `rules/` | One file for each rule, in a folder for its subject. `rules/solid/props.ts` has `solid-props` |
 | `engine/` | What the rules share: the type of a rule, the tree, names, comments and reports |
 | `project/` | What a rule reads around a file: manifests, folders and the line width |
-| `structure/` | The checker for manifests, tasks and workflows |
+| `structure/` | The checker for manifests, tasks, workflows and the islands of Astro |
+| `THIRD_PARTY.md` | Where a rule comes from, with the license |
 
 The rules come with the skills and nowhere else. They are for agents, and there is no build
 and no package to install. `package.json` is private: it only names the parsers that
 `structure/` needs. The imports are relative, because Deno reads no `imports` of a manifest
 in a folder of skills.
-[The Oxlint preset](../standard/lint/oxlint.json) turns on every rule.
+[The Oxlint preset](../standard/lint/oxlint.json) turns on every rule: `meta.type: "problem"` as
+an error, and `"suggestion"` or `"layout"` as a warning. `strict.json`, `react.json` and
+`pages.json` only turn on rules that Oxlint has.
 
 Keep a rule tied to something that the syntax, a file name or a manifest can
 prove. A rule that is often wrong costs an agent time, and makes it write strange code. For example, a lint can find an exported declaration with no descriptive
@@ -61,7 +64,8 @@ endpoint rejects stale input. Give a rule a repair only when there is one right
 answer.
 
 1. Add a wrong and a right example to `tests/lint_cases.ts`, with the text after
-   the repair. Add what could mislead the rule to `tests/lint_trap_cases.ts`. A rule for a manifest gets a defect in `tests/lint_structure_test.ts`.
+   the repair. Add what could mislead the rule to `tests/lint_trap_cases.ts`, and a rule for
+   a framework to `tests/lint_framework_cases.ts`. A rule for a manifest gets a defect in `tests/lint_structure_test.ts`.
 2. Write the rule, and add it to the plugin, the preset and the
    [lint reference](../standard/references/tools/lint.md).
 3. Run `deno task test`. It fails when a rule has no case.
