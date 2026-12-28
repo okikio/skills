@@ -95,7 +95,7 @@ try {
     { sourceRef: options.ref },
   );
   await checkCoverage(bundles);
-  await buildLint(join(output, "lint"));
+  await buildLint(join(output, "lint"), options.ref);
   await write("skills.sh.json", {
     $schema: "https://skills.sh/schemas/skills.sh.schema.json",
     paths: [`./${pluginPath}/skills`],

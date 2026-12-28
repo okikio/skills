@@ -1,10 +1,11 @@
 {
   "name": "@okikio/engineering-lint",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./plugin.ts",
+    "./package.json": "./package.json",
     "./oxlint.json": "./oxlint.json",
     "./strict.json": "./strict.json",
     "./structure": "./structure/mod.ts"
