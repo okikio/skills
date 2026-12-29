@@ -40,7 +40,7 @@ function questionOf(step: Node, component: AnyFunction): Node | undefined {
  * From `components-return-once` of eslint-plugin-solid. Its repair puts `<Show>` there and
  * leaves out the import, so this one puts the choice in a fragment. */
 export const solidReturn: Rule = {
-  meta: { type: "problem", fixable: "code" },
+  meta: { type: "problem", hasSuggestions: true },
   create(context) {
     if (frameworkOf(context) !== "solid") return {};
     function check(node: AnyFunction) {
@@ -73,6 +73,8 @@ export const solidReturn: Rule = {
         message:
           "A Solid component runs once, so this decides forever. Put the choice inside the JSX.",
         edits: [{ range: result.range, text: `<>{${text}}</>` }],
+        changes:
+          "Put the choice in the JSX. The page then follows every answer.",
       });
     }
     return {

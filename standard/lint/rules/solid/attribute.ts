@@ -5,12 +5,13 @@ import { frameworkOf } from "../../project/framework.ts";
 /** Names of React, and the name of HTML that Solid uses. */
 const names = new Map([["className", "class"], ["htmlFor", "for"]]);
 
-/** Write the names of HTML in Solid: `class` and `for`, and no `key`. Solid puts
- * `className` on the element as it is, so the style is not there.
+/** Write the names of HTML in Solid: `class` and `for`, and no `key`. Solid 2 puts
+ * `className` on the element as it is, so the style is not there. Solid 1 translates
+ * `className` and `htmlFor`, and it stops at the upgrade.
  *
  * From `no-react-specific-props` of eslint-plugin-solid. */
 export const solidAttribute: Rule = {
-  meta: { type: "problem", fixable: "code" },
+  meta: { type: "problem", hasSuggestions: true },
   create(context) {
     if (frameworkOf(context) !== "solid") return {};
     return {
@@ -37,6 +38,8 @@ export const solidAttribute: Rule = {
               edits: given.has(right)
                 ? undefined
                 : [{ range: item.name.range, text: right }],
+              changes:
+                `Write \`${right}\`. The browser then knows it, also with Solid 2.`,
             });
           }
           if (own !== "key") continue;
@@ -48,6 +51,7 @@ export const solidAttribute: Rule = {
               range: [item.range[0] - (before ? 1 : 0), item.range[1]],
               text: "",
             }],
+            changes: "Remove it. The element then has no attribute `key`.",
           });
         }
       },

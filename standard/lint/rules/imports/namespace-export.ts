@@ -8,11 +8,19 @@ const own = 2;
 /** Rewrite `import * as pool from "./pool.ts"; export { pool }` as one public
  * `export * as pool from "./pool.ts"`, so the decision is visible in one line. */
 export const namespaceExport: Rule = {
-  meta: { type: "suggestion", fixable: "code" },
+  meta: { type: "suggestion", fixable: "code", hasSuggestions: true },
   create(context) {
     const { sourceCode } = context;
     const spaces = new Map<string, ESTree.ImportDeclaration>();
     const exports: ESTree.ExportNamedDeclaration[] = [];
+
+    /** Whether another module loads between two places. Modules start in the order in
+     * which a file names them, so a move changes that order. */
+    const isBetween = (from: number, to: number): boolean =>
+      sourceCode.ast.body.some((item) =>
+        item.range[0] > from && item.range[0] < to &&
+        "source" in item && !!item.source
+      );
 
     function check(node: ESTree.ExportNamedDeclaration) {
       const [only, ...others] = node.specifiers;
@@ -35,6 +43,9 @@ export const namespaceExport: Rule = {
             { range: [start, line], text: "" },
             { range: node.range, text: `export * as ${name} from ${source};` },
           ]
+          : undefined,
+        changes: isBetween(start, node.range[0])
+          ? "Export it here. The module then starts after the ones that this file imports in between."
           : undefined,
       });
     }

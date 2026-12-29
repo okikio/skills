@@ -6,7 +6,7 @@
  * in Deno lint and in Oxlint, and gives the JSON output to `compare`.
  */
 import { dirname, join } from "node:path";
-import { cases } from "./lint_cases.ts";
+import { cases, type LintCase } from "./lint_cases.ts";
 
 /** Write every case below a folder: `bad/<number>` and `good/<number>`. */
 export async function write(root: string): Promise<void> {
@@ -36,21 +36,31 @@ interface Output {
   diagnostics: { code: string; filename: string }[];
 }
 
-/** Compare each file with what its case expects after `--fix`. Both engines must
+/** What somebody ran: nothing, `--fix`, or `--fix --fix-suggestions` in Oxlint. */
+type State = "plain" | "repaired" | "suggested";
+
+/** Return what a case has to look like. `--fix` leaves each suggestion alone. */
+const textOf = (item: LintCase, state: State): string | undefined =>
+  state === "suggested" ? item.suggested ?? item.fixed : item.fixed;
+
+/** Compare each file with what its case expects after a repair. Both engines must
  * write the same text, so nobody gets another repair in the other linter. */
-export async function differences(root: string): Promise<string[]> {
+export async function differences(
+  root: string,
+  state: State,
+): Promise<string[]> {
   const found = await Promise.all(cases.map(async (item, index) => {
     const id = `${index}-${item.rule}`;
     const text = await Deno.readTextFile(join(root, "bad", id, item.path));
-    const expected = item.fixed ?? item.bad;
+    const expected = textOf(item, state) ?? item.bad;
     return text === expected ? [] : [`${id}: wrote ${text}`];
   }));
   return found.flat();
 }
 
 /** Compare the output of one engine with the cases. It returns one line for each
- * difference. After `--fix`, a case with a repair must be quiet. */
-export function compare(output: Output, repaired: boolean): string[] {
+ * difference. After a repair, its case must be quiet. */
+export function compare(output: Output, state: State): string[] {
   const seen = new Set(
     output.diagnostics.map(({ code, filename }) => {
       const [, kind, id] = /(?:^|\/)(bad|good)\/([^/]+)\//.exec(filename) ?? [];
@@ -58,9 +68,10 @@ export function compare(output: Output, repaired: boolean): string[] {
       return `${kind} ${id} ${rule}`;
     }),
   );
-  return cases.flatMap(({ rule, fixed }, index) => {
+  return cases.flatMap((item, index) => {
+    const { rule } = item;
     const id = `${index}-${rule}`;
-    const expected = !(repaired && fixed);
+    const expected = state === "plain" || !textOf(item, state);
     return [
       ...(seen.has(`bad ${id} ${rule}`) === expected
         ? []
@@ -76,9 +87,11 @@ if (import.meta.main) {
   if (!state) await write(root);
   else {
     const output = JSON.parse(await new Response(Deno.stdin.readable).text());
-    const isRepaired = state === "repaired";
-    const wrong = compare(output, isRepaired);
-    if (isRepaired) wrong.push(...await differences(root));
+    if (state !== "plain" && state !== "repaired" && state !== "suggested") {
+      throw new TypeError("Say plain, repaired or suggested.");
+    }
+    const wrong = compare(output, state);
+    if (state !== "plain") wrong.push(...await differences(root, state));
     if (wrong.length) throw new Error(wrong.join("\n"));
   }
 }

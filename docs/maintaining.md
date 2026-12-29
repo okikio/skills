@@ -55,7 +55,10 @@ and no package to install. `package.json` is private: it only names the parsers 
 in a folder of skills.
 [The Oxlint preset](../standard/lint/oxlint.json) turns on every rule: `meta.type: "problem"` as
 an error, and `"suggestion"` or `"layout"` as a warning. `strict.json`, `react.json` and
-`pages.json` only turn on rules that Oxlint has.
+`pages.json` only turn on rules that Oxlint has. `all.json` joins them for `agents.sh`, the one
+command that a project runs. Name each rule in a preset. A category such as `correctness`
+reaches the plugins of every other preset, and an option such as `typeAware` stops a project
+that does not have the program for it.
 
 Keep a rule tied to something that the syntax, a file name or a manifest can
 prove. A rule that is often wrong costs an agent time, and makes it write strange code. For example, a lint can find an exported declaration with no descriptive
