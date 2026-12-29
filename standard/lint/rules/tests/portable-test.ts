@@ -16,6 +16,9 @@ const focused = new Set([
   "test.only",
 ]);
 
+const changes =
+  "Use node:test. A test that calls `Deno.exit()` then ends the run, and does not fail.";
+
 /** Whether every name of an import has the same meaning in `node:test`. */
 const isShared = ({ specifiers }: ESTree.ImportDeclaration): boolean =>
   specifiers.every((item) =>
@@ -40,7 +43,7 @@ function addTest(body: ESTree.Program["body"]): Edit[] {
 /** Write a test with `node:test` and `@std/expect`, so Deno, Node and Bun run the
  * same file. */
 export const portableTest: Rule = {
-  meta: { type: "suggestion", fixable: "code" },
+  meta: { type: "suggestion", hasSuggestions: true },
   create(context) {
     if (!isTest(context.filename)) return {};
     const calls: ESTree.CallExpression[] = [];
@@ -68,6 +71,7 @@ export const portableTest: Rule = {
           ...(isImported ? [] : addTest(context.sourceCode.ast.body)),
           ...safe.map(({ range }) => ({ range, text: "test" })),
         ],
+        changes,
       });
     }
     return {
@@ -84,6 +88,7 @@ export const portableTest: Rule = {
             edits: isShared(node)
               ? [{ range: source.range, text: quoted(source, "node:test") }]
               : undefined,
+            changes,
           });
         } else if (runners.has(source.value)) {
           report(context, {

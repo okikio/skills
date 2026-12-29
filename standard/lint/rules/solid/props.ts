@@ -48,7 +48,7 @@ const isPropsPattern = (
  *
  * From `no-destructure` of eslint-plugin-solid. */
 export const solidProps: Rule = {
-  meta: { type: "problem", fixable: "code" },
+  meta: { type: "problem", hasSuggestions: true },
   create(context) {
     if (frameworkOf(context) !== "solid") return {};
     const message =
@@ -61,6 +61,8 @@ export const solidProps: Rule = {
           at: first,
           message,
           edits: repair(context, first),
+          changes:
+            "Read each prop where it is used. The page then follows every change.",
         });
       }
       // `const { name } = props` has the same effect.

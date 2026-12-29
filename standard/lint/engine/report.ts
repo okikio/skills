@@ -9,6 +9,9 @@ export interface Problem {
   message: string;
   /** Leave it out when a person must decide. */
   edits?: readonly Edit[] | undefined;
+  /** Say what the program does differently after these edits. They are then a suggestion,
+   * and `--fix` leaves them alone. Without it, the edits must change nothing. */
+  changes?: string | undefined;
 }
 
 /** Join edits into one, with the text between them as it is.
@@ -34,10 +37,20 @@ export function join(text: string, edits: readonly Edit[]): Edit {
 }
 
 /** Report one problem. */
-export function report(context: Context, { at, message, edits }: Problem) {
+export function report(
+  context: Context,
+  { at, message, edits, changes }: Problem,
+) {
   if (!edits?.length) return context.report({ node: at, message });
   const edit = join(context.sourceCode.text, edits);
-  context.report({ node: at, message, fix: () => edit });
+  const fix = () => edit;
+  if (!changes) return context.report({ node: at, message, fix });
+  context.report({
+    node: at,
+    message,
+    hint: changes,
+    suggest: [{ desc: changes, fix }],
+  });
 }
 
 /** Report a problem about the whole file, at its first line. */

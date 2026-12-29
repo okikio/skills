@@ -15,7 +15,7 @@ export const traps: LintCase[] = [
         `{\n  // The registry: https://jsr.io\n  "imports": { "@std/expect": "jsr:@std/expect@^1", /* one */ },\n}\n`,
     },
     bad: `import { fn } from "jsr:/@std/expect@1.0.20/fn";\n`,
-    fixed: `import { fn } from "@std/expect/fn";\n`,
+    suggested: `import { fn } from "@std/expect/fn";\n`,
   },
   {
     rule: "benchmark-only",
@@ -23,7 +23,7 @@ export const traps: LintCase[] = [
     // The word is in a comment, so the option is still absent.
     bad:
       `import { run } from "mitata";\nawait run({ /* throw */ colors: false });\n`,
-    fixed:
+    suggested:
       `import { run } from "mitata";\nawait run({ throw: true, /* throw */ colors: false });\n`,
   },
   {
@@ -149,7 +149,7 @@ export const traps: LintCase[] = [
     path: "a.test.ts",
     bad:
       `#!/usr/bin/env -S deno test\n/** Tests of the rows. */\nDeno.test("reads", () => {});\n`,
-    fixed:
+    suggested:
       `#!/usr/bin/env -S deno test\n/** Tests of the rows. */\nimport { test } from "node:test";\ntest("reads", () => {});\n`,
   },
   {
@@ -157,7 +157,7 @@ export const traps: LintCase[] = [
     path: "a.test.ts",
     bad:
       `import { describe } from "node:test";\ndescribe("rows", () => {});\nDeno.test("reads", () => {});\n`,
-    fixed:
+    suggested:
       `import { describe, test } from "node:test";\ndescribe("rows", () => {});\ntest("reads", () => {});\n`,
   },
   {
@@ -166,7 +166,7 @@ export const traps: LintCase[] = [
     // Oxlint repairs a file once in a run, so one repair has to do all of it.
     bad:
       `Deno.test("reads", () => {});\nDeno.test("writes", () => {});\nDeno.test("closes", () => {});\n`,
-    fixed:
+    suggested:
       `import { test } from "node:test";\ntest("reads", () => {});\ntest("writes", () => {});\ntest("closes", () => {});\n`,
   },
   {

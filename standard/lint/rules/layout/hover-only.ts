@@ -1,6 +1,6 @@
 import { report } from "../../engine/report.ts";
-import type { Rule } from "../../engine/rule.ts";
-import { stringOf } from "../../engine/tree.ts";
+import type { Context, ESTree, Node, Rule } from "../../engine/rule.ts";
+import { outer, stringOf } from "../../engine/tree.ts";
 
 const focus = new Set(["focus", "focus-visible", "focus-within"]);
 const touch = new Set([
@@ -9,6 +9,8 @@ const touch = new Set([
   "any-pointer-coarse",
   "not-hover",
 ]);
+/** Whose state a class reads: `group-hover:` reads the one of a parent. */
+const owners = ["group-", "peer-", "in-"];
 const displays = new Set([
   "block",
   "inline",
@@ -18,68 +20,94 @@ const displays = new Set([
   "grid",
 ]);
 
-/** Match a reveal to its hiding utility. Changing opacity cannot undo display:none. */
-function reveals(hidden: string, utility: string): boolean {
-  if (hidden === "hidden") return displays.has(utility);
-  if (hidden === "invisible") return utility === "visible";
-  return /^opacity-[1-9][0-9]*$/.test(utility);
+/** Each class that hides an element, and what shows it again. Another opacity cannot
+ * undo `display: none`. */
+const reveals = new Map<string, (utility: string) => boolean>([
+  ["hidden", (utility) => displays.has(utility)],
+  ["invisible", (utility) => utility === "visible"],
+  [
+    "opacity-0",
+    (utility) => utility.startsWith("opacity-") && utility !== "opacity-0",
+  ],
+]);
+
+/** Return the state that a variant reads: `hover` for `group-hover/row`. */
+function stateOf(variant: string): string {
+  const [name = ""] = variant.split("/");
+  const owner = owners.find((item) => name.startsWith(item)) ?? "";
+  return name.slice(owner.length);
 }
 
-/** Check only single variants with a known effect. The rendered page still
- * needs a keyboard and touch test, including the target of group focus. */
-function missingAccess(classes: string[], hidden: string): boolean {
-  let onHover = false;
-  let onFocus = false;
-  let onTouch = false;
-  for (const token of classes) {
-    const [variant, utility, more] = token.split(":");
-    if (
-      !variant || !utility || more !== undefined || !reveals(hidden, utility)
-    ) continue;
-    const [name] = variant.split("/");
-    if (!name) continue;
-    const event = name.replace(/^(?:group|peer|in)-/, "");
-    if (event === "hover") onHover = true;
-    if (focus.has(event)) onFocus = true;
-    if (touch.has(event)) onTouch = true;
-  }
-  return onHover && !(onFocus && onTouch);
+/** Whether only a mouse shows the element. It reads classes with one variant, because
+ * their effect is certain. */
+function needsMouse(
+  classes: readonly string[],
+  isShown: (utility: string) => boolean,
+): boolean {
+  const states = classes.flatMap((item) => {
+    const [variant = "", utility, more] = item.split(":");
+    if (!utility || more !== undefined || !isShown(utility)) return [];
+    return [stateOf(variant)];
+  });
+  if (!states.includes("hover")) return false;
+  return !states.some((state) => focus.has(state)) ||
+    !states.some((state) => touch.has(state));
 }
 
-/** Flag JSX controls hidden until hover when the same class list has no
- * equivalent for focus or a coarse pointer. Leave dynamic classes to review. */
+/** Return the fixed text of a template. Deno has the text of a part only in the source,
+ * with the signs around it. */
+function fixedText(context: Context, { quasis }: ESTree.TemplateLiteral) {
+  const parts = quasis.map((part) => {
+    const text = context.sourceCode.getText(part);
+    const isOpen = text.startsWith("`") || text.startsWith("}");
+    const own = isOpen ? text.slice(1) : text;
+    if (own.endsWith("${")) return own.slice(0, -2);
+    return own.endsWith("`") ? own.slice(0, -1) : own;
+  });
+  // `hidden${suffix}` is another class. The sign keeps the two together.
+  return parts.join("_");
+}
+
+function classesOf(context: Context, value: Node | null): string[] {
+  const own = value?.type === "JSXExpressionContainer"
+    ? value.expression
+    : value;
+  const text = own?.type === "TemplateLiteral"
+    ? fixedText(context, own)
+    : stringOf(own) ?? "";
+  return text.replaceAll("\n", " ").replaceAll("\t", " ").split(" ");
+}
+
+/** Whether nobody can use the element: `aria-hidden` marks a decoration. */
+function isDecoration(attribute: Node): boolean {
+  const element = outer(attribute);
+  if (element?.type !== "JSXOpeningElement") return false;
+  return element.attributes.some((item) =>
+    item.type === "JSXAttribute" && item.name.name === "aria-hidden" &&
+    stringOf(item.value) !== "false"
+  );
+}
+
+/** Show a control to a keyboard and to a finger too. `opacity-0 group-hover:opacity-100`
+ * needs a mouse. The rule cannot see whether the element is a control, so it only warns,
+ * and it leaves out the classes that a function makes. */
 export const hoverOnly: Rule = {
-  meta: { type: "problem" },
-  create(context) {
-    return {
-      JSXAttribute(node) {
-        if (
-          node.name.type !== "JSXIdentifier" ||
-          (node.name.name !== "className" && node.name.name !== "class")
-        ) return;
-        const value = node.value?.type === "JSXExpressionContainer"
-          ? node.value.expression
-          : node.value;
-        // Deno omits TemplateElement.value. Read only the literal parts and
-        // keep a marker inside words that an expression finishes at runtime.
-        const text = value?.type === "TemplateLiteral"
-          ? value.quasis.map((item) =>
-            context.sourceCode.getText(item).replace(/^(`|})|(?:`|\${)$/g, "")
-          ).join("_")
-          : stringOf(value);
-        if (!text) return;
-        const classes = text.split(/\s+/);
-        for (const hidden of ["opacity-0", "invisible", "hidden"]) {
-          if (!classes.includes(hidden) || !missingAccess(classes, hidden)) {
-            continue;
-          }
-          return report(context, {
-            at: node,
-            message:
-              "Show this control for keyboard and touch users too. Check focus-within on the parent and pointer-coarse styles.",
-          });
-        }
-      },
-    };
-  },
+  meta: { type: "suggestion" },
+  create: (context) => ({
+    JSXAttribute(node) {
+      const { name } = node;
+      if (name.type !== "JSXIdentifier") return;
+      if (name.name !== "className" && name.name !== "class") return;
+      const classes = classesOf(context, node.value);
+      const isHidden = [...reveals].some(([hidden, isShown]) =>
+        classes.includes(hidden) && needsMouse(classes, isShown)
+      );
+      if (!isHidden || isDecoration(node)) return;
+      report(context, {
+        at: node,
+        message:
+          "Only a mouse shows this. Show it on `focus-within` and on `pointer-coarse` too, when a person can use it.",
+      });
+    },
+  }),
 };

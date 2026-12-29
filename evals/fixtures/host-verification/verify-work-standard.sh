@@ -101,12 +101,17 @@ for engine in deno oxlint; do
   cases "$PWD/cases"
   # Each run ends with an error, because the cases are wrong on purpose.
   "${command[@]}" cases > found.json 2> lint.log || true
-  cases "$PWD/cases" found < found.json
+  cases "$PWD/cases" plain < found.json
   "${command[@]/--json/--fix}" cases > /dev/null 2>&1 || true
   if [[ "$engine" == oxlint ]]; then "$oxlint_bin" --fix cases > /dev/null 2>&1 || true; fi
   "${command[@]}" cases > repaired.json 2> lint.log || true
   cases "$PWD/cases" repaired < repaired.json
 done
+# Oxlint has suggestions too: repairs that change what the program does.
+# The rules that Oxlint turns on by itself stay out. One of them deletes unused code.
+"$oxlint_bin" --allow correctness --fix --fix-suggestions cases > /dev/null 2>&1 || true
+"$oxlint_bin" --format json cases > suggested.json 2> lint.log || true
+cases "$PWD/cases" suggested < suggested.json
 
 # The checker for manifests and tasks takes its parsers from the package.json beside it.
 printf '%s\n' '{ "name": "demo", "type": "module" }' > package.json
@@ -120,6 +125,19 @@ printf '%s\n' '---' 'import Row from "./Row.tsx";' '---' '{rows.map((row) => <Ro
 structure > structure.log
 grep -q '^list.astro:4: warning: island-list: ' structure.log
 rm list.astro
+
+# Two lines in mise.toml turn everything on, and one command runs it.
+printf '%s\n' '[tasks."lint:agents"]' 'run = "bash .agents/work-standard/lint/agents.sh"' >> mise.toml
+mkdir list
+printf '%s\n' '/** Show the staged rows. */' 'export const List = ({ rows }: { rows: string[] }) => <p>{rows.length && rows[0]}</p>;' > list/list.tsx
+if PATH="$(dirname "$oxlint_bin"):$PATH" mise run lint:agents list > lint.log 2>&1; then
+  echo "The shared task missed a mistake" >&2
+  exit 1
+fi
+grep -q 'rendered-zero' lint.log
+PATH="$(dirname "$oxlint_bin"):$PATH" mise run lint:agents --suggest list
+grep -q 'rows.length > 0' list/list.tsx
+rm -r list
 mkdir -p .github/actions/setup
 echo 'name: setup' > .github/actions/setup/action.yml
 if structure > structure.log; then
