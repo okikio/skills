@@ -126,6 +126,9 @@ rows: 1000                    44.99 µs/iter  44.51 µs  ▇█▂
 
 ## Numbers that are wrong without a warning
 
+The lint rule [`bench-setup`](lint.md#data-and-resources) finds test data that the measured
+function makes itself.
+
 | Mistake | What happens |
 | --- | --- |
 | The function returns a query builder or another thenable, not a `Promise` | Mitata does not wait. A page of a database reads as 160 ns. Use an `async` function |

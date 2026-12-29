@@ -6,7 +6,7 @@ Skills: `plan-changes`.
 
 Use the [generic profile](generic.md) for the shared method. Apply the [Kaiju
 profile](kaiju.md) to Kaiju work and use the personal utility route for other
-projects, as defined by [project utility selection](https://github.com/okikio/skills/blob/65110bfb62f2747114c2cc096d8162c14ecd6c0e/standard/skills/use-utils/references/projects.md).
+projects, as defined by [project utility selection](https://github.com/okikio/skills/blob/cb7ba2924d69cc349e579db7744aef29a1325179/standard/skills/use-utils/references/projects.md).
 This chooses where to research reuse; it does not authorize a dependency install,
 replace a working capability or change a project's public package scope.
 

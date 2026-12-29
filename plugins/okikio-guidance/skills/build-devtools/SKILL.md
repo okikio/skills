@@ -41,10 +41,10 @@ it has.
 
 ## Enable the collection’s lint rules
 
-For a project using the complete standard, point the linters at the locked
-rules under `tools/lints/`. The consumer owns which files it checks and when
-the checks run. See [adoption](references/shared/handbook/adoption.md) for the installation
-and an example that proves the plugin loaded.
+The rules come with the complete standard and serve agents. Give agents a lint task of
+their own that reads `.agents/work-standard/lint`, and leave it out of the lint that people
+and CI run. The consumer owns which files it checks. See
+[Lint rules](references/shared/references/tools/lint.md#turn-it-on) for the task and its config.
 
 ## Evidence preflight
 

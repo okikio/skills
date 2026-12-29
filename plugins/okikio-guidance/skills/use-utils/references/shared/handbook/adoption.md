@@ -10,9 +10,10 @@ apply. The shared source is personal engineering guidance; the
 
 Use one Mise declaration for `standard/` and sync the locked collection.
 Keep the consumer's startup instructions and checks in its own repository.
-Point them at the installed startup contract and router. Link the installed
-lint directory at `tools/lints/` and verify both engines using an undocumented
-export. The source checkout's README gives the declaration and paths.
+Point them at the installed startup contract and router. Give agents a
+[lint task of their own](../references/tools/lint.md#turn-it-on), and prove with an
+undocumented export that it reports. The source checkout's README gives the
+declaration and paths.
 
 ## Move a project from the managed installation
 
@@ -66,8 +67,8 @@ evaluation fixtures. From its root, `mise install` prepares both runtimes.
 Run `mise run check` for the source checks. CI uses the same frozen Deno task
 graph and reuses downloaded dependencies. A fresh cache needs registry access.
 
-Run `mise run distribution` in the source checkout to exercise both installers
-and the packed lint dependency. Never import a remote task folder to use the catalog.
+Run `mise run distribution` in the source checkout to exercise both installers,
+and `mise run standard:install-test` for the lint rules. Never import a remote task folder to use the catalog.
 
 ## Turn a recurring failure into a project check
 

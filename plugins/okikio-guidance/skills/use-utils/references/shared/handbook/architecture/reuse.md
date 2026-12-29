@@ -12,7 +12,7 @@ For each candidate, establish:
 - Supported hosts, dependency cost and data or security constraints.
 - The consumer test that can confirm the material claim.
 
-Use [use-utils](../../../../SKILL.md) when the project selects the corresponding public utility packages. Use [use-okikio](https://github.com/okikio/skills/blob/65110bfb62f2747114c2cc096d8162c14ecd6c0e/standard/skills/use-okikio/SKILL.md) for its distinct library ecosystem. A similar package name does not prove identical exports or publication status.
+Use [use-utils](../../../../SKILL.md) when the project selects the corresponding public utility packages. Use [use-okikio](https://github.com/okikio/skills/blob/cb7ba2924d69cc349e579db7744aef29a1325179/standard/skills/use-okikio/SKILL.md) for its distinct library ecosystem. A similar package name does not prove identical exports or publication status.
 
 Keep a native command when its authentication, plugin, state or saved-plan semantics are the supported interface. An SDK is useful when it owns the required protocol correctly. If generation is necessary, identify the specification revision, generator, published artifact owner and real consumer test. Do not fabricate generated files or locks to bypass an unavailable build environment.
 

@@ -41,8 +41,7 @@ its own only when it publishes to JSR or needs other compiler options.
     "default": { "read": true, "env": true },
     "database": { "read": true, "env": true, "net": ["127.0.0.1", "localhost"] }
   },
-  "fmt": { "useTabs": true, "singleQuote": true, "lineWidth": 120 },
-  "lint": { "plugins": ["./node_modules/@okikio/engineering-lint/plugin.js"] }
+  "fmt": { "useTabs": true, "singleQuote": true, "lineWidth": 120 }
 }
 ```
 

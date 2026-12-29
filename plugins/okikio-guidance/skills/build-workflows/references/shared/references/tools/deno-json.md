@@ -1,7 +1,7 @@
 # deno.jsonc: what Deno reads, and what it must not own
 
 Read this before you add or change `deno.json` or `deno.jsonc`. The
-[deno-software skill](https://github.com/okikio/skills/blob/65110bfb62f2747114c2cc096d8162c14ecd6c0e/standard/skills/deno-software/SKILL.md) covers the runtime itself.
+[deno-software skill](https://github.com/okikio/skills/blob/cb7ba2924d69cc349e579db7744aef29a1325179/standard/skills/deno-software/SKILL.md) covers the runtime itself.
 
 `deno.jsonc` configures Deno's own tools: the type check, the formatter, the linter,
 the test runner and the permissions. In a repository that also has `package.json`,
@@ -41,8 +41,7 @@ its own only when it publishes to JSR or needs other compiler options.
     "default": { "read": true, "env": true },
     "database": { "read": true, "env": true, "net": ["127.0.0.1", "localhost"] }
   },
-  "fmt": { "useTabs": true, "singleQuote": true, "lineWidth": 120 },
-  "lint": { "plugins": ["./node_modules/@okikio/engineering-lint/plugin.js"] }
+  "fmt": { "useTabs": true, "singleQuote": true, "lineWidth": 120 }
 }
 ```
 

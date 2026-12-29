@@ -67,7 +67,8 @@ Import stores from `solid-js/store`. Use the supported path setter or `produce`
 when a draft update fits. A bare Solid 2 draft callback is not a replacement
 for the Solid 1 store setter contract. Use `splitProps` to preserve reactive
 passthrough props and `mergeProps` for reactive defaults. Object spread or
-destructuring can capture a value too early.
+destructuring can capture a value too early. The [Solid lint rules](../shared/references/tools/lint.md#solid)
+find and repair the common cases.
 
 For **Solid 1**, this partial component setup preserves a reactive filter:
 

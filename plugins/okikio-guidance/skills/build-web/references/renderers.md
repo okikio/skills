@@ -9,6 +9,8 @@ version, and run the relevant checks before adoption.
 
 Use this reference when a route mixes Astro, Solid, React, plain scripts, custom elements, server islands, or client-side navigation. The goal is one DOM owner per subtree and deterministic server/client output.
 
+The [island checks](shared/references/tools/lint.md#project-files) read the templates of Astro.
+
 ## Contents
 
 - Renderer evidence
