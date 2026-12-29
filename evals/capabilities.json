@@ -16014,7 +16014,8 @@
         "write-lint-valid-seen-20261228",
         "write-lint-transfer-20261228",
         "framework-lints-train-20261228",
-        "framework-lints-transfer-20261228"
+        "framework-lints-transfer-20261228",
+        "lint-repairs-train-20261229"
       ],
       "decisionQuestions": [
         "Does the tree prove this, does a public rule exist, and is there one repair that keeps what the program does?"
@@ -16024,7 +16025,8 @@
         "A repair drops a comment, uses a name that is taken, or changes the program in code without semicolons.",
         "A plugin for node_modules ships TypeScript, or a rule uses scopes and is called portable.",
         "A rule for one library reports a function of the project with the same name.",
-        "A rule lists what is right, and reports syntax that is newer than the rule."
+        "A rule lists what is right, and reports syntax that is newer than the rule.",
+        "A repair that changes what the program does runs with --fix."
       ],
       "exclusions": [
         "Do not write a rule for what the type checker or a public rule already finds, and do not write one in Rust for a single project."
