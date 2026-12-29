@@ -482,7 +482,10 @@
       "evalIds": [
         "integration-build-apis-service-modules-train",
         "integration-build-apis-service-modules-valid-seen",
-        "integration-build-apis-service-modules-adversarial"
+        "integration-build-apis-service-modules-adversarial",
+        "findable-endpoints-train",
+        "findable-endpoints-valid-seen",
+        "findable-endpoints-adversarial"
       ],
       "decisionQuestions": [
         "Which existing operation, utility, and record-authority path can the new endpoint reuse?"
