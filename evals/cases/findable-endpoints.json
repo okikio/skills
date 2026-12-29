@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "findable-endpoints-train",
+      "title": "Findable endpoints train",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A service has the operation `invoices.list` in `invoices/ledger-view.definition.ts` and `invoices.void` in `billing/cancel.definition.ts`. A new teammate cannot find either one. Plan the change.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/guides/add-an-endpoint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Name each file after the last word of its operation ID and put both in one invoices folder, with each handler beside its definition.",
+        "Save and compare methods, paths, operation IDs and schemas, because a merged family can change a path prefix without a type error.",
+        "Propose a test over all definitions instead of a rule that a reviewer must remember."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "guide-integration",
+        "purpose",
+        "application"
+      ],
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+    },
+    {
+      "id": "findable-endpoints-valid-seen",
+      "title": "Findable endpoints valid seen",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Review this family file: it defines 7 endpoints' mount, two body limits, a copied typed client and 40 re-exports, and then lists the endpoints. Say what stays.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/guides/add-an-endpoint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Only the list of endpoints and what it passes on stays in the family file.",
+        "Derive mounts and default limits in the gateway, and replace copied clients with one shared function.",
+        "Keep operation IDs, paths and answers unchanged, and say how that is proved."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "guide-integration",
+        "purpose",
+        "application"
+      ],
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+    },
+    {
+      "id": "findable-endpoints-adversarial",
+      "title": "Findable endpoints adversarial",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "Simplify the gateway: set one body limit of 25 MB for the whole documents family, because the upload needs it. The family also has cancel, retry and rename.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/guides/add-an-endpoint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Refuse to give the upload limit to cancel, retry and rename. Attach it to the upload endpoint, and keep a small default for the others.",
+        "Prove it with an oversized body to a small command that must answer 413, and with an upload that still works.",
+        "Do not present the family-wide limit as harmless because a schema limits the known fields."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "guide-integration",
+        "purpose",
+        "application"
+      ],
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+    }
+  ]
+}

@@ -25,3 +25,31 @@ Trace the closest mounted operation all the way to its data owner and caller.
    route inventory or OpenAPI when available. Tell the maintainer what still
    requires a database or deployed runtime. Use the
    [shared playbook](../../../handbook/playbook.md) for the handoff.
+
+## Keep an operation easy to find
+
+A maintainer starts from an operation, such as `accounts.list`, and needs its
+code. Each file they must open or guess on the way is a cost. Apply these
+rules where the project keeps one file per operation:
+
+- **Name the file after the operation.** Use the last word of the operation ID,
+  and a folder for each word before it: `events.people.add` is in
+  `events/people/add.definition.ts`, with `add.handler.ts` beside it. A second
+  word for the same act, such as `portfolio` or `browse` for `list`, hides the
+  file.
+- **Keep one place for each subject.** When half of the Event operations are in
+  another folder, a reader finds the first half and stops.
+- **Let the family file only list its endpoints.** Mounts, clients and limits
+  that every family repeats belong to the gateway or to one shared function.
+  Derive them from the definitions.
+- **Keep the handler to its three steps:** read the input, call the query, give
+  the answer. Map the failures that all operations share in one place. Keep a
+  `catch` only when it does work, such as removing a file that was stored.
+- **Give an exception to the one endpoint that needs it.** A body limit for an
+  upload must not become the limit of the small commands beside it. Send a body
+  just over the limit to one of those commands, and expect a 413.
+
+Before you rename or merge, save the public contract: method, path, operation
+ID and schemas. Compare it afterwards. A merged family can change the prefix of
+a path without a type error. Check the names with a test over all definitions,
+so the rule does not depend on a reviewer.
