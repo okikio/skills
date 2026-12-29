@@ -33,7 +33,7 @@ context when the relevant contract is understood.
 These are personal engineering standards, usable in many projects. Kaiju is an
 explicit project profile. It selects `Kaiju-Ind/Utils`; other projects use the
 personal `okikio/utils` route. Verify exact exports and existing consumer choices
-through the [utility selector](https://github.com/okikio/skills/blob/cb7ba2924d69cc349e579db7744aef29a1325179/standard/skills/use-utils/references/projects.md).
+through the [utility selector](https://github.com/okikio/skills/blob/24235dbf6a972e5bdc85972a39556506c06ac07f/standard/skills/use-utils/references/projects.md).
 
 Use the existing project structure and maintained libraries. Select domain or
 runtime companions only for decisions in scope. Rust work must function on its
