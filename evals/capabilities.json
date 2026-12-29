@@ -3037,7 +3037,10 @@
         "system-api-failure-ambiguous-commit-heldout",
         "integration-build-apis-failures-train",
         "integration-build-apis-failures-valid-seen",
-        "integration-build-apis-failures-adversarial"
+        "integration-build-apis-failures-adversarial",
+        "designed-tolerance-train",
+        "designed-tolerance-valid-seen",
+        "designed-tolerance-adversarial"
       ],
       "decisionQuestions": [
         "When API failure diagnosis, recovery, and reachability applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
