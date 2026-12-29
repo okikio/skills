@@ -21,7 +21,7 @@ Use:
 Preserve a repository's established runner when it deliberately uses another
 one. For frontend tests owned by Vitest, use the installed version's Browser
 Mode when the contract needs a real browser. Read the focused
-[Vitest reference](https://github.com/okikio/skills/blob/24235dbf6a972e5bdc85972a39556506c06ac07f/standard/skills/test-code/references/vitest.md) for version 5
+[Vitest reference](https://github.com/okikio/skills/blob/5cc244e904052d68ae8c620b637e2faa41ae7b68/standard/skills/test-code/references/vitest.md) for version 5
 configuration, provider ownership, assertions and benchmark migration. Do not
 add another runner or duplicate test implementations merely to satisfy a
 general preference or a second runtime.

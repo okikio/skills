@@ -108,7 +108,7 @@ Rules:
 - behavior interfaces use the concrete noun without `Type`, for example `Writer`, `Task<Result>`, or `FileHandle`;
 - public or reusable Zod object fields carry TSDoc at the schema declaration when their meaning, unit, default, allowed values, ownership, or effect is not obvious;
 - do not create a mirror interface only to hold field documentation; the schema remains the data-shape and field-documentation source;
-- strict project-owned object schemas are the default unless unknown fields are an explicit compatibility feature.
+- strict object schemas are the default for a value that lives inside one version of the program. An answer, a saved record, a job or a message can come from another version, so its schema ignores unknown fields.
 
 Document an authoring field where the field is declared:
 

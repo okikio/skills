@@ -305,7 +305,7 @@ visible and actionable when its animation is skipped.
 ```
 
 Do not depend on an animation-end event for required cleanup or focus. Read
-[motion lifetimes](https://github.com/okikio/skills/blob/24235dbf6a972e5bdc85972a39556506c06ac07f/standard/skills/build-web/references/motion.md) when the interaction retains
+[motion lifetimes](https://github.com/okikio/skills/blob/5cc244e904052d68ae8c620b637e2faa41ae7b68/standard/skills/build-web/references/motion.md) when the interaction retains
 exiting content or responds to preference changes.
 
 ## Understandable
@@ -489,6 +489,7 @@ Apply [shared quality standards](references/shared/guides/software-quality.md). 
 
 Links to other skills identify optional collaborators. Use a companion only when it is installed and relevant; otherwise perform the required checks with the available capabilities. Shared documents required by this skill are included in this bundle. Companion skills are not installed implicitly.
 
+- `build-apis`
 - `build-web`
 - `deno-software`
 - `plan-changes`

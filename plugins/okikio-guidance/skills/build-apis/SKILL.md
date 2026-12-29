@@ -187,7 +187,7 @@ Test or inspect:
   backpressure, cancellation, authorization, and durable source decisions.
 - [deployment.md](references/deployment.md): configuration/resource ownership,
   health, readiness, independent deployment, draining, and contract tests.
-- [failures.md](references/failures.md): failure signatures, evidence ladder,
+- [failures.md](references/failures.md): failure signatures, tolerance between versions, evidence ladder,
   fault injection, and recovery.
 
 ## Completion gate

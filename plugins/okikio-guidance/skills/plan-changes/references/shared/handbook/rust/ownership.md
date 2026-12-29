@@ -10,4 +10,4 @@ For concurrency, trace ownership, bounded queues, admission, cancellation and ta
 
 Keep safe fallback behavior when selecting SIMD or GPU execution. Test feature detection and artifact selection on the required host. Preserve equivalent outputs and explicit numerical tolerance where the product permits a difference.
 
-Use the [Rust skill's routed references](https://github.com/okikio/skills/blob/24235dbf6a972e5bdc85972a39556506c06ac07f/standard/skills/rust-software/SKILL.md) for the exact technique and current API. Keep comments and rustdoc consistent with the implemented ownership and supported hosts.
+Use the [Rust skill's routed references](https://github.com/okikio/skills/blob/5cc244e904052d68ae8c620b637e2faa41ae7b68/standard/skills/rust-software/SKILL.md) for the exact technique and current API. Keep comments and rustdoc consistent with the implemented ownership and supported hosts.

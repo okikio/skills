@@ -213,7 +213,7 @@ For TypeScript projects:
 - Put useful TSDoc on public or reusable schema fields when the schema is the authoring source and the field's meaning, unit, default, allowed-value effect, or example is not obvious. Do not create a mirror interface only to hold field comments.
 - For repository-owned defaults or fixtures, `satisfies z.input<typeof Schema>` can provide a useful compile-time drift check. Public authoring helpers such as `defineConfig(...)` should provide schema-derived contextual typing so normal callers do not have to write `satisfies` themselves.
 - Prefer direct schema and type exports. Use namespace imports for coherent runtime operation families when they make call sites shorter and clearer.
-- Use strict object schemas for project-owned records unless an explicit compatibility contract allows unknown fields.
+- Use strict object schemas where one process writes and reads a value in the same run, such as options and configuration. A value that another version can write or read is different: an answer, a saved record, a job, a message. There, ignore an unknown field, and follow [Design the tolerance in](https://github.com/okikio/skills/blob/5cc244e904052d68ae8c620b637e2faa41ae7b68/standard/skills/build-apis/references/failures.md#design-the-tolerance-in).
 
 Use Standard Schema when a reusable package needs to accept validators from several schema libraries. Do not depend on Zod-specific introspection in a generic validator integration merely because first-party schemas use Zod.
 

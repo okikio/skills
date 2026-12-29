@@ -1,3 +1,3 @@
 # Okikio guidance installation
 
-Generated from [24235dbf6a972e5bdc85972a39556506c06ac07f](https://github.com/okikio/skills/tree/24235dbf6a972e5bdc85972a39556506c06ac07f). Do not edit generated skills. See the [source installation instructions](https://github.com/okikio/skills/blob/24235dbf6a972e5bdc85972a39556506c06ac07f/README.md#install-the-complete-collection).
+Generated from [5cc244e904052d68ae8c620b637e2faa41ae7b68](https://github.com/okikio/skills/tree/5cc244e904052d68ae8c620b637e2faa41ae7b68). Do not edit generated skills. See the [source installation instructions](https://github.com/okikio/skills/blob/5cc244e904052d68ae8c620b637e2faa41ae7b68/README.md#install-the-complete-collection).
