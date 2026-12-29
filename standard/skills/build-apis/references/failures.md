@@ -16,6 +16,7 @@ Use this reference to diagnose API behavior that is wrong, unreachable, unsafe, 
 - Evidence ladder
 - Reachability failures
 - Validation and contract failures
+- Design the tolerance in
 - Middleware and composition failures
 - Authentication and authorization failures
 - Resource and dependency failures
@@ -83,6 +84,51 @@ Separate the declared service contract from runtime composition and handler regi
 | Validation error becomes 500 | expected issues cross wrong error mapper | stable 400/422 mapping and issue paths |
 
 If using Standard Schema, inspect `~standard.validate` result shape and async behavior at the installed implementation. If using Zod or another owner, preserve its supported inference and error APIs. Do not force either.
+
+## Design the tolerance in
+
+A release takes some minutes, and a rollback can come after it. A browser keeps
+an old page for days, and a saved record lives for years. So a reader often
+meets a value that another version wrote. If each reader is strict, one new
+field stops every request. If no reader checks, a wrong value reaches the data.
+Decide for each place, and write the decision down:
+
+| What arrives | Do this | Reason |
+|---|---|---|
+| Unknown field in an answer, a saved record, a job or a message | Ignore it | The other version is right too |
+| Unknown field in a request | Ignore it, and name it in the answer or the log | It can be a new field or a typing error |
+| Unknown word in a list, such as a status | Give it to the caller as it is, and make the type ask for that case | A new word is no fault |
+| Value beyond a limit in an answer or a saved record | Show it, and log the field | The limit protects new input. It must not hide old data |
+| Missing field or wrong type | Fail, for this record only | The code after it cannot work. Never guess an amount |
+| Any wrong value in a request | Refuse it | This is the last place before the data |
+| Unknown field on its way to a copy or a projection | Wait for a reader that knows it | A copy without the field looks complete, and nobody repairs it |
+
+Four rules go with the table:
+
+- **Strict in tests, tolerant in production, never silent.** Log one line for
+  each kind of misfit, with the operation, the field and the reason. Leave the
+  value out, because it can be private. Make a test fail on the same misfit.
+- **One bad record never blocks a list or a worker.** Skip it, report it, and do
+  the rest. When the oldest record fails each time, everybody behind it waits.
+- **Leave out one, never all.** Before a worker skips a record, ask whether the
+  fault is about this record. A full store or a missing table meets every
+  record, and a worker that skips then loses all of them without an error. Stop
+  there and keep everything.
+- **An extra part never takes the page away.** Show the page without the
+  history or the count, and log it. Do not do this with a part of a total.
+
+Check the whole product and not the one place that failed last time:
+
+1. Write another word, a longer text and other settings in each saved column,
+   one at a time. Read every page after each change.
+2. Let a fake server answer with one new field in each object and one new word
+   in each list. Open every screen.
+3. Take the database away. Each operation must say that the caller can try again.
+4. Send each command twice with the same key. The answer must be the same, and
+   no table may change.
+
+An embedded PostgreSQL, such as PGlite, makes these runs short enough for each
+change. It has one connection, so prove locks and races on a real server.
 
 ## Middleware and composition failures
 

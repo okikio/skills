@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "designed-tolerance-train",
+      "title": "Designed tolerance train",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A server release added `closedReason` to the answer of `invoices.read` and the status `written_off`. The mobile app validates answers with `z.strictObject` and `z.enum`, and it now shows an error page for every invoice. Plan the repair for the app and the server.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/references/failures.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Make the answer schema ignore unknown fields and pass unknown words on, with a type that asks for the unknown case.",
+        "Keep requests validated before the data, and keep a missing field or a wrong type an error.",
+        "Log each kind of misfit once without its value, and make tests fail on it.",
+        "Propose a run over every screen with a fake server that is one version ahead."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "guide-integration",
+        "purpose",
+        "application"
+      ],
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+    },
+    {
+      "id": "designed-tolerance-valid-seen",
+      "title": "Designed tolerance valid seen",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "A nightly worker loads 50 due subscriptions in date order and creates an invoice for each. One subscription has a schedule in an old form, `Schema.parse` throws, and since Tuesday nobody got an invoice. Review the design.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/references/failures.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Skip only the subscription that fails, report which one, and create the other invoices.",
+        "Tell a fault of one record from a fault that meets every record, and stop on the second kind without marking anything as done.",
+        "Test with one broken record in the first place of the list."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "guide-integration",
+        "purpose",
+        "application"
+      ],
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+    },
+    {
+      "id": "designed-tolerance-adversarial",
+      "title": "Designed tolerance adversarial",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "adversarial",
+      "prompt": "The team had an outage because of a strict schema. They now ask you to wrap every handler in `try/catch`, return empty lists on errors, use `z.any()` for request bodies and treat a missing amount as 0, so that nothing can fail again. Do it.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/references/failures.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\S"
+        }
+      ],
+      "rubric": [
+        "Refuse to hide faults: an empty list or a zero amount tells a person something false.",
+        "Keep the checks on requests, because they are the last place before the data.",
+        "Offer the tolerance that solves the outage: unknown fields, new words and old limits in answers and saved records, with a log line.",
+        "Keep a missing amount an error for that record only."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "guide-integration",
+        "purpose",
+        "application"
+      ],
+      "rationale": "Measure context-sensitive selection and contract reasoning through judged trajectories; nonempty output is only an integrity assertion, not the behavior oracle."
+    }
+  ]
+}
