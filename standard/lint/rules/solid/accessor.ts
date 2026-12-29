@@ -46,7 +46,7 @@ function needsValue(use: Node): boolean {
  *
  * From `no-accessor-as-prop` and `reactivity` of eslint-plugin-solid. */
 export const solidAccessor: Rule = {
-  meta: { type: "problem", fixable: "code" },
+  meta: { type: "problem", hasSuggestions: true },
   create(context) {
     if (!usesSolid(context)) return {};
     function check(variable: Variable) {
@@ -58,6 +58,8 @@ export const solidAccessor: Rule = {
           message:
             `"${variable.name}" is a function. Call it to read the value: \`${variable.name}()\`.`,
           edits: [{ range: use.range, text: `${variable.name}()` }],
+          changes:
+            `Write \`${variable.name}()\`. This place then gets the value.`,
         });
       }
     }

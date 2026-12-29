@@ -10,7 +10,7 @@ const sources = new Set(["npm:", "jsr:", "http:", "https:"]);
 /** Keep versions in the manifest. `npm:zod@4` in one file and `zod` in another can
  * load two copies of one library. */
 export const bareImport: Rule = {
-  meta: { type: "suggestion", fixable: "code" },
+  meta: { type: "suggestion", hasSuggestions: true },
   create(context) {
     // A script with a shebang is a program of its own, so it names its versions.
     if (context.sourceCode.text.startsWith("#!")) return {};
@@ -26,6 +26,9 @@ export const bareImport: Rule = {
         edits: known?.has(name)
           ? [{ range: source.range, text: quoted(source, name + path) }]
           : undefined,
+        changes: `Write \`${
+          name + path
+        }\`. The version then comes from the manifest.`,
       });
     });
   },

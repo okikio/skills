@@ -1,8 +1,9 @@
+import { importOf } from "../../engine/calls.ts";
 import { isBenchmark } from "../../engine/files.ts";
 import { specifierOf } from "../../engine/imports.ts";
 import { report } from "../../engine/report.ts";
 import type { Node, Rule } from "../../engine/rule.ts";
-import { outer, pathOf, propertyOf } from "../../engine/tree.ts";
+import { outer, propertyOf } from "../../engine/tree.ts";
 
 const registrations = new Set([
   "bench",
@@ -44,43 +45,25 @@ function isVariable(node: Node): boolean {
   return false;
 }
 
-/** Keep the list of measurements stable between runs. Inspect only Mitata
- * registrations, including import aliases and namespace calls. */
+const isMitata = (module: string): boolean => {
+  const { name, path } = specifierOf(module);
+  return name === "mitata" && !path;
+};
+
+/** Register the same measurements in every run. A loop or a question around `bench` makes
+ * another list each time, and then two runs cannot be compared. */
 export const plainBench: Rule = {
   meta: { type: "suggestion" },
   create(context) {
     if (!isBenchmark(context.filename)) return {};
-    const names = new Set<string>();
-    for (const item of context.sourceCode.ast.body) {
-      if (item.type !== "ImportDeclaration" || item.importKind === "type") {
-        continue;
-      }
-      const specifier = specifierOf(item.source.value);
-      if (specifier.name !== "mitata" || specifier.path) continue;
-      for (const entry of item.specifiers) {
-        if (entry.type === "ImportNamespaceSpecifier") {
-          for (const name of registrations) {
-            names.add(entry.local.name + "." + name);
-          }
-        }
-        if (
-          entry.type === "ImportSpecifier" && entry.importKind !== "type" &&
-          entry.imported.type === "Identifier" &&
-          registrations.has(entry.imported.name)
-        ) {
-          names.add(entry.local.name);
-        }
-      }
-    }
-    if (!names.size) return {};
     return {
       CallExpression(node) {
-        const name = pathOf(node.callee);
-        if (!name || !names.has(name) || !isVariable(node)) return;
+        const name = importOf(context, node.callee, isMitata)?.name;
+        if (!name || !registrations.has(name) || !isVariable(node)) return;
         report(context, {
           at: node.callee,
           message:
-            "Register the measurement once. Use Mitata .args() for sizes or choose a separate benchmark file.",
+            "Register this once. Use `.args()` for sizes, and another file for another kind of work.",
         });
       },
     };

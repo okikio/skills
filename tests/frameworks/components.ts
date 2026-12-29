@@ -195,7 +195,7 @@ export const parse = (options: Options) => options.a;
   return <div>{rows.length && <p>Rows</p>}</div>;
 }
 `,
-    fixed: `export function List({ rows }: { rows: string[] }) {
+    suggested: `export function List({ rows }: { rows: string[] }) {
   return <div>{rows.length > 0 && <p>Rows</p>}</div>;
 }
 `,
@@ -213,7 +213,7 @@ export const parse = (options: Options) => options.a;
   return <>{total && <p>Rows</p>}</>;
 }
 `,
-    fixed: `export function List({ rows }: { rows: Set<string> }) {
+    suggested: `export function List({ rows }: { rows: Set<string> }) {
   const total = rows.size;
   return <>{total > 0 && <p>Rows</p>}</>;
 }

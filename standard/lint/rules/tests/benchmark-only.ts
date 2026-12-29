@@ -26,7 +26,7 @@ const saysThrow = ({ properties }: ESTree.ObjectExpression): boolean =>
 /** Keep a benchmark to measuring. A check in it is a test that no test command
  * runs, and it changes the code that V8 measures. */
 export const benchmarkOnly: Rule = {
-  meta: { type: "problem", fixable: "code" },
+  meta: { type: "problem", hasSuggestions: true },
   create(context) {
     if (!isBenchmark(context.filename)) return {};
     let isMitata = false;
@@ -76,6 +76,8 @@ export const benchmarkOnly: Rule = {
           message:
             "Write run({ throw: true }). Without it, a benchmark that fails exits with 0.",
           edits: [{ range: [place, place], text }],
+          changes:
+            "Add `throw: true`. A benchmark that fails then stops the command.",
         });
       },
     };

@@ -166,6 +166,14 @@ export const layout: LintCase[] = [
       '<button className="opacity-0 group-hover:opacity-100 focus:opacity-100 touch:opacity-100" />;\n',
   },
   {
+    // Nobody can use a decoration, so only a mouse may show it.
+    rule: "hover-only",
+    path: "edge.tsx",
+    bad: '<a href="#row" class="invisible hover:visible" />;\n',
+    good:
+      '<span aria-hidden="true" class="opacity-0 group-hover/edge:opacity-100" />;\n',
+  },
+  {
     rule: "hover-only",
     path: "tools.tsx",
     bad: "<div class={`invisible group-hover:visible ${size}`} />;\n",

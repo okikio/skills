@@ -19,7 +19,9 @@ rules, and nothing installs them apart. The two then always have one revision.
 | --- | --- | --- |
 | `plugin.ts`, preset `oxlint.json` | TypeScript, TSX and Astro scripts, file names and folder names | Oxlint or Deno lint |
 | `structure/cli.ts` | `package.json`, `pnpm-workspace.yaml`, `deno.jsonc`, `mise.toml`, `.mise/tasks/`, workflows | Deno |
-| `strict.json` | The public Oxlint rules for likely bugs and for one way to write a thing. It fits people too | Oxlint |
+| `strict.json` | The public Oxlint rules for likely bugs (errors) and for one way to write a thing (warnings). It fits people too | Oxlint |
+| `all.json` | `oxlint.json`, `strict.json` and `pages.json` together | Oxlint |
+| `agents.sh` | The command that runs everything | Bash |
 | `react.json`, `pages.json` | The public Oxlint rules for React, and for accessible elements in any JSX | Oxlint |
 
 `pages.json` leaves out five rules on purpose, such as `control-has-associated-label` and
@@ -29,17 +31,40 @@ the control: `<Row render={<button />}>Groceries</Row>`. A browser test with
 
 ## Turn it on
 
-`mise install` and `mise skills sync` put the skills in `.agents/work-standard`. Both linters
-read `plugin.ts` there as it is, without a build. Give the agents a config of their own at
-the root:
+`mise install` and `mise skills sync` put the skills in `.agents/work-standard`. Then one task
+turns on everything: our rules, the public ones, and the checks of manifests, tasks,
+workflows and islands.
+
+```toml
+# mise.toml
+[tasks."lint:agents"]
+description = "The engineering style, for agents"
+run = "bash .agents/work-standard/lint/agents.sh"
+```
+
+| Command | What it does |
+| --- | --- |
+| `mise run lint:agents` | Reads the whole project. Mistakes stop it, and warnings do not |
+| `mise run lint:agents --errors` | Shows only the mistakes |
+| `mise run lint:agents --fix` | Repairs what keeps the behavior of the program |
+| `mise run lint:agents --suggest src/page.tsx` | Applies the suggestions too, in the files that you name. Read the diff |
+
+The task uses the Oxlint of the project. Without one, it takes the tested version through Mise.
+The rules of Oxlint that need types run when the project has `oxlint-tsgolint` or `tsrs`.
+
+`all.json` holds every rule except the ones for React, because Solid needs the opposite of
+some. Our own rules find out which framework a file uses, and the ones of Oxlint cannot. So a
+project with React, or with an exception, has a config at its root. The task then reads that:
 
 ```jsonc
 // oxlint.agents.jsonc
 {
-  // Add `react.json` and `pages.json` for a frontend with React.
-  "extends": ["./.agents/work-standard/lint/oxlint.json"],
+  "extends": [
+    "./.agents/work-standard/lint/all.json",
+    "./.agents/work-standard/lint/react.json"
+  ],
   "categories": { "correctness": "off" },
-  "ignorePatterns": [".agents/**"],
+  "ignorePatterns": ["**/*.generated.ts"],
   "rules": {
     // Say why a rule is off.
     "okikio/std-expect": "off"
@@ -47,27 +72,7 @@ the root:
 }
 ```
 
-One Mise task runs both parts. It says what to do when the skills are absent:
-
-```sh
-#!/usr/bin/env bash
-#MISE description="The engineering style, for agents. Its rules come with the skills"
-#USAGE flag "--fix" help="Repair every finding that has one right answer"
-set -uo pipefail
-rules=.agents/work-standard/lint
-if [[ ! -e $rules/plugin.ts ]]; then
-  echo "The rules come with the skills. Run: mise install" >&2
-  exit 1
-fi
-failed=0
-deno run --no-lock --node-modules-dir=none --allow-env --allow-read --allow-ffi --allow-write=. "$rules/structure/cli.ts" ${usage_fix:+--fix} || failed=1
-oxlint --config oxlint.agents.jsonc ${usage_fix:+--fix} . || failed=1
-exit "$failed"
-```
-
-`--node-modules-dir=none` lets Deno take the parsers of the checker from its own cache. A
-project needs no `node_modules` for it, and the first run needs the npm registry. `--allow-ffi`
-is for the compiler of Astro, which is a native module. Without `.astro` files, leave it out.
+Give `ignorePatterns` in this file. Oxlint does not take them over from a preset.
 
 Name this task in `AGENTS.md`, as a step before the normal lint. In a project with Deno lint,
 add the plugin to a second Deno config in place of the Oxlint one. Deno turns on every rule of
@@ -75,7 +80,10 @@ a plugin, and `rules.exclude` leaves one out.
 
 ## Rules for code
 
-A rule with a repair says **fix**. The others need a decision from a person.
+A rule with a **fix** repairs the code with `--fix`, and the program does the same as before. A
+rule with a **suggestion** has a repair that changes what the program does, such as the 0 that
+no longer appears. `--fix` leaves it alone. Oxlint applies it with `--fix-suggestions`, and
+Deno lint prints it as a hint. The others need a decision from a person.
 
 ### Files and folders
 
@@ -85,7 +93,7 @@ A rule with a repair says **fix**. The others need a decision from a person.
 | `folder-name` | One capability in each folder, at most four levels in a package, no `utils/`, `classes/` or `__tests__/`, and no copy of the source tree under `tests/` |
 | `folder-prefix` | A folder `preview/` in place of `preview-page.ts`, `preview-size.ts` and `preview-theme.ts`. `oauth-*` and `use-*` may stay |
 | `handler-pair` | `pay.definition.ts` beside `pay.handler.ts`. The definition says what goes in and out, and the handler does the work |
-| `one-operation` | Keep one job or endpoint declaration in `*.definition.ts` and one handler in `*.handler.ts`. Split a second operation into its own pair. |
+| `one-operation` | One job or endpoint in a `*.definition.ts`, and one handler in a `*.handler.ts`. A second one gets files of its own |
 | `file-size` | At most 500 lines. From about 300 lines, look for a second responsibility |
 | `typescript` | TypeScript in place of a `.js` or `.mjs` file |
 
@@ -97,9 +105,9 @@ A rule with a repair says **fix**. The others need a decision from a person.
 | `package-import` | `@demo/db/rows` in place of a path into another package. **fix** when that file is exported |
 | `package-url` | No `new URL("../other/file", import.meta.url)` that leaves the package |
 | `file-extension` | The real file in a relative import, such as `./rows.ts`. **fix** |
-| `bare-import` | `zod` in place of `npm:zod@4`. The manifest or the catalog has the version. **fix** |
+| `bare-import` | `zod` in place of `npm:zod@4`. The manifest or the catalog has the version. **suggestion** |
 | `named-types` | `import type { Store }` in place of `storage.Store`. The same for a schema, also in `typeof rows.RowSchema`. A namespace is for operations: `storage.open()`. **fix** |
-| `namespace-export` | `export * as pool from "./pool.ts"` in place of an import and an export. **fix** |
+| `namespace-export` | `export * as pool from "./pool.ts"` in place of an import and an export. **fix**, or a **suggestion** when another import stands between |
 | `no-skill-import` | No import from an installed skill |
 
 ### Names
@@ -122,7 +130,6 @@ formatter, and they stop at 100.
 | `compact` | A short call, object, array or import on one line. **fix** |
 | `guard` | `if (signal.aborted) return;` without braces. **fix** |
 | `plain-ternary` | One simple question before the `?`, and no ternary inside another. Name a longer condition, or write `if` or `switch` |
-| `hover-only` | Give hover-revealed controls keyboard and touch alternatives. JSX checks cover literal utility classes for opacity, visibility and display. Verify focus and tapping in the rendered UI. |
 | `member-access` | No `public`, `#name` in place of `private`, and a declared field in place of `constructor(public name)`. **fix** for `public` |
 
 ### Behavior
@@ -135,11 +142,11 @@ formatter, and they stop at 100.
 | `raw-sql` | No SQL text without a reason. Write the query with its builder. Where the builder cannot, write `Only raw SQL can do this: …` above it. A file that declares tables is free |
 | `no-enum` | An object with `as const` |
 | `delay` | A wait that takes a signal |
-| `portable-test` | `node:test`, so Deno, Node and Bun run one file. No `test.only`. **fix** for `Deno.test` and `@std/testing/bdd` |
+| `portable-test` | `node:test`, so Deno, Node and Bun run one file. No `test.only`. **suggestion** for `Deno.test` and `@std/testing/bdd` |
 | `std-expect` | One assertion library: `@std/expect` |
 | `blind-equal` | No `toEqual` with a `Temporal` value, a `Response` or a `Blob`. It passes for different values |
 | `kept-result` | `do_not_optimize` around the result of a synchronous benchmark |
-| `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **fix** for `throw` |
+| `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **suggestion** for `throw` |
 
 ### Components and pages
 
@@ -154,7 +161,8 @@ advice. So there is nothing to configure.
 | `effect-parent` | No effect that copies state to the parent |
 | `effect-store` | `useSyncExternalStore` for a store of the browser or a library |
 | `boolean-props` | At most four switches such as `isCompact` in one component. Write one component for each real case. States such as `disabled` do not count |
-| `rendered-zero` | `rows.length > 0 && …` in JSX. Without `> 0`, the page shows a 0. **fix** |
+| `hover-only` | A control that also a keyboard and a finger can show, not only `group-hover:opacity-100`. It reads fixed classes, and it leaves out `aria-hidden` |
+| `rendered-zero` | `rows.length > 0 && …` in JSX. Without `> 0`, the page shows a 0. **suggestion** |
 | `late-event` | `currentTarget` and `preventDefault()` before the first `await` |
 | `modern-react` | `<Theme value>`, `use(Theme)` and `ref` as a prop, from React 19 on. **fix** for the first two |
 
@@ -162,14 +170,14 @@ advice. So there is nothing to configure.
 
 | Rule | What it asks |
 | --- | --- |
-| `solid-props` | `props.name` where it is used, and no `({ name })`. **fix** without a default or a rest |
-| `solid-return` | One `return`, with the choice in the JSX. **fix** for a choice in the `return` |
+| `solid-props` | `props.name` where it is used, and no `({ name })`. **suggestion** without a default or a rest |
+| `solid-return` | One `return`, with the choice in the JSX. **suggestion** for a choice in the `return` |
 | `solid-snapshot` | `const total = () => props.price * 2`, when the page shows it |
-| `solid-accessor` | `count()` where a value is needed. `count > 3` compares a function. **fix** |
+| `solid-accessor` | `count()` where a value is needed. `count > 3` compares a function. **suggestion** |
 | `solid-write` | Changes of a store through its setter, and none in a memo |
 | `solid-deps` | No list of dependencies. **fix** |
-| `solid-for` | `<For>` in place of `.map()` in the JSX. **fix** without an index |
-| `solid-attribute` | `class` and `for`, and no `key`. **fix** |
+| `solid-for` | `<For>` in place of `.map()` in the JSX. **suggestion** without an index |
+| `solid-attribute` | `class` and `for`, and no `key`. **suggestion** |
 
 ### TanStack
 
@@ -190,7 +198,7 @@ advice. So there is nothing to configure.
 | Rule | What it asks |
 | --- | --- |
 | `zod-trap` | No `z.coerce.boolean()` for text, no `throw` in `refine`, no `pick` after `refine`, no `trim` in a record key |
-| `zod-form` | The form of Zod 4: `z.email()`, `z.int()`, `z.strictObject()`. **fix** |
+| `zod-form` | The form of Zod 4: `z.email()`, `z.int()`, `z.strictObject()`. **fix**, or a **suggestion** when the message stands on the method |
 | `schema-place` | A schema at the top of the file, unless it needs a value of its function |
 | `outer-database` | The transaction inside a transaction, and not the database around it |
 | `using-escape` | No `return` of something that `using` closes |
@@ -198,7 +206,7 @@ advice. So there is nothing to configure.
 | `kept-format` | A formatter of `Intl` at the top of the file. To make one takes 20 µs, and to use it 0.4 µs |
 | `bench-setup` | Test data outside the measured function of a benchmark |
 | `benchmark-only` | No assertion and no `--check` in a `*.bench.ts` file, and `run({ throw: true })`. **fix** for `throw` |
-| `plain-bench` | Register Mitata measurements outside loops and branches in `*.bench.ts`. Use `.args()` for several sizes. A measured callback can still loop over its input. |
+| `plain-bench` | `bench(…)` outside loops and questions, so each run measures the same. Use `.args()` for sizes. The measured function may loop |
 
 ### Comments
 

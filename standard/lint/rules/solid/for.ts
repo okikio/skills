@@ -11,7 +11,7 @@ import { frameworkOf } from "../../project/framework.ts";
  *
  * From `prefer-for` of eslint-plugin-solid. This one adds the import too. */
 export const solidFor: Rule = {
-  meta: { type: "suggestion", fixable: "code" },
+  meta: { type: "suggestion", hasSuggestions: true },
   create(context) {
     if (frameworkOf(context) !== "solid") return {};
     return {
@@ -48,6 +48,8 @@ export const solidFor: Rule = {
               sourceCode.getText(first)
             }}</For>`,
           }],
+          changes:
+            "Draw the list with <For>. A row that stays then keeps its element and its state.",
         });
       },
     };

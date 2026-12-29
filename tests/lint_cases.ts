@@ -13,6 +13,9 @@ export interface LintCase {
   bad: string;
   /** The same source after `--fix`. A rule without a repair has none. */
   fixed?: string;
+  /** The same source after `--fix-suggestions`, when the repair changes what the program
+   * does. `--fix` must leave it alone. */
+  suggested?: string;
   /** Source that the rule accepts, at `goodPath` or at `path`. */
   good?: string;
   /** Place of `good`, for a rule about names. */
@@ -35,14 +38,14 @@ export const cases: LintCase[] = [
     path: "a.ts",
     files: { "package.json": manifest },
     bad: `import { z } from "npm:zod@4.6.6/mini";\n`,
-    fixed: `import { z } from "zod/mini";\n`,
+    suggested: `import { z } from "zod/mini";\n`,
     good: `import { z } from "zod";\n`,
   },
   {
     rule: "benchmark-only",
     path: "rows.bench.ts",
     bad: `import { bench, run } from "mitata";\nawait run();\n`,
-    fixed:
+    suggested:
       `import { bench, run } from "mitata";\nawait run({ throw: true });\n`,
     good: `import { bench, run } from "mitata";\nawait run({ throw: true });\n`,
   },
@@ -272,6 +275,14 @@ export const cases: LintCase[] = [
     good: `export * as pool from "./pool.ts";\n`,
   },
   {
+    // The move lets `first.ts` start before `pool.ts`.
+    rule: "namespace-export",
+    path: "mod.ts",
+    bad:
+      `import * as pool from "./pool.ts";\nimport "./first.ts";\nexport { pool };\n`,
+    suggested: `import "./first.ts";\nexport * as pool from "./pool.ts";\n`,
+  },
+  {
     rule: "no-enum",
     path: "a.ts",
     bad: `enum Status {\n  Open,\n}\n`,
@@ -336,14 +347,14 @@ export const cases: LintCase[] = [
     rule: "portable-test",
     path: "a.test.ts",
     bad: `import { describe, it } from "@std/testing/bdd";\n`,
-    fixed: `import { describe, it } from "node:test";\n`,
+    suggested: `import { describe, it } from "node:test";\n`,
     good: `import { test } from "node:test";\n`,
   },
   {
     rule: "portable-test",
     path: "a.test.ts",
     bad: `Deno.test("reads", () => {});\n`,
-    fixed: `import { test } from "node:test";\ntest("reads", () => {});\n`,
+    suggested: `import { test } from "node:test";\ntest("reads", () => {});\n`,
   },
   {
     rule: "portable-test",

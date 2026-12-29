@@ -1,0 +1,7 @@
+{
+  "extends": ["./oxlint.json", "./strict.json", "./pages.json"],
+  "categories": { "correctness": "off" },
+  "rules": {
+    "no-nested-ternary": "off"
+  }
+}

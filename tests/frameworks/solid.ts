@@ -11,7 +11,7 @@ export const signals: LintCase[] = [
   return <Cell title={name} data={{ name }}>{sum}</Cell>;
 }
 `,
-    fixed: `export function Row(props: Props) {
+    suggested: `export function Row(props: Props) {
   return <Cell title={props.name} data={{ name: props.name }}>{props.total}</Cell>;
 }
 `,
@@ -76,7 +76,7 @@ export const total = (rows: number[]) => {
     bad: `export const Row = (props: Props) =>
   props.isOpen ? <td>{props.name}</td> : null;
 `,
-    fixed: `export const Row = (props: Props) =>
+    suggested: `export const Row = (props: Props) =>
   <>{props.isOpen ? <td>{props.name}</td> : null}</>;
 `,
   },
@@ -106,7 +106,7 @@ export function Count() {
   return <button onClick={() => setCount(1)} disabled={count > 3}>{count()}</button>;
 }
 `,
-    fixed: `import { createSignal } from "solid-js";
+    suggested: `import { createSignal } from "solid-js";
 export function Count() {
   const [count, setCount] = createSignal(0);
   return <button onClick={() => setCount(1)} disabled={count() > 3}>{count()}</button>;
@@ -129,7 +129,7 @@ export function Count(props: Props) {
     bad: `import { createSignal, type Accessor } from "solid-js";
 export const Rows = (props: Props) => <ul>{props.rows.map((row) => <li>{row.name}</li>)}</ul>;
 `,
-    fixed: `import { createSignal, type Accessor, For } from "solid-js";
+    suggested: `import { createSignal, type Accessor, For } from "solid-js";
 export const Rows = (props: Props) => <ul><For each={props.rows}>{(row) => <li>{row.name}</li>}</For></ul>;
 `,
     good: `export const Rows = (props: Props) => (
@@ -154,7 +154,7 @@ export const Rows = (props: Props) => <ul><For each={props.rows}>{(row) => <li>{
     files: solid,
     bad: `export const Row = () => <td className="wide">a</td>;
 `,
-    fixed: `export const Row = () => <td class="wide">a</td>;
+    suggested: `export const Row = () => <td class="wide">a</td>;
 `,
     good: `export const Row = () => <Cell className="wide" key="a" />;
 `,
@@ -166,7 +166,7 @@ export const Rows = (props: Props) => <ul><For each={props.rows}>{(row) => <li>{
     bad:
       `export const Row = (props: Props) => <td key={props.id} class="wide">a</td>;
 `,
-    fixed: `export const Row = (props: Props) => <td class="wide">a</td>;
+    suggested: `export const Row = (props: Props) => <td class="wide">a</td>;
 `,
   },
   {

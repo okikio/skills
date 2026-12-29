@@ -47,7 +47,7 @@ function formOf(factory: string, method: string): string | undefined {
  * From `prefer-top-level-string-formats`, `no-number-schema-with-int`,
  * `prefer-strict-object` and `no-native-enum` of eslint-plugin-zod. */
 export const zodForm: Rule = {
-  meta: { type: "suggestion", fixable: "code" },
+  meta: { type: "suggestion", fixable: "code", hasSuggestions: true },
   create(context) {
     if (!usesZod(context)) return {};
     return {
@@ -81,6 +81,9 @@ export const zodForm: Rule = {
           )
           : "";
         const root = context.sourceCode.getText(factory.object);
+        // `z.string().email("No address")` says it only for text. `z.email("No address")`
+        // says it for a number too.
+        const isLast = node.arguments.length > 0;
         const isSafe = values.length < 2 &&
           context.sourceCode.getCommentsInside(node).length === 0;
         report(context, {
@@ -88,6 +91,9 @@ export const zodForm: Rule = {
           message: `Zod 4 has \`z.${form}()\` for this.`,
           edits: isSafe
             ? [{ range: node.range, text: `${root}.${form}(${text})` }]
+            : undefined,
+          changes: isLast
+            ? `Write \`z.${form}(…)\`. A value of another type then gets this message too.`
             : undefined,
         });
       },

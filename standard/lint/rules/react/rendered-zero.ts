@@ -19,7 +19,7 @@ function isCount(context: Context, node: Node): boolean {
  * From `no-leaked-conditional-rendering` of @eslint-react. That one reads types; this one
  * reports only what the code itself proves. */
 export const renderedZero: Rule = {
-  meta: { type: "problem", fixable: "code" },
+  meta: { type: "problem", hasSuggestions: true },
   create: (context) => ({
     LogicalExpression(node) {
       if (node.operator !== "&&") return;
@@ -36,6 +36,8 @@ export const renderedZero: Rule = {
         message:
           `This writes 0 on the page when it is empty. Ask \`${text} > 0\`.`,
         edits: [{ range: node.left.range, text: `${text} > 0` }],
+        changes:
+          `Write \`${text} > 0\`. The page then shows nothing, and no 0.`,
       });
     },
   }),

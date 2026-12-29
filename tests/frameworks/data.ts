@@ -58,7 +58,7 @@ export const TotalsSchema = z.record(z.string().min(1), z.string().trim());
     bad: `import { z } from "zod";
 export const EmailSchema = z.string().email("Write an address.").max(200);
 `,
-    fixed: `import { z } from "zod";
+    suggested: `import { z } from "zod";
 export const EmailSchema = z.email("Write an address.").max(200);
 `,
     good: `import { z } from "zod";
