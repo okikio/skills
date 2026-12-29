@@ -6,6 +6,21 @@ Read this before you write or change a rule for Oxlint or Deno lint, or a repair
 A good rule has one demand, reads the tree of the code, and is silent when it is not sure.
 A good repair does not change what the program does.
 
+## What the linters ask of a rule
+
+ESLint, Oxlint and Deno lint agree on most of this. The last column says what the plugin does.
+
+| Question | Their answer | Here |
+| --- | --- | --- |
+| Error or warning? | ESLint: `problem` can break or confuse, `suggestion` is a better way, `layout` is shape. The user gives the level | `problem` is an error in the preset, and the others are warnings. A test compares them |
+| What may `--fix` do? | ESLint and Oxlint: only what keeps the behavior | `report` with `edits` |
+| And a repair that changes it? | ESLint and Oxlint: a suggestion. Deno has none, and prints a `hint` | `report` with `edits` and `changes`. The text says what is different afterwards |
+| How large is a repair? | ESLint: as small as possible, and one for each message. Leave the style to other rules | One joined edit |
+| What does a message say? | Oxlint: first what is wrong, then a command that repairs it | Both in `message`, because Oxlint gives a plugin no separate help |
+| When may a rule keep state? | Deno: do not count on it. Oxlint: `before` may not run for each file | Only what it can make again from the tree |
+| How do you find a slow rule? | ESLint: `TIMING=1`. Oxlint: `--debug=timings` | [Keep it fast](#keep-it-fast-when-the-project-grows) |
+| When is a rule done? | ESLint: when it finds 80% and knows the common exceptions. A comment serves the rest | Silence when the code does not prove it |
+
 ## Before you write one
 
 1. Look for a public rule. `oxlint --rules` lists more than 800.
@@ -28,7 +43,7 @@ shape in both. One rule can therefore serve both, when it uses only what both ha
 | Comments | `getAllComments`, `getCommentsInside` | `commentsExistBetween` |
 | Names | An `Identifier` with its `parent` | Scopes: `getScope`, `getDeclaredVariables` |
 | Words | | Tokens: `getFirstToken`, `getTokenAfter` |
-| Report | `node` with a `range`, `message`, one `fix` | `messageId`, `data`, `suggest` |
+| Report | `node` with a `range`, `message`, one `fix` | `messageId`, `data`, `suggest`. Deno has a `hint` in its place |
 | Rule | `create` | `createOnce`, `options`, `schema` |
 
 Let the compiler keep this promise. Give a rule a context type with only the first column.
@@ -173,6 +188,19 @@ proves, and say what is left out.
 
 A repair runs without a person. Give one only when there is one right answer.
 
+**Ask first: does the program do the same afterwards?**
+
+- Yes: a fix. `z.string().email()` and `z.email()` accept the same text and give the same
+  errors. We ran both with 33 values before we wrote that.
+- No: a suggestion, also when the old behavior is the mistake. `rows.length && <Table />` writes a
+  0 on the page, and `rows.length > 0 && …` writes nothing. Give `changes` to `report`, and say
+  what is different.
+- You do not know: run both forms. A move of `export *` below another import looks harmless,
+  and it changes the order in which the modules start.
+
+Then run the repairs on a real project, with its type check and its tests. On the finance app
+`--fix` changed 48 files, and every package still passed.
+
 - **Keep the meaning.** `if (done) { return } close();` without its braces returns
   `close()`. Add the semicolon. A line that starts with `[`, `(` or `*` can join the line
   above it.
@@ -187,10 +215,11 @@ A repair runs without a person. Give one only when there is one right answer.
 - **Do all of it in one repair** when the parts need each other. Oxlint repairs a file once
   in a run. Deno repeats it, five times at most.
 - **Be quiet afterwards.** The repaired text must have no finding of the same rule.
-- When the change is likely right and a person must look, use `suggest` in Oxlint.
-  `--fix` leaves it alone, and `--fix-suggestions` applies it.
+- **Name the files for `--fix-suggestions`.** It applies the suggestions of every rule. The one of
+  `no-unused-vars` deletes unused code, and it emptied whole test files here.
 
-Set `meta.fixable: "code"`. Oxlint stops with an error when a rule repairs without it.
+Set `meta.fixable: "code"` for a fix, and `meta.hasSuggestions: true` for a suggestion. ESLint and
+Oxlint stop with an error when it is missing.
 
 ## Keep it fast when the project grows
 
@@ -240,6 +269,12 @@ in ten teaches people to ignore it.
 - Marvin Hagemeister on [ESLint](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-3/)
   and on [Oxlint](https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-13/), for
   selectors and questions to the disk.
+- ESLint on [custom rules](https://eslint.org/docs/latest/extend/custom-rules) for fixes and
+  suggestions, and on [core rules](https://eslint.org/docs/latest/contribute/core-rules) for when a
+  rule is done. All cases also passed in ESLint 10.17.0, with a `loc` for each place.
+- Oxlint on [fixes](https://oxc.rs/docs/guide/usage/linter/automatic-fixes.html) and on
+  [new rules](https://oxc.rs/docs/contribute/linter/adding-rules.html), for messages.
+- Deno on [lint plugins](https://docs.deno.com/runtime/reference/lint_plugins/).
 - Oxlint on [JavaScript plugins](https://oxc.rs/docs/guide/usage/linter/writing-js-plugins.html),
   for `createOnce`.
 - The [proposals of TC39](https://github.com/tc39/proposals) and
