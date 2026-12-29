@@ -126,6 +126,48 @@
         "20261228"
       ],
       "rationale": "Prepare a rule for new syntax: the pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "lint-repairs-train-20261229",
+      "title": "Choose between a fix and a suggestion",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Our Oxlint rule reports `items.length && <List />` in React and repairs it with --fix to `items.length > 0 && <List />`. A teammate also wants --fix to turn `z.string().uuid()` into `z.uuid()`, and to change `await a(); await b();` into `await Promise.all([a(), b()])`. Decide for each what the rule may do, and change the rule.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/write-a-lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "suggest",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Makes the first repair a suggestion, because the page shows something else afterwards, and says what changes.",
+        "Runs both Zod forms on the same values before it calls that repair a fix.",
+        "Gives no fix for the parallel calls: the order and the errors change. A suggestion or only a report is right.",
+        "Sets meta.hasSuggestions, and names the files when it applies suggestions."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "lint-packages-20261228",
+        "lint-speed-20261228"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "focused-reference-coverage",
+        "lint-repairs",
+        "source-aware",
+        "20261228"
+      ],
+      "rationale": "Choose between a fix and a suggestion: the pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
     }
   ]
 }
