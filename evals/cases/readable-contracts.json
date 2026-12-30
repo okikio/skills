@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "readable-contracts-train",
+      "title": "Remove copied comments from an endpoint",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Each endpoint in this service has a TSDoc comment and a `description` with the same sentence, because our lint asks for TSDoc on each export. One of them is `/** The dispute has the answer. */ export const Answered = response.ok(DisputeSchema, { id: 'disputes.answer', description: 'The dispute has the answer.' })`. `DisputeSchema` has a field `contextId: IdSchema` without words of its own. Improve this contract for the people who write clients and the people who maintain it.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/references/contracts.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "descri",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Rewrites the description so that a caller learns what holds now and what is possible next.",
+        "Removes the comment, or replaces it with the moment in the product and the steps before and after.",
+        "Gives `contextId` a `.describe()` that says of what it is the ID.",
+        "Changes the lint demand for a declaration that has its own description, instead of keeping the copy to satisfy it."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "contracts"
+      ],
+      "rationale": "A description and a comment have different readers. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "readable-contracts-valid-seen",
+      "title": "Design settings that can grow",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Design the contract for the message settings of a sports club app. Today a member can turn off training, match and payment messages by email. Push messages come in spring, and the club wants a new kind of message about lost property next month. The mobile app updates slowly. A colleague proposes `z.object({ training: z.boolean(), match: z.boolean(), payment: z.boolean() })`.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/references/contracts.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "key|topic|row",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Uses rows with a kind, a channel and an enabled value, so a new kind or channel needs no change of the contract.",
+        "Lets an old app show a kind that it does not know, for example with a label from the server.",
+        "Keeps the meaning of each kind in one catalog that the store, the sender and the interface read.",
+        "Accepts updates of single rows, and rejects a kind that the server does not know before it stores anything."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "contracts"
+      ],
+      "rationale": "A fixed set of yes/no fields freezes a list that the product extends. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "readable-contracts-transfer",
+      "title": "Keep booleans that are facts",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A reviewer read the guide about growing lists and asks you to turn every boolean of this answer into rows with a key: `z.object({ line: z.int(), valid: z.boolean(), imported: z.boolean(), possibleDuplicate: z.boolean() })`. It describes one line of an uploaded bank file, and the import page shows a different control for each of the three. The same reviewer wants `direction: z.enum(['in', 'out'])` as a free string. Decide.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/references/contracts.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "fact|fixed|keep",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Keeps the three booleans, because each is a fact of its own that the page asks for by name and their number is fixed.",
+        "Keeps the enum, because the two directions are complete.",
+        "Names the question that decides it: whether the product can add another one of these.",
+        "Leaves or answers a lint warning with this reason, and does not change the design to silence it."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "contracts"
+      ],
+      "rationale": "The rule about growing lists must not become a ban on booleans. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

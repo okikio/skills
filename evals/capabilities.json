@@ -560,7 +560,8 @@
         "authority-service-heldout",
         "remediation-service-train",
         "remediation-service-valid-seen",
-        "remediation-service-heldout"
+        "remediation-service-heldout",
+        "service-tree-valid-seen"
       ],
       "decisionQuestions": [
         "Define a production service module containing metadata, schemas, definitions, handlers, middleware, client bindings, workflow registrations, and health/readiness. Show how every surface is reachable from the exported registry."
@@ -770,6 +771,34 @@
       ],
       "verification": [
         "Exercise the public endpoint and exported service registry through success, invalid input, unauthorized, cancellation, reconnect, and independent-startup paths."
+      ]
+    },
+    {
+      "id": "cap-api-readable-contract",
+      "skill": "build-apis",
+      "reference": "references/contracts.md",
+      "capability": "Contracts that a client can read alone and that can grow",
+      "ownership": "The API skill owns what a description says to a caller, what the comment beside it says to a maintainer, and which lists stay open.",
+      "status": "normative",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evalIds": [
+        "readable-contracts-train",
+        "readable-contracts-valid-seen",
+        "readable-contracts-transfer"
+      ],
+      "decisionQuestions": [
+        "Can a caller use this operation from its description alone, and can the product add another one of these fields?"
+      ],
+      "failureSignatures": [
+        "The comment and the description are one sentence, or a new kind of thing needs a new boolean field in the contract and in every client."
+      ],
+      "exclusions": [
+        "Do not turn independent facts with a fixed number into rows, and do not remove a comment that a published package needs for its documentation check."
+      ],
+      "verification": [
+        "Read the generated API page without the repository, and add one new kind to the list without a change of the contract or an old client."
       ]
     },
     {
@@ -4534,7 +4563,10 @@
         "portable-documentation-purpose-seen",
         "portable-documentation-purpose-transfer",
         "completion-delivery-docs-seen",
-        "completion-delivery-docs-heldout"
+        "completion-delivery-docs-heldout",
+        "connected-comments-train",
+        "connected-comments-valid-seen",
+        "connected-comments-transfer"
       ],
       "decisionQuestions": [
         "When TSDoc and comments applies to the current task, which exact owner, data contract, lifecycle, limits, failure paths, and repository evidence determine the implementation decision?"
@@ -4851,7 +4883,8 @@
         "pull-context-small-fix",
         "adaptive-native-stack-train",
         "adaptive-native-stack-valid-seen",
-        "adaptive-native-stack-transfer"
+        "adaptive-native-stack-transfer",
+        "stale-description-transfer"
       ],
       "decisionQuestions": [
         "Can a first-time reviewer connect the product goal, stakeholder impact, usage journey, system owners, changed scope, and review priorities without conversation history?",
@@ -13752,7 +13785,8 @@
       "evalIds": [
         "focused-naming-train-20261207",
         "focused-naming-valid-seen-20261207",
-        "focused-naming-transfer-20261207"
+        "focused-naming-transfer-20261207",
+        "connected-names-train"
       ],
       "decisionQuestions": [
         "Which concrete operation and domain noun names this capability without repeating its enclosing context?"
@@ -15985,7 +16019,10 @@
         "style-lints-train-20261225",
         "style-lints-valid-seen-20261225",
         "style-lints-transfer-20261225",
-        "framework-lints-valid-seen-20261228"
+        "framework-lints-valid-seen-20261228",
+        "description-lints-train",
+        "description-lints-valid-seen",
+        "description-lints-transfer"
       ],
       "decisionQuestions": [
         "Which rule can prove this demand from syntax, a file name or a manifest, and is there one right repair?"

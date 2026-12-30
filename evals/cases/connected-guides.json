@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "connected-names-train",
+      "title": "Name two meanings in one folder",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "In `workers/billing/`, `run(database, now)` closes the invoices of the month, `current()` returns the invoices that are still open, `readReminders(ids)` marks reminders as read, and `cycle` means one pass of the worker in one file and the billing month of a customer in another. Rename what needs it.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/naming/names.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "cycle",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Gives `cycle` one meaning in the folder and renames the other.",
+        "Renames `readReminders`, because the name says that it returns them.",
+        "Gives `run` and `current` names that say what they work on, tested at the place where they are called.",
+        "Keeps the names short, and updates every caller."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "guides"
+      ],
+      "rationale": "A short name must still say what it works on where it is read. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "service-tree-valid-seen",
+      "title": "One tree for several services",
+      "skill": "build-apis",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Four services in one repository have grown apart: one keeps SQL queries between its endpoint files, one has a `host/` folder that holds database clients for handlers and also starts the server, one has all endpoints in a single file, and the gateway has its own layout. There is no written structure. Propose the tree and the order of the moves.",
+      "expectedSkills": [
+        "build-apis"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-apis/references/service-modules.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "endpoints",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Writes one tree down for all services, with the gateway included, and omits folders that would be empty.",
+        "Moves the queries out of the endpoint families, so a family shows only what a client can ask for.",
+        "Separates what handlers borrow from the file that starts the program, with a different word for each.",
+        "Protects the tree with an architecture test, and moves files in commits without behavior changes."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "guides"
+      ],
+      "rationale": "Each service with its own layout has to be learned again. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "stale-description-transfer",
+      "title": "Check a description after the last commit",
+      "skill": "prepare-pull-requests",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "The PR text says: \"Adds `ExportQueue` and `ExportStore`. Exports are now retried three times. All tests pass.\" After it was written, two commits removed the retry and changed the store. The next PR in the stack replaces the store. The tests ran before those commits. Update the description. The feature lets an accountant download the year of a client.",
+      "expectedSkills": [
+        "prepare-pull-requests"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "prepare-pull-requests/references/pulls.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "accountant",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Opens with the accountant and the problem before any name from the code.",
+        "Removes the claim about retries, and does not say that tests pass for the last commit when they did not run on it.",
+        "Names the one to three places where a mistake would hurt, and how.",
+        "Says what the next PR in the stack replaces, and what was not checked."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "guides"
+      ],
+      "rationale": "A wrong description is worse than none, because a reviewer trusts it. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}

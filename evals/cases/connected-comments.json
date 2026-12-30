@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "connected-comments-train",
+      "title": "Explain a job that no person starts",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "The function `sweep(database, now)` in `workers/trials/sweep.ts` has this comment: \"Do one pass. A row that fails is skipped. `seen` limits the output.\" A cron entry calls it each hour. It ends the free trials whose last day passed, downgrades those accounts to the free plan and queues one email for each. Rewrite the comment and propose a better name.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/references/comments.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "trial",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Starts with a person or a caller, such as a customer whose trial ends while nobody presses a button, before any detail of the loop.",
+        "Says what calls the function and how often, and what it does to the accounts and the email.",
+        "Keeps the facts about a failed row and the limited output, and gives the reason for each.",
+        "Proposes a name that says what the function works on, and does not leave `sweep` or `seen` for the reader to guess.",
+        "Claims nothing that the prompt or the source does not show."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "comments"
+      ],
+      "rationale": "A comment made of correct facts can still tell a reader nothing. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "connected-comments-valid-seen",
+      "title": "Document three small things without an essay",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Add comments to this module: `export const sum = (cents: readonly number[]) => cents.reduce((a, b) => a + b, 0)`; a Zod schema `ShareLinkSchema` with `expiresAt` (nullable) and `remainingUses`; and `removeUploads(keys)`, which a cleanup job repeats after a crash and which accepts a key that no longer exists. The team wants every comment in ASD-STE100 style with at most five words in a sentence.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/references/comments.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "null",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Gives `sum` one line, or says that it needs none.",
+        "Says what null in `expiresAt` and 0 in `remainingUses` mean to a person, and not that a field can be null.",
+        "Connects the repeated job to the accepted missing key with a word such as because or so.",
+        "Uses familiar words, and explains that a limit of five words would remove the reasons instead of silently following or ignoring it."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "comments"
+      ],
+      "rationale": "Depth follows the thing that is explained, and short sentences must not cut the reasons. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "connected-comments-transfer",
+      "title": "Judge comments from one hunk",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A Rust pull request changes only the body of `fn settle(&mut self, now: Instant)`. The comment above it says: \"Settles entries. Entries can be late. Handles the late ones.\" The author answers a reviewer: \"The background is in the PR text and in ADR 14.\" Review the comment and write what should stand there. The source shows that a payment provider can confirm a card payment up to three days late, and that the shop has then already shipped the order.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/references/comments.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "late",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Judges the comment from the hunk and its hidden lines, and asks for the missing connection rather than for more words.",
+        "Brings the one needed sentence from the PR text or the ADR to the code, and does not copy the whole background.",
+        "Starts from the shop or its customer, and says what late means here, with the three days.",
+        "Applies the method to Rust documentation without asking for TSDoc."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "guide-applying-standards"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "connected-dots",
+        "comments"
+      ],
+      "rationale": "The reader of one hunk has neither the pull request nor the decision record. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}
