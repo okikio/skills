@@ -36,6 +36,28 @@ export const traps: LintCase[] = [
       `import { expect } from "@std/expect";\nexpect(String(day)).toEqual(String(Temporal.PlainDate.from("2026-01-01")));\n`,
   },
   {
+    rule: "boolean-fields",
+    path: "a.ts",
+    // The inner object is the list. The outer one has only one switch.
+    bad:
+      `import * as zod from "zod";\nconst On = zod.boolean();\nconst PageSchema = zod.object({ open: On, news: zod.strictObject({ money: On, events: On, groups: On }) });\n`,
+    // Three facts of a record that has more to say, and a `z` that is not Zod.
+    good:
+      `import { z } from "zod";\nconst DebtSchema = z.object({ id: z.uuid(), from: z.uuid(), to: z.uuid(), amount: z.int(), disputed: z.boolean(), closed: z.boolean(), yours: z.boolean() });\nfunction own(z: Own) { return z.object({ a: z.boolean(), b: z.boolean(), c: z.boolean() }); }\n`,
+  },
+  {
+    rule: "copied-docs",
+    path: "a.ts",
+    // The text is in two parts, and the comment has only the first sentence of it.
+    bad:
+      `/**\n * Post the chosen\n * rows.\n */\nexport const Post = endpoint.post({ description: "Post the chosen rows. " + "One bad row posts none." });\n`,
+    suggested:
+      `export const Post = endpoint.post({ description: "Post the chosen rows. " + "One bad row posts none." });\n`,
+    // A tag, a value in the text, a note about the file, and one comment for two names.
+    good:
+      "/** Tags.\n * @deprecated */\nconst a = get({ description: `Tags.` });\n/** Tags of. */\nconst b = get({ description: `Tags of ${place}.` });\n/** Tags. */\n\nconst c = get({ description: `Tags.` });\n/** Tags. */\nconst d = get({ description: `Tags.` }), e = 1;\n",
+  },
+  {
     rule: "compact",
     path: "a.ts",
     // `//` in a string is not a comment.

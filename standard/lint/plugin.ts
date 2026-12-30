@@ -4,9 +4,11 @@
  * about paths also reads folder names and manifests. No rule writes; `--fix` does.
  */
 import type { Rule } from "./engine/rule.ts";
+import { copiedDocs } from "./rules/comments/copied-docs.ts";
 import { exportDocs } from "./rules/comments/export-docs.ts";
 import { plainComments } from "./rules/comments/plain-comments.ts";
 import { usefulDocs } from "./rules/comments/useful-docs.ts";
+import { booleanFields } from "./rules/data/boolean-fields.ts";
 import { everyRow } from "./rules/data/every-row.ts";
 import { outerDatabase } from "./rules/data/outer-database.ts";
 import { rawSql } from "./rules/data/raw-sql.ts";
@@ -83,8 +85,10 @@ const rules: Record<string, Rule> = {
   "bench-setup": benchSetup,
   "benchmark-only": benchmarkOnly,
   "blind-equal": blindEqual,
+  "boolean-fields": booleanFields,
   "boolean-props": booleanProps,
   "compact": compact,
+  "copied-docs": copiedDocs,
   "delay": delay,
   "effect-cleanup": effectCleanup,
   "effect-event": effectEvent,
