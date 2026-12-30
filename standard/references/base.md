@@ -210,7 +210,7 @@ For TypeScript projects:
 - Project-owned data types normally end in `Type`.
 - Behavior interfaces use the precise noun without `Type` when that noun describes an object with operations, such as `Writer`, `Task<Result>`, or `FileHandle`.
 - Do not maintain a hand-written TypeScript data interface beside a Zod schema that owns the same shape. Infer the data type from the schema.
-- Put useful TSDoc on public or reusable schema fields when the schema is the authoring source and the field's meaning, unit, default, allowed-value effect, or example is not obvious. Do not create a mirror interface only to hold field comments.
+- Explain a public or reusable schema field where the schema declares it when its meaning, unit, default, allowed-value effect, or example is not obvious. [Make a contract readable alone](../skills/build-apis/references/contracts.md#make-a-contract-readable-alone) says when that is `.describe()` and when it is TSDoc. Do not create a mirror interface only to hold field comments.
 - For repository-owned defaults or fixtures, `satisfies z.input<typeof Schema>` can provide a useful compile-time drift check. Public authoring helpers such as `defineConfig(...)` should provide schema-derived contextual typing so normal callers do not have to write `satisfies` themselves.
 - Prefer direct schema and type exports. Use namespace imports for coherent runtime operation families when they make call sites shorter and clearer.
 - Use strict object schemas where one process writes and reads a value in the same run, such as options and configuration. A value that another version can write or read is different: an answer, a saved record, a job, a message. There, ignore an unknown field, and follow [Design the tolerance in](../skills/build-apis/references/failures.md#design-the-tolerance-in).
@@ -261,22 +261,7 @@ Distinguish verified current behavior, proposed behavior, inference, and future 
 
 Documentation is part of the code contract.
 
-Every exported symbol needs useful TSDoc unless it is a direct re-export whose source documentation remains visible and complete. Also document important non-exported functions, classes, constants, schemas, types, interfaces, fields, state machines, scanners, lookup tables, and private helpers when they own behavior a reader cannot reliably recover from the name and syntax alone.
-
-A significant doc block should progressively teach the relevant parts of:
-
-- what the symbol means and where it fits in the larger flow;
-- why it exists;
-- important options and their concrete effects;
-- a realistic common-path example;
-- an edge case or configuration example when useful;
-- ownership of live resources;
-- cancellation, cleanup, and terminal behavior;
-- limits, bounded memory, concurrency, or performance consequences;
-- expected failures and unsupported behavior;
-- the invariant or design reason that future changes must preserve.
-
-Do not add coverage-only comments such as `Gets the root.` or `Write the bytes.` Local comments should state the rule the code must preserve, the reason for an unusual operation, or the non-obvious effect of the next lines.
+[TSDoc and comments](comments.md) owns the rules: [which symbols need documentation](comments.md#what-needs-documentation), exported or not, [how a comment connects the product to the code](comments.md#connect-the-dots), and [what a local comment explains](comments.md#local-comments). A comment that only repeats the name, or a `description` beside it, does not count.
 
 Use diagrams, tables or lists when they clarify ownership, state, cleanup or
 comparison. Prefer rendered diagrams in Markdown that supports them and compact
