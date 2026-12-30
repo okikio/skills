@@ -1,7 +1,8 @@
 import { docOf } from "../../engine/comments.ts";
+import { descriptionOf } from "../../engine/descriptions.ts";
 import { isGenerated, nameOf } from "../../engine/files.ts";
 import { report } from "../../engine/report.ts";
-import type { ESTree, Node, Rule } from "../../engine/rule.ts";
+import type { Context, ESTree, Node, Rule } from "../../engine/rule.ts";
 import { declared } from "../../engine/tree.ts";
 
 /** List the names that a statement at the top of a module declares. */
@@ -21,8 +22,24 @@ function exportedLater(node: ESTree.Program["body"][number]): string[] {
   return declared(node.declaration);
 }
 
+/** Whether every value of a statement has a description of its own, such as an endpoint
+ * with `description` or a schema with `.describe(…)`. */
+function isDescribed(context: Context, node: Node): boolean {
+  if (node.type === "ExportNamedDeclaration") {
+    return !!node.declaration && isDescribed(context, node.declaration);
+  }
+  if (node.type === "ExportDefaultDeclaration") {
+    return !!descriptionOf(context, node.declaration);
+  }
+  return node.type === "VariableDeclaration" &&
+    node.declarations.every(({ init }) => descriptionOf(context, init));
+}
+
 /** Require a TSDoc comment on each public declaration. A later export list can
- * make an earlier declaration public, a destructured variable included. */
+ * make an earlier declaration public, a destructured variable included.
+ *
+ * A declaration with a description needs no comment. Asking for one there only makes
+ * people copy the description, and `copied-docs` reports that. */
 export const exportDocs: Rule = {
   meta: { type: "suggestion" },
   create(context) {
@@ -33,6 +50,7 @@ export const exportDocs: Rule = {
     function check(node: Node) {
       const doc = docOf(context, node);
       if (doc && !doc.startsWith("@")) return;
+      if (isDescribed(context, node)) return;
       report(context, {
         at: node,
         message:

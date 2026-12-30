@@ -95,6 +95,43 @@ export const cases: LintCase[] = [
     good: `const response = await fetch(url);\n`,
   },
   {
+    rule: "boolean-fields",
+    path: "a.ts",
+    bad:
+      `import { z } from "zod";\nconst ChoicesSchema = z.object({ money: z.boolean(), events: z.boolean().default(true), groups: z.boolean() });\n`,
+    good:
+      `import { z } from "zod";\nconst ChoiceSchema = z.object({ topic: z.string(), enabled: z.boolean() });\n`,
+  },
+  {
+    rule: "copied-docs",
+    path: "tags.ts",
+    bad:
+      `/** Rename a tag. */\nexport const EditTag = endpoint.patch({ description: "Rename a tag." });\n`,
+    suggested:
+      `export const EditTag = endpoint.patch({ description: "Rename a tag." });\n`,
+    good:
+      `/** A typo in a tag must not cost a person its history. */\nexport const EditTag = endpoint.patch({ description: "Rename a tag." });\n`,
+  },
+  {
+    rule: "copied-docs",
+    path: "tags.ts",
+    bad:
+      `const TagSchema = z.object({ /** The name of the tag */ name: z.string().describe("The name of the tag.").optional() });\n`,
+    suggested:
+      `const TagSchema = z.object({ name: z.string().describe("The name of the tag.").optional() });\n`,
+    good:
+      `const TagSchema = z.object({\n  /** Null in rows from before 2024. */\n  name: z.string().describe("The name of the tag."),\n});\n`,
+  },
+  {
+    rule: "export-docs",
+    path: "a.ts",
+    // An empty description explains nothing.
+    bad:
+      `export const Tags = endpoint.get({ path: "/tags", description: "" });\n`,
+    good:
+      `export const Tags = endpoint.get({ description: "List the tags of a group." });\nconst NameSchema = z.string().describe("The name of a tag.");\nexport { NameSchema };\n`,
+  },
+  {
     rule: "export-docs",
     path: "a.ts",
     bad: `export function open() {}\n`,

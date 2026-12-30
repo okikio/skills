@@ -76,12 +76,18 @@ const prose = (value: string): string =>
     return text.trim();
   }).join("\n").trim();
 
-/** Return the TSDoc text that belongs to a declaration. A blank line separates a
+/** Return the TSDoc comment that belongs to a declaration. A blank line separates a
  * note about the file from the declaration under it. */
-export function docOf(context: Context, node: Node): string | undefined {
+export function docAbove(context: Context, node: Node): Comment | undefined {
   const comment = commentsAbove(context, node).at(-1);
   if (comment?.type !== "Block" || !comment.value.startsWith("*")) return;
   const gap = context.sourceCode.text.slice(comment.range[1], node.range[0]);
   if (gap.indexOf("\n") !== gap.lastIndexOf("\n")) return;
-  return prose(comment.value);
+  return comment;
+}
+
+/** Return the text of the TSDoc comment that belongs to a declaration. */
+export function docOf(context: Context, node: Node): string | undefined {
+  const comment = docAbove(context, node);
+  return comment && prose(comment.value);
 }
