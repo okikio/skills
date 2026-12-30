@@ -186,6 +186,10 @@ const result = await page({ route, browserContext, archiveWriter, signal });
 
 A short name must not depend on context available only to its author.
 
+Test a short name where people read it, not where you wrote it. `look(database, now)` in a worker makes the reader guess what is looked at. The name must still say **what it works on**, such as `checkCalendar`. Names such as `own`, `current`, `keep`, `together` and `place` have the same problem, because each of them fits a hundred functions.
+
+One word means one thing within a folder. When `round` is both a pass of the worker and the moment that a group settles up, rename one of them. A name must also not promise another effect: a function that marks messages as read is `markRead`, because `readMessages` says that it returns them.
+
 ## Concrete domain names
 
 Use names that identify the actual concept rather than a generic role.

@@ -199,6 +199,7 @@ advice. So there is nothing to configure.
 | --- | --- |
 | `zod-trap` | No `z.coerce.boolean()` for text, no `throw` in `refine`, no `pick` after `refine`, no `trim` in a record key |
 | `zod-form` | The form of Zod 4: `z.email()`, `z.int()`, `z.strictObject()`. **fix**, or a **suggestion** when the message stands on the method |
+| `boolean-fields` | Rows with a key in place of three or more `z.boolean()` fields, when those make up at least half of the schema. See [when to leave it](#three-yesno-fields-can-be-right) |
 | `schema-place` | A schema at the top of the file, unless it needs a value of its function |
 | `outer-database` | The transaction inside a transaction, and not the database around it |
 | `using-escape` | No `return` of something that `using` closes |
@@ -212,9 +213,37 @@ advice. So there is nothing to configure.
 
 | Rule | What it asks |
 | --- | --- |
-| `export-docs` | TSDoc on each public declaration |
+| `export-docs` | TSDoc on each public declaration. One with a `description` or `.describe("…")` of its own needs none |
+| `copied-docs` | No comment that only repeats the `description` or `.describe("…")` below it. **suggestion** |
 | `useful-docs` | More than the name again. "Gets the root" above `getRoot` tells nothing |
 | `plain-comments` | `use` in place of `utilize`, and no em dash. A name between backticks stays. **fix** for the words |
+
+### Three yes/no fields can be right
+
+`boolean-fields` counts, and it cannot know what a field means. Ask one question: **can the
+product add another one of these?**
+
+| The fields | Answer | What to do |
+| --- | --- | --- |
+| `money`, `events` and `groups` of the email settings | Yes. A new kind of news is a new field, and an old app cannot show it | [Use rows with a key](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/build-apis/references/contracts.md#do-not-freeze-a-list-that-the-product-will-extend) |
+| `valid`, `posted` and `possibleDuplicate` of an imported row | No. Each is a fact with a meaning of its own, and the page asks for it by name | Leave the warning |
+| `dryRun`, `force` and `json` of a command | No. The program that reads them ships with them | Leave the warning |
+
+A schema where other fields are in the majority gets no warning, because a record often has a few
+facts. A list can hide there too, so a reviewer still asks the question. The rule also reads only
+`z.object`, `z.strictObject` and `z.looseObject`, and not the fields that `extend` adds.
+
+### A comment and a description
+
+`copied-docs` reports a comment when all its words stand in the description, in the same order.
+A comment with one more fact stays, and so does one that says the same in other words. The rule
+cannot see that second kind, so a reviewer looks for it.
+
+The suggestion removes the comment. An editor and `deno doc` read only TSDoc, so they then show
+no text for that name. Some packages have a check that asks for TSDoc on each export, such as
+`deno doc --lint`. Write a better comment there, and do not take the suggestion.
+[Make a contract readable alone](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/build-apis/references/contracts.md#make-a-contract-readable-alone)
+says what each text is for.
 
 ## Rules that others wrote
 
@@ -314,4 +343,6 @@ reason. A review owns those questions.
 The rules and their cases are in the
 [plugin source](https://github.com/okikio/skills/tree/main/standard/lint) and in
 `tests/lint_cases.ts` there. Each case ran on 2026-12-28 with Deno 2.9.8 and
-Oxlint 1.99.0, before and after a repair, and both wrote the same text.
+Oxlint 1.99.0, before and after a repair, and both wrote the same text. The cases of
+`copied-docs`, `boolean-fields` and a described export ran on 2026-12-30 with Deno 2.9.6 and
+Oxlint 1.98.0.

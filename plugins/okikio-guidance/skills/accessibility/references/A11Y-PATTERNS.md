@@ -2,7 +2,7 @@
 
 Use these examples for the specific interaction being changed. Read the
 [accessibility entrypoint](../SKILL.md) for the audit workflow and
-[web lifetimes](https://github.com/okikio/skills/blob/3aa2365d7d50384ed79daddd67e53291efef707c/standard/skills/build-web/references/renderers.md) when a renderer or
+[web lifetimes](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/build-web/references/renderers.md) when a renderer or
 client router owns setup and disposal. The HTML and TypeScript below show
 matching contracts; bind them after the DOM exists and dispose the binding
 before its owner removes the elements.

@@ -28,7 +28,7 @@ specific product detail only when it governs the decision in front of you.
 
 ## Recheck after discovery
 
-For Rust work, read [rust-software](https://github.com/okikio/skills/blob/3aa2365d7d50384ed79daddd67e53291efef707c/standard/skills/rust-software/SKILL.md) and the
+For Rust work, read [rust-software](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/rust-software/SKILL.md) and the
 [Rust product guide](rust/README.md). Inventory the required hosts of each maintained Rust artifact, including
 workers and tools. Require Wasm execution only when that host is part of the
 project contract. Keep resource limits, correctness and measurements explicit.

@@ -109,6 +109,15 @@ If the code is correct but its purpose is hard to infer, suggest improving:
 - examples
 - diagrams
 
+Review the pull request description too. A wrong one is worse than none, because
+a reviewer trusts it and looks less closely. Compare its claims with the last
+commit, and use the [first-time reviewer questions](../../pulls.md#check-the-description-as-a-first-time-reviewer)
+for what is missing.
+
+Then open one hunk with its hidden lines, and decide whether its purpose is
+visible there. If it is not, ask for the missing connection and not for more
+words. [Connect the dots](comments.md#connect-the-dots) has the method.
+
 When suggesting diagrams, prefer chaptered walkthroughs for lifecycle-heavy
 changes. Ask for a smaller diagram only when the current one repeats information
 or obscures the main path; do not ask to simplify away branches, handoffs,

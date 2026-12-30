@@ -106,7 +106,7 @@ Rules:
 - project-owned data types normally end in `Type`;
 - infer the data type from the schema instead of maintaining a duplicate interface;
 - behavior interfaces use the concrete noun without `Type`, for example `Writer`, `Task<Result>`, or `FileHandle`;
-- public or reusable Zod object fields carry TSDoc at the schema declaration when their meaning, unit, default, allowed values, ownership, or effect is not obvious;
+- public or reusable Zod object fields say their meaning, unit, default, allowed values, ownership, or effect at the schema declaration when it is not obvious: in `.describe()` when a client reads the schema, and in TSDoc when only this code does, never the same text in both;
 - do not create a mirror interface only to hold field documentation; the schema remains the data-shape and field-documentation source;
 - strict object schemas are the default for a value that lives inside one version of the program. An answer, a saved record, a job or a message can come from another version, so its schema ignores unknown fields.
 
@@ -194,7 +194,7 @@ Do not turn runtime capability checks into complicated structural schema refinem
 
 ## Documentation bar
 
-Every exported symbol needs useful TSDoc unless it is a direct documented re-export. Important internal functions, schemas, types, fields, constants, regular expressions, parser tables, state machines, scanners, resource factories, retry/lease/cache state, and private helpers also need documentation when they own non-obvious behavior.
+[TSDoc and comments](comments.md#what-needs-documentation) says which exported and internal symbols need TSDoc, and when a `description` takes its place.
 
 For a reusable non-trivial API, normally include:
 

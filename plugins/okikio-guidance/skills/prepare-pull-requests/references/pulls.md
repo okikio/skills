@@ -138,7 +138,8 @@ Before publishing, answer these questions from the description alone:
 
 - Can I learn what changes, why it matters, and how it works from the opening
   alone, before reading background or diagrams?
-- What problem does this solve, for whom, and at what point in their work?
+- What problem does this solve, for whom, and at what point in their work? Can I
+  answer that before I meet a name from the code?
 - What inputs and approvals lead here, and what result comes next?
 - Which systems own the surrounding steps, and which parts does this PR change?
 - What example makes the new behavior concrete, including relevant failure cases?
@@ -149,6 +150,11 @@ Before publishing, answer these questions from the description alone:
   understandable, while removing repetition?
 - Does the chosen view remain readable on a narrow screen?
 - Where should I review first, why, and what evidence supports that decision?
+  Which one to three places would hurt most if they were wrong, and how?
+- In a stack, what does a later PR change or remove?
+- What was not checked?
+- Does every claim still match the last commit? A wrong description is worse
+  than none, because a reviewer trusts it. Read it again after each push.
 
 If a new reader needs private conversation history to answer these, add the
 missing context or simplify the view. Do not add more headings merely to make

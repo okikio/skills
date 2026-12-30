@@ -37,7 +37,7 @@ The [structure guide](../../guides/naming-and-folder-structure-guide.md),
 [engineering standards](../../guides/engineering-standards.md),
 [comments](../../references/comments.md), [documentation](../../references/docs.md),
 [testing](../../references/testing.md), [benchmarking](../../references/benchmarks.md),
-[utility selection](https://github.com/okikio/skills/blob/3aa2365d7d50384ed79daddd67e53291efef707c/standard/skills/use-utils/references/projects.md),
+[utility selection](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/use-utils/references/projects.md),
 [PR preparation](../../../../SKILL.md) and
 [evidence and completion](evidence.md) own the detailed contracts. Load detail
 when it can affect a decision; do not repeat reads or verification without new inputs.

@@ -12,6 +12,7 @@ services supply validated `input` and their own rejection contract. Verify each 
 ## Contents
 
 - [Contract layers](#contract-layers)
+- [Make a contract readable alone](#make-a-contract-readable-alone)
 - [Zod and Standard Schema ownership](#zod-and-standard-schema-ownership)
 - [Request sources](#request-sources)
 - [Normalization and coercion](#normalization-and-coercion)
@@ -44,6 +45,61 @@ packages. Do not independently define route identity, auth requirements, or
 response schemas in an SDK package and then import that catalog back into its
 own service. Derive OpenAPI from the mounted definition rather than duplicating
 it in a hand-authored document.
+
+## Make a contract readable alone
+
+Most readers of a contract do not have the repository. A client author reads it on a generated API page, an assistant reads it to choose a tool, and a reviewer sees one hunk. Write it so that each of them can use it.
+
+Two texts stand beside each other, and they have different readers:
+
+| Text | Reader | It says |
+|---|---|---|
+| `description`, `.describe()` | Somebody who calls the API | What happens, who may do it, what changes for other people, what null or a limit means |
+| TSDoc above it | Somebody who changes this code | The moment in the product that needs it, and the step before and after |
+
+TSDoc never reaches the generated document. A meaning that a client needs belongs in `.describe()`, once, on the shared schema. A field adds its own words when the shared ones cannot say **which** thing it is. For example, `contextId` is an ID, and a caller still has to know of what. When both texts would be the same sentence, keep `description` and leave the TSDoc out. The lint rule [`copied-docs`](shared/references/tools/lint.md#a-comment-and-a-description) finds copies.
+
+This endpoint uses both. The description tells a caller what holds afterwards, and the comment tells a maintainer why the endpoint exists. The imports and the
+`Rejected` response are left out:
+
+```ts example=fragment
+/**
+ * A sender types the wrong amount, and the receiver sees it before anybody else does.
+ *
+ * `payments.record` made the claim. This is the only answer that leaves the debt open, so the next step is a new claim.
+ */
+export const RejectPayment = endpoint.post({
+  id: 'payments.reject',
+  path: '/payments/:paymentId/rejection',
+  description: 'Say that a payment did not arrive as described. The debt stays open, and the sender is told. Only the receiver can do this.',
+  responses: [Rejected],
+});
+```
+
+Do not describe a result by restating the verb. "The dispute has the answer" tells a caller nothing. Say what holds now and what they can do next: "The dispute is closed. The payment counts again, and nobody can reopen it."
+
+### Do not freeze a list that the product will extend
+
+A fixed set of boolean or count fields can be a list that nobody can extend. Each new kind of news here changes the contract, every client and the settings page:
+
+```ts example=counterexample
+/** What a person gets by email. */
+export const ChoicesSchema = z.object({ money: z.boolean(), events: z.boolean(), groups: z.boolean() });
+```
+
+Use rows with a key. The server adds a row, and an old client can still show it:
+
+```ts
+/** One switch on the settings page: one topic on one channel. */
+export const ChoiceSchema = z.object({
+  topic: z.string().describe('What it is about. New topics can come: show `label` for one that you do not know.'),
+  channel: z.string().describe('How it reaches the person, such as "email".'),
+  label: z.string().describe('The name of the switch, ready to show.'),
+  enabled: z.boolean().describe('Whether the person gets it. Until they choose, this is the default.'),
+});
+```
+
+Keep what each key means in one catalog that the store, the worker and the interface all read, and type the writer with its keys. Then a new kind without a meaning does not compile, and nothing falls into a silent default. Keep booleans for independent facts whose number is fixed, and `z.enum` for ideas that are complete, such as a direction. The lint rule `boolean-fields` warns about three or more of them, and its reference says [when to leave the warning](shared/references/tools/lint.md#three-yesno-fields-can-be-right).
 
 ## Zod and Standard Schema ownership
 

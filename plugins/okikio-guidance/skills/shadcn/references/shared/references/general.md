@@ -36,7 +36,7 @@ export const SourceSchema = z.strictObject({
   /** Select the URL variant of the source contract. */
   kind: z.literal("url"),
   /** Absolute URL; the caller checks protocol and access policy before fetching. */
-  url: z.url().describe("Absolute resource URL; access policy is checked separately."),
+  url: z.url(),
 });
 
 /** Accepted URL source; validation does not establish remote availability. */
@@ -102,7 +102,7 @@ Any operation whose memory, queue, retry count, concurrency, request count, resu
 
 ## Explain the hard parts
 
-Documentation is part of the implementation contract. Public symbols need useful TSDoc, and important internal symbols need the same treatment when they own behavior a reader cannot safely infer from the name and syntax alone.
+Documentation is part of the implementation contract. [TSDoc and comments](comments.md#what-needs-documentation) says which public and internal symbols need it.
 
 Common documentation targets include:
 

@@ -72,7 +72,7 @@ Never broad-format authored Markdown unless formatting is the requested task.
 
 Documentation depth follows semantic depth, not export visibility.
 
-Every exported symbol needs useful TSDoc unless it is a direct documented re-export.
+[TSDoc and comments](../../references/comments.md#what-needs-documentation) says which exported symbols need TSDoc, and when a `description` takes its place.
 
 Important non-exported symbols also need documentation when they own non-obvious behavior:
 
@@ -96,7 +96,7 @@ A private helper can contain the invariant that prevents data corruption. Leavin
 
 ### A useful TSDoc narrative
 
-A substantial reusable API should answer the relevant parts of this story:
+Start with the person or caller who needs the symbol, as [Connect the dots](../../references/comments.md#connect-the-dots) shows. A substantial reusable API should then answer the relevant parts of this story:
 
 1. What does this symbol mean?
 2. Why does it exist?

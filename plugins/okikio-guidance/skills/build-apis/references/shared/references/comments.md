@@ -8,7 +8,7 @@ Do not write comments only to satisfy coverage. A comment should add information
 
 ## What needs documentation
 
-Every exported symbol needs useful TSDoc unless it is a direct re-export whose source documentation remains complete.
+Every exported symbol needs useful TSDoc unless it is a direct re-export whose source documentation remains complete, or a declaration whose own `description` already says everything a maintainer needs. Never copy a `description` into the comment above it to satisfy this rule. [Make a contract readable alone](../../contracts.md#make-a-contract-readable-alone) says what belongs in each.
 
 Also document important non-exported symbols. This includes private or internal:
 
@@ -45,19 +45,132 @@ export const RetrySchema = z.strictObject({
 
 Trivial glue can remain self-explanatory. `return left + right` does not need a paragraph when the function name already communicates the complete rule.
 
+## Connect the dots
+
+A reader understands a new fact when it connects to something that they already know. A comment can have only correct facts and still be useless, because none of them connects to anything.
+
+The first line says what the symbol does, since an editor often shows that line alone. After it, start outside the code and walk in. Each sentence begins where the last one ended:
+
+1. the person or caller, and the moment in which they need this;
+2. what they expect to happen;
+3. why the obvious way does not do it;
+4. what this code does instead, and what runs before and after it;
+5. the rule that the next change must not break.
+
+Stop as soon as the reader has enough. A small pure helper needs one line, and often none of the five steps.
+
+### Correct, and still useless
+
+Each pair below has a comment that is correct and useless, and one that helps. The functions are signatures without their bodies.
+
+#### A function that no person calls
+
+This comment starts in the middle. It never says what is looked at, or who needs it:
+
+```ts example=counterexample
+/**
+ * Do each kind of work once.
+ *
+ * One bad record does not stop the others. `told` keeps the log short.
+ */
+export async function look(database: Database, now: Date, told: Set<string>): Promise<number>
+```
+
+This one starts with a family and ends with the rule that must stay true:
+
+```ts example=fragment
+/**
+ * Check the calendar once, and do what became due.
+ *
+ * A family says "the rent, on the first of each month" and expects to find it there. Nobody presses a button for it, and
+ * an endpoint only runs when somebody calls it. So the `schedules` worker calls this every minute. It asks which days
+ * passed without a result, and makes the missing Events.
+ *
+ * One broken schedule must not make other families wait: its failure is logged, and the next schedule still runs.
+ */
+export async function checkCalendar(database: Database, now: Date, reported: Set<string>): Promise<number>
+```
+
+The second comment is longer. It is also the only one with which a reader can judge if a change to the function is right.
+
+#### A small function with one surprising rule
+
+Every sentence here is true, and "the ones" could be anything:
+
+```ts example=counterexample
+/** Remove the ones that were given. One that is not there is fine. */
+export async function clear(store: Store, keys: readonly string[]): Promise<void>
+```
+
+A few connected sentences are enough. They say why a missing file is not an error, so nobody "repairs" that later:
+
+```ts example=fragment
+/**
+ * Delete the receipt photos of an expense that a person removed.
+ *
+ * The cleanup job calls this again when it stopped halfway, so a photo can already be gone. That counts as deleted,
+ * because an error would make the job try the same photo forever.
+ */
+export async function deleteReceipts(store: Store, keys: readonly string[]): Promise<void>
+```
+
+#### A schema
+
+The names and the types already say all of this:
+
+```ts example=counterexample
+/** An invite. */
+export const InviteSchema = z.object({
+  /** When it expires. Can be null. */
+  expiresAt: z.iso.datetime().nullable(),
+  /** The number of uses that remain. */
+  remainingUses: z.int().min(0),
+});
+```
+
+A reader of the second version knows which screen needs the record, what null means to a person, and why a used-up invite is not deleted:
+
+```ts
+/**
+ * An invite link, as its sender sees it in the settings of a group.
+ *
+ * The sender posts one link in a family chat, and several people use it. When it refuses the next person, the sender
+ * asks why. These two limits are the answer.
+ */
+export const InviteSchema = z.object({
+  /** From this time the link refuses everybody. Null means that it works until the sender removes it. */
+  expiresAt: z.iso.datetime().nullable(),
+  /** How many more people can join. At 0 the invite stays in the list, so the sender can see why it stopped. */
+  remainingUses: z.int().min(0),
+});
+```
+
+This record stays inside one program. When a client reads the schema, the meaning of a field belongs in `.describe()` instead.
+
+### Write for the reader of one hunk
+
+Most people meet code in a review: one changed hunk, with the hidden lines above and below it opened once. From that alone they must be able to say what the change is for, where it belongs in the product, and whether it is good. They cannot see the other files, the pull request that came before, or the conversation that led here.
+
+Before you finish, look at your own diff that way. When the purpose is only visible in the pull request text, an ADR or another file, bring one sentence of it to the changed line.
+
+### Use familiar words, and stay exact
+
+First look for a word that the reader already knows: `Actor ID`, not "logical actor identity"; "waits for your answer", not "pending acknowledgement". Explain a special word only when no familiar one is exact, and then [say what it means here](#ground-technical-terms-in-this-code). A familiar word must not leave anything out. The condition, the unit and the failure stay in the sentence, and only the vocabulary changes.
+
+Take the words of Simplified Technical English and the connections of a good explanation. Its [rules for words](../guides/writing/method.md#default-writing-mode) help: one word for one meaning, a direct verb, and a named actor. Its short sentences alone do not explain. "A file is deleted. A missing file is accepted. The job repeats." is a list with the reasons removed. Join facts with "so", "because", "until" and "otherwise" where the relation is real: "The job repeats after a crash, so a missing file counts as deleted." Name the subject again when "it", "one" or "that" could mean two things.
+
+### Say only what is true now
+
+Check each sentence against the code that performs it, not against the plan or the name. A comment that sounds helpful and is wrong costs more than a missing one, because the reader stops looking. When something is only planned, say so.
+
 ## Narrative shape
 
-For a significant symbol, build the explanation progressively instead of dumping disconnected facts.
+[Connect the dots](#connect-the-dots) gets the reader from the product to the symbol. A significant or reusable symbol often needs more after that. Add only what its callers or maintainers use, in this order:
 
-A useful order is:
-
-1. Say what the symbol represents or does in concrete terms.
-2. Explain the problem or role that makes it necessary.
-3. Connect it to the larger operation or lifecycle.
-4. Explain important options and their concrete effects.
-5. Show a realistic example when the API is reusable.
-6. Explain ownership, cancellation, cleanup, limits, failure, and performance only where they affect callers or maintainers.
-7. State the invariant or design reason that future changes must preserve.
+1. Explain important options and their concrete effects.
+2. Show a realistic example when the API is reusable.
+3. Explain ownership, cancellation, cleanup, limits, failure, and performance where they change what somebody does.
+4. End with the invariant or design reason that future changes must preserve.
 
 Use transition sentences when the prose continues the same subject. Add an internal heading only when the reader is entering a substantial new topic.
 
@@ -95,7 +208,7 @@ Do not narrate syntax or repeat the identifier names.
 
 ## Ground technical terms in this code
 
-If the explanation uses a specialized term, explain what it means here before relying on it.
+Use a [familiar word](#use-familiar-words-and-stay-exact) when one is exact. If the explanation still needs a specialized term, explain what it means here before relying on it.
 
 For example, do not only say that a parser is `chunk-invariant`. State that the same bytes must produce the same semantic events whether they arrive in one chunk, one-byte chunks, or chunks split inside a UTF-8 sequence.
 
@@ -157,13 +270,15 @@ Do not write `faster` or `optimized` without the workload and mechanism that mak
 
 ## Style
 
-Use plain technical English by default. Apply formal ASD-STE100 only when the task explicitly asks for it.
+Use plain technical English by default, with [familiar words and real connections](#use-familiar-words-and-stay-exact). Apply formal ASD-STE100 only when the task explicitly asks for it.
 
 Use active voice and concrete nouns. Avoid em dashes, self-reference, HTML-like escaping in prose, and headings that interrupt a continuous explanation.
 
 ## Anti-patterns
 
 - coverage-only TSDoc such as `Gets the root.`;
+- a correct comment that starts with details and never says who needs the symbol or when it runs;
+- a comment that repeats the `description`, the generated text of a scaffold, or the same sentence on every file of a family;
 - restating a parameter name without explaining its meaning or effect;
 - documenting exports while leaving the internal state machine undocumented;
 - describing planned behavior as implemented behavior;

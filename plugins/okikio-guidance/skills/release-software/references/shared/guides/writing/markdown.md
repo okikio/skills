@@ -148,7 +148,9 @@ reports remain excluded from the maintained documentation corpus.
 
 The check parses JavaScript, TypeScript and JSX examples. It detects syntax
 errors and missing documentation on named declarations, contract members and
-literal schema fields. It also checks fence languages, a blank line after
+literal schema fields. A field or an exported value with a description of its own
+is documented: `.describe("…")` in a schema, or `description` in the object that a
+call receives. It also checks fence languages, a blank line after
 headings and a blank line before lists. A code block must explain its purpose
 in nearby prose and follow the same naming, ownership and documentation rules
 as maintained source.
