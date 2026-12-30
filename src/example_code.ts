@@ -31,6 +31,38 @@ function documented(node: ts.Node): boolean {
   });
 }
 
+/** Whether an expression is literal text with words in it. */
+function hasWords(node: ts.Expression | undefined): boolean {
+  if (node && ts.isBinaryExpression(node)) {
+    return hasWords(node.left) || hasWords(node.right);
+  }
+  return node !== undefined && ts.isStringLiteralLike(node) &&
+    node.text.trim() !== "";
+}
+
+/**
+ * Accept a value that carries its own description: `.describe("…")` in the chain
+ * of a schema, or `description` in an object that a call receives. That text
+ * reaches a client, so a comment that repeats it would only get old.
+ */
+function described(value: ts.Expression | undefined): boolean {
+  if (!value || !ts.isCallExpression(value)) return false;
+  const callee = value.expression;
+  const chained = ts.isPropertyAccessExpression(callee);
+  if (chained && callee.name.text === "describe") {
+    return hasWords(value.arguments[0]);
+  }
+  const labeled = value.arguments.some((argument) =>
+    ts.isObjectLiteralExpression(argument) &&
+    argument.properties.some((property) =>
+      ts.isPropertyAssignment(property) &&
+      property.name.getText() === "description" &&
+      hasWords(property.initializer)
+    )
+  );
+  return labeled || chained && described(callee.expression);
+}
+
 /** Recognize named schema declarations without inferring a validator's behavior. */
 function schema(node: ts.VariableDeclaration): boolean {
   return ts.isIdentifier(node.name) && node.name.text.endsWith("Schema");
@@ -104,7 +136,7 @@ export function inspect(
       if (argument && ts.isObjectLiteralExpression(argument)) {
         for (const field of argument.properties) {
           if (
-            ts.isPropertyAssignment(field) ||
+            ts.isPropertyAssignment(field) && !described(field.initializer) ||
             ts.isShorthandPropertyAssignment(field)
           ) {
             requireDoc(field, `schema field ${field.name.getText(file)}`);
@@ -136,7 +168,8 @@ export function inspect(
           modifier.kind === ts.SyntaxKind.ExportKeyword
         );
       if (
-        exported || schema(node) || initializer &&
+        !described(initializer) && (exported || schema(node)) ||
+        initializer &&
           (ts.isArrowFunction(initializer) ||
             ts.isFunctionExpression(initializer))
       ) {
