@@ -58,6 +58,11 @@ Use `import type` for type-only imports when required by the compiler configurat
 
 ## Public APIs and exports
 
+Export a subpath when another package imports it, and not before. A tool that finds unused code treats every entry of a
+package as used, because somebody outside could import it. In a private workspace nobody is outside. So an entry without
+an importer hides everything behind it, and a test beside that code makes it look alive. Check the entries with a test
+that compares `exports` with the imports of the repository. Leave out the packages that other people install.
+
 Public APIs should expose focused contracts, factories, schemas, and types.
 
 Prefer focused package entry points:

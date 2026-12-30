@@ -116,7 +116,7 @@ Test local cancellation and cleanup with explicit signals. For recovery claims,
 exercise replay, changed inputs/versions, duplicate and stale claims, provider
 failure, the relevant crash window and a fresh process owner. Use the actual
 storage adapter for transaction/fencing claims. Detailed recovery design belongs
-to [build-workflows](https://github.com/okikio/skills/blob/5cc244e904052d68ae8c620b637e2faa41ae7b68/standard/skills/build-workflows/SKILL.md).
+to [build-workflows](https://github.com/okikio/skills/blob/3aa2365d7d50384ed79daddd67e53291efef707c/standard/skills/build-workflows/SKILL.md).
 
 ## Sources and freshness
 

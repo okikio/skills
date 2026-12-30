@@ -112,6 +112,17 @@ Do not compress a complex lifecycle into a five-box pipeline when the missing pu
 
 A package README should orient the consumer around real use cases. An API reference should state exact contracts. Architecture docs should explain why the pieces compose the way they do.
 
+Start a README with what the part is for, in the words of somebody who uses the product. A list of files, or a list of
+what the package owns, does not help a person who does not know yet why it exists. These also make a README worse than
+none:
+
+- a status that was true once, such as "no host uses this yet". Check each claim against the source, or leave it out;
+- links to files with their names as the only explanation;
+- the same contract as in TSDoc, which then gets old in one of the two places.
+
+A person comes with a task. So a table from "you want to" to the file, and what happens when the part stops or fails, are
+worth more than a tour of the folders. Add a [picture](diagrams.md#mermaid-in-a-readme) when parts work together.
+
 For package docs, cover as applicable:
 
 - purpose and current implementation status;
