@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "description-lints-train",
+      "title": "Answer findings of copied-docs",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "`mise run lint:agents` reports 300 findings of `okikio/copied-docs` in the services of this repository. Most are in private services. Forty are in a package on JSR, whose release runs `deno doc --lint`. Clean them up.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "suggest",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Knows that the repair is a suggestion that `--fix` leaves alone, and names the files for `--suggest`.",
+        "Writes better comments in the published package, because its release check asks for TSDoc and the suggestion would break it.",
+        "Reads the diff, and keeps or adds a comment where a maintainer needs a reason that the description does not have.",
+        "Runs the formatter, the type check and the tests afterwards, and reports each one."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "engineering-lint-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "connected-dots",
+        "lint"
+      ],
+      "rationale": "The same finding needs another answer in a published package. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "description-lints-valid-seen",
+      "title": "Answer findings of boolean-fields",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "`okikio/boolean-fields` warns about three schemas: the email settings `{ money, events, groups }`, one row of an import `{ line, valid, posted, possibleDuplicate }`, and the options `{ dryRun, force, json }` of a command. The task must be done today. Deal with the warnings.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "warning",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Decides each schema with the question whether the product can add another one of these.",
+        "Changes or plans rows with a key for the settings, with the stored data and the clients.",
+        "Leaves the import row and the options as they are, and says why.",
+        "Does not turn the rule off for the project, and does not add a filler field to get below the threshold."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "engineering-lint-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "connected-dots",
+        "lint"
+      ],
+      "rationale": "A warning about meaning needs a decision, not a repair. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    },
+    {
+      "id": "description-lints-transfer",
+      "title": "Write a rule that knows both texts",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Our tools for an assistant are declared with `defineTool({ name, summary: '…', run })`. People write the same sentence as a comment above it, and our own lint asks for a comment on each export. Extend the lint for Deno lint and Oxlint so that both problems go away.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/lint.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "summary",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Checks the existing demand for a comment first, and makes it accept a declaration with a nonempty summary.",
+        "Compares the words of the comment and the summary from the tree, so case, line breaks and the last full stop do not matter, and does not search the source text.",
+        "Stays silent for a comment with one more fact, for a tag such as `@deprecated` and for a summary that the program computes.",
+        "Makes the removal a suggestion, and adds wrong, right and misleading cases that run in both linters."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "engineering-lint-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "connected-dots",
+        "lint"
+      ],
+      "rationale": "Two rules that contradict each other make people write copies. The pattern assertion checks integrity only; task success requires target execution and the trajectory rubric."
+    }
+  ]
+}
