@@ -143,6 +143,37 @@ separate domain contracts, endpoint definitions/handlers, storage adapters, and
 real workflows. A small route does not need empty `runtime/activities/workflows`
 folders or a universal registry just to resemble an example.
 
+A project chooses its tree once. When several services each have their own, a
+reader has to learn every one of them. Write the tree down, and let every
+service follow it, gateways and workers included. When a project has no tree of
+its own, use this one and leave out the folders that would be empty:
+
+```text
+services/<service>/
+  mod.ts                       what other packages may import
+  definition.ts                the endpoint families of this service
+  handlers.ts                  the implementation of each family
+  endpoints/<family>/
+    definition.ts              the list of endpoints, and nothing else
+    handler.ts                 binds that list to its code
+    contracts.ts               schemas that several endpoints share
+    <name>.definition.ts       one endpoint: input, answers, problems
+    <name>.handler.ts          its code
+  resources/
+    mod.ts                     what endpoints may use, and who opens and closes it
+    <capability>/              code that several handlers share
+  jobs/<name>.definition.ts    work that continues after the answer
+  jobs/<name>.handler.ts
+  hosts/<name>.ts              a file that starts a program
+  tests/
+```
+
+A query, a rule or a constant does not live between the endpoint files, because
+a reader who opens a family must see only what a client can ask for. Name what
+handlers borrow `Resources`, and keep `host` for the program that runs them. One
+word for both hides who owns the lifetime. Protect the tree with an architecture
+test. A document alone does not stop the next file from landing elsewhere.
+
 Gateways import the same service definitions and derive method/path forwarding
 ownership. They do not start services or replace origin-side validation and
 authorization. Read the gateway reference when a network hop is involved.

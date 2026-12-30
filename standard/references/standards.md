@@ -214,7 +214,8 @@ thin public wrapper.
 
 ## Comments and TSDoc
 
-Document every exported symbol that represents a real contract and every
+Document every exported symbol that represents a real contract, unless its own
+`description` [already does](comments.md#what-needs-documentation), and every
 important non-exported symbol whose purpose, invariant, lifecycle, data meaning,
 or failure behavior is not obvious from its name and local code.
 
@@ -234,18 +235,10 @@ This includes important private/internal:
 Skip comments only when the complete behavior is already obvious from the name,
 types, and a quick read of the implementation.
 
-A useful comment or TSDoc block builds the reader's mental model in this order
-when the information applies:
-
-1. What the concept means.
-2. Why it exists or what problem it solves.
-3. What owns it and what it owns.
-4. The important lifecycle or transformation.
-5. The invariant that must stay true.
-6. Cancellation, disposal, retry, or recovery behavior.
-7. Limits, performance, memory, or boundedness.
-8. Expected failures and what is deliberately not guaranteed.
-9. A concrete example when behavior is not obvious.
+A useful comment starts with the person or caller who needs the symbol, and ends
+with the rule that must stay true. [Connect the dots](comments.md#connect-the-dots)
+has the order and examples, and [Narrative shape](comments.md#narrative-shape)
+says what a significant symbol needs after that.
 
 Do not make comments self-referential or dependent on hidden project history.
 Avoid phrases such as "this module exists to", "the code above", "as discussed
