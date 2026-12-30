@@ -55,6 +55,32 @@ describe("documentation examples", () => {
     expect(issues).toEqual([]);
   });
 
+  it("accepts a description that the value carries, and only one with text", () => {
+    const issues = code.inspect(
+      `
+      export const ChoiceSchema = z.object({
+        topic: z.string().describe("What the message is about.").optional(),
+        label: z.string().describe(""),
+        channel: z.string().meta({ description: "How it arrives, such as email." }),
+        enabled: z.boolean().describe(text),
+        description: z.string(),
+      }).describe("One switch on the settings page.");
+      export const ReadChoices = endpoint.get({
+        path: "/choices",
+        description: "List the switches of the person who asks.",
+      });
+      export const SaveChoices = endpoint.patch({ path: "/choices" });
+    `,
+      "ts",
+    );
+    expect(issues.map((issue) => issue.message.split(" with ")[0])).toEqual([
+      "Document schema field label",
+      "Document schema field enabled",
+      "Document schema field description",
+      "Document SaveChoices",
+    ]);
+  });
+
   it("does not accept a neighboring comment or empty doc as a function contract", () => {
     const issues = code.inspect(
       `
