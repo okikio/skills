@@ -268,6 +268,39 @@ sequenceDiagram
   Store-->>Client: Notify stored result
 ```
 
+## Mermaid in a README
+
+A README has one picture when the parts and their order are the thing to understand. It has none when a sentence is
+enough. Give the picture one question, and leave out what does not answer it.
+
+- **Number the edges in the order in which things happen.** Two things that happen at the same time have the same number.
+- **Color the edges by what kind of step they are,** with `linkStyle`: a request, work after the answer, a failure. Use
+  three or four colors. The text below names each color together with its numbers, so a reader who does not see colors
+  loses nothing.
+- **Draw what runs at the same time as separate boxes.** Two workers, two pods and three shards are two, two and three
+  boxes. Then say below how they divide the work, what happens to the rest when one stops, and whether one is enough.
+- **Do this only where another part depends on it.** A pool of ten threads inside one program is a detail of that program.
+  Two workers that take jobs from one table are not, because the lock on the table is the reason that it works.
+- **Join boxes with the same edge in a `subgraph`** and draw one edge to the group. Five equal arrows say less than one.
+- **Do not explain the numbers in an ordered list that skips one.** Markdown counts again from the first, and the text no
+  longer matches the picture. Use a list with the number in bold.
+
+```mermaid
+flowchart LR
+  service["Service"] -->|"1 record + job,<br/>one transaction"| db[("PostgreSQL")]
+  db -->|"2 one job"| first["worker 1"]
+  db -->|"2 another job"| second["worker 2"]
+  first & second -->|"3 the result"| db
+  linkStyle 0 stroke:#16a34a,stroke-width:2px
+  linkStyle 1,2,3,4 stroke:#d97706,stroke-width:2px
+```
+
+Green, 1: the change is saved, and the answer goes out. Orange, 2 and 3: each job belongs to one worker, through a lock on
+its row. One worker is enough. When one stops, the other takes its job again.
+
+Render the picture and look at it before you commit. A label that breaks in the wrong place, or lines that cross, are a
+sign that the picture has two questions.
+
 ## Readability rules
 
 Keep small ASCII diagrams readable in plain text editors and code review diffs.
