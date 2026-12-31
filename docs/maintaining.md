@@ -79,9 +79,10 @@ answer.
 
 The engines differ in a few places. `engine/` hides them, and the reference lists them.
 
-This repository turns off three rules for itself: `file-name`, because its scripts
+This repository turns off four rules for itself: `file-name`, because its scripts
 use the snake_case of Deno's standard library, `no-program`, because the evaluation
-starts agents, and `root-import`, because of the plugin.
+starts agents, `root-import`, because of the plugin, and `task-arguments`, because
+its scripts read their flags with `src/args.ts`.
 
 ## Work on an evaluation
 

@@ -220,4 +220,15 @@ export const traps: LintCase[] = [
     path: "a.ts",
     bad: `import { z } from "zod";\ntype Row = z.infer<typeof RowSchema>;\n`,
   },
+  {
+    rule: "task-arguments",
+    path: "a.ts",
+    bad: `const words = process.argv.slice(2);\n`,
+    good: `await run(parser, { help: "both" });\n`,
+  },
+  {
+    rule: "no-program",
+    path: "a.ts",
+    bad: `const git = new Deno.Command("git");\n`,
+  },
 ];

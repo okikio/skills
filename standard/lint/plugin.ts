@@ -41,6 +41,7 @@ import { inertModule } from "./rules/modules/inert-module.ts";
 import { keptFormat } from "./rules/modules/kept-format.ts";
 import { noEnum } from "./rules/modules/no-enum.ts";
 import { noProgram } from "./rules/modules/no-program.ts";
+import { taskArguments } from "./rules/modules/task-arguments.ts";
 import { usingEscape } from "./rules/modules/using-escape.ts";
 import { exactName } from "./rules/names/exact-name.ts";
 import { nameCase } from "./rules/names/name-case.ts";
@@ -149,6 +150,7 @@ const rules: Record<string, Rule> = {
   "stable-rows": stableRows,
   "state-select": stateSelect,
   "std-expect": stdExpect,
+  "task-arguments": taskArguments,
   "typescript": typescript,
   "useful-docs": usefulDocs,
   "using-escape": usingEscape,
