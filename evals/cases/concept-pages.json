@@ -24,7 +24,7 @@
         }
       ],
       "rubric": [
-        "Starts with the two members and the drill, before the word Reservation is defined.",
+        "Defines a reservation in the first sentence with familiar words, and then shows the problem of the two members and the drill.",
         "Says what the simplest other solution is, such as a note on a calendar, and when it fails.",
         "Says what a member and the system can do now, and compares a reservation with a loan.",
         "Shows the JSON with one field on each line.",

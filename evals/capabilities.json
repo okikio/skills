@@ -14400,7 +14400,10 @@
       "evalIds": [
         "focused-writing-general-train-20261207",
         "focused-writing-general-valid-seen-20261207",
-        "focused-writing-general-transfer-20261207"
+        "focused-writing-general-transfer-20261207",
+        "clear-titles-train",
+        "clear-titles-valid-seen",
+        "clear-titles-transfer"
       ],
       "decisionQuestions": [
         "Does the Markdown structure remain clear in source and rendered output with usable links and examples?"
