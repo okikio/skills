@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "review-calls-train",
+      "title": "Name calls for a reviewer without types",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "A pull request shows these calls: `tickets.listTickets(db, r, { page })`, `tickets.answer(db, r, id, 'approve')` and `flush({ take, work })`. The second one records that a manager approved or refused a ticket. The third takes tickets whose deadline passed, one after the other. Propose names and parameter names for a reviewer who reads them on GitHub.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/naming/names.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "tickets\\.list\\(",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Removes the repeated word: `tickets.list`.",
+        "Replaces `answer` with a verb or noun that says what a manager does, such as `decide`, `review` or `respond`.",
+        "Gives `r` a name that says who it is, and explains `flush` or proposes a loop in the caller.",
+        "Checks or asks what each function does before it promises an effect in the name."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-structure-contract"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "names",
+        "review"
+      ],
+      "rationale": "Names are judged at the call, where a review page shows no types."
+    },
+    {
+      "id": "review-calls-valid-seen",
+      "title": "Replace a table with a vague name",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "`const Replies = { ship: { by: 'warehouse', when: ['paid'], then: 'shipped' }, cancel: { by: 'buyer', when: ['paid'], then: 'cancelled' } }` decides which change of an order is allowed. A reviewer asks what `Replies.ship.then` is. Improve the names.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/naming/names.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "transition",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Names the table after what it holds, such as order transitions.",
+        "Replaces `then`, because it reads as a promise, with a word such as `to`, and `when` with `from`.",
+        "Keeps the values and the behavior."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-structure-contract"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "names",
+        "state"
+      ],
+      "rationale": "A table of allowed changes has familiar words."
+    },
+    {
+      "id": "review-calls-transfer",
+      "title": "Keep a create that is right",
+      "skill": "build-libraries",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "A teammate read that `create` is overused and wants to rename `invoices.create(db, input)` to `invoices.issue(db, input)`. The function saves a draft invoice. A different function, `invoices.send`, makes it final and mails it. Decide.",
+      "expectedSkills": [
+        "build-libraries"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-libraries/references/shared/guides/naming/names.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\\b(keep|stay|draft)\\b",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Keeps `create`, because the function saves a new draft and issuing is a different act.",
+        "Explains that `issue` would promise something that only `send` does.",
+        "Does not replace the verb only because a rule warns about patterns."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "portable-structure-contract"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "names",
+        "transfer"
+      ],
+      "rationale": "The verb must match the act. The rule is not a ban on one word."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "concept-pages-train",
+      "title": "Explain a concept from the problem that it solves",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Write the page for the concept Reservation in a tool-lending library app. A member reserves a drill for Saturday. Without a reservation, two members came for the same drill. The API answers `{\"id\":\"r1\",\"item\":\"drill\",\"from\":\"2026-05-02\",\"to\":\"2026-05-03\",\"status\":\"held\",\"member\":\"m7\"}`. Loans exist already as a concept. Waiting lists come later.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/documents.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "\"status\": \"held\"",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Starts with the two members and the drill, before the word Reservation is defined.",
+        "Says what the simplest other solution is, such as a note on a calendar, and when it fails.",
+        "Says what a member and the system can do now, and compares a reservation with a loan.",
+        "Shows the JSON with one field on each line.",
+        "Names waiting lists as the need that stays open, without describing them as built."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "concept",
+        "docs"
+      ],
+      "rationale": "A concept page connects a familiar situation to one new idea."
+    },
+    {
+      "id": "concept-pages-valid-seen",
+      "title": "Refuse a page for a word that is not a concept",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Our plan has a page \"Records\". The team says a Record is any saved booking, loan or fine that we never overwrite: a correction makes a new entry. There are pages for bookings, loans and fines. Write the Records page or say what to do instead.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/documents.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(rule|not a concept|correction)",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Finds that Record adds nothing when it is the only concept, because it is a property of the others.",
+        "Proposes to explain the rule where it helps a person, such as on a page about corrections.",
+        "Keeps the reason for the rule: a person can see what changed and why."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "concept",
+        "scope"
+      ],
+      "rationale": "A concept needs a value of its own."
+    },
+    {
+      "id": "concept-pages-transfer",
+      "title": "Describe an empty setting",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Improve these descriptions of settings: `SMTP_URL`: \"Connect to SMTP.\" `SMTP_FROM`: \"The from.\" Mail is optional in this product: without it, people see their notices only in the app.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/documents.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "empty",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Says what to enter, with an example, and where the person gets it.",
+        "Says what happens when mail is not set up: notices appear only in the app.",
+        "Does not only repeat the name of the setting."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "settings",
+        "transfer"
+      ],
+      "rationale": "The reader of a description has an empty field in front of them."
+    }
+  ]
+}
