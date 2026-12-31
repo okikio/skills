@@ -12,6 +12,7 @@
     "typescript/no-explicit-any": "error",
     "okikio/file-name": "off",
     "okikio/no-program": "off",
-    "okikio/root-import": "off"
+    "okikio/root-import": "off",
+    "okikio/task-arguments": "off"
   }
 }

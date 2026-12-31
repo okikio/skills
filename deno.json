@@ -36,7 +36,8 @@
       "exclude": [
         "okikio/file-name",
         "okikio/no-program",
-        "okikio/root-import"
+        "okikio/root-import",
+        "okikio/task-arguments"
       ]
     },
     "exclude": [

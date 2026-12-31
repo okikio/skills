@@ -70,6 +70,7 @@
     "okikio/stable-rows": "error",
     "okikio/state-select": "warn",
     "okikio/std-expect": "warn",
+    "okikio/task-arguments": "warn",
     "okikio/typescript": "warn",
     "okikio/useful-docs": "warn",
     "okikio/using-escape": "error",

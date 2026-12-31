@@ -332,9 +332,10 @@ export const cases: LintCase[] = [
     good: `import { build } from "tsdown";\n`,
   },
   {
-    rule: "no-program",
+    rule: "task-arguments",
     path: "a.ts",
-    bad: `const git = new Deno.Command("git");\n`,
+    bad: `const [name] = Deno.args;\n`,
+    good: `const { usage_name } = Arguments.parseSync(env.ambient);\n`,
   },
   {
     rule: "no-skill-import",
