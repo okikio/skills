@@ -201,6 +201,72 @@ Clear:
 The reader can now picture the queue, the lease, and the failure behavior.
 
 
+### Concept pages
+
+A concept page explains one idea of a product, such as an event or a budget. Someone reads it because they met the word
+somewhere else. They know one or two other concepts, and they did not read the pages before this one.
+
+Before you write, answer these questions. If one has no answer, find it first.
+
+1. Which situation from normal life is like this?
+2. What goes wrong in that situation without the concept?
+3. What is the simplest other solution, and when does it stop working?
+4. **What does the concept add when it is the only one?** If the answer is "nothing", it is a rule or a part of another
+   concept. Explain it there.
+5. What can a person do now, and what can the system do now?
+6. Which later concept becomes possible because of it?
+7. Which concept do people confuse with it?
+
+Then write in the order in which the reader needs it: the situation, the problem, the name, the real request with its
+response, the reasons, the limits, and the next step. Continue one example through the page.
+
+Keep the name that the product owner gave to a concept. When the code, the API and the documents use different names, say
+so and report it. A new name in a document creates one more concept.
+
+A set of these pages tells the story of the product. Number them in the order of that story. Each page begins with what
+the reader could do before it, and ends with what they still cannot do. That open need is the reason for the next page.
+
+### Code that fits on the screen
+
+Many people have no way to scroll sideways, so a long line hides the part that matters.
+
+- Format JSON with one field on each line. Show a list of objects with one object on several lines.
+- Keep a line of code below about 80 characters. Break a long command after `\`.
+- Leave out fields that the text does not mention, and say that you did.
+
+Weak:
+
+```json
+{ "totals": [ { "currency": "CAD", "spent": "100.00", "yourShare": "50.00", "owedToYou": "50.00" } ] }
+```
+
+Clear:
+
+```json
+{
+  "totals": [
+    {
+      "currency": "CAD",
+      "spent": "100.00",
+      "yourShare": "50.00",
+      "owedToYou": "50.00"
+    }
+  ]
+}
+```
+
+### Descriptions of settings
+
+The person who reads the description of a setting has an empty field in front of them. "Connect to ClickHouse." repeats
+the name. Say what to enter, where to get it, and what happens when it stays empty:
+
+> `CLICKHOUSE_URL`: Address of your ClickHouse server, with its port, such as `http://localhost:8123`. The app then
+> searches long lists there. Leave it empty to search in PostgreSQL.
+
+> `CLICKHOUSE_PASSWORD`: Password of the ClickHouse user in `CLICKHOUSE_USER`. You chose it when you created that user.
+
+When a program or a resource also gives its reason for needing the setting, write what stops working without it.
+
 ### Troubleshooting guides
 
 Start with the symptom.

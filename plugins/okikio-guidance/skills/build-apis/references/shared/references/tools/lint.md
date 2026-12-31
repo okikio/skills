@@ -138,6 +138,7 @@ formatter, and they stop at 100.
 | --- | --- |
 | `inert-module` | No setting, connection, timer or worker at import time. A program or a config may start work |
 | `no-program` | No child process in TypeScript. Call the library, or let a Mise task run the command |
+| `task-arguments` | No `Deno.args` and no `process.argv`. Mise reads the arguments of a task from its `#USAGE` lines, and Optique reads those of a published command |
 | `every-row` | No `delete` and no `update` of a database without `where`. When every row is the plan, write `Every row: …` above it |
 | `raw-sql` | No SQL text without a reason. Write the query with its builder. Where the builder cannot, write `Only raw SQL can do this: …` above it. A file that declares tables is free |
 | `no-enum` | An object with `as const` |

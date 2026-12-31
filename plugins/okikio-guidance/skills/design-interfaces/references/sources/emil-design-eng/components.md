@@ -3,7 +3,7 @@
 Read [motion decisions](README.md) for purpose, timing and springs. Use
 [component motion](components.md) for entry, transforms and clipping, and
 [interaction and verification](interaction.md) for gestures, lifecycle,
-accessibility and performance. The [web motion owner](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/build-web/references/motion.md)
+accessibility and performance. The [web motion owner](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-web/references/motion.md)
 controls runtime integration. These adapted notes retain the [MIT license](LICENSE).
 
 ## Component Building Principles
@@ -238,7 +238,7 @@ A decorative duplicate can show the selected style through a moving clip. Keep o
 
 ### Hold-to-delete pattern
 
-A clipped overlay can visualize hold progress. CSS `:active` alone does not own a safe destructive action: use elapsed time, cancel on early release or lost capture, and provide a keyboard/click confirmation path. See the [touch contract](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/build-web/references/touch-interactions.md).
+A clipped overlay can visualize hold progress. CSS `:active` alone does not own a safe destructive action: use elapsed time, cancel on early release or lost capture, and provide a keyboard/click confirmation path. See the [touch contract](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-web/references/touch-interactions.md).
 
 ### Image reveals on scroll
 

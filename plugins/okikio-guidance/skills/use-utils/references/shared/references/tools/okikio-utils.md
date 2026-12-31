@@ -22,7 +22,8 @@ This page covers `okikio/utils`. A project that uses another suite, such as
 | `Promise.all` over many items | `@okikio/scheduler/concurrency` | `mapOrdered({ items, concurrency, map })` |
 | A counter that limits jobs | `@okikio/scheduler/capacity` | `capacity.create({ job: 4 })`, then `acquire()` and `release()` |
 | A list of reusable connections or pages | `@okikio/pool` | `pool.create(…)`, then `pool.withLease(…)` |
-| `process.env.PORT ?? "3000"` | `@okikio/env` or `/zod` | `env.define({ PORT: env.variable(…) })` |
+| `process.env.PORT ?? "3000"` | `@okikio/env` and `@okikio/schema` | `env.define({ PORT: env.variable(schema.coerce.number(…), …) })`. A project with Zod can keep it, with `/zod` |
+| `Deno.args` or `process.argv` | A `#USAGE` line and `@okikio/env` | See [a task in TypeScript](mise-tasks.md#write-a-task-in-typescript) |
 | `createHash("sha256")` | `@okikio/hash` | `await sha256(value)`; `/sync` has the same names without a promise |
 | A random or a repeatable ID | `@okikio/hash/id`, `/uuid` | `random()`, `id("import", parts)`, `uuid.v7()` |
 | A signature check | `@okikio/hash/hmac` | `hmac.sign("sha256", key, body)`, `hmac.verify(…)` |

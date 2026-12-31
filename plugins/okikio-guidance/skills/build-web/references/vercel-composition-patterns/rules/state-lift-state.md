@@ -112,5 +112,5 @@ function ForwardPanel() {
 
 A modal variant must also use the installed dialog's title, focus, dismissal and
 pending-close contracts. Lifting state does not supply those browser behaviors.
-Use the [accessibility owner](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/accessibility/SKILL.md) when composing
+Use the [accessibility owner](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/accessibility/SKILL.md) when composing
 an overlay rather than treating a generic `Dialog` tag as a complete dialog.

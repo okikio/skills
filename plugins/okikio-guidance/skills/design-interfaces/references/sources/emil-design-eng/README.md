@@ -5,7 +5,7 @@ Maintained notes derived from the imported Emil Kowalski design engineering refe
 Read [motion decisions](README.md) for purpose, timing and springs. Use
 [component motion](components.md) for entry, transforms and clipping, and
 [interaction and verification](interaction.md) for gestures, lifecycle,
-accessibility and performance. The [web motion owner](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/build-web/references/motion.md)
+accessibility and performance. The [web motion owner](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-web/references/motion.md)
 controls runtime integration. These adapted notes retain the [MIT license](LICENSE).
 
 ## Core Philosophy

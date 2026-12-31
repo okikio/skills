@@ -22,7 +22,8 @@ This page covers `okikio/utils`. A project that uses another suite, such as
 | `Promise.all` over many items | `@okikio/scheduler/concurrency` | `mapOrdered({ items, concurrency, map })` |
 | A counter that limits jobs | `@okikio/scheduler/capacity` | `capacity.create({ job: 4 })`, then `acquire()` and `release()` |
 | A list of reusable connections or pages | `@okikio/pool` | `pool.create(…)`, then `pool.withLease(…)` |
-| `process.env.PORT ?? "3000"` | `@okikio/env` or `/zod` | `env.define({ PORT: env.variable(…) })` |
+| `process.env.PORT ?? "3000"` | `@okikio/env` and `@okikio/schema` | `env.define({ PORT: env.variable(schema.coerce.number(…), …) })`. A project with Zod can keep it, with `/zod` |
+| `Deno.args` or `process.argv` | A `#USAGE` line and `@okikio/env` | See [a task in TypeScript](mise-tasks.md#write-a-task-in-typescript) |
 | `createHash("sha256")` | `@okikio/hash` | `await sha256(value)`; `/sync` has the same names without a promise |
 | A random or a repeatable ID | `@okikio/hash/id`, `/uuid` | `random()`, `id("import", parts)`, `uuid.v7()` |
 | A signature check | `@okikio/hash/hmac` | `hmac.sign("sha256", key, body)`, `hmac.verify(…)` |
@@ -204,7 +205,7 @@ await using api = service.create(service.compile(ApiLive), { host: {} });
 `api.fetch(request)` runs it without a network, which is how a test calls it. An
 empty title gives status 400 with a problem body that names `json.title`. The
 handler never sees it. For resources, middleware and clients, read the
-[service recipes](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/use-utils/references/services.md).
+[service recipes](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/use-utils/references/services.md).
 
 ## Names that repeat
 

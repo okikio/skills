@@ -8,7 +8,7 @@ Do not write comments only to satisfy coverage. A comment should add information
 
 ## What needs documentation
 
-Every exported symbol needs useful TSDoc unless it is a direct re-export whose source documentation remains complete, or a declaration whose own `description` already says everything a maintainer needs. Never copy a `description` into the comment above it to satisfy this rule. [Make a contract readable alone](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/build-apis/references/contracts.md#make-a-contract-readable-alone) says what belongs in each.
+Every exported symbol needs useful TSDoc unless it is a direct re-export whose source documentation remains complete, or a declaration whose own `description` already says everything a maintainer needs. Never copy a `description` into the comment above it to satisfy this rule. [Make a contract readable alone](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-apis/references/contracts.md#make-a-contract-readable-alone) says what belongs in each.
 
 Also document important non-exported symbols. This includes private or internal:
 
@@ -76,19 +76,26 @@ This comment starts in the middle. It never says what is looked at, or who needs
 export async function look(database: Database, now: Date, told: Set<string>): Promise<number>
 ```
 
-This one starts with a family and ends with the rule that must stay true:
+This one starts with the person and ends with the rule that must stay true:
 
 ```ts example=fragment
 /**
- * Check the calendar once, and do what became due.
+ * Create the Events that a pattern should have made by now, and does not have yet.
  *
- * A family says "the rent, on the first of each month" and expects to find it there. Nobody presses a button for it, and
- * an endpoint only runs when somebody calls it. So the `schedules` worker calls this every minute. It asks which days
- * passed without a result, and makes the missing Events.
+ * Three roommates write down once: "rent, on the first of each month". From then on they expect to find each month's
+ * rent in their list. The `schedules` worker calls this function every minute. It looks for days that passed without
+ * their Event, and creates those Events. After a stop of three days it creates the Events of all three days.
  *
- * One broken schedule must not make other families wait: its failure is logged, and the next schedule still runs.
+ * Each pattern runs in its own transaction. When one fails, its error is logged and the next pattern still runs.
+ *
+ * @param database Where the patterns and their Events are stored.
+ * @param options The moment up to which Events are created. The worker passes the current time.
+ * @returns How many Events were created.
  */
-export async function checkCalendar(database: Database, now: Date, reported: Set<string>): Promise<number>
+export async function createMissingEvents(database: Database, options: {
+  /** Create Events up to this moment. */
+  until: Date;
+}): Promise<number>
 ```
 
 The second comment is longer. It is also the only one with which a reader can judge if a change to the function is right.
@@ -134,7 +141,7 @@ A reader of the second version knows which screen needs the record, what null me
 /**
  * An invite link, as its sender sees it in the settings of a group.
  *
- * The sender posts one link in a family chat, and several people use it. When it refuses the next person, the sender
+ * The sender posts one link in a group chat, and several people use it. When it refuses the next person, the sender
  * asks why. These two limits are the answer.
  */
 export const InviteSchema = z.object({
@@ -152,6 +159,40 @@ This record stays inside one program. When a client reads the schema, the meanin
 Most people meet code in a review: one changed hunk, with the hidden lines above and below it opened once. From that alone they must be able to say what the change is for, where it belongs in the product, and whether it is good. They cannot see the other files, the pull request that came before, or the conversation that led here.
 
 Before you finish, look at your own diff that way. When the purpose is only visible in the pull request text, an ADR or another file, bring one sentence of it to the changed line.
+
+A page such as GitHub shows no types, no help on hover and no link to a definition. So the changed lines must also
+answer these questions:
+
+- **What does each argument do?** `list(database, reader, { page })` leaves the reader asking who or what `reader` is.
+  Say it in the name (`viewer`), or in a `@param` line that a reviewer sees above the signature.
+- **What comes back?** Say what the value means, and what an empty one means.
+- **What does the called function do?** When its name cannot say it, rename it. A comment at each call would only repeat
+  the explanation.
+
+### Say what it does, directly
+
+Write what the code does. Leave out what it does not do, unless a reader would expect exactly that.
+
+Weak, because the second half adds nothing:
+
+> Let a person confirm their own payment, and let nobody do it for them, by turning the cookie of each request into an ID.
+
+Clear:
+
+> Find out who sent the request, before an endpoint runs.
+
+A real limit is different: "This does not delete the photo, because another expense can use it" prevents a mistake. The
+test is simple. Remove the negative half. If the reader loses nothing, leave it out.
+
+Do not invent a person with a name for each comment. A named person helps in a longer example that continues. In one
+sentence, "the person who sent the request" is shorter and exact.
+
+### Include everybody who can use the product
+
+Take the people in an example from everyone who uses the product. Software for shared money is for friends, roommates,
+colleagues and families, so "a family" in a comment tells the others that it was made for somebody else. Use the
+product's own word, such as "group", or vary the people. The same is true for a technical use of the word: write "group"
+or "kind" for things that belong together.
 
 ### Use familiar words, and stay exact
 

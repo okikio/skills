@@ -1,6 +1,6 @@
 # Benchmark the customer cost and the real artifact
 
-Use this page after [benchmark-code](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/benchmark-code/SKILL.md) has named the
+Use this page after [benchmark-code](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/benchmark-code/SKILL.md) has named the
 tests that own correctness and a decision that measurements can change. Keep experiments small
 before adding a suite. Record input family/size, the tests that
 own its output, allocation/setup/teardown scope, target, runtime, compiler, features, profile,

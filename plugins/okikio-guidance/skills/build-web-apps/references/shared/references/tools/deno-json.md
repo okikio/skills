@@ -1,7 +1,7 @@
 # deno.jsonc: what Deno reads, and what it must not own
 
 Read this before you add or change `deno.json` or `deno.jsonc`. The
-[deno-software skill](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/deno-software/SKILL.md) covers the runtime itself.
+[deno-software skill](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/deno-software/SKILL.md) covers the runtime itself.
 
 `deno.jsonc` configures Deno's own tools: the type check, the formatter, the linter,
 the test runner and the permissions. In a repository that also has `package.json`,

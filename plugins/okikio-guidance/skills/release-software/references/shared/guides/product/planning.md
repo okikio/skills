@@ -103,5 +103,5 @@ complete only when its promised behavior has been verified at the necessary
 level. An experiment succeeding does not close unrelated acceptance criteria.
 
 Use the [plan template](templates/plan.md) for substantial work. The existing
-[plan-changes skill](https://github.com/okikio/skills/blob/550ae7d7c08da35187919f72a12476368fbeafce/standard/skills/plan-changes/SKILL.md) owns the integrated plan;
+[plan-changes skill](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/plan-changes/SKILL.md) owns the integrated plan;
 this guide supplies its product questions and evidence checkpoints.

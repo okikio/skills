@@ -61,7 +61,7 @@ Avoid vague project-owned words such as `generate`, `execute`, `handle`,
 `thing`, and `worker` when a more exact concept exists. These words are valid
 when they are the actual external or platform concept.
 
-Do not use a generic architecture noun when a concrete concept is available. Name the concrete API, process edge, trust zone, transaction scope, module interface, network hop, or ownership point.
+Do not use a generic architecture noun when a concrete concept is available. Name the thing that a reader can point at: the API, the process, the transaction, the request or the file. Words such as edge, boundary, zone and seam name a drawing in the author's mind.
 
 `ctx` is acceptable for one well-typed execution context when the surrounding
 operation makes its meaning obvious. Do not turn `ctx` into a universal bag of
@@ -186,9 +186,36 @@ const result = await page({ route, browserContext, archiveWriter, signal });
 
 A short name must not depend on context available only to its author.
 
-Test a short name where people read it, not where you wrote it. `look(database, now)` in a worker makes the reader guess what is looked at. The name must still say **what it works on**, such as `checkCalendar`. Names such as `own`, `current`, `keep`, `together` and `place` have the same problem, because each of them fits a hundred functions.
+Test a short name where people read it, not where you wrote it. `look(database, now)` in a worker makes the reader guess what is looked at. The name must still say **what it works on and what happens to it**: `patterns.createMissingEvents` creates the Events that are missing. Names such as `own`, `current`, `keep`, `together` and `place` have the same problem, because each of them fits a hundred functions.
 
 One word means one thing within a folder. When `round` is both a pass of the worker and the moment that a group settles up, rename one of them. A name must also not promise another effect: a function that marks messages as read is `markRead`, because `readMessages` says that it returns them.
+
+## Read the call as a reviewer
+
+A review page shows the call without types and without help on hover. Read `namespace.function(arguments)` there, and
+ask what a person expects who has never opened the file. When the expectation is wrong or empty, change the name.
+
+| At the call | What a reviewer expects | Better |
+| --- | --- | --- |
+| `conversations.listConversations(…)` | A list of conversations. The word is there two times | `conversations.list(…)` |
+| `payments.answer(…)` | A question about a payment. Which one? | `payments.respond(…)`, when a person confirms or rejects one |
+| `accounts.requireForEntry(…)` | Unclear: required by whom, and which entry? | `accounts.assertOpen(…)`, when it stops for a closed account |
+| `drain({ pick, work })` | Something is emptied | `forEachDue(…)`, or a loop in the caller |
+| `signIn.isFor(request)` | Nothing that a person can say | `signIn.matches(request)` |
+| `Answers.confirm.then` | A promise | `PaymentTransitions.confirm.to` |
+| `schedules.createDue(…)` | Create a due… what? | `patterns.createMissingEvents(…)` |
+
+Four rules follow from it:
+
+1. **The namespace is the thing and the function is the act.** Neither repeats the other.
+2. **Use the verb that a person uses for this act.** `create` is right for a new record. A person *responds* to a request,
+   *closes* an account and *invites* a guest. A pattern such as "always `create`" makes a short name and hides the act.
+3. **Keep the word that prevents a question.** `createMissingEvents` is longer than `createDue`, and nobody has to open
+   the file.
+4. **A table of allowed changes has the word for that**: states and transitions. Its keys then read as "from" and "to".
+
+Look at the code before you choose. `assertOpen` is a good name only if the function stops for a closed account. A clear
+name for something else is worse than a vague one.
 
 ## Concrete domain names
 

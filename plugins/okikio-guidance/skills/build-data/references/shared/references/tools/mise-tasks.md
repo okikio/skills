@@ -14,11 +14,36 @@ use the same one, so nobody learns a second command.
 | Works on the repository: setup, database, release, lint | A file in `.mise/tasks/` |
 | Combines tasks and nothing else | One line in `mise.toml` |
 | Sets inputs, outputs and order for one name in every package | `[monorepo.task_defaults.<name>]` |
-| Needs types, tests or a parser | A package in `tools/`, and a task that calls it |
+| Needs types or a library | A TypeScript file in `.mise/tasks/`, which imports the packages of the repository |
+| Is a program with parts and tests of its own | A package in `tools/`, and a task that calls it |
 
 A task starts programs. TypeScript does not: it has no child processes, and it
-never starts a check or a test. A task has no logic that needs a test. If you want
-to test it, it is a program, so move it to a package.
+never starts a check or a test. A small task stays one file. When it grows parts that
+need tests, it is a program, so move it to a package.
+
+## Ask Mise before you add a flag
+
+A `--` in a command, a new flag in a script and a loop over packages have one thing in
+common: they often repeat something that Mise does already. Look here first.
+
+| You are about to write | Mise has |
+| --- | --- |
+| A flag that selects packages | `//...:test`, `--affected`, path aliases such as `db:test` |
+| A script that reads `Deno.args` or `process.argv` | `#USAGE` lines. The value arrives as `usage_*` |
+| `mise run dev -- --port 9000` | A `#USAGE` flag: `mise run dev --port 9000` |
+| A flag that only passes a setting on | A flag with `env="PORT"`, and `env` on the task that needs it |
+| A script that splits test files over CI jobs | `shard`, and `mise run --shard 2/4 test` |
+| A check for "did something change?" | `sources`, `outputs` and `cache` |
+| The same five lines in four tasks | `[task_templates.<name>]` and `extends` |
+| A script that starts a database and waits for it | `[daemons]`, with `ready_port` or `ready_cmd` |
+| A script that starts several programs together | A daemon group, or `depends` |
+| A loop that tries again | `retry`, and first the reason why it fails |
+| "Are you sure?" | `confirm` |
+| A file lock | `lock` |
+| A script that starts something on each change | `mise watch <task>` |
+
+`mise run` gives everything after the name of the task to the task. So a flag of Mise comes
+first: `mise run --shard 1/2 test`. In the other order the test program gets `--shard`.
 
 ## Write a file task
 
@@ -60,6 +85,32 @@ fi
 Help is `mise run <task> --help`. A flag of Mise goes before the name of the task,
 and a flag of the task goes after it.
 
+## Write a task in TypeScript
+
+Use it when Bash would need a parser, a loop over data or a library. The file can import
+every package of the repository.
+
+```ts
+#!/usr/bin/env -S deno run -P=workspace
+//MISE description="Create the tables of the development database"
+//USAGE flag "--port <port>" default="5432" help="Port of PostgreSQL"
+import * as env from '@okikio/env';
+import * as schema from '@okikio/schema';
+
+const Arguments = env.define({
+  usage_port: env.variable(
+    schema.coerce.number({ integer: true, minimum: 1, maximum: 65535 }),
+    { description: 'Port of PostgreSQL' },
+  ),
+});
+
+const { usage_port: port } = Arguments.parseSync(env.ambient);
+```
+
+`.mise/tasks/db/setup.ts` is the task `db:setup`. The permissions come from the named set
+`workspace` in `deno.jsonc`. Use choices in the usage line where the values are known,
+because Mise then refuses a wrong one before the script starts.
+
 ## Write a TOML task
 
 ```toml
@@ -93,6 +144,60 @@ run = [
 
 `depends` runs its entries in parallel, so two of them must not write the same
 files. `confirm` asks after `depends` ran. Put dangerous work in `run`.
+
+## Give a flag to another task
+
+`{{ usage.name }}` works in `run`, and not in the `env` of the same task. Pass it to the
+task that needs it:
+
+```toml
+[tasks.dev]
+description = "Start the application"
+usage = '''
+flag "--without <service>" var=#true help="Leave out a service" {
+  choices "support" "documents"
+}
+'''
+
+[[tasks.dev.run]]
+task = "gateway:dev"
+env = { WITHOUT = "{{ usage.without | join(sep=',') }}" }
+```
+
+`mise run dev --without support` then starts `gateway:dev` with `WITHOUT=support`. The
+program reads one setting, from a deployment or from a person.
+
+## Keep a program running
+
+A task ends. A **daemon** is a program that keeps running until you stop it, such as a
+database or a development server. Mise starts it, waits until it is ready, and starts what
+depends on it.
+
+```toml
+[daemons.database]
+run = "exec docker compose up --no-log-prefix postgres"
+ready_cmd = "docker compose exec -T postgres pg_isready"
+
+[daemons.api]
+task = "gateway:dev"
+depends = ["database"]
+ready_port = 8000
+
+[daemon_groups]
+default = ["api"]
+```
+
+| Command | Does |
+| --- | --- |
+| `mise daemons start` | Starts the group `default`, in the right order |
+| `mise daemons start database` | Starts one |
+| `mise daemons` | Shows what runs |
+| `mise daemons logs api` | Shows the output of one |
+| `mise daemons stop` | Stops all of this project |
+
+A task that needs one says `daemons = "database"`. The definition of a container stays in
+`compose.yaml`, so its version is in one place. Daemons are experimental and need the tool
+`pitchfork`, 2.28 or later for `task`.
 
 ## Run tasks in a workspace
 
@@ -157,6 +262,10 @@ in a command is a mistake for the same reason.
 - `mise run --force` runs it anyway. A result is only as good as its inputs: use
   `--force` when you prove a fix.
 - A task with a side effect, such as a deployment or a migration, has no `sources`.
+- The cache is on one machine. A **remote cache** shares results between CI and people: set
+  `task.cache.remote_url` and `task.cache.remote_namespace`. Only CI on a protected branch
+  writes. The server is `mbx-cache`, which can keep its files in S3 storage. It has no
+  release yet, so build it from a fixed commit.
 - A skip says that the inputs are the same. It does not say that a generated file is
   right, so a generator also has a mode that compares its output with the file.
 - `mise tasks info <task>` prints the inputs that Mise uses.
