@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "native-mise-train",
+      "title": "Replace a hand-written argument parser",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "`tools/seed.ts` reads `Deno.args` in a loop for `--count 20` and `--reset`, prints its own help, and people run it with `mise run seed -- --count 20`. Make it simpler.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise-tasks.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "#USAGE|//USAGE",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Declares both flags in usage lines and removes the loop and the help text.",
+        "Reads `usage_count` and `usage_reset` through a checked definition.",
+        "Shows the new command without `--`.",
+        "Keeps the behavior of a wrong count: the task stops before it changes data."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-tasks-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "mise",
+        "arguments"
+      ],
+      "rationale": "Mise checks, documents and completes the arguments of a task."
+    },
+    {
+      "id": "native-mise-valid-seen",
+      "title": "Split a slow suite over CI jobs",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "CI has a script that lists the browser test files, sorts them and gives every fourth file to one of four jobs. The script broke when a folder was added. What do you use instead?",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise-tasks.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "--shard",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Declares the files with `shard` as a glob, and runs `mise run --shard K/4` in the matrix.",
+        "Puts the flag of Mise before the name of the task.",
+        "Says that the feature is experimental and removes the script."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-tasks-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "mise",
+        "ci"
+      ],
+      "rationale": "A native split has no list of files to maintain."
+    },
+    {
+      "id": "native-mise-transfer",
+      "title": "Keep a flag that belongs to the program",
+      "skill": "build-devtools",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Our published command `acme-pack --out dist` is used by other companies through npm. A teammate wants to move its flags to `#USAGE` lines of our Mise task, because a guide says to avoid reading arguments by hand. Decide.",
+      "expectedSkills": [
+        "build-devtools"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "build-devtools/references/shared/references/tools/mise-tasks.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(Optique|published|parser)",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Keeps the parser in the published command, because its users have no Mise task.",
+        "Recommends a parser library such as Optique if the command reads the words by hand.",
+        "Uses usage lines only for the tasks of the repository."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "mise-tasks-2026-12-17-20261225"
+      ],
+      "evidenceStatus": "observed-source",
+      "tags": [
+        "mise",
+        "transfer"
+      ],
+      "rationale": "The rule is for tasks. A published command owns its interface."
+    }
+  ]
+}

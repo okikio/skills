@@ -13786,7 +13786,10 @@
         "focused-naming-train-20261207",
         "focused-naming-valid-seen-20261207",
         "focused-naming-transfer-20261207",
-        "connected-names-train"
+        "connected-names-train",
+        "review-calls-train",
+        "review-calls-valid-seen",
+        "review-calls-transfer"
       ],
       "decisionQuestions": [
         "Which concrete operation and domain noun names this capability without repeating its enclosing context?"
@@ -14336,7 +14339,10 @@
       "evalIds": [
         "focused-writing-general-train-20261207",
         "focused-writing-general-valid-seen-20261207",
-        "focused-writing-general-transfer-20261207"
+        "focused-writing-general-transfer-20261207",
+        "concept-pages-train",
+        "concept-pages-valid-seen",
+        "concept-pages-transfer"
       ],
       "decisionQuestions": [
         "Does the tutorial, reference, decision or change explanation include the reader-specific contracts and reasons?"
@@ -16121,7 +16127,10 @@
         "tool-mise-tasks-train-20261225",
         "tool-mise-tasks-valid-seen-20261225",
         "tool-mise-tasks-transfer-20261225",
-        "deep-devtools-mise-task-semantics"
+        "deep-devtools-mise-task-semantics",
+        "native-mise-train",
+        "native-mise-valid-seen",
+        "native-mise-transfer"
       ],
       "decisionQuestions": [
         "Where does this command belong, what must run before it, and which inputs change its result?"
