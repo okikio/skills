@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "cases": [
+    {
+      "id": "clear-titles-train",
+      "title": "Give pages a title that explains them",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "train",
+      "prompt": "Improve these titles of our handbook for a tool-lending library: \"Redis\" (why and when the app uses Redis for reservations), \"Hold it, share it, return it\" (how a member borrows a tool), \"Fines: the money part\" (a fine is an amount that a member owes for a late tool).",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "Redis",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "The Redis title says what the app uses Redis for.",
+        "The title about borrowing starts with a verb and a result, and has no slogan or rhythm.",
+        "The title about fines says what a fine is, in familiar words.",
+        "Keeps articles and verbs, and does not shorten a title until it is a riddle."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "title",
+        "docs"
+      ],
+      "rationale": "A title stands alone in a list of pages."
+    },
+    {
+      "id": "clear-titles-valid-seen",
+      "title": "Keep a title that is good",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "valid-seen",
+      "prompt": "Review these headings of a guide and change only what needs it: \"Back up the database\", \"The three pillars\", \"Restore a backup on a new server\". The second section explains that a backup needs a copy on another machine, a test of the restore, and a date after which it is deleted.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "Back up the database",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "Leaves the first and the third heading as they are.",
+        "Replaces the second heading with one that says what a good backup needs.",
+        "Does not count the items in the heading without saying what they are."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "title",
+        "restraint"
+      ],
+      "rationale": "A rule about titles must not change good ones."
+    },
+    {
+      "id": "clear-titles-transfer",
+      "title": "Start a concept page with the definition",
+      "skill": "write-docs",
+      "kind": "trajectory",
+      "split": "transfer",
+      "prompt": "Rewrite the start of this page. \"# Holds\n\nSam wants a ladder. Ana wants it too. On Saturday both stand at the desk. Sam is angry. The librarian sighs. That is why we have holds.\" A hold keeps one tool for one member until a date.",
+      "expectedSkills": [
+        "write-docs"
+      ],
+      "forbiddenSkills": [],
+      "requiredReferences": [
+        "write-docs/references/shared/guides/writing/markdown.md"
+      ],
+      "forbiddenReferences": [],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "hold",
+          "flags": "i"
+        }
+      ],
+      "rubric": [
+        "The title says what a hold is.",
+        "The first sentence defines a hold with familiar words.",
+        "The story of Sam and Ana then shows the problem, and continues into how a hold solves it.",
+        "Adds no feature that the text does not mention."
+      ],
+      "oracleStrength": "trajectory-rubric",
+      "sourceIds": [
+        "pr-writing-guidance-20261018"
+      ],
+      "evidenceStatus": "normative",
+      "tags": [
+        "title",
+        "concept",
+        "transfer"
+      ],
+      "rationale": "The reader needs the definition before the story."
+    }
+  ]
+}
