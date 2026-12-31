@@ -25,7 +25,7 @@ Use this reference to prove a web change across build artifacts, server output, 
 - Sources and freshness
 
 For difficult text, translated labels, and data-boundary checks, use the
-[Break UI catalog](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/design-interfaces/references/rendered-content.md).
+[Break UI catalog](https://github.com/okikio/skills/blob/bb5481cae6f8af0db60dc6406d21fe3940dbbc0f/standard/skills/design-interfaces/references/rendered-content.md).
 It owns field limits, fixture choices, and decisions about visible content.
 For drag cancellation, native scroll conflicts, or claims about how a phone's
 browser chrome and keyboard affect controls, use [touch interactions](touch-interactions.md).

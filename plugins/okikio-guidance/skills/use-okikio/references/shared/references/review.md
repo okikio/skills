@@ -111,7 +111,7 @@ If the code is correct but its purpose is hard to infer, suggest improving:
 
 Review the pull request description too. A wrong one is worse than none, because
 a reviewer trusts it and looks less closely. Compare its claims with the last
-commit, and use the [first-time reviewer questions](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/prepare-pull-requests/references/pulls.md#check-the-description-as-a-first-time-reviewer)
+commit, and use the [first-time reviewer questions](https://github.com/okikio/skills/blob/bb5481cae6f8af0db60dc6406d21fe3940dbbc0f/standard/skills/prepare-pull-requests/references/pulls.md#check-the-description-as-a-first-time-reviewer)
 for what is missing.
 
 Then open one hunk with its hidden lines, and decide whether its purpose is

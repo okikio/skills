@@ -37,6 +37,30 @@ paragraph:
 #### Failure before readiness
 ````
 
+### Titles and headings
+
+A reader sees the title in a list of pages, in a search result and in a tab of the browser. There is no other text beside
+it. The title must say what the page is about and why somebody opens it.
+
+| Kind of page | Form of the title | Example |
+| --- | --- | --- |
+| Concept | The name, then what it is or what it does | Participants: who takes part in an Event |
+| Task | A verb and the result | Secure access to your backend services |
+| Reference | The exact subject | Settings of the Gateway |
+| Decision | The choice | Use one Compose file with profiles |
+
+Use complete, familiar words. Keep the articles and the verbs. A title can have ten words when it needs them.
+
+| Weak | What is wrong | Clear |
+| --- | --- | --- |
+| ClickHouse | It says only the name of a product | How Finance uses ClickHouse with PostgreSQL |
+| Events: what happened | The second part does not explain the first | Events: keep shared bills and their people together |
+| Name the edge, trust the zone | It is a slogan with a rhythm. Nobody can say what the page does | Limit which networks can reach a service |
+| The seven faults | It counts something and does not say what | Why the documents are hard to read |
+
+A subheading follows the same rule. A person who reads only the headings must understand the order of the page.
+ASD-STE100 has no rule for the content of a title. These rules apply its idea, which is one clear meaning, to titles.
+
 A heading must help the reader find a real subject.
 
 Do not add headings such as:

@@ -217,14 +217,30 @@ Before you write, answer these questions. If one has no answer, find it first.
 6. Which later concept becomes possible because of it?
 7. Which concept do people confuse with it?
 
-Then write in the order in which the reader needs it: the situation, the problem, the name, the real request with its
-response, the reasons, the limits, and the next step. Continue one example through the page.
+Then write in the order in which the reader needs it:
+
+1. **The title** says what the concept is. See [titles](markdown.md#titles-and-headings).
+2. **The definition** is the first sentence. It uses words that the reader knows.
+3. **The problem** comes next, from the life of the person who reads.
+4. **The example** starts from that problem and continues through the page. Each step answers the question that the step
+   before it left open. The explanation and the example are one text.
+5. **The choices and limits** follow: what the reader can decide, and what surprises people.
+6. **The request or the code** comes last. Say what the person sees, and what the program and the system do with it.
+
+For example:
+
+> An **Event** is a container for the bills of one occasion. It also has a list of the people who took part.
+>
+> It is difficult to share costs when the information is in many places. One person has the receipt. Another person paid.
+> [...] Take a dinner. Carl creates an Event and adds Maya.
+
+**Connect the pages.** When a page uses a concept of another page, remind the reader in half a sentence, and add a link:
+"a participant, a person who takes part in this one Event". The reader then does not have to leave the page. When a new
+page answers a question of an older page, add a link to the new page there. Number the pages in the order in which a new
+reader needs them.
 
 Keep the name that the product owner gave to a concept. When the code, the API and the documents use different names, say
 so and report it. A new name in a document creates one more concept.
-
-A set of these pages tells the story of the product. Number them in the order of that story. Each page begins with what
-the reader could do before it, and ends with what they still cannot do. That open need is the reason for the next page.
 
 ### Code that fits on the screen
 
@@ -234,13 +250,7 @@ Many people have no way to scroll sideways, so a long line hides the part that m
 - Keep a line of code below about 80 characters. Break a long command after `\`.
 - Leave out fields that the text does not mention, and say that you did.
 
-Weak:
-
-```json
-{ "totals": [ { "currency": "CAD", "spent": "100.00", "yourShare": "50.00", "owedToYou": "50.00" } ] }
-```
-
-Clear:
+For example:
 
 ```json
 {

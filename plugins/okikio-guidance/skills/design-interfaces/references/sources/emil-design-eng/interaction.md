@@ -3,7 +3,7 @@
 Read [motion decisions](README.md) for purpose, timing and springs. Use
 [component motion](components.md) for entry, transforms and clipping, and
 [interaction and verification](interaction.md) for gestures, lifecycle,
-accessibility and performance. The [web motion owner](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-web/references/motion.md)
+accessibility and performance. The [web motion owner](https://github.com/okikio/skills/blob/bb5481cae6f8af0db60dc6406d21fe3940dbbc0f/standard/skills/build-web/references/motion.md)
 controls runtime integration. These adapted notes retain the [MIT license](LICENSE).
 
 ## Gesture and Drag Interactions

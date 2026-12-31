@@ -121,7 +121,7 @@ catalogs:
 
 This example shows catalog syntax using Vitest 5.1.2, checked on 2026-12-07.
 Preserve an existing project's selected major version unless a runner
-migration is in scope. Read the [Vitest reference](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/test-code/references/vitest.md)
+migration is in scope. Read the [Vitest reference](https://github.com/okikio/skills/blob/bb5481cae6f8af0db60dc6406d21fe3940dbbc0f/standard/skills/test-code/references/vitest.md)
 before changing its provider, compiler, discovery or benchmark configuration.
 
 Workspace protocol declarations remain in each consumer manifest. Publishing

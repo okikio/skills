@@ -226,7 +226,7 @@ product add another one of these?**
 
 | The fields | Answer | What to do |
 | --- | --- | --- |
-| `money`, `events` and `groups` of the email settings | Yes. A new kind of news is a new field, and an old app cannot show it | [Use rows with a key](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-apis/references/contracts.md#do-not-freeze-a-list-that-the-product-will-extend) |
+| `money`, `events` and `groups` of the email settings | Yes. A new kind of news is a new field, and an old app cannot show it | [Use rows with a key](https://github.com/okikio/skills/blob/bb5481cae6f8af0db60dc6406d21fe3940dbbc0f/standard/skills/build-apis/references/contracts.md#do-not-freeze-a-list-that-the-product-will-extend) |
 | `valid`, `posted` and `possibleDuplicate` of an imported row | No. Each is a fact with a meaning of its own, and the page asks for it by name | Leave the warning |
 | `dryRun`, `force` and `json` of a command | No. The program that reads them ships with them | Leave the warning |
 
@@ -243,7 +243,7 @@ cannot see that second kind, so a reviewer looks for it.
 The suggestion removes the comment. An editor and `deno doc` read only TSDoc, so they then show
 no text for that name. Some packages have a check that asks for TSDoc on each export, such as
 `deno doc --lint`. Write a better comment there, and do not take the suggestion.
-[Make a contract readable alone](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-apis/references/contracts.md#make-a-contract-readable-alone)
+[Make a contract readable alone](https://github.com/okikio/skills/blob/bb5481cae6f8af0db60dc6406d21fe3940dbbc0f/standard/skills/build-apis/references/contracts.md#make-a-contract-readable-alone)
 says what each text is for.
 
 ## Rules that others wrote

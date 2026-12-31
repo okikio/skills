@@ -8,7 +8,7 @@ Do not write comments only to satisfy coverage. A comment should add information
 
 ## What needs documentation
 
-Every exported symbol needs useful TSDoc unless it is a direct re-export whose source documentation remains complete, or a declaration whose own `description` already says everything a maintainer needs. Never copy a `description` into the comment above it to satisfy this rule. [Make a contract readable alone](https://github.com/okikio/skills/blob/ee540e5b34966b21b06b6da3241f0235536579a6/standard/skills/build-apis/references/contracts.md#make-a-contract-readable-alone) says what belongs in each.
+Every exported symbol needs useful TSDoc unless it is a direct re-export whose source documentation remains complete, or a declaration whose own `description` already says everything a maintainer needs. Never copy a `description` into the comment above it to satisfy this rule. [Make a contract readable alone](https://github.com/okikio/skills/blob/bb5481cae6f8af0db60dc6406d21fe3940dbbc0f/standard/skills/build-apis/references/contracts.md#make-a-contract-readable-alone) says what belongs in each.
 
 Also document important non-exported symbols. This includes private or internal:
 
